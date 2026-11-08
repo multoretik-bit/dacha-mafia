@@ -3062,6 +3062,15 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 .shr-event { display: flex; align-items: flex-start; gap: 11px; padding: 11px 13px; border-radius: 16px; background: #FFC83D; color: #12161F; } .shr-event .gl { flex: none; width: 46px; height: 46px; } .shr-event span { min-width: 0; } .shr-event small { display: block; font: 900 10.5px/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: rgba(18,22,31,.66); } .shr-event b { display: block; margin: 4px 0 3px; font: italic 800 16px/1.2 var(--f-display); } .shr-event em { display: block; font: 600 13.5px/1.35 var(--f-body); font-style: normal; } .shr-event em b { display: inline; margin: 0; font: inherit; font-weight: 900; }
 .shr-big .evg { width: 112px; height: 112px; margin: 8px auto; display: block; } .shr-big.ev .eyebrow { color: #FFC83D; }
 .shr-tmset { display: grid; gap: 7px; } .shr-tmset > span { font: 800 14px/1.2 var(--f-body); } .shr-tmset > div { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .shr-tmset button { min-height: 42px; padding: 6px 2px; border: 0; border-radius: 12px; background: #EDF0F7; color: #071B4D; font: 800 13px/1 var(--f-body); cursor: pointer; } .shr-tmset button[aria-pressed="true"] { background: #071B4D; color: #FFC83D; } .shr-tmset small { font: 600 12.5px/1.3 var(--f-body); color: #55607C; }
+
+.maf-fan { position: absolute; z-index: -1; right: 6px; top: 22px; width: 186px; height: 150px; } .maf-fan img { position: absolute; left: 50%; top: 0; width: 42%; margin-left: -21%; border-radius: 7px; transform-origin: 50% 50%; box-shadow: 0 9px 16px -6px rgba(0,0,0,.75); } .maf-fan img:nth-child(1) { transform: translate(-96%, 8%) rotate(-20deg) scale(.8); filter: brightness(.82); } .maf-fan img:nth-child(2) { transform: translate(108%, 15%) rotate(20deg) scale(.86); filter: brightness(.82); } .maf-fan img:nth-child(3) { transform: translate(-58%, 5%) rotate(-11deg) scale(.95); } .maf-fan img:nth-child(4) { transform: translate(58%, 5%) rotate(11deg) scale(.95); } .maf-fan img:nth-child(5) { box-shadow: 0 12px 22px -6px #000; }
+.game-tile.g-mafia, .sport-hero.mafia { background: #12091F url("cards/mafia-stage.svg?v=1") center / cover no-repeat; } .game-tile.g-mafia::before, .sport-hero.mafia::before { content: ""; position: absolute; inset: 7px; border-radius: 17px; border: 1px solid rgba(255,208,138,.42); pointer-events: none; }
+.g-mafia .gt-code { color: #FFD08A; opacity: 1; } .g-mafia .gt-name { font-size: 25px; color: #FFE7BE; text-shadow: 0 2px 10px rgba(0,0,0,.65); } .g-mafia .gt-next { max-width: 50%; text-shadow: 0 1px 6px #000; }
+.sport-hero.mafia { width: 100%; box-sizing: border-box; min-height: 252px; align-content: end; padding: 22px 20px 20px; } .sport-hero.mafia .maf-fan { right: 4px; top: 16px; width: 200px; height: 170px; } .sport-hero.mafia h1 { font-size: 31px; color: #FFE7BE; text-shadow: 0 2px 12px rgba(0,0,0,.65); } .sport-hero.mafia .eyebrow { color: #FFD08A; } .sport-hero.mafia p { max-width: 48%; font-size: 13.5px; line-height: 1.3; text-shadow: 0 1px 6px #000; }
+#vHome .home-hero { padding-top: 0; }
+.shr-hero.sp { min-height: 320px; align-content: end; } .shr-hero.sp::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, #12161F 34%, rgba(18,22,31,.86) 48%, rgba(18,22,31,0) 68%); } #homeMe:empty { display: none; } .shr-hero.sp .sh-every { width: fit-content; margin-top: 8px; } .shr-hero.sp .sh-hosts { margin-top: 8px; color: #fff; text-shadow: 0 1px 4px #000; }
+#spPlrBtn { margin-top: -4px; } #spTables:empty { display: none; }
+.shr-phd .eyebrow { color: #9A6B00; } .shr-phd h1 { margin: 5px 0 4px; font: italic 900 30px/1.05 var(--f-display); color: #071B4D; } .shr-phd p { margin: 0; font: 600 14px/1.35 var(--f-body); color: #55607C; }
 </style>
 </head>
 <body>
@@ -3176,12 +3185,23 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       <div class="ticket"><div class="ticket-in">
         <div class="mode-main">
           <div class="mode-code">ORG</div>
-          <div class="mode-title">Я организатор</div>
+          <div class="mode-title">Я ведущий</div>
           <div class="mode-text">Итоги дня: кто сколько выиграл и проиграл, даты и расписание</div>
         </div>
         <div class="mode-stub"><span>Host</span></div>
       </div></div>
     </button>
+    <button class="mode" id="spPlrBtn" type="button" hidden>
+      <div class="ticket"><div class="ticket-in">
+        <div class="mode-main">
+          <div class="mode-code">PLR</div>
+          <div class="mode-title">Я игрок</div>
+          <div class="mode-text">Войти за стол по коду и получить свои карты</div>
+        </div>
+        <div class="mode-stub"><span>Player</span></div>
+      </div></div>
+    </button>
+    <div id="spTables" class="shr-list"></div>
     <div id="soDay" hidden></div>
     <div id="spList" hidden></div>
     <div id="spNext"></div>
@@ -3204,13 +3224,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     <div class="game-on" id="gameOnHome" hidden></div>
     <div class="home-hero">
       <button class="icon-btn deck-btn deck-home" id="deckHome" aria-label="Все карточки"></button>
-      <div class="logo" data-logo></div>
-      <svg class="wordmark" viewBox="0 0 400 86" aria-label="MAFIA" role="img">
-        <text x="200" y="66" text-anchor="middle" font-size="64" fill="none" stroke="#092F80" stroke-width="20" stroke-linejoin="round">MAFIA</text>
-        <text x="200" y="66" text-anchor="middle" font-size="64" fill="none" stroke="#F3F8F8" stroke-width="11" stroke-linejoin="round">MAFIA</text>
-        <text x="200" y="66" text-anchor="middle" font-size="64" fill="#0033FF">MAFIA</text>
-      </svg>
-      <p class="tagline hw-off">Роли приходят на телефон, заметки — под рукой, победы — в рейтинг</p>
+      <div class="sport-hero mafia" id="mafHero"></div>
       <p class="tagline hw-only">Сегодня на даче Хэллоуин: тыквы, летучие мыши и мафия, которая прячется в темноте</p>
     </div>
     <div class="ticket hw-only hw-banner"><div class="ticket-in">
@@ -3220,13 +3234,12 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       <div class="stub"><span>Сыграй — ачивка твоя</span><b>31.10</b></div>
     </div></div>
     <div id="homeMe"></div>
-    <div id="homeEvent"></div>
     <div class="modes">
       <button class="mode" id="goHost" hidden>
         <div class="ticket"><div class="ticket-in">
           <div class="mode-main">
             <div class="mode-code">ORG</div>
-            <div class="mode-title">Я организатор</div>
+            <div class="mode-title">Я ведущий</div>
             <div class="mode-text">Раздача ролей, запись и оплата игроков</div>
             <div class="resume" id="resumeHost" hidden></div>
           </div>
@@ -3245,6 +3258,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
         </div></div>
       </button>
     </div>
+    <div id="homeEvent"></div>
     <div data-ad-slot></div>
     <button class="deck-link" type="button" id="goDeck2"><span class="ml-ic ml-deck" id="deckIc2"></span>колода карточек<span class="dl-go">›</span></button>
   </section>
@@ -3555,7 +3569,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261108153143"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261108161530"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -3895,7 +3909,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (me && !window.__geoBoot) { window.__geoBoot = 1; setTimeout(() => autoHere(), 2500); setTimeout(() => { startInvites().then(() => startDM()).catch(() => startDM()); }, 800); }
     if (view !== "profile") setPdark(false);
     if (navReady && !navBack && S.view && (S.view !== view || (view === "profile" && arg && arg !== profileId) || (view === "sport" && arg && arg !== sportId))) {
-      navStack.push({ v: S.view, a: S.view === "profile" ? profileId : ["sport", "sportorg", "sportrate", "sportlist"].includes(S.view) ? sportId : S.view === "cevent" ? ceId : S.view === "chat" ? chatPeer : S.view === "game" ? gameId : undefined });
+      navStack.push({ v: S.view, a: S.view === "profile" ? profileId : ["sport", "sportorg", "sportrate", "sportlist"].includes(S.view) ? sportId : S.view === "cevent" ? ceId : S.view === "chat" ? chatPeer : S.view === "game" ? gameId : S.view === "shron" ? SH.page : undefined });
       if (navStack.length > 40) navStack.shift();
     }
     if (view === "hub") navStack.length = 0;
@@ -3907,6 +3921,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (["sport", "sportorg", "sportrate", "sportlist"].includes(view)) sportId = SPORTS[arg] ? arg : sportId;
     if (view === "cevent" && arg) ceId = arg;
     if (view === "game" && arg) gameId = arg;
+    if (view === "shron") SH.page = arg === "host" ? "host" : "player";
     if (view === "chat" && arg) chatPeer = arg;
     if (view === "world") { view = "crew"; crewTab = "map"; }
     if (view === "pay" && S.view !== "pay") payFrom = S.view;
@@ -3983,7 +3998,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     $("goPeople").setAttribute("aria-label", ["sport", "sportorg", "sportlist", "sportrate"].includes(view) ? "Рейтинг: " + (SPORTS[sportId]?.name || "") : "Рейтинг мафии");
     $("goPeople").setAttribute("aria-label", view === "sport" ? "Рейтинг: " + (SPORTS[sportId]?.name || "") : "Рейтинг мафии");
     $("topTitle").hidden = !!set.length;
-    $("topTitle").textContent = { inbox: "уведомления", chat: "чат", online: "онлайн", game: "игра", world: "dacha world", ratings: "рейтинги", cevent: "ивент", host: "раздача", events: "запись", sportlist: "запись", sportrate: "рейтинг", sportorg: "организатор", requests: "запросы", premium: "premium", pay: "баланс и оплата", home: "мафия", profile: "профиль", people: "рейтинг мафии", month: "мафия · месяц", auth: "вход", deck: "колода", crew: "дачники", sport: SPORTS[sportId]?.name.toLowerCase() }[view] || "";
+    $("topTitle").textContent = { inbox: "уведомления", chat: "чат", online: "онлайн", game: "игра", world: "dacha world", ratings: "рейтинги", cevent: "ивент", host: "раздача", events: "запись", sportlist: "запись", sportrate: "рейтинг", sportorg: "организатор", requests: "запросы", premium: "premium", pay: "баланс и оплата", home: "мафия", shron: "бункерные", profile: "профиль", people: "рейтинг мафии", month: "мафия · месяц", auth: "вход", deck: "колода", crew: "дачники", sport: SPORTS[sportId]?.name.toLowerCase() }[view] || "";
   };
 
   const renderHostAccess = () => {
@@ -4025,7 +4040,10 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   };
 
   /* ---------- home ---------- */
+  const MAF_FAN = ["doc", "man", "maf", "kom-3", "don"];
+  const mafFan = `<span class="maf-fan" aria-hidden="true">${MAF_FAN.map((c) => `<img src="cards/${c}.webp" alt="">`).join("")}</span>`;
   const renderHome = () => {
+    if (!$("mafHero").firstChild) $("mafHero").innerHTML = `${mafFan}<div class="eyebrow">DACHA · MAF</div><h1>Мафия</h1><p>Роли приходят на телефон, заметки под рукой, победы в рейтинг</p>`;
     drawGameOn();
     drawHomeEvent();
     const box = $("homeMe");
@@ -5878,16 +5896,16 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     void t;
     const next = (k) => (k === "mafia" ? ev.list.find((e) => e.status === "open" && stillOn(e)) : sp.events.find((e) => e.sport === k && e.status !== "removed" && stillOn(e)));
     const line = (k) => { const n = next(k); return n ? `ближайшая: <b>${esc(dayLabel(n.day))} · ${hm(n.start_time)}</b>${k === "mafia" && placeName(n) ? `<br>📍 ${esc(placeName(n))}` : ""}` : me ? "дату скоро поставят" : "войди, чтобы записаться"; };
-    const mafArt = ["cards/maf.webp", "cards/kom-3.webp", "cards/don.webp"];
+    
     $("hubGames").innerHTML = ["mafia", "volley", "foot"].map((k) => {
       const M = meta(k);
       return `<button class="game-tile g-${k}" type="button" data-game="${k}">
-        ${k === "mafia" ? `<span class="gt-cards" aria-hidden="true">${mafArt.map((src) => `<img src="${src}" alt="">`).join("")}</span>` : ""}
+        ${k === "mafia" ? mafFan : ""}
         <span class="gt-emoji" aria-hidden="true">${M.emoji}</span>
         <span class="gt-code">${M.code}</span><b class="gt-name">${M.name}</b><small class="gt-next">${line(k)}</small></button>`;
     }).join("") + `<button class="game-tile g-shron" type="button" data-game="shron"><img class="gt-art" src="shron/cover.svg?v=1" alt="" aria-hidden="true"><span class="gt-code">BNK · 4–16 игроков</span><b class="gt-name">Бункерные</b><small class="gt-next">${sp.events.some((e) => e.sport === "bunker" && e.status !== "removed" && stillOn(e)) ? line("bunker") : "кто останется снаружи?"}</small></button>`;
   };
-  $("hubGames").onclick = (e) => { const b = e.target.closest("[data-game]"); if (!b) return; haptic("tap"); b.dataset.game === "mafia" ? go("home") : b.dataset.game === "shron" ? go("shron") : go("sport", b.dataset.game); };
+  $("hubGames").onclick = (e) => { const b = e.target.closest("[data-game]"); if (!b) return; haptic("tap"); b.dataset.game === "mafia" ? go("home") : b.dataset.game === "shron" ? go("sport", "bunker") : go("sport", b.dataset.game); };
 
   /* ---------- birthdays (day + month only) ---------- */
   const bdays = new Map(); let bdaysAt = 0;
@@ -6424,11 +6442,16 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     $("spHero").hidden = org || rate || lst; $("spRate").hidden = !rate; $("spPast").hidden = org || rate || lst; $("soDay").hidden = !org;
     $("spNext").hidden = rate || org || lst; $("spNew").hidden = rate || lst; $("spList").hidden = !lst;
     $("spOrgBtn").hidden = org || rate || lst || !isSportHost(X.id);
+    $("spPlrBtn").hidden = org || rate || lst || X.id !== "bunker";
+    $("spOrgBtn").querySelector(".mode-text").textContent = X.id === "bunker" ? "Собрать стол и вести игру, даты и расписание" : "Итоги дня: кто сколько выиграл и проиграл, даты и расписание";
+    if (X.id === "bunker" && !org && !rate && !lst) drawSpTables(); else $("spTables").innerHTML = "";
     const hosts = sp.hosts.filter((h) => h.sport === X.id).map((h) => personOf(h.user_id));
-    $("spHero").innerHTML = `<div class="sport-hero ${X.id}"><span class="sh-emoji" aria-hidden="true">${X.emoji}</span>
+    const hostsRow = `<div class="sh-hosts">${hosts.length ? `<span>${hosts.length > 1 ? "Ведущие:" : "Ведущий:"}</span>${hosts.map((p) => `<span class="ev-who">${avaP(p)}<span>${esc(p.nick)}</span></span>`).join("")}` : `<span>Ведущего пока нет: его назначает @tivishka</span>`}</div>`;
+    if (X.id === "bunker") $("spHero").innerHTML = `<div class="shr-hero sp"><img class="shr-cover" src="shron/cover.svg?v=1" alt="" aria-hidden="true"><div class="eyebrow" style="color:#FFC83D">DACHA · BNK · 4–16 игроков</div><h1>Бункерные</h1><p>Мир рухнул, мест в убежище половина. Докажи, что нужен, или вылетишь за дверь.</p>${sp.series.filter((x) => x.sport === X.id && x.active).map((x) => `<span class="sh-every">🗓 ${esc(seriesLine(x))}</span>`).join("")}${hostsRow}</div>`;
+    else $("spHero").innerHTML = `<div class="sport-hero ${X.id}"><span class="sh-emoji" aria-hidden="true">${X.emoji}</span>
       <div class="eyebrow">DACHA · ${X.code}</div><h1>${X.name}</h1><p>${X.tag}</p>
       ${sp.series.filter((x) => x.sport === X.id && x.active).map((x) => `<span class="sh-every">🗓 ${esc(seriesLine(x))}</span>`).join("")}
-      <div class="sh-hosts">${hosts.length ? `<span>${hosts.length > 1 ? "Ведущие:" : "Ведущий:"}</span>${hosts.map((p) => `<span class="ev-who">${avaP(p)}<span>${esc(p.nick)}</span></span>`).join("")}` : `<span>Ведущего пока нет: его назначает @tivishka</span>`}</div>${X.id === "bunker" ? `<button class="shr-btn sm" type="button" data-shtables>Столы и вход по коду</button>` : ""}</div>`;
+      <div class="sh-hosts">${hosts.length ? `<span>${hosts.length > 1 ? "Ведущие:" : "Ведущий:"}</span>${hosts.map((p) => `<span class="ev-who">${avaP(p)}<span>${esc(p.nick)}</span></span>`).join("")}` : `<span>Ведущего пока нет: его назначает @tivishka</span>`}</div></div>`;
     $("spCode").textContent = X.code;
     if (!sb || !me) { $("spNext").innerHTML = loginPrompt(); $("spNew").innerHTML = $("spPast").innerHTML = $("spBoard").innerHTML = ""; return; }
     if (!quiet && !sp.loaded) $("spNext").innerHTML = `<div class="ticket"><div class="ticket-in"><div class="t-body"><div class="wait"><span class="pulse"></span>Загружаю игры…</div></div></div></div>`;
@@ -6440,6 +6463,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     }
     drawSportNext(); drawSportNew(); drawSportPast(); drawSportBoard();
     $("spOrgBtn").hidden = sp.mode !== "player" || !isSportHost(X.id);
+    $("spPlrBtn").hidden = sp.mode !== "player" || X.id !== "bunker";
     if (sp.mode === "org") { if (!isSportHost(X.id)) return go("sport", X.id); drawOrgDay(); }
     if (sp.mode === "list") drawSportList();
   };
@@ -6566,7 +6590,9 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   $("vSport").addEventListener("click", (e) => {
     const card = e.target.closest("[data-spev]"), b = e.target.closest("button");
     if (!b) return;
-    if (b.id === "spOrgBtn") { haptic("tap"); return go("sportorg", sportId); }
+    if (b.id === "spOrgBtn") { haptic("tap"); return sportId === "bunker" ? go("shron", "host") : go("sportorg", sportId); }
+    if (b.id === "spPlrBtn") { haptic("tap"); return go("shron", "player"); }
+    if (b.dataset.shopen) { haptic("tap"); return go("game", b.dataset.shopen); }
     if (b.closest("#spHero")) { const w = b.closest(".ev-who"); void w; return; }
     if (!card) return;
     const id = card.dataset.spev, evn = sp.events.find((x) => x.id === id);
@@ -8042,6 +8068,17 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       <li><b>Мало людей?</b> Ведущий добавляет ботов: они открывают карты и голосуют по тем же правилам.</li>
       <li><b>Финал.</b> Все карты на стол, и приложение пишет хронику на год: кто спас бункер, а кто его погубил.</li></ol></details>`;
 
+  const shTableRows = (list) => list.map((g) => { const n = gPlayers(g).filter((u) => g.lobby?.[u] === "in").length;
+    return `<button class="shr-row" type="button" data-shopen="${g.id}">${shGl("door")}<span><b>${g.status === "invite" ? `Стол ${esc(g.state?.code || "")}` : `Идёт партия · раунд ${g.state?.round || 1}`}</b><small>${g.lobby?.[me.id] === "invited" ? "тебя зовут" : `${n} ${plural(n, "игрок", "игрока", "игроков")}${g.turn === me.id ? " · твой ход" : ""}`}</small></span><em>›</em></button>`; }).join("");
+  // the tables I am at, right on the page of the game
+  const drawSpTables = async () => {
+    const el = $("spTables"); if (!sb || !me) return (el.innerHTML = "");
+    try { await shLoad(); } catch { return; }
+    const { data } = await sb.from("world_games").select("*").eq("kind", "shron").in("status", ["invite", "active"]).contains("players", [me.id]).order("updated_at", { ascending: false }).limit(10);
+    if (S.view !== "sport" || sportId !== "bunker") return;
+    el.innerHTML = shTableRows((data || []).filter((g) => g.lobby?.[me.id] !== "declined"));
+    el.querySelectorAll(".gl").forEach((x) => { x.style.width = "34px"; x.style.height = "34px"; x.style.flex = "none"; });
+  };
   const renderShron = async () => {
     const box = $("shronBox");
     if (!sb || !me) { box.innerHTML = loginPrompt(); return; }
@@ -8052,22 +8089,16 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const { data } = await sb.from("world_games").select("*").eq("kind", "shron").in("status", ["invite", "active"]).contains("players", [me.id]).order("updated_at", { ascending: false }).limit(10);
     if (S.view !== "shron") return;
     const mine = (data || []).filter((g) => g.lobby?.[me.id] !== "declined");
-    const nx = sp.events.find((e) => e.sport === "bunker" && e.status !== "removed" && stillOn(e));
+    const page = SH.page === "host" && shLead() ? "host" : "player";
     box.innerHTML = `<div class="shr-home">
-      <div class="shr-hero"><img class="shr-cover" src="shron/cover.svg?v=1" alt="" aria-hidden="true"><div class="eyebrow" style="color:#FFC83D">4–16 игроков · 18+</div><h1>Бункерные</h1><p>Мир рухнул, мест в убежище половина. Докажи, что нужен, или вылетишь за дверь.</p></div>
-      <div class="shr-actions">${shLead() ? `<button class="shr-btn" type="button" data-shnew>Собрать стол</button>` : `<p class="shr-note" style="color:#55607C">Столы собирает ведущий. Попроси у него код и введи здесь.</p>`}
-        <form class="shr-code" id="shCodeF"><input id="shCodeI" inputmode="numeric" maxlength="4" placeholder="код" autocomplete="off" aria-label="Код стола"><button class="shr-btn dark" type="submit">Войти</button></form></div>
-      ${nx ? `<button class="shr-next" type="button" data-shsp><span><small>Ближайшая игра</small><b>${esc(dayLabel(nx.day))} · ${hm(nx.start_time)}</b><small>${nx.price ? `${nx.price} ฿ с человека` : "бесплатно"} · ${goingN(nx.signups)}</small></span><em>${isMine(nx) ? "ты идёшь ✓" : "записаться ›"}</em></button>` : ""}
-      <div class="shr-two"><button type="button" data-shsp>Запись и оплата</button><button type="button" data-shrate>Рейтинг</button></div>
-      ${mine.length ? `<div class="shr-list">${mine.map((g) => { const n = gPlayers(g).filter((u) => g.lobby?.[u] === "in").length;
-        return `<button class="shr-row" type="button" data-shopen="${g.id}">${shGl("door")}<span><b>${g.status === "invite" ? `Стол ${esc(g.state?.code || "")}` : `Идёт партия · раунд ${g.state?.round || 1}`}</b><small>${g.lobby?.[me.id] === "invited" ? "тебя зовут" : `${n} ${plural(n, "игрок", "игрока", "игроков")}${g.turn === me.id ? " · твой ход" : ""}`}</small></span><em>›</em></button>`; }).join("")}</div>` : ""}
+      <div class="shr-phd"><div class="eyebrow">Бункерные · ${page === "host" ? "ORG" : "PLR"}</div><h1>${page === "host" ? "Я ведущий" : "Я игрок"}</h1><p>${page === "host" ? "Собери стол, раздай карты и веди игру." : "Введи код, который назвал ведущий, и карты придут на телефон."}</p></div>
+      <div class="shr-actions">${page === "host" ? `<button class="shr-btn" type="button" data-shnew>Собрать стол</button><button class="shr-btn dark" type="button" data-shdates>Даты и расписание</button>` : `<form class="shr-code" id="shCodeF"><input id="shCodeI" inputmode="numeric" maxlength="4" placeholder="код" autocomplete="off" aria-label="Код стола"><button class="shr-btn dark" type="submit">Войти</button></form>`}</div>
+      ${mine.length ? `<div class="shr-list">${shTableRows(mine)}</div>` : ""}
       ${shHomeRules()}</div>`;
     box.querySelectorAll(".shr-row .gl").forEach((x) => { x.style.width = "34px"; x.style.height = "34px"; x.style.flex = "none"; });
   };
-  $("spHero").addEventListener("click", (e) => { if (e.target.closest("[data-shtables]")) go("shron"); });
   $("shronBox").addEventListener("click", (e) => {
-    if (e.target.closest("[data-shsp]")) return go("sport", "bunker");
-    if (e.target.closest("[data-shrate]")) return go("sportrate", "bunker");
+    if (e.target.closest("[data-shdates]")) return go("sportorg", "bunker");
     if (e.target.closest("[data-shnew]")) { haptic("tap"); return shSetup(); }
     const o = e.target.closest("[data-shopen]"); if (o) return go("game", o.dataset.shopen);
   });
@@ -8421,7 +8452,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (b.hasAttribute("data-shstart")) { haptic("card"); sfx("deal"); return shAct("sh_start", { g: r.id }); }
     if (b.hasAttribute("data-shans")) return shAct("sh_answer", { g: r.id, ok: b.dataset.shans === "1" });
     if (b.hasAttribute("data-shleave")) return sheet({ eyebrow: "Бункерные", title: r.status === "invite" ? (shIsHost(r) ? "Отменить стол?" : "Выйти из-за стола?") : "Выйти из игры?", text: r.status === "active" ? "Твоё место закроется, игра продолжится без тебя." : "", ok: "выйти", okClass: "red", onOk: async () => { const { error } = await sb.rpc("sh_leave", { g: r.id }); if (error) return toast(shErr(error)); if (r.status === "invite" || r.status === "active") go("shron"); } });
-    if (b.hasAttribute("data-shhome")) return go("shron");
+    if (b.hasAttribute("data-shhome")) return go("sport", "bunker");
     if (b.hasAttribute("data-shagain")) return shAgain();
     if (b.hasAttribute("data-shsnd")) { SND.on = !SND.on; try { localStorage.setItem("gameSnd", SND.on ? "1" : "0"); } catch {} if (SND.on) { sndCtx(); sfx("turn"); } b.textContent = SND.on ? "🔊" : "🔇"; return; }
   });
