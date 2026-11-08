@@ -83,6 +83,7 @@ window.SHRON_ART = {
     person: `<circle class="s" cx="32" cy="20" r="14"/><path class="b" d="M7 59c0-15 11-23 25-23s25 8 25 23z"/>`,
     man: `<path class="b" d="M7 59c0-15 11-23 25-23s25 8 25 23z"/><circle class="s" cx="32" cy="20" r="14"/><path class="n" d="M18 18c0-9 7-13 14-13s14 4 14 13c-6-4-10-5-14-5s-8 1-14 5z"/>`,
     woman: `<path class="o" d="M13 26C13 12 22 5 32 5s19 7 19 21c0 8 1 15 5 20H8c4-5 5-12 5-20z"/><path class="p" d="M7 59c0-13 11-21 25-21s25 8 25 21z"/><circle class="s" cx="32" cy="23" r="13"/>`,
+    bot: `<rect class="y" x="10" y="20" width="44" height="36" rx="8"/><rect class="n" x="17" y="28" width="30" height="13" rx="4"/><circle class="w" cx="25" cy="34.5" r="3"/><circle class="w" cx="39" cy="34.5" r="3"/><path d="M32 20V10M24 49h16M3 34v10M61 34v10"/><circle class="r" cx="32" cy="8" r="4"/>`,
     star: `<path class="y" d="M32 4l9 18 20 3-15 14 4 20-18-10-18 10 4-20L3 25l20-3z"/>`,
     bag: `<path class="t" d="M13 28c0-14 9-21 19-21s19 7 19 21v27c0 3-2 5-5 5H18c-3 0-5-2-5-5z"/><rect class="w" x="19" y="36" width="26" height="17" rx="3"/><path d="M24 9V5c0-1 1-2 2-2h12c1 0 2 1 2 2v4M19 44h26M23 27h18"/>`,
     case: `<rect class="o" x="5" y="20" width="54" height="35" rx="4"/><path d="M22 20v-7c0-3 2-5 5-5h10c3 0 5 2 5 5v7M5 35h54"/><rect class="y" x="27" y="31" width="10" height="9" rx="2"/>`
