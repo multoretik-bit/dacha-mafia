@@ -3054,6 +3054,14 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 
 /* 08.11: with «Reduce Motion» on the phone animations are off, so what appears only through an animation must be visible by itself */
 @media (prefers-reduced-motion: reduce) { .tm-fly { display: none; } .tm-cv.on { opacity: .97; transform: none; } .tm-who { opacity: 1; } .tm-from:not(.hide) { opacity: 1; } }
+
+.shr-clock { padding: 11px 13px; border-radius: 16px; background: #12161F; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,200,61,.4); } .ck-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .ck-top span { min-width: 0; font: 800 13.5px/1.2 var(--f-body); color: #D9DFEA; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ck-top b { flex: none; font: 900 30px/1 var(--f-body); font-variant-numeric: tabular-nums; color: #FFC83D; }
+.ck-bar { height: 6px; margin-top: 8px; border-radius: 3px; background: rgba(255,255,255,.14); overflow: hidden; } .ck-bar i { display: block; height: 100%; background: #FFC83D; transform-origin: left center; transition: transform 1s linear; }
+.shr-clock.low .ck-top b { color: #FF6B7D; } .shr-clock.low .ck-bar i { background: #FF6B7D; } .shr-clock.over { background: #E3263A; box-shadow: none; } .shr-clock.over .ck-top span, .shr-clock.over .ck-top b { color: #fff; }
+.ck-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; } .ck-chips button { flex: 1 1 auto; min-height: 38px; padding: 8px 9px; border: 0; border-radius: 11px; background: rgba(255,255,255,.12); color: #fff; font: 800 13px/1 var(--f-body); cursor: pointer; } .ck-chips .wide { flex-basis: 100%; background: rgba(255,200,61,.16); color: #FFC83D; }
+.shr-event { display: flex; align-items: flex-start; gap: 11px; padding: 11px 13px; border-radius: 16px; background: #FFC83D; color: #12161F; } .shr-event .gl { flex: none; width: 46px; height: 46px; } .shr-event span { min-width: 0; } .shr-event small { display: block; font: 900 10.5px/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: rgba(18,22,31,.66); } .shr-event b { display: block; margin: 4px 0 3px; font: italic 800 16px/1.2 var(--f-display); } .shr-event em { display: block; font: 600 13.5px/1.35 var(--f-body); font-style: normal; } .shr-event em b { display: inline; margin: 0; font: inherit; font-weight: 900; }
+.shr-big .evg { width: 112px; height: 112px; margin: 8px auto; display: block; } .shr-big.ev .eyebrow { color: #FFC83D; }
+.shr-tmset { display: grid; gap: 7px; } .shr-tmset > span { font: 800 14px/1.2 var(--f-body); } .shr-tmset > div { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .shr-tmset button { min-height: 42px; padding: 6px 2px; border: 0; border-radius: 12px; background: #EDF0F7; color: #071B4D; font: 800 13px/1 var(--f-body); cursor: pointer; } .shr-tmset button[aria-pressed="true"] { background: #071B4D; color: #FFC83D; } .shr-tmset small { font: 600 12.5px/1.3 var(--f-body); color: #55607C; }
 </style>
 </head>
 <body>
@@ -3547,7 +3555,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261108132629"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261108152450"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -7985,13 +7993,14 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const SH_ORDER = ["prof", "bio", "health", "hobby", "bag", "fact"];
   const SH_MIN = 4, SH_MAX = 16;
   const shLoad = () => SH.loading || (SH.loading = (async () => {
-    const [d] = await Promise.all([fetch("shron/deck.json?v=2").then((x) => x.json()), SH.A ? null : new Promise((ok, no) => { const s0 = document.createElement("script"); s0.src = "shron/art.js?v=2"; s0.onload = ok; s0.onerror = no; document.head.append(s0); })]);
+    const [d] = await Promise.all([fetch("shron/deck.json?v=3").then((x) => x.json()), SH.A ? null : new Promise((ok, no) => { const s0 = document.createElement("script"); s0.src = "shron/art.js?v=3"; s0.onload = ok; s0.onerror = no; document.head.append(s0); })]);
     SH.A = window.SHRON_ART;
     ["prof", "health", "hobby", "bag", "fact", "trump"].forEach((c) => d[c].forEach((x) => (SH.idx[x[0]] = { cat: c, id: x[0], t: x[1], n: x[2], g: x[3], tags: c === "trump" ? [] : (x[4] || "").split(" ").filter(Boolean), fx: c === "trump" ? x[4] : null, fc: c === "trump" ? x[5] : null })));
     d.shelter.forEach((x) => (SH.rooms[x[0]] = { id: x[0], t: x[1], n: x[2], g: x[3], tags: (x[4] || "").split(" ").filter(Boolean), d: x[5] }));
+    SH.ev = Object.fromEntries((d.events || []).map((x) => [x.id, x]));
     SH.D = d;
   })().catch((e) => { SH.loading = null; throw e; }));
-  const shBio = (id) => { const m = /^([mf])(\d+)([a-f])$/.exec(id || ""); if (!m) return null; const age = +m[2], body = SH.D.bio.bodies.find((b) => b[0] === m[3]);
+  const shBio = (id) => { const m = /^([mf])(\d+)([a-z])$/.exec(id || ""); if (!m) return null; const age = +m[2], body = SH.D.bio.bodies.find((b) => b[0] === m[3]);
     return { cat: "bio", id, t: `${m[1] === "f" ? "Женщина" : "Мужчина"}, ${age} ${plural(age, "год", "года", "лет")}`, n: body ? body[1] : "", g: m[1] === "f" ? "woman" : "man", tags: [], sex: m[1], age }; };
   const shGet = (c, id) => (!id ? null : c === "bio" ? shBio(id) : SH.idx[id] || null);
   const shGl = (k, cls = "") => `<svg class="gl ${cls}" viewBox="0 0 64 64" aria-hidden="true">${SH.A.glyphs[k] || ""}</svg>`;
@@ -8003,8 +8012,8 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const shRoom = (id, cls = "") => { const x = SH.rooms[id]; if (!x) return "";
     return `<div class="sc sc-room ${x.d > 0 ? "good" : "bad"} ${cls}"><div class="sc-top">${shGl("door")}<span>${x.d > 0 ? "Находка" : "Беда"}</span></div><div class="sc-art">${shGl(x.g)}</div><div class="sc-tx"><b>${esc(x.t)}</b><small>${esc(x.n)}</small></div></div>`; };
   const shCatOf = (st) => SH.D.catastrophes.find((c) => c.id === st.cat);
-  const shScene = (c) => { const S0 = SH.A.scenes[c.art], k = `shg-${c.id}`;
-    return `<svg class="gl scn sc-scene" viewBox="0 0 320 180" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${S0.bg[0]}"/><stop offset="1" stop-color="${S0.bg[1]}"/></linearGradient></defs><rect width="320" height="180" style="fill:url(#${k});stroke:none"/>${S0.art}</svg>`; };
+  const shScene = (c) => { const S0 = SH.A.scenes[c.art], k = `shg-${c.id}`, bg = c.bg || S0.bg;
+    return `<svg class="gl scn sc-scene" viewBox="0 0 320 180" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="320" height="180" style="fill:url(#${k});stroke:none"/>${S0.art}</svg>`; };
   const shVeil = (html, onClick) => { const v = document.createElement("div"); v.className = "shr-veil"; v.innerHTML = `<div class="shr-view">${html}</div>`;
     v.addEventListener("click", (e) => { if (e.target === v || e.target.closest("[data-close]")) return v.remove(); onClick?.(e, v); }); document.body.append(v); return v; };
   const shErr = (e) => { const m = e?.message || ""; const k = ["not your turn", "not now", "already open", "already used", "already", "bad target", "no vote this round", "profession first", "need four", "table full", "no table", "too many", "host only", "one per round", "muted", "you are out", "not voting", "no offer", "not active", "not a leader"].find((x) => m.includes(x));
@@ -8024,7 +8033,9 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       <li><b>Случилась катастрофа.</b> В бункере мест только на половину стола. Кто попадёт внутрь, решаете вы сами.</li>
       <li><b>У каждого 7 карт на телефоне:</b> профессия, анкета, здоровье, хобби, рюкзак, секрет и козырь. Чужие карты никто не видит, пока хозяин их не откроет.</li>
       <li><b>Пять раундов.</b> В начале раунда открывается новая комната бункера. Потом каждый по очереди открывает любую свою карту и доказывает, что без него не выжить.</li>
-      <li><b>Ведущий один.</b> Он собирает стол, раздаёт карты и двигает игру. Времени никто не считает: раунд идёт сколько нужно. Ведущий может играть сам или только читать всё вслух.</li>
+      <li><b>Ведущий один.</b> Он собирает стол, раздаёт карты и двигает игру. Ведущий может играть сам или только читать всё вслух.</li>
+      <li><b>Таймер.</b> Отсчёт видят все. По нулю телефоны сигналят, а дальше решает ведущий: он может добавить время, остановить таймер или играть вовсе без него.</li>
+      <li><b>События.</b> Со второго раунда в бункере каждый раз что-то случается: обыск, авария, находка, драка. Событие действует на всех.</li>
       <li><b>Голосование.</b> Обсудили и тайно проголосовали, кого не берёте. В первых раундах голосований меньше, к концу больше. Ничья: кандидаты оправдываются, голосуете снова, а если опять ничья, решит жребий.</li>
       <li><b>Изгнанные</b> уже не попадут в бункер, но голосуют до конца и могут отомстить.</li>
       <li><b>Козырь</b> одноразовый и меняет игру: подсмотреть, поменяться, защитить, добавить место. Ещё закрытыми картами можно обменяться с другим игроком, если он согласен.</li>
@@ -8068,7 +8079,8 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 
   // a new table: at one table in real life, or everybody at their own phone
   const shSetup = (preset) => {
-    const o = { mode: preset?.mode || "live", mission: preset?.mission || "survive", trumps: preset?.trumps ?? true, narrator: !!preset?.narrator };
+    const o = { mode: preset?.mode || "live", mission: preset?.mission || "survive", trumps: preset?.trumps ?? true, narrator: !!preset?.narrator, timer: preset?.timer ?? 60, events: preset?.events ?? true };
+    const SH_T = [[0, "Без"], [30, "30 с"], [60, "1 мин"], [90, "1:30"], [120, "2 мин"]];
     const v = document.createElement("div"); v.className = "veil bank-veil";
     const body = () => `<div class="shr-setup"><div><div class="eyebrow">Новый стол</div><h2>Как играем?</h2></div>
       <div class="shr-opt"><button type="button" data-shm="live" aria-pressed="${o.mode === "live"}"><b>Вживую</b><small>Сидим вместе и говорим вслух. Телефон хранит карты и считает голоса</small></button>
@@ -8076,7 +8088,9 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       <div class="shr-opt"><button type="button" data-shg="survive" aria-pressed="${o.mission === "survive"}"><b>Выжить</b><small>Хватит продержаться год</small></button>
         <button type="button" data-shg="revive" aria-pressed="${o.mission === "revive"}"><b>Возродить</b><small>Нужна пара, способная продолжить род</small></button></div>
       ${o.mode === "live" ? `<div class="shr-opt"><button type="button" data-shnar="0" aria-pressed="${!o.narrator}"><b>Веду и играю</b><small>Свои карты и текст для чтения вслух. Чужих карт не видно</small></button><button type="button" data-shnar="1" aria-pressed="${o.narrator}"><b>Только веду</b><small>Без карт и голоса, читаю всё вслух</small></button></div>` : ""}
+      <div class="shr-tmset"><span>Таймер на речь</span><div>${SH_T.map(([t, l]) => `<button type="button" data-shtm="${t}" aria-pressed="${o.timer === t}">${l}</button>`).join("")}</div><small>${o.timer ? "На обсуждение втрое больше. По нулю только сигнал, дальше решает ведущий" : "Ведущий сможет запустить таймер вручную в любой момент"}</small></div>
       <button class="shr-switch" type="button" data-sht aria-pressed="${o.trumps}"><span>Козыри: по одной сильной карте каждому</span><i></i></button>
+      <button class="shr-switch" type="button" data-shev aria-pressed="${o.events}"><span>События: каждый раунд что-то случается</span><i></i></button>
       <button class="shr-btn" type="button" data-shgo>Создать стол</button></div>`;
     v.innerHTML = `<div class="bank shr-bank" role="dialog" aria-modal="true" aria-label="Новый стол">${body()}<button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`;
     const redraw = () => { v.querySelector(".shr-setup").outerHTML = body(); };
@@ -8085,6 +8099,8 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       const m = e.target.closest("[data-shm]"); if (m) { o.mode = m.dataset.shm; if (o.mode !== "live") o.narrator = false; haptic("tap"); return redraw(); }
       const g = e.target.closest("[data-shg]"); if (g) { o.mission = g.dataset.shg; haptic("tap"); return redraw(); }
       if (e.target.closest("[data-sht]")) { o.trumps = !o.trumps; haptic("tap"); return redraw(); }
+      if (e.target.closest("[data-shev]")) { o.events = !o.events; haptic("tap"); return redraw(); }
+      const tm = e.target.closest("[data-shtm]"); if (tm) { o.timer = +tm.dataset.shtm; haptic("tap"); return redraw(); }
       const nb = e.target.closest("[data-shnar]"); if (nb) { o.narrator = nb.dataset.shnar === "1"; haptic("tap"); return redraw(); }
       if (e.target.closest("[data-shgo]")) {
         const { data: id, error } = await sb.rpc("sh_create", { o }); if (error) return toast(shErr(error));
@@ -8133,9 +8149,12 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       <button class="shr-btn dark sm" type="button" data-shleave>${host ? "Отменить стол" : "Выйти"}</button>`}</div>`;
   };
 
+  const shEvName = (e) => esc(SH.ev?.[e.id]?.name || "").replace(/\{who\}/g, e.u ? shName(e.u) : "");
+  const shEvText = (e) => { const x = SH.ev?.[e.id]; if (!x) return ""; const t = esc(x.text); return t.includes("{who}") ? t.replace(/\{who\}/g, `<b>${shName(e.u)}</b>`) : e.u ? `${t}. <b>${shName(e.u)}</b>` : t; };
   const shFeedLine = (e) => {
     const nm = (u) => `<b>${shName(u)}</b>`, cn = (c) => esc(SH.D.cats[c]?.name || "карта");
     if (e.k === "round") return `<b>Раунд ${e.r}.</b> Открылась комната: ${esc(SH.rooms[e.id]?.t || "")}`;
+    if (e.k === "event") return `<span class="ev-tr">Событие: ${shEvName(e)}</span>`;
     if (e.k === "rev") return `${nm(e.u)}: ${cn(e.c)} — ${esc(shGet(e.c, e.id)?.t || "")}${e.auto ? " (время вышло)" : ""}${shQuote(e) ? ` <i>«${esc(shQuote(e))}»</i>` : ""}`;
     if (e.k === "out") return `<span class="ev-out">Изгнание: ${nm(e.u)}${e.rand ? " (жребий)" : ""}</span>`;
     if (e.k === "tie") return `Ничья: ${e.c.map(nm).join(", ")}`;
@@ -8161,6 +8180,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
         const ri = feed.map((x) => x.k).lastIndexOf("round"), ev = feed[ri];
         for (let i = ri - 1; i >= 0 && feed[i].k === "out"; i--) out.unshift(`Бункер покидает <b>${nm(feed[i].u)}</b>.`);
         if (ev) { const room = SH.rooms[ev.id]; out.push(`<b>Раунд ${ev.r}.</b> Открылась новая комната: <b>${esc(room?.t || "")}</b>. ${esc(room?.n || "")}.`); }
+        const evn = feed.slice(ri + 1).find((x) => x.k === "event"); if (evn) out.push(`<b>Событие: ${shEvName(evn)}.</b> ${shEvText(evn)}.`);
       }
       out.push(`<b>${name}</b>, открой любую карту и докажи, что ты нужен.`);
       return out;
@@ -8204,6 +8224,11 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       const say = shScript(r);
       if (say.length) phaseHTML = `<div class="shr-ph shr-read sm"><div class="shr-readh">Читай вслух</div>${say.map((x) => `<p>${x}</p>`).join("")}</div>` + phaseHTML;
     }
+    const ck = st.clock, ckName = { reveal: rev ? `Речь: ${shName(r.turn)}` : `Ход: ${shName(r.turn)}`, talk: "Обсуждение", vote: "Голосование", defense: "Оправдания" }[ph] || "Таймер";
+    const fmtS = (x) => (!x ? "выкл" : x % 60 ? `${Math.floor(x / 60)}:${String(x % 60).padStart(2, "0")}` : `${x / 60} мин`);
+    const ckBtns = host && ph !== "intro" ? `<div class="ck-chips">${[[30, "30 с"], [60, "1 мин"], [120, "2 мин"], [180, "3 мин"]].map(([t0, l]) => `<button type="button" data-shclock="start:${t0}">${l}</button>`).join("")}<button type="button" data-shclock="add:30">+30 с</button>${ck ? `<button type="button" data-shclock="stop:0">Стоп</button>` : ""}<button type="button" class="wide" data-shclock="auto:0">Авто на речь: ${fmtS(+st.tsec || 0)}</button></div>` : "";
+    const clockHTML = ck || ckBtns ? `<div class="shr-clock" id="shClock"><div class="ck-top"><span id="shClockL" data-l="${esc(ckName).replace(/"/g, "&quot;")}">${ck ? ckName : "Таймер не идёт"}</span><b id="shClockT">${ck ? "" : "–:––"}</b></div>${ck ? `<div class="ck-bar"><i id="shClockB"></i></div>` : ""}${ckBtns}</div>` : "";
+    const evNow = st.event && SH.ev?.[st.event.id] ? `<div class="shr-event">${shGl(SH.ev[st.event.id].g)}<span><small>Событие раунда</small><b>${shEvName(st.event)}</b><em>${shEvText(st.event)}</em></span></div>` : "";
     const offers = (st.deals || []).filter((d) => d.to === me.id).map((d) => `<div class="shr-offer"><span class="tx"><b>${shName(d.from)}</b> предлагает поменяться: ${esc(SH.D.cats[d.c].name)}. Карты закрыты, что получишь, узнаешь после обмена.</span><span class="acts2"><button class="shr-btn sm" type="button" data-shdeal="${d.id}:1">Да</button><button class="shr-btn sm dark" type="button" data-shdeal="${d.id}:0">Нет</button></span></div>`).join("");
     const players = order.map((u) => { const o = outs.find((x) => x.u === u), isL = left.includes(u), turnP = ph === "reveal" && r.turn === u;
       const sub = isL ? "вышел" : o ? `изгнан в ${o.r} раунде` : turnP ? "ходит" : ph === "vote" && (st.voted || []).includes(u) ? "голос принят" : shProf(st, u) || "карты закрыты";
@@ -8218,7 +8243,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       <button class="shr-cat" type="button" data-shcat>${shScene(cat)}<span><small>Катастрофа</small><b>${esc(cat.name)}</b></span></button>
       <div class="shr-sec"><span>Комнаты бункера</span><small>${+st.shOpen || 0} из 5</small></div>
       <div class="shr-rooms">${(st.sh || []).map((id, i) => i < (+st.shOpen || 0) ? `<button type="button" data-shroom="${id}" aria-label="${esc(SH.rooms[id].t)}">${shRoom(id)}</button>` : `<button type="button" disabled aria-label="Закрыта">${shBack(null, "")}</button>`).join("")}</div>
-      ${offers}${phaseHTML}${voteHTML}`;
+      ${offers}${evNow}${clockHTML}${phaseHTML}${voteHTML}`;
     const handSec = h.prof ? `<div class="shr-sec"><span>Мои карты</span><span class="shr-arr"><button type="button" data-shscroll="-1" aria-label="Назад">‹</button><button type="button" data-shscroll="1" aria-label="Вперёд">›</button></span></div><div class="shr-hand">${hand}</div>` : "";
     const rest_ = `<div class="shr-sec"><span>За столом</span><small>нажми на игрока</small></div><div class="shr-ppl">${players}</div>
       ${feed ? `<div class="shr-sec"><span>Что было</span></div><div class="shr-feed">${feed}</div>` : ""}
@@ -8289,6 +8314,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const shToast = (html) => { const t0 = document.createElement("div"); t0.className = "shr-toast"; t0.innerHTML = html; document.body.append(t0); setTimeout(() => t0.remove(), 3100); };
   const shFxEvent = (e) => {
     if (e.k === "round" && e.r > 1) { SH.q.push({ snd: "flip", ms: 3000, html: `<h2>Раунд ${e.r}</h2>${shRoom(e.id)}<p>В бункере открылась новая комната</p>` }); }
+    else if (e.k === "event" && SH.ev?.[e.id]) { SH.q.push({ cls: "ev", ms: 8000, snd: "flip", html: `<div class="eyebrow">Событие</div>${shGl(SH.ev[e.id].g, "evg")}<h2>${shEvName(e)}</h2><p>${shEvText(e)}</p>` }); }
     else if (e.k === "rev") { if (e.u !== me.id) { sfx("card"); shToast(`<b>${shName(e.u)}</b>: ${esc(SH.D.cats[e.c].name)} — ${esc(shGet(e.c, e.id)?.t || "")}${shQuote(e) ? `<br><i>«${esc(shQuote(e))}»</i>` : ""}`); } }
     else if (e.k === "out") { const t = Object.entries(e.tally || {}).sort((a, b) => b[1] - a[1]), mx = Math.max(1, ...t.map((x) => x[1]));
       SH.q.push({ cls: "bad", ms: 7000, snd: e.u === me.id ? "lose" : "take", html: `${shAva(e.u)}<div class="stamp">Изгнан</div><h2>${shName(e.u)}</h2><p>${e.rand ? "Голоса разделились поровну, решил жребий." : e.u === me.id ? "Дверь закрылась. Но голосовать ты ещё можешь." : "В бункер уже не попадёт."}</p>${t.length ? `<div class="shr-tally">${t.map(([u, n0]) => `<div><span>${shName(u)}</span><i style="width:${Math.round((n0 / mx) * 110)}px"></i><b>${n0}</b></div>`).join("")}</div>` : ""}` }); }
@@ -8301,14 +8327,26 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   };
   const shRunFeed = (r) => { const st = r.state, n = +st.n || 0;
     if (SH.seen[r.id] === undefined) { SH.seen[r.id] = n; return; }
-    if (n > SH.seen[r.id]) { const fresh = (st.feed || []).filter((e) => e.n > SH.seen[r.id]); SH.seen[r.id] = n; fresh.slice(-3).forEach(shFxEvent); shShowBig(); }
+    if (n > SH.seen[r.id]) { const fresh = (st.feed || []).filter((e) => e.n > SH.seen[r.id]); SH.seen[r.id] = n; fresh.slice(-4).forEach(shFxEvent); shShowBig(); }
     const tk = r.turn === me.id && st.phase === "reveal" && !st.rev ? `${r.id}:${st.round}` : "";
     if (tk && tk !== SH.turnKey) { sfx("turn"); haptic("card"); } SH.turnKey = tk;
+  };
+  // the leader's clock: only draws and signals, it never moves the game by itself
+  const shClockUi = (r) => { const ck = r.state.clock, el = $("shClockT"); if (!ck || !el) return;
+    const left = Math.min(ck.end - Date.now() / 1000, ck.s), sec = Math.max(0, Math.ceil(left)), over = left <= 0, box = $("shClock"), bar = $("shClockB"), lb = $("shClockL");
+    el.textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+    box.classList.toggle("low", !over && sec <= 10); box.classList.toggle("over", over);
+    if (bar) bar.style.transform = `scaleX(${Math.max(0, Math.min(1, left / ck.s))})`;
+    if (lb) lb.textContent = over ? "Время вышло" : lb.dataset.l;
+    const key = `${r.id}:${ck.end}`, loud = r.turn === me.id || shIsHost(r);
+    if (!over && sec <= 5 && loud && SH.ckSec !== key + sec) { SH.ckSec = key + sec; sfx("tick"); }
+    if (over && left > -3 && SH.ckDone !== key) { SH.ckDone = key; if (loud) { sfx("check"); haptic("card"); } }
   };
   const shTickUi = () => {
     const r = G.row;
     if (S.view !== "game" || r?.kind !== "shron" || r.status !== "active") return clearInterval(SH.clock);
     if (Object.keys(r.state.bots || {}).length && !SH.botBusy && Date.now() - (SH.botAt || 0) > 2800) { SH.botAt = Date.now(); SH.botBusy = true; sb.rpc("sh_bots", { g: r.id }).then(({ data }) => { SH.botBusy = false; if (data) refreshGame(); }, () => { SH.botBusy = false; }); }
+    shClockUi(r);
     const dl = +r.state.dl || 0; if (!dl) return;
     const left = dl - Date.now() / 1000, sec = Math.max(0, Math.ceil(left)), el = $("shTime");
     if (el) { el.textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`; el.classList.toggle("low", sec <= 10); }
@@ -8362,15 +8400,16 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     shVeil(`<h3>${shName(u)}${u === me.id ? " · ты" : ""}</h3><div class="shr-allcards">${cats.map((c) => st.open?.[u]?.[c] ? shCard(c, st.open[u][c]) : shBack(c)).join("")}</div><button class="shr-btn dark" type="button" data-close style="width:100%">Закрыть</button>`);
   };
   const box_hand = () => $("gameBox").querySelector(".shr-hand");
-  const shAgain = () => { const r = G.row, st = r.state; shSetup({ mode: st.mode, mission: st.mission, trumps: st.trumps, narrator: st.narrator === me.id, players: gPlayers(r).filter((u) => u !== me.id && r.lobby?.[u] === "in" && !shBot(u)) }); };
+  const shAgain = () => { const r = G.row, st = r.state; shSetup({ mode: st.mode, mission: st.mission, trumps: st.trumps, narrator: st.narrator === me.id, timer: st.tsec || 0, events: !!st.evOn, players: gPlayers(r).filter((u) => u !== me.id && r.lobby?.[u] === "in" && !shBot(u)) }); };
   $("gameBox").addEventListener("click", async (e) => {
     const r = G.row; if (r?.kind !== "shron" || !SH.D) return;
-    const b = e.target.closest("[data-shcard],[data-shcat],[data-shroom],[data-shp],[data-shnext],[data-shpass],[data-shvote],[data-shdeal],[data-shinv],[data-shstart],[data-shans],[data-shleave],[data-shhome],[data-shagain],[data-shsnd],[data-shbot],[data-shbotx],[data-shscroll]"); if (!b) return;
+    const b = e.target.closest("[data-shcard],[data-shcat],[data-shroom],[data-shp],[data-shnext],[data-shpass],[data-shvote],[data-shdeal],[data-shinv],[data-shstart],[data-shans],[data-shleave],[data-shhome],[data-shagain],[data-shsnd],[data-shbot],[data-shbotx],[data-shscroll],[data-shclock]"); if (!b) return;
     const st = r.state;
     if (b.hasAttribute("data-shcard")) { haptic("tap"); return shOpenCard(b.dataset.shcard); }
     if (b.hasAttribute("data-shcat")) { const c0 = shCatOf(st); return shVeil(`<div class="shr-scenecard">${shScene(c0)}</div><h3>${esc(c0.name)}</h3><p>${esc(c0.text)}</p><p>Сидеть внутри: ${c0.months} мес.</p><button class="shr-btn dark" type="button" data-close style="width:100%">Закрыть</button>`); }
     if (b.hasAttribute("data-shroom")) return shVeil(`${shRoom(b.dataset.shroom, "big")}<button class="shr-btn dark" type="button" data-close style="width:100%">Закрыть</button>`);
     if (b.hasAttribute("data-shp")) return shPlayerSheet(b.dataset.shp);
+    if (b.hasAttribute("data-shclock")) { haptic("tap"); const [act, v0] = b.dataset.shclock.split(":"); const AUTO = [0, 30, 60, 90, 120]; const secs = act === "auto" ? AUTO[(AUTO.indexOf(+r.state.tsec || 0) + 1) % AUTO.length] : +v0; return shAct("sh_clock", { g: r.id, act, secs }); }
     if (b.hasAttribute("data-shnext")) { haptic("tap"); return shAct("sh_next", { g: r.id }); }
     if (b.hasAttribute("data-shpass")) { haptic("tap"); return shAct("sh_pass", { g: r.id }); }
     if (b.hasAttribute("data-shvote")) { const key = `${st.round}:${st.ex}:${st.rv ? 1 : 0}:${(st.feed || []).filter((x) => x.k === "out").length}`; SH.vote = { key, u: b.dataset.shvote }; haptic("card"); sfx("beat"); return shAct("sh_vote", { g: r.id, t: b.dataset.shvote }); }
