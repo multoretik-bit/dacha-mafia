@@ -130,7 +130,7 @@ async function broadcast(req: Request, body: any) {
   if (!user) return json({ error: "Нужно войти" }, 401);
   const { data: me } = await admin.from("profiles").select("tg_id,tg_username").eq("id", user.id).maybeSingle();
   // announcements: @tivishka for any game, a host only for the game he hosts
-  const game = ["mafia", "volley", "foot"].includes(body.game) ? body.game : "mafia";
+  const game = ["mafia", "volley", "foot", "bunker"].includes(body.game) ? body.game : "mafia";
   const uname = (me?.tg_username || "").toLowerCase();
   let allowed = uname === "tivishka";
   if (!allowed && game === "mafia" && uname) { const { data: h } = await admin.from("host_allowlist").select("tg_username").eq("tg_username", uname).maybeSingle(); allowed = !!h; }
@@ -141,7 +141,7 @@ async function broadcast(req: Request, body: any) {
   const video = ours(body.video_url);
   const photo = video ? null : ours(body.photo_url);
   if (!text && !photo && !video) return json({ error: "Пустой анонс" }, 400);
-  const btn = ({ mafia: ["Записаться на мафию", "?v=events"], volley: ["Записаться на волейбол", "?v=volley"], foot: ["Записаться на футбол", "?v=foot"] } as Record<string, string[]>)[game];
+  const btn = ({ mafia: ["Записаться на мафию", "?v=events"], volley: ["Записаться на волейбол", "?v=volley"], foot: ["Записаться на футбол", "?v=foot"], bunker: ["Записаться на Бункерные", "?v=bunker"] } as Record<string, string[]>)[game];
   // a date to sign up for straight from the post: "✋ Я буду" writes the sign-up into the app
   let eventId: string | null = null;
   if (typeof body.event_id === "string" && /^[0-9a-f-]{36}$/i.test(body.event_id)) {
@@ -212,7 +212,7 @@ const GROUP_CHAT = -1002172269288, GROUP_THREAD = 2;
 async function joinFromButton(cq: any) {
   const answer = (text: string, alert = false) => tgApi("answerCallbackQuery", { callback_query_id: cq.id, text, show_alert: alert });
   const [, g, e] = String(cq.data || "").split(":");
-  if (!["mafia", "volley", "foot"].includes(g) || !e) return answer("Не понял кнопку");
+  if (!["mafia", "volley", "foot", "bunker"].includes(g) || !e) return answer("Не понял кнопку");
   const { data: prof } = await admin.from("profiles").select("id,nick").eq("tg_id", cq.from?.id).maybeSingle();
   if (!prof) return answer("Сначала открой бота @dacha_play_game и нажми «Дача», потом жми «Я буду» ещё раз", true);
   const table = g === "mafia" ? "signups" : "sport_signups";
@@ -231,7 +231,7 @@ async function joinFromButton(cq: any) {
   }
   // in private: "coming with someone?" — +1/+2/+3 shows next to the name in the list
   if (cq.from?.id) {
-    const GN: Record<string, string> = { mafia: "мафию", volley: "волейбол", foot: "футбол" };
+    const GN: Record<string, string> = { mafia: "мафию", volley: "волейбол", foot: "футбол", bunker: "Бункерные" };
     await tgApi("sendMessage", { chat_id: cq.from.id, text: `Ты записан на ${GN[g]} ✓
 Придёшь не один? Отметь, сколько человек будет с тобой — это увидят в списке.`,
       reply_markup: { inline_keyboard: [[1, 2, 3].map((n) => ({ text: `+${n}`, callback_data: `p:${g}:${e}:${n}` })), [{ text: "Иду один", callback_data: `p:${g}:${e}:0` }]] } });
@@ -249,7 +249,7 @@ async function joinFromButton(cq: any) {
 async function plusFromButton(cq: any) {
   const answer = (text: string, alert = false) => tgApi("answerCallbackQuery", { callback_query_id: cq.id, text, show_alert: alert });
   const [, g, e, nS] = String(cq.data || "").split(":"), n = Number(nS);
-  if (!["mafia", "volley", "foot"].includes(g) || !e || !(n >= 0 && n <= 3)) return answer("Не понял кнопку");
+  if (!["mafia", "volley", "foot", "bunker"].includes(g) || !e || !(n >= 0 && n <= 3)) return answer("Не понял кнопку");
   const { data: prof } = await admin.from("profiles").select("id").eq("tg_id", cq.from?.id).maybeSingle();
   if (!prof) return answer("Сначала открой приложение кнопкой «Дача»", true);
   const table = g === "mafia" ? "signups" : "sport_signups";

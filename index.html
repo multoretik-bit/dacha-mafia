@@ -3046,6 +3046,10 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 .shr-cover { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
 .shr-hero h1 { margin: 6px 0 5px; font-size: 32px; } .shr-hero p { max-width: 100%; color: #F2F4FA; }
 .shr-h { flex-wrap: wrap; row-gap: 8px; } .shr-h b.t { font-size: 20px; } .shr-h .shr-pl { flex-wrap: wrap; justify-content: flex-end; }
+
+.sport-hero.bunker { background: linear-gradient(150deg, #FFD84D 0%, #F5A800 55%, #B26A00 100%); color: #12161F; } .sport-hero.bunker .eyebrow { color: rgba(18,22,31,.68); } .sport-hero.bunker .shr-btn { background: #12161F; color: #FFC83D; box-shadow: none; margin-top: 4px; }
+.shr-next { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 13px 15px; border: 0; border-radius: 18px; background: #12161F; color: #fff; text-align: left; cursor: pointer; box-shadow: var(--sh); } .shr-next small { display: block; font: 700 12px/1.3 var(--f-body); color: #B9C2D6; } .shr-next b { display: block; margin: 3px 0; font: italic 800 16px/1.2 var(--f-display); color: #FFC83D; } .shr-next em { flex: none; font: 800 13px/1 var(--f-body); font-style: normal; color: #FFC83D; }
+.shr-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .shr-two button { padding: 14px 10px; border: 0; border-radius: 16px; background: #fff; color: #071B4D; font: 800 14px/1.15 var(--f-body); cursor: pointer; box-shadow: var(--sh); }
 </style>
 </head>
 <body>
@@ -3539,7 +3543,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261108124658"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261108130329"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -4089,7 +4093,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const isMe = id === me.id;
     const handle = tgLine(row);
     const mafHost = row.is_host || (isMe && canHost());
-    const badges = [mafHost ? "🎭 ведущий мафии" : "", SH.hosts.has(id) ? "☢️ ведущий: бункерные" : "", ...Object.values(SPORTS).filter((x) => sp.hosts.some((h) => h.sport === x.id && h.user_id === id)).map((x) => `${x.emoji} ведущий: ${x.name.toLowerCase()}`)].filter(Boolean);
+    const badges = [mafHost ? "🎭 ведущий мафии" : "", ...Object.values(SPORTS).filter((x) => sp.hosts.some((h) => h.sport === x.id && h.user_id === id)).map((x) => `${x.emoji} ведущий: ${x.name.toLowerCase()}`)].filter(Boolean);
     const sAll = sstats || [];
     const totG = (+row.games || 0) + sAll.reduce((t, x) => t + +x.games, 0), totW = (+row.wins || 0) + sAll.reduce((t, x) => t + +x.wins, 0);
     $("profHead").innerHTML = `<div class="ph-top">${avaP({ ...row, id }, "lg")}
@@ -4168,7 +4172,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const until = pr?.premium_until ? new Date(pr.premium_until) : null, active = until && (isNaN(until) || until > new Date());
     const forever = pr?.premium_until && /infinity/i.test(String(pr.premium_until));
     const premLine = !active ? "нет" : forever ? "навсегда" : `до ${until.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" })}`;
-    const hostOf = [mafHost ? "мафию" : "", ...Object.values(SPORTS).filter((x) => sp.hosts.some((h) => h.sport === x.id && h.user_id === id)).map((x) => x.name.toLowerCase()), SH.hosts.has(id) ? "бункерные" : ""].filter(Boolean);
+    const hostOf = [mafHost ? "мафию" : "", ...Object.values(SPORTS).filter((x) => sp.hosts.some((h) => h.sport === x.id && h.user_id === id)).map((x) => x.name.toLowerCase())].filter(Boolean);
     const hostLine = hostOf.length ? `Ведёт: ${hostOf.join(", ")}` : "Пока не ведущий";
     const myQr = isMe && isAnyHost() ? extra?.pay_qr || "" : null;
     let qrUpSlot = 1;
@@ -4185,7 +4189,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
         <div class="eyebrow" style="margin-top:2px">Значки</div>
         <div class="ic-grid faces">${PICONS.map((x) => `<button type="button" data-picon="i:${x}" aria-pressed="${curI === x}"><img src="icons/${x}.svg?v=${ART_V}" alt=""></button>`).join("")}<button type="button" data-picon="" aria-pressed="${!curIc}" class="ic-none">без</button></div>
       </div></div></div>` : "";
-    const NK = [["mafia", "🎭 Мафия"], ["volley", "🏐 Волейбол"], ["foot", "⚽ Футбол"], ["community", "✨ Ивенты дачников"]];
+    const NK = [["mafia", "🎭 Мафия"], ["volley", "🏐 Волейбол"], ["foot", "⚽ Футбол"], ["bunker", "☢️ Бункерные"], ["community", "✨ Ивенты дачников"]];
     const nAll = extra?.notify_all !== false, nKinds = extra?.notify_kinds || [];
     const notifyCard = isMe ? `<div class="ticket" style="width:100%"><div class="ticket-in"><div class="t-body" style="gap:10px">
         <div class="eyebrow">Уведомления в боте</div>
@@ -4218,7 +4222,6 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
           ${Object.values(SPORTS).map((x) => { const on = sp.hosts.some((h) => h.sport === x.id && h.user_id === id);
             return `<button class="host-row" type="button" data-shost="${x.id}" data-on="${on ? "off" : "on"}" role="switch" aria-checked="${on}">
             <span class="hr-ic">${x.emoji}</span><span class="hr-t"><b>${x.name}</b><small>${on ? "ведёт" : "не ведёт"}</small></span><i class="switch ${on ? "on" : ""}"></i></button>`; }).join("")}
-          <button class="host-row" type="button" data-shronhost="${SH.hosts.has(id) ? "off" : "on"}" role="switch" aria-checked="${SH.hosts.has(id)}"><span class="hr-ic">☢️</span><span class="hr-t"><b>Бункерные</b><small>${SH.hosts.has(id) ? "ведёт" : "не ведёт"}</small></span><i class="switch ${SH.hosts.has(id) ? "on" : ""}"></i></button>
         </div>
       </div></div>` : ""}
       ${canGrant && !isMe ? `<button class="pill sm red" type="button" data-lock>🔒 заблокировать профиль</button>` : ""}
@@ -4255,15 +4258,6 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       if (pi) { const { error } = await sb.rpc("set_prem_icon", { i: pi.dataset.picon || null }); if (error) return toast("Не получилось: " + humanErr(error)); await loadPremium(); renderMeBtn(); haptic("tap"); return renderProfile(); }
       const qd = e.target.closest("[data-qrdel]");
       if (qd) { const { error } = await sb.rpc("set_pay_qr_slot", { slot: +qd.dataset.qrdel, url: null, label: null }); if (error) return toast("Не получилось: " + humanErr(error)); toast("QR убран"); return renderProfile(); }
-      const shh = e.target.closest("[data-shronhost]");
-      if (shh && canGrant) {
-        const on = shh.dataset.shronhost === "on";
-        const { error } = await sb.rpc("set_shron_host", { u: id, on_: on });
-        if (error) return toast("Не получилось: " + humanErr(error));
-        await loadSports();
-        toast(on ? `${row.nick} теперь ведущий Бункерных` : `${row.nick} больше не ведёт Бункерные`);
-        return renderProfile();
-      }
       const sh = e.target.closest("[data-shost]");
       if (sh && canGrant) {
         const on = sh.dataset.on === "on", x = SPORTS[sh.dataset.shost];
@@ -5656,6 +5650,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const SPORTS = {
     volley: { id: "volley", name: "Волейбол", emoji: "🏐", code: "VLB", color: "#FF7A1A", tag: "Сетка, мяч и командная игра. Записывайся и попади в рейтинг", draws: false },
     foot: { id: "foot", name: "Футбол", emoji: "⚽", code: "FTB", color: "#16A34A", tag: "Мини-футбол дачников. Победы считаются в рейтинг месяца", draws: true },
+    bunker: { id: "bunker", name: "Бункерные", emoji: "☢️", code: "BNK", color: "#E09A00", tag: "Записывайся на вечер игры. Попал в бункер — победа в рейтинге", draws: false, auto: true },
   };
   const MAFIA_META = { id: "mafia", name: "Мафия", emoji: "🎭", code: "MAF", color: "#E3263A" };
   const meta = (k) => SPORTS[k] || MAFIA_META;
@@ -5708,21 +5703,20 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const loadSports = () => sp.loading || (sp.loading = (async () => {
     if (!sb || !me) return;
     await sb.rpc("ensure_sport_events");
-    const [{ data: list, error }, { data: hosts }, { data: places }, { data: series }, { data: shH }] = await Promise.all([
+    const [{ data: list, error }, { data: hosts }, { data: places }, { data: series }] = await Promise.all([
       sb.from("sport_events").select("*, sport_signups(user_id, created_at, role, plus, profiles(id,nick,tg_username,tg_photo)), sport_results(user_id, result, wins, losses, draws)")
         .neq("status", "removed").gte("day", addDays(bkkToday(), -120)).order("day").order("start_time"),
       sb.from("sport_hosts").select("sport, user_id"),
       sb.from("places").select("id, name, maps_url").order("name"),
       sb.from("sport_series").select("*").order("dow"),
-      sb.from("shron_hosts").select("user_id"),
     ]);
-    SH.hosts = new Set((shH || []).map((x) => x.user_id));
     sp.places = places || [];
     sp.series = series || [];
     if (error) throw error;
     sp.events = (list || []).map((e) => { const all = (e.sport_signups || []).sort((a, b) => a.created_at.localeCompare(b.created_at));
       return { ...e, hosts: all.filter((x) => x.role === "host"), signups: all.filter((x) => x.role !== "host"), results: e.sport_results || [] }; });
     sp.hosts = hosts || [];
+    SH.hosts = new Set(sp.hosts.filter((h) => h.sport === "bunker").map((h) => h.user_id));
     sp.loaded = true;
   })().finally(() => { sp.loading = null; }));
   const subscribeSports = () => {
@@ -5879,7 +5873,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
         ${k === "mafia" ? `<span class="gt-cards" aria-hidden="true">${mafArt.map((src) => `<img src="${src}" alt="">`).join("")}</span>` : ""}
         <span class="gt-emoji" aria-hidden="true">${M.emoji}</span>
         <span class="gt-code">${M.code}</span><b class="gt-name">${M.name}</b><small class="gt-next">${line(k)}</small></button>`;
-    }).join("") + `<button class="game-tile g-shron" type="button" data-game="shron"><img class="gt-art" src="shron/cover.svg?v=1" alt="" aria-hidden="true"><span class="gt-code">BNK · 4–16 игроков</span><b class="gt-name">Бункерные</b><small class="gt-next">кто останется снаружи?</small></button>`;
+    }).join("") + `<button class="game-tile g-shron" type="button" data-game="shron"><img class="gt-art" src="shron/cover.svg?v=1" alt="" aria-hidden="true"><span class="gt-code">BNK · 4–16 игроков</span><b class="gt-name">Бункерные</b><small class="gt-next">${sp.events.some((e) => e.sport === "bunker" && e.status !== "removed" && stillOn(e)) ? line("bunker") : "кто останется снаружи?"}</small></button>`;
   };
   $("hubGames").onclick = (e) => { const b = e.target.closest("[data-game]"); if (!b) return; haptic("tap"); b.dataset.game === "mafia" ? go("home") : b.dataset.game === "shron" ? go("shron") : go("sport", b.dataset.game); };
 
@@ -5911,7 +5905,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const box = $("ratBody");
     if (!sb || !me) { box.innerHTML = loginPrompt(); return; }
     box.innerHTML = `<div class="ticket"><div class="ticket-in"><div class="t-body"><div class="wait"><span class="pulse"></span>Считаю рейтинги…</div></div></div></div>`;
-    const [, v, f] = await Promise.all([loadPeople(), sportBoard("volley").catch(() => []), sportBoard("foot").catch(() => [])]);
+    const [, v, f, bk] = await Promise.all([loadPeople(), sportBoard("volley").catch(() => []), sportBoard("foot").catch(() => []), sportBoard("bunker").catch(() => [])]);
     if (S.view !== "ratings") return;
     const maf = [...people].filter((p) => p.games > 0).sort((a, b) => b.wins - a.wins || b.games - a.games || a.nick.localeCompare(b.nick));
     const card = (k, list, more) => { const M = meta(k);
@@ -5921,7 +5915,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
         ${rows || `<p class="bio-meta" style="margin:6px 14px 12px">Пока нет сыгранных игр.</p>`}
         <button class="rt-more" type="button" data-more="${more}">весь рейтинг ›</button></div>`; };
     box.innerHTML = `<div class="sec-title" style="margin:0 2px 2px">Рейтинги дачников</div><p class="bio-meta" style="margin:0 2px 8px">По победам. Нажми на дачника — откроется профиль.</p>
-      ${card("mafia", maf, "people")}${card("volley", v, "volley")}${card("foot", f, "foot")}`;
+      ${card("mafia", maf, "people")}${card("volley", v, "volley")}${card("foot", f, "foot")}${card("bunker", bk, "bunker")}`;
   };
   $("ratBody").addEventListener("click", (e) => {
     const m = e.target.closest("[data-more]"); if (m) return m.dataset.more === "people" ? go("people") : go("sportrate", m.dataset.more);
@@ -6308,7 +6302,8 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const cand = [...past.slice(-4), ...next.slice(0, 2)];
     if (!soSel || !cand.some((e) => e.id === soSel)) soSel = (past[past.length - 1] || cand[0])?.id || null;
     const e = cand.find((x) => x.id === soSel);
-    const head = `<div class="org-head"><div class="pm-mark">DACHA <b>${X.code}</b> · организатор</div><h1>${X.emoji} ${X.name}</h1><p>Отмечай, кто сколько выиграл и проиграл за день — это идёт в рейтинг.</p></div>`;
+    const head = `<div class="org-head"><div class="pm-mark">DACHA <b>${X.code}</b> · организатор</div><h1>${X.emoji} ${X.name}</h1><p>${X.auto ? "Рейтинг считается сам по сыгранным партиям. Здесь только даты и запись." : "Отмечай, кто сколько выиграл и проиграл за день — это идёт в рейтинг."}</p></div>`;
+    if (X.auto) { box.innerHTML = head; return; }
     if (!e) { box.innerHTML = head + `<div class="ticket"><div class="ticket-in"><div class="t-body"><p class="lead">Игр пока нет. Поставь дату ниже.</p></div></div></div>`; return; }
     if (!soRows || soRows.id !== e.id) {
       const m = new Map();
@@ -6380,7 +6375,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
         ${e.hosts.length ? `<div class="sl-hosts"><span class="eyebrow">${e.hosts.length > 1 ? "Ведущие" : "Ведущий"}</span>${e.hosts.map((x) => esc(personOf(x.user_id).nick)).join(", ")}</div>` : ""}
         ${rows.map((x) => { const pp = personOf(x.user_id), st = pays[x.user_id]?.st;
           const u = x.user_id, debt = pays[u]?.debt;
-          return payRowHTML(pp, u === me.id, { plus: x.plus, host, price: e.price, st, m: pays[u]?.m, debt, got: `data-slgot="${u}"`, debtA: `data-sldebt="${u}"`, undebt: `data-slundebt="${u}"`, rm: `data-slrm="${u}"` }); }).join("")}
+          return payRowHTML(pp, u === me.id, { plus: x.plus, host, price: X.id === "bunker" ? 0 : e.price, st, m: pays[u]?.m, debt, got: `data-slgot="${u}"`, debtA: `data-sldebt="${u}"`, undebt: `data-slundebt="${u}"`, rm: `data-slrm="${u}"` }); }).join("")}
         ${host ? addCameHTML(e, "data-sladd") : ""}
       </div></div>`;
     box.dataset.pays = JSON.stringify(pays);
@@ -6421,7 +6416,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     $("spHero").innerHTML = `<div class="sport-hero ${X.id}"><span class="sh-emoji" aria-hidden="true">${X.emoji}</span>
       <div class="eyebrow">DACHA · ${X.code}</div><h1>${X.name}</h1><p>${X.tag}</p>
       ${sp.series.filter((x) => x.sport === X.id && x.active).map((x) => `<span class="sh-every">🗓 ${esc(seriesLine(x))}</span>`).join("")}
-      <div class="sh-hosts">${hosts.length ? `<span>${hosts.length > 1 ? "Ведущие:" : "Ведущий:"}</span>${hosts.map((p) => `<span class="ev-who">${avaP(p)}<span>${esc(p.nick)}</span></span>`).join("")}` : `<span>Ведущего пока нет: его назначает @tivishka</span>`}</div></div>`;
+      <div class="sh-hosts">${hosts.length ? `<span>${hosts.length > 1 ? "Ведущие:" : "Ведущий:"}</span>${hosts.map((p) => `<span class="ev-who">${avaP(p)}<span>${esc(p.nick)}</span></span>`).join("")}` : `<span>Ведущего пока нет: его назначает @tivishka</span>`}</div>${X.id === "bunker" ? `<button class="shr-btn sm" type="button" data-shtables>Столы и вход по коду</button>` : ""}</div>`;
     $("spCode").textContent = X.code;
     if (!sb || !me) { $("spNext").innerHTML = loginPrompt(); $("spNew").innerHTML = $("spPast").innerHTML = $("spBoard").innerHTML = ""; return; }
     if (!quiet && !sp.loaded) $("spNext").innerHTML = `<div class="ticket"><div class="ticket-in"><div class="t-body"><div class="wait"><span class="pulse"></span>Загружаю игры…</div></div></div></div>`;
@@ -6919,6 +6914,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const evPayState = (id) => { const l = wal.txs.filter((t) => t.event_id === id && t.purpose !== "debt"); return l.some((t) => t.status === "confirmed" && t.purpose === "evpay" && t.amount < 0) ? "bal" : l.some((t) => t.status === "confirmed" && (t.purpose === "gamepay" || t.purpose === "topup")) ? "paid" : l.some((t) => t.status === "pending") ? "pending" : null; };
   const avail = () => +(wal.available ?? wal.balance) || 0;
   const payBtn = (kind, e) => {
+    if (kind === "bunker") return e.price ? `<span class="pay-btn wait" style="cursor:default">Оплата ведущему на месте: ${e.price} ฿</span>` : "";
     if (!me || !e?.price) return "";
     const st = evPayState(e.id);
     if (st === "paid") return `<span class="pay-ok">оплачено ✓</span>`;
@@ -8038,20 +8034,26 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     box.innerHTML = `<div class="empty-note"><div class="wait"><span class="pulse"></span>Открываю люк…</div></div>`;
     try { await shLoad(); } catch { box.innerHTML = `<div class="empty-note">Не удалось загрузить карты. Проверь интернет и зайди снова.</div>`; return; }
     if (!people.length) await loadPeople();
-    await sb.from("shron_hosts").select("user_id").then(({ data: h0 }) => { SH.hosts = new Set((h0 || []).map((x) => x.user_id)); });
+    await loadSports().catch(() => {});
     const { data } = await sb.from("world_games").select("*").eq("kind", "shron").in("status", ["invite", "active"]).contains("players", [me.id]).order("updated_at", { ascending: false }).limit(10);
     if (S.view !== "shron") return;
     const mine = (data || []).filter((g) => g.lobby?.[me.id] !== "declined");
+    const nx = sp.events.find((e) => e.sport === "bunker" && e.status !== "removed" && stillOn(e));
     box.innerHTML = `<div class="shr-home">
       <div class="shr-hero"><img class="shr-cover" src="shron/cover.svg?v=1" alt="" aria-hidden="true"><div class="eyebrow" style="color:#FFC83D">4–16 игроков · 18+</div><h1>Бункерные</h1><p>Мир рухнул, мест в убежище половина. Докажи, что нужен, или вылетишь за дверь.</p></div>
       <div class="shr-actions">${shLead() ? `<button class="shr-btn" type="button" data-shnew>Собрать стол</button>` : `<p class="shr-note" style="color:#55607C">Столы собирает ведущий. Попроси у него код и введи здесь.</p>`}
         <form class="shr-code" id="shCodeF"><input id="shCodeI" inputmode="numeric" maxlength="4" placeholder="код" autocomplete="off" aria-label="Код стола"><button class="shr-btn dark" type="submit">Войти</button></form></div>
+      ${nx ? `<button class="shr-next" type="button" data-shsp><span><small>Ближайшая игра</small><b>${esc(dayLabel(nx.day))} · ${hm(nx.start_time)}</b><small>${nx.price ? `${nx.price} ฿ с человека` : "бесплатно"} · ${goingN(nx.signups)}</small></span><em>${isMine(nx) ? "ты идёшь ✓" : "записаться ›"}</em></button>` : ""}
+      <div class="shr-two"><button type="button" data-shsp>Запись</button><button type="button" data-shrate>Рейтинг</button></div>
       ${mine.length ? `<div class="shr-list">${mine.map((g) => { const n = gPlayers(g).filter((u) => g.lobby?.[u] === "in").length;
         return `<button class="shr-row" type="button" data-shopen="${g.id}">${shGl("door")}<span><b>${g.status === "invite" ? `Стол ${esc(g.state?.code || "")}` : `Идёт партия · раунд ${g.state?.round || 1}`}</b><small>${g.lobby?.[me.id] === "invited" ? "тебя зовут" : `${n} ${plural(n, "игрок", "игрока", "игроков")}${g.turn === me.id ? " · твой ход" : ""}`}</small></span><em>›</em></button>`; }).join("")}</div>` : ""}
       ${shHomeRules()}</div>`;
     box.querySelectorAll(".shr-row .gl").forEach((x) => { x.style.width = "34px"; x.style.height = "34px"; x.style.flex = "none"; });
   };
+  $("spHero").addEventListener("click", (e) => { if (e.target.closest("[data-shtables]")) go("shron"); });
   $("shronBox").addEventListener("click", (e) => {
+    if (e.target.closest("[data-shsp]")) return go("sport", "bunker");
+    if (e.target.closest("[data-shrate]")) return go("sportrate", "bunker");
     if (e.target.closest("[data-shnew]")) { haptic("tap"); return shSetup(); }
     const o = e.target.closest("[data-shopen]"); if (o) return go("game", o.dataset.shopen);
   });
