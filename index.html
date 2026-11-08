@@ -3543,7 +3543,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261108130329"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261108130738"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -6375,7 +6375,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
         ${e.hosts.length ? `<div class="sl-hosts"><span class="eyebrow">${e.hosts.length > 1 ? "Ведущие" : "Ведущий"}</span>${e.hosts.map((x) => esc(personOf(x.user_id).nick)).join(", ")}</div>` : ""}
         ${rows.map((x) => { const pp = personOf(x.user_id), st = pays[x.user_id]?.st;
           const u = x.user_id, debt = pays[u]?.debt;
-          return payRowHTML(pp, u === me.id, { plus: x.plus, host, price: X.id === "bunker" ? 0 : e.price, st, m: pays[u]?.m, debt, got: `data-slgot="${u}"`, debtA: `data-sldebt="${u}"`, undebt: `data-slundebt="${u}"`, rm: `data-slrm="${u}"` }); }).join("")}
+          return payRowHTML(pp, u === me.id, { plus: x.plus, host, price: e.price, st, m: pays[u]?.m, debt, got: `data-slgot="${u}"`, debtA: `data-sldebt="${u}"`, undebt: `data-slundebt="${u}"`, rm: `data-slrm="${u}"` }); }).join("")}
         ${host ? addCameHTML(e, "data-sladd") : ""}
       </div></div>`;
     box.dataset.pays = JSON.stringify(pays);
@@ -6914,7 +6914,6 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const evPayState = (id) => { const l = wal.txs.filter((t) => t.event_id === id && t.purpose !== "debt"); return l.some((t) => t.status === "confirmed" && t.purpose === "evpay" && t.amount < 0) ? "bal" : l.some((t) => t.status === "confirmed" && (t.purpose === "gamepay" || t.purpose === "topup")) ? "paid" : l.some((t) => t.status === "pending") ? "pending" : null; };
   const avail = () => +(wal.available ?? wal.balance) || 0;
   const payBtn = (kind, e) => {
-    if (kind === "bunker") return e.price ? `<span class="pay-btn wait" style="cursor:default">Оплата ведущему на месте: ${e.price} ฿</span>` : "";
     if (!me || !e?.price) return "";
     const st = evPayState(e.id);
     if (st === "paid") return `<span class="pay-ok">оплачено ✓</span>`;
@@ -8044,7 +8043,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       <div class="shr-actions">${shLead() ? `<button class="shr-btn" type="button" data-shnew>Собрать стол</button>` : `<p class="shr-note" style="color:#55607C">Столы собирает ведущий. Попроси у него код и введи здесь.</p>`}
         <form class="shr-code" id="shCodeF"><input id="shCodeI" inputmode="numeric" maxlength="4" placeholder="код" autocomplete="off" aria-label="Код стола"><button class="shr-btn dark" type="submit">Войти</button></form></div>
       ${nx ? `<button class="shr-next" type="button" data-shsp><span><small>Ближайшая игра</small><b>${esc(dayLabel(nx.day))} · ${hm(nx.start_time)}</b><small>${nx.price ? `${nx.price} ฿ с человека` : "бесплатно"} · ${goingN(nx.signups)}</small></span><em>${isMine(nx) ? "ты идёшь ✓" : "записаться ›"}</em></button>` : ""}
-      <div class="shr-two"><button type="button" data-shsp>Запись</button><button type="button" data-shrate>Рейтинг</button></div>
+      <div class="shr-two"><button type="button" data-shsp>Запись и оплата</button><button type="button" data-shrate>Рейтинг</button></div>
       ${mine.length ? `<div class="shr-list">${mine.map((g) => { const n = gPlayers(g).filter((u) => g.lobby?.[u] === "in").length;
         return `<button class="shr-row" type="button" data-shopen="${g.id}">${shGl("door")}<span><b>${g.status === "invite" ? `Стол ${esc(g.state?.code || "")}` : `Идёт партия · раунд ${g.state?.round || 1}`}</b><small>${g.lobby?.[me.id] === "invited" ? "тебя зовут" : `${n} ${plural(n, "игрок", "игрока", "игроков")}${g.turn === me.id ? " · твой ход" : ""}`}</small></span><em>›</em></button>`; }).join("")}</div>` : ""}
       ${shHomeRules()}</div>`;
