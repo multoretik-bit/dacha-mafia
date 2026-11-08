@@ -3033,6 +3033,11 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 @media (prefers-reduced-motion: reduce) { .shr-time.low, .shr-hand button.can .sc, .shr-view .sc, .shr-big .sc, .shr-big .stamp { animation: none; } }
 .shr-botav { display: inline-grid; place-items: center; border-radius: 50%; background: linear-gradient(145deg, #FFD76A, #F2A900); box-shadow: inset 0 0 0 2px #071B4D; box-sizing: border-box; padding: 0; } .shr-botav .gl { width: 74%; height: 74%; }
 .shr-feed i, .shr-toast i { font-style: italic; opacity: .85; }
+
+.shr-part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; } .shr-part:empty { display: none; }
+.shr-hand { touch-action: pan-x pan-y; overscroll-behavior-x: contain; } .shr-hand button { touch-action: pan-x pan-y; }
+.shr-arr { display: flex; gap: 6px; margin: -6px 0; } .shr-arr button { width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; font: 900 18px/1 var(--f-body); cursor: pointer; }
+.shr-read { background: #FFF6DC; color: #071B4D; box-shadow: inset 0 0 0 2px #FFC83D; } .shr-readh { font: 900 11px/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: #9A6B00; margin-bottom: 8px; } .shr-read p { margin: 0 0 8px; font: 700 17px/1.4 var(--f-body); opacity: 1; } .shr-read small { display: block; margin-top: 2px; font: 700 13px/1.3 var(--f-body); color: #55607C; } .shr-narl { font: 800 10.5px/1 var(--f-body); color: #FFC83D; }
 </style>
 </head>
 <body>
@@ -3526,7 +3531,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261108113639"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261108114442"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -7979,8 +7984,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const shRoom = (id, cls = "") => { const x = SH.rooms[id]; if (!x) return "";
     return `<div class="sc sc-room ${x.d > 0 ? "good" : "bad"} ${cls}"><div class="sc-top">${shGl("door")}<span>${x.d > 0 ? "Находка" : "Беда"}</span></div><div class="sc-art">${shGl(x.g)}</div><div class="sc-tx"><b>${esc(x.t)}</b><small>${esc(x.n)}</small></div></div>`; };
   const shCatOf = (st) => SH.D.catastrophes.find((c) => c.id === st.cat);
-  let shGrad = 0;
-  const shScene = (c) => { const S0 = SH.A.scenes[c.art], k = `shg${++shGrad}`;
+  const shScene = (c) => { const S0 = SH.A.scenes[c.art], k = `shg-${c.id}`;
     return `<svg class="gl scn sc-scene" viewBox="0 0 320 180" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${S0.bg[0]}"/><stop offset="1" stop-color="${S0.bg[1]}"/></linearGradient></defs><rect width="320" height="180" style="fill:url(#${k});stroke:none"/>${S0.art}</svg>`; };
   const shVeil = (html, onClick) => { const v = document.createElement("div"); v.className = "shr-veil"; v.innerHTML = `<div class="shr-view">${html}</div>`;
     v.addEventListener("click", (e) => { if (e.target === v || e.target.closest("[data-close]")) return v.remove(); onClick?.(e, v); }); document.body.append(v); return v; };
@@ -8000,6 +8004,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       <li><b>Случилась катастрофа.</b> В бункере мест только на половину стола. Кто попадёт внутрь, решаете вы сами.</li>
       <li><b>У каждого 7 карт на телефоне:</b> профессия, анкета, здоровье, хобби, рюкзак, секрет и козырь. Чужие карты никто не видит, пока хозяин их не откроет.</li>
       <li><b>Пять раундов.</b> В начале раунда открывается новая комната бункера. Потом каждый по очереди открывает одну карту и доказывает, что без него не выжить. В первом раунде открывают профессию.</li>
+      <li><b>Времени никто не считает.</b> Раунд идёт сколько нужно, дальше двигает ведущий. Он может играть сам или только читать всё вслух.</li>
       <li><b>Голосование.</b> Обсудили и тайно проголосовали, кого не берёте. В первых раундах голосований меньше, к концу больше. Ничья: кандидаты оправдываются, голосуете снова, а если опять ничья, решит жребий.</li>
       <li><b>Изгнанные</b> уже не попадут в бункер, но голосуют до конца и могут отомстить.</li>
       <li><b>Козырь</b> одноразовый и меняет игру: подсмотреть, поменяться, защитить, добавить место. Ещё закрытыми картами можно обменяться с другим игроком, если он согласен.</li>
@@ -8037,22 +8042,24 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 
   // a new table: at one table in real life, or everybody at their own phone
   const shSetup = (preset) => {
-    const o = { mode: preset?.mode || "live", mission: preset?.mission || "survive", trumps: preset?.trumps ?? true };
+    const o = { mode: preset?.mode || "live", mission: preset?.mission || "survive", trumps: preset?.trumps ?? true, narrator: !!preset?.narrator };
     const v = document.createElement("div"); v.className = "veil bank-veil";
     const body = () => `<div class="shr-setup"><div><div class="eyebrow">Новый стол</div><h2>Как играем?</h2></div>
       <div class="shr-opt"><button type="button" data-shm="live" aria-pressed="${o.mode === "live"}"><b>Вживую</b><small>Сидим вместе и говорим вслух. Телефон хранит карты и считает голоса</small></button>
-        <button type="button" data-shm="online" aria-pressed="${o.mode === "online"}"><b>Онлайн</b><small>Каждый у себя, чат стола, минута на ход</small></button></div>
+        <button type="button" data-shm="online" aria-pressed="${o.mode === "online"}"><b>Онлайн</b><small>Каждый у себя, общий чат стола</small></button></div>
       <div class="shr-opt"><button type="button" data-shg="survive" aria-pressed="${o.mission === "survive"}"><b>Выжить</b><small>Хватит продержаться год</small></button>
         <button type="button" data-shg="revive" aria-pressed="${o.mission === "revive"}"><b>Возродить</b><small>Нужна пара, способная продолжить род</small></button></div>
+      ${o.mode === "live" ? `<button class="shr-switch" type="button" data-shnar aria-pressed="${o.narrator}"><span>Я ведущий: не играю, читаю всё вслух</span><i></i></button>` : ""}
       <button class="shr-switch" type="button" data-sht aria-pressed="${o.trumps}"><span>Козыри: по одной сильной карте каждому</span><i></i></button>
       <button class="shr-btn" type="button" data-shgo>Создать стол</button></div>`;
     v.innerHTML = `<div class="bank shr-bank" role="dialog" aria-modal="true" aria-label="Новый стол">${body()}<button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`;
     const redraw = () => { v.querySelector(".shr-setup").outerHTML = body(); };
     v.addEventListener("click", async (e) => {
       if (e.target === v || e.target.closest("[data-close]")) return v.remove();
-      const m = e.target.closest("[data-shm]"); if (m) { o.mode = m.dataset.shm; haptic("tap"); return redraw(); }
+      const m = e.target.closest("[data-shm]"); if (m) { o.mode = m.dataset.shm; if (o.mode !== "live") o.narrator = false; haptic("tap"); return redraw(); }
       const g = e.target.closest("[data-shg]"); if (g) { o.mission = g.dataset.shg; haptic("tap"); return redraw(); }
       if (e.target.closest("[data-sht]")) { o.trumps = !o.trumps; haptic("tap"); return redraw(); }
+      if (e.target.closest("[data-shnar]")) { o.narrator = !o.narrator; haptic("tap"); return redraw(); }
       if (e.target.closest("[data-shgo]")) {
         const { data: id, error } = await sb.rpc("sh_create", { o }); if (error) return toast(shErr(error));
         haptic("card"); v.remove(); if (preset?.players?.length) { const { data: added } = await sb.rpc("sh_invite", { g: id, uids: preset.players }); (added || []).forEach((to) => sb.functions.invoke("tg", { body: { action: "world_invite", to, what: "сыграть в Схрон", game: id } }).catch(() => {})); }
@@ -8088,13 +8095,13 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const shLobby = () => {
     const r = G.row, st = r.state, box = $("gameBox");
     if (r.status === "declined") { box.innerHTML = `<div class="shr-lob"><h2 class="h2" style="color:#fff;text-align:center;margin:0">Стол отменён</h2><button class="shr-btn dark" type="button" data-shhome>к Схрону</button></div>`; return; }
-    const lb = r.lobby || {}, ps = gPlayers(r).filter((u) => lb[u] !== "declined"), inP = ps.filter((u) => lb[u] === "in"), host = shIsHost(r), invited = lb[me.id] === "invited", n = inP.length, seats = Math.floor(n / 2);
+    const lb = r.lobby || {}, ps = gPlayers(r).filter((u) => lb[u] !== "declined"), inP = ps.filter((u) => lb[u] === "in" && u !== st.narrator), host = shIsHost(r), invited = lb[me.id] === "invited", n = inP.length, seats = Math.floor(n / 2);
     box.innerHTML = `<div class="shr-lob"><div class="shr-h"><b class="t">Схрон</b><div class="shr-pl"><span>${st.mode === "live" ? "вживую" : "онлайн"}</span><span>${st.mission === "revive" ? "возродить" : "выжить"}</span></div></div>
       <div class="shr-stripe"></div>
       <div class="shr-codebox"><small>Код стола</small><b>${esc(st.code)}</b></div>
       <p class="shr-note">${st.mode === "live" ? "Покажи код тем, кто рядом: Дача → Схрон → ввести код." : "Отправь код друзьям или позови их кнопкой ниже."}</p>
-      <div class="shr-lob-p">${ps.map((u) => `<div class="${lb[u] === "in" ? "" : "wait"}" ${host && shBot(u) ? `data-shbotx="${u}" role="button" aria-label="Убрать бота" style="cursor:pointer"` : ""}>${shAva(u)}<span>${shName(u)}</span></div>`).join("")}</div>
-      <div class="shr-tags"><span>${n} из ${SH_MAX}</span><span>${n >= SH_MIN ? `мест в бункере: ${seats}` : `нужно ещё ${SH_MIN - n}`}</span>${st.trumps ? "<span>с козырями</span>" : ""}</div>
+      <div class="shr-lob-p">${ps.map((u) => `<div class="${lb[u] === "in" ? "" : "wait"}" ${host && shBot(u) ? `data-shbotx="${u}" role="button" aria-label="Убрать бота" style="cursor:pointer"` : ""}>${shAva(u)}<span>${shName(u)}</span>${u === st.narrator ? `<small class="shr-narl">ведущий</small>` : ""}</div>`).join("")}</div>
+      <div class="shr-tags"><span>${n} из ${SH_MAX}</span><span>${n >= SH_MIN ? `мест в бункере: ${seats}` : `нужно ещё ${SH_MIN - n}`}</span>${st.trumps ? "<span>с козырями</span>" : ""}${st.narrator ? "<span>с ведущим</span>" : ""}</div>
       ${invited ? `<button class="shr-btn" type="button" data-shans="1">Сесть за стол</button><button class="shr-btn dark" type="button" data-shans="0">Отказаться</button>` : `<button class="shr-btn dark" type="button" data-shinv>Позвать дачников</button>${host ? `<button class="shr-btn dark" type="button" data-shbot ${n >= SH_MAX ? "disabled" : ""}>Добавить бота</button>${Object.keys(st.bots || {}).length ? `<p class="shr-note">Нажми на бота, чтобы убрать его.</p>` : ""}` : ""}
       ${host ? `<button class="shr-btn" type="button" data-shstart ${n >= SH_MIN ? "" : "disabled"}>${n >= SH_MIN ? "Раздать карты" : `Ждём минимум ${SH_MIN} игроков`}</button>` : `<p class="shr-note">Карты раздаст ведущий: ${shName(st.host || r.a)}</p>`}
       <button class="shr-btn dark sm" type="button" data-shleave>${host ? "Отменить стол" : "Выйти"}</button>`}</div>`;
@@ -8117,13 +8124,34 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const shMini = (st, u) => `<span class="shr-mini">${[...SH_ORDER, ...(st.open?.[u]?.trump ? ["trump"] : [])].map((c) => { const id = st.open?.[u]?.[c], x = shGet(c, id), C = SH.D.cats[c]; return `<i class="${x ? "on" : ""}" style="--l:${C.l}">${x ? shGl(x.g) : ""}</i>`; }).join("")}</span>`;
   const shProf = (st, u) => shGet("prof", st.open?.[u]?.prof)?.t || "";
 
+  // what the leader says at this moment: only what the whole table may know
+  const shScript = (r) => {
+    const st = r.state, cat = shCatOf(st), name = shName(r.turn), feed = st.feed || [], ph = st.phase, nm = (u) => shName(u);
+    if (ph === "intro") return [`<b>${esc(cat.name)}.</b> ${esc(cat.text)}`, `Сидеть внутри придётся ${cat.months} мес. В бункере ${st.seats} ${plural(+st.seats, "место", "места", "мест")} на ${st.alive.length} ${plural(st.alive.length, "человека", "человек", "человек")}.`, "Посмотрите свои карты и никому их не показывайте."];
+    if (ph === "reveal") {
+      if (st.rev) { const e = [...feed].reverse().find((x) => x.k === "rev" && x.u === r.turn); const x = e && shGet(e.c, e.id); return [x ? `<b>${name}</b> открывает карту. ${esc(SH.D.cats[e.c].name)}: <b>${esc(x.t)}</b>. ${esc(x.n)}.` : `<b>${name}</b>, у тебя всё открыто.`, `${name}, почему ты нужен в бункере?`]; }
+      const out = [];
+      if (!(st.done || []).length) {
+        const ri = feed.map((x) => x.k).lastIndexOf("round"), ev = feed[ri];
+        for (let i = ri - 1; i >= 0 && feed[i].k === "out"; i--) out.unshift(`Бункер покидает <b>${nm(feed[i].u)}</b>.`);
+        if (ev) { const room = SH.rooms[ev.id]; out.push(`<b>Раунд ${ev.r}.</b> Открылась новая комната: <b>${esc(room?.t || "")}</b>. ${esc(room?.n || "")}.`); }
+      }
+      out.push(+st.round === 1 ? `<b>${name}</b>, открой профессию и расскажи о себе.` : `<b>${name}</b>, открой любую карту и докажи, что ты нужен.`);
+      return out;
+    }
+    if (ph === "talk") return [`Обсуждаем. В этом раунде из бункера ${+st.ex > 1 ? `уходят ${st.ex} человека` : "уходит один человек"}.`, "Говорите, кого не берём и почему."];
+    if (ph === "vote") { const lo = [...feed].reverse().find((x) => x.k === "out"), again = lo && feed[feed.length - 1] === lo; return [again ? `Бункер покидает <b>${nm(lo.u)}</b>. Голосуем ещё раз.` : st.rv ? "Голосуем снова, только за тех, кто оправдывался." : "Голосуем тайно. Кого не берём в бункер?", "Нажмите на человека у себя на телефоне."]; }
+    if (ph === "defense") return [`Ничья: <b>${(st.cand || []).map(nm).join(", ")}</b>.`, "Каждому слово в свою защиту, потом голосуем снова."];
+    return [];
+  };
+
   const shTable = () => {
     const r = G.row, st = r.state, h = G.shHand || {}, box = $("gameBox"), ph = st.phase, alive = st.alive || [], outs = st.out || [], left = st.left || [], order = st.order || gPlayers(r), meAlive = alive.includes(me.id), host = shIsHost(r), myTurn = r.turn === me.id, rev = !!st.rev, live = st.mode === "live", cat = shCatOf(st);
-    const scrollX = box.querySelector(".shr-hand")?.scrollLeft || 0;
     const secs = (st.dl || 0) ? `<span class="shr-time" id="shTime"></span>` : "";
     const muted = (st.mods?.mute || []).includes(me.id), voted = (st.voted || []).includes(me.id), left_ = left.includes(me.id);
-    const voters = gPlayers(r).filter((u) => r.lobby?.[u] === "in" && !left.includes(u) && !(st.mods?.mute || []).includes(u));
-    const needV = +st.ex || 0;
+    const voters = gPlayers(r).filter((u) => r.lobby?.[u] === "in" && !left.includes(u) && !(st.mods?.mute || []).includes(u) && u !== st.narrator);
+    const needV = +st.ex || 0, isNar = st.narrator === me.id;
+    const staleBtn = !host && ["intro", "talk", "vote", "defense", "reveal"].includes(ph) ? `<button class="shr-btn sm dark" type="button" data-shnext id="shStale" hidden>Ведущего нет больше 5 минут: идём дальше</button>` : "";
     let phaseHTML = "", voteHTML = "";
     const hostBtn = (label) => `<button class="shr-btn sm dark" type="button" data-shnext>${label}</button>`;
     if (ph === "intro") {
@@ -8132,7 +8160,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       const name = shName(r.turn);
       if (myTurn && !rev) phaseHTML = `<div class="shr-ph me"><div class="tt"><div><h3>Твой ход: открой карту</h3><p>${(+st.round === 1 && !st.open?.[me.id]?.prof) ? "В первом раунде все открывают профессию." : "Нажми на карту в руке и открой её всем."}</p></div>${secs}</div></div>`;
       else if (myTurn) phaseHTML = `<div class="shr-ph me"><div class="tt"><div><h3>Объясни, зачем ты нужен</h3><p>${live ? "Говори вслух, потом передай ход." : "Напиши в чат стола и передай ход."}</p></div>${secs}</div><div class="acts"><button class="shr-btn sm dark" type="button" data-shpass>Готово, передаю ход</button></div></div>`;
-      else phaseHTML = `<div class="shr-ph"><div class="tt"><div><h3>Ходит ${name}</h3><p>${rev ? "Карта открыта, идёт речь." : "Сейчас откроет карту."}</p></div>${secs}</div>${live && host ? `<div class="acts">${hostBtn("Пропустить ход")}</div>` : ""}</div>`;
+      else phaseHTML = `<div class="shr-ph"><div class="tt"><div><h3>Ходит ${name}</h3><p>${rev ? "Карта открыта, идёт речь." : "Сейчас откроет карту."}</p></div>${secs}</div>${host ? `<div class="acts">${hostBtn(rev ? "Следующий игрок" : "Пропустить ход")}</div>` : ""}</div>`;
     } else if (ph === "talk") {
       phaseHTML = `<div class="shr-ph"><div class="tt"><div><h3>Обсуждение</h3><p>Кого не берём? В этом раунде ${needV > 1 ? `изгнать нужно ${needV} человек` : "изгоняем одного"}.</p></div>${secs}</div>${host ? `<div class="acts">${hostBtn("К голосованию")}</div>` : ""}</div>`;
     } else if (ph === "defense") {
@@ -8140,8 +8168,13 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     } else if (ph === "vote") {
       const pool = (st.rv && (st.cand || []).length > 1 ? st.cand : alive).filter((u) => u !== me.id);
       const key = `${st.round}:${st.ex}:${st.rv ? 1 : 0}:${(st.feed || []).filter((e) => e.k === "out").length}`, chosen = SH.vote?.key === key ? SH.vote.u : null;
-      phaseHTML = `<div class="shr-ph bad"><div class="tt"><div><h3>${st.rv ? "Переголосование" : "Голосование"}</h3><p>${left_ ? "Ты вышел из игры." : muted ? "В этот раз у тебя нет голоса." : voted ? "Голос принят. Можно передумать, пока голосуют другие." : "Кого не берём в бункер? Голос тайный."} Проголосовали ${(st.voted || []).length} из ${voters.length}.</p></div>${secs}</div>${live && host ? `<div class="acts">${hostBtn("Закрыть голосование")}</div>` : ""}</div>`;
+      phaseHTML = `<div class="shr-ph bad"><div class="tt"><div><h3>${st.rv ? "Переголосование" : "Голосование"}</h3><p>${left_ ? "Ты вышел из игры." : muted ? "В этот раз у тебя нет голоса." : voted ? "Голос принят. Можно передумать, пока голосуют другие." : "Кого не берём в бункер? Голос тайный."} Проголосовали ${(st.voted || []).length} из ${voters.length}.</p></div>${secs}</div>${host ? `<div class="acts">${hostBtn("Закрыть голосование")}</div>` : ""}</div>`;
       if (!muted && !left_) voteHTML = `<div class="shr-vote">${pool.map((u) => `<button class="shr-v" type="button" data-shvote="${u}" aria-pressed="${chosen === u}">${shAva(u)}<span>${shName(u)}<small>${esc(shProf(st, u))}</small></span></button>`).join("")}</div>`;
+    }
+    if (isNar) {
+      const say = shScript(r), label = { intro: "Начать первый раунд", reveal: rev ? "Следующий игрок" : "Пропустить ход", talk: "К голосованию", vote: "Закрыть голосование", defense: "К переголосованию" }[ph];
+      phaseHTML = `<div class="shr-ph shr-read"><div class="shr-readh">Читай вслух</div>${say.map((x) => `<p>${x}</p>`).join("")}${ph === "vote" ? `<small>Проголосовали ${(st.voted || []).length} из ${voters.length}</small>` : ""}${label ? `<div class="acts"><button class="shr-btn" type="button" data-shnext>${label}</button></div>` : ""}</div>`;
+      voteHTML = "";
     }
     const offers = (st.deals || []).filter((d) => d.to === me.id).map((d) => `<div class="shr-offer"><span class="tx"><b>${shName(d.from)}</b> предлагает поменяться: ${esc(SH.D.cats[d.c].name)}. Карты закрыты, что получишь, узнаешь после обмена.</span><span class="acts2"><button class="shr-btn sm" type="button" data-shdeal="${d.id}:1">Да</button><button class="shr-btn sm dark" type="button" data-shdeal="${d.id}:0">Нет</button></span></div>`).join("");
     const players = order.map((u) => { const o = outs.find((x) => x.u === u), isL = left.includes(u), turnP = ph === "reveal" && r.turn === u;
@@ -8152,19 +8185,20 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const hand = handCats.map((c) => { const open = !!st.open?.[me.id]?.[c]; const tag = open ? "видят все" : "только ты";
       return `<button type="button" class="${canReveal(c) ? "can" : ""} ${open ? "is-open" : ""}" data-shcard="${c}" aria-label="${esc(SH.D.cats[c].name)}">${shCard(c, h[c], tag)}</button>`; }).join("");
     const feed = [...(st.feed || [])].slice(-30).reverse().map((e) => shFeedLine(e)).filter(Boolean).map((x) => `<div>${x}</div>`).join("");
-    box.innerHTML = `<div class="shr">
-      <div class="shr-h"><b class="t">Схрон</b><div class="shr-pl"><span>раунд <b>${Math.max(1, +st.round || 1)}</b>/5</span><span>мест <b>${st.seats}</b></span><span>в игре <b>${alive.length}</b></span><button type="button" data-shsnd aria-label="Звук" style="border:0;background:rgba(255,255,255,.1);border-radius:12px;padding:0 9px;color:#fff;font-size:13px">${SND.on ? "🔊" : "🔇"}</button></div></div>
+    const top_ = `<div class="shr-h"><b class="t">Схрон</b><div class="shr-pl"><span>раунд <b>${Math.max(1, +st.round || 1)}</b>/5</span><span>мест <b>${st.seats}</b></span><span>в игре <b>${alive.length}</b></span><button type="button" data-shsnd aria-label="Звук" style="border:0;background:rgba(255,255,255,.1);border-radius:12px;padding:0 9px;color:#fff;font-size:13px">${SND.on ? "🔊" : "🔇"}</button></div></div>
       <div class="shr-stripe"></div>
       <button class="shr-cat" type="button" data-shcat>${shScene(cat)}<span><small>Катастрофа</small><b>${esc(cat.name)}</b></span></button>
       <div class="shr-sec"><span>Комнаты бункера</span><small>${+st.shOpen || 0} из 5</small></div>
       <div class="shr-rooms">${(st.sh || []).map((id, i) => i < (+st.shOpen || 0) ? `<button type="button" data-shroom="${id}" aria-label="${esc(SH.rooms[id].t)}">${shRoom(id)}</button>` : `<button type="button" disabled aria-label="Закрыта">${shBack(null, "")}</button>`).join("")}</div>
-      ${offers}${phaseHTML}${voteHTML}
-      ${h.prof ? `<div class="shr-sec"><span>Мои карты</span><small>листай и нажимай</small></div><div class="shr-hand">${hand}</div>` : ""}
-      <div class="shr-sec"><span>За столом</span><small>нажми на игрока</small></div><div class="shr-ppl">${players}</div>
+      ${offers}${phaseHTML}${staleBtn}${voteHTML}`;
+    const handSec = h.prof ? `<div class="shr-sec"><span>Мои карты</span><span class="shr-arr"><button type="button" data-shscroll="-1" aria-label="Назад">‹</button><button type="button" data-shscroll="1" aria-label="Вперёд">›</button></span></div><div class="shr-hand">${hand}</div>` : "";
+    const rest_ = `<div class="shr-sec"><span>За столом</span><small>нажми на игрока</small></div><div class="shr-ppl">${players}</div>
       ${feed ? `<div class="shr-sec"><span>Что было</span></div><div class="shr-feed">${feed}</div>` : ""}
-      ${left_ ? "" : `<button class="shr-btn dark sm" type="button" data-shleave>Выйти из игры</button>`}
-    </div>`;
-    const hs = box.querySelector(".shr-hand"); if (hs) hs.scrollLeft = scrollX;
+      ${left_ ? "" : `<button class="shr-btn dark sm" type="button" data-shleave>Выйти из игры</button>`}`;
+    let root = box.querySelector(":scope > .shr[data-g]");
+    if (!root || root.dataset.g !== r.id) { box.innerHTML = `<div class="shr" data-g="${r.id}"><div class="shr-part"></div><div class="shr-part"></div><div class="shr-part"></div></div>`; root = box.firstChild; }
+    const [a0, c0, b0] = root.children, put = (el, html) => { if (el._h !== html) { const x = el.querySelector(".shr-hand")?.scrollLeft || 0; el.innerHTML = html; el._h = html; const hh = el.querySelector(".shr-hand"); if (hh) hh.scrollLeft = x; } };
+    put(a0, top_); put(c0, handSec); put(b0, rest_);
   };
 
   // what the table has lived through: one year, told from the cards that were really on the table
@@ -8208,7 +8242,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const r = G.row, st = r.state, box = $("gameBox"), E = shEpilogue(r), cat = shCatOf(st), wasIn = E.inside.includes(me.id), wasLeft = (st.left || []).includes(me.id);
     const rows = (a) => a.map((u) => `<button type="button" data-shp="${u}">${shAva(u)}<span>${shName(u)}</span></button>`).join("") || `<span style="font:600 12.5px var(--f-body);color:#AEB7CC">никого</span>`;
     box.innerHTML = `<div class="shr shr-end"><div class="shr-h"><b class="t">Схрон</b><div class="shr-pl"><span>финал</span></div></div><div class="shr-stripe"></div>
-      <div class="shr-verdict ${E.cls}"><small>${esc(cat?.name || "")} · через год</small><b>${E.verdict}</b><em>шанс выжить ${E.pct} %</em>${E.note ? `<p>${esc(E.note)}</p>` : ""}<p>${wasIn ? "Ты внутри." : wasLeft ? "Ты вышел из игры." : "Ты остался снаружи."} ${gPlayers(r).filter((u) => r.lobby?.[u] === "in" && !shBot(u)).length >= 2 ? (wasIn ? "+30 XP" : wasLeft ? "+5 XP" : "+10 XP") : "С ботами XP не начисляется."}</p></div>
+      <div class="shr-verdict ${E.cls}"><small>${esc(cat?.name || "")} · через год</small><b>${E.verdict}</b><em>шанс выжить ${E.pct} %</em>${E.note ? `<p>${esc(E.note)}</p>` : ""}<p>${st.narrator === me.id ? "Прочитай хронику вслух." : wasIn ? "Ты внутри." : wasLeft ? "Ты вышел из игры." : "Ты остался снаружи."} ${gPlayers(r).filter((u) => r.lobby?.[u] === "in" && !shBot(u)).length >= 2 ? (wasIn ? "+30 XP" : wasLeft ? "+5 XP" : "+10 XP") : "С ботами XP не начисляется."}</p></div>
       <div class="shr-sum"><div><h4>Внутри</h4><em>${E.pct} %</em>${rows(E.inside)}</div><div><h4>Снаружи</h4><em>${E.outPct} %</em>${rows(E.outside)}</div></div>
       <div class="shr-sec"><span>Хроника</span></div>
       <div class="shr-chron">${E.events.map((e) => `<div class="shr-m ${e.cls}"><b>${e.month} мес.</b><div><b>${esc(e.title)}</b><span>${esc(e.text)}</span></div></div>`).join("")}</div>
@@ -8246,6 +8280,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const shTickUi = () => {
     const r = G.row;
     if (S.view !== "game" || r?.kind !== "shron" || r.status !== "active") return clearInterval(SH.clock);
+    const st0 = $("shStale"); if (st0) st0.hidden = Date.now() - new Date(r.updated_at).getTime() < 5 * 60e3;
     if (Object.keys(r.state.bots || {}).length && !SH.botBusy && Date.now() - (SH.botAt || 0) > 2800) { SH.botAt = Date.now(); SH.botBusy = true; sb.rpc("sh_bots", { g: r.id }).then(({ data }) => { SH.botBusy = false; if (data) refreshGame(); }, () => { SH.botBusy = false; }); }
     const dl = +r.state.dl || 0; if (!dl) return;
     const left = dl - Date.now() / 1000, sec = Math.max(0, Math.ceil(left)), el = $("shTime");
@@ -8299,10 +8334,11 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const r = G.row, st = r.state, cats = [...SH_ORDER, ...(st.open?.[u]?.trump ? ["trump"] : [])];
     shVeil(`<h3>${shName(u)}${u === me.id ? " · ты" : ""}</h3><div class="shr-allcards">${cats.map((c) => st.open?.[u]?.[c] ? shCard(c, st.open[u][c]) : shBack(c)).join("")}</div><button class="shr-btn dark" type="button" data-close style="width:100%">Закрыть</button>`);
   };
-  const shAgain = () => { const r = G.row, st = r.state; shSetup({ mode: st.mode, mission: st.mission, trumps: st.trumps, players: gPlayers(r).filter((u) => u !== me.id && r.lobby?.[u] === "in" && !shBot(u)) }); };
+  const box_hand = () => $("gameBox").querySelector(".shr-hand");
+  const shAgain = () => { const r = G.row, st = r.state; shSetup({ mode: st.mode, mission: st.mission, trumps: st.trumps, narrator: st.narrator === me.id, players: gPlayers(r).filter((u) => u !== me.id && r.lobby?.[u] === "in" && !shBot(u)) }); };
   $("gameBox").addEventListener("click", async (e) => {
     const r = G.row; if (r?.kind !== "shron" || !SH.D) return;
-    const b = e.target.closest("[data-shcard],[data-shcat],[data-shroom],[data-shp],[data-shnext],[data-shpass],[data-shvote],[data-shdeal],[data-shinv],[data-shstart],[data-shans],[data-shleave],[data-shhome],[data-shagain],[data-shsnd],[data-shbot],[data-shbotx]"); if (!b) return;
+    const b = e.target.closest("[data-shcard],[data-shcat],[data-shroom],[data-shp],[data-shnext],[data-shpass],[data-shvote],[data-shdeal],[data-shinv],[data-shstart],[data-shans],[data-shleave],[data-shhome],[data-shagain],[data-shsnd],[data-shbot],[data-shbotx],[data-shscroll]"); if (!b) return;
     const st = r.state;
     if (b.hasAttribute("data-shcard")) { haptic("tap"); return shOpenCard(b.dataset.shcard); }
     if (b.hasAttribute("data-shcat")) { const c0 = shCatOf(st); return shVeil(`<div class="shr-scenecard">${shScene(c0)}</div><h3>${esc(c0.name)}</h3><p>${esc(c0.text)}</p><p>Сидеть внутри: ${c0.months} мес.</p><button class="shr-btn dark" type="button" data-close style="width:100%">Закрыть</button>`); }
@@ -8312,6 +8348,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (b.hasAttribute("data-shpass")) { haptic("tap"); return shAct("sh_pass", { g: r.id }); }
     if (b.hasAttribute("data-shvote")) { const key = `${st.round}:${st.ex}:${st.rv ? 1 : 0}:${(st.feed || []).filter((x) => x.k === "out").length}`; SH.vote = { key, u: b.dataset.shvote }; haptic("card"); sfx("beat"); return shAct("sh_vote", { g: r.id, t: b.dataset.shvote }); }
     if (b.hasAttribute("data-shdeal")) { const [id, ok] = b.dataset.shdeal.split(":"); const res = await shAct("sh_deal", { g: r.id, id_: id, ok: ok === "1" }); if (res?.data?.done && res.data.card) shShowResult({ cat: res.data.cat, card: res.data.card }); return; }
+    if (b.hasAttribute("data-shscroll")) return box_hand().scrollBy({ left: +b.dataset.shscroll * 150, behavior: "smooth" });
     if (b.hasAttribute("data-shinv")) return shInvite();
     if (b.hasAttribute("data-shbot")) { haptic("tap"); return shAct("sh_add_bot", { g: r.id }); }
     if (b.hasAttribute("data-shbotx")) { haptic("tap"); return shAct("sh_del_bot", { g: r.id, bot_: b.dataset.shbotx }); }
