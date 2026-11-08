@@ -3215,6 +3215,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     <div id="soDay" hidden></div>
     <div id="spList" hidden></div>
     <div id="spNext"></div>
+    <button class="deck-link" id="spDates" type="button" hidden>даты и расписание<span class="dl-go">›</span></button>
     <div id="spNew"></div>
     <div id="spPast"></div>
     <div class="ticket" id="spRate"><div class="ticket-in">
@@ -3579,7 +3580,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261108163301"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261108163825"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -3919,7 +3920,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (me && !window.__geoBoot) { window.__geoBoot = 1; setTimeout(() => autoHere(), 2500); setTimeout(() => { startInvites().then(() => startDM()).catch(() => startDM()); }, 800); }
     if (view !== "profile") setPdark(false);
     if (navReady && !navBack && S.view && (S.view !== view || (view === "profile" && arg && arg !== profileId) || (view === "sport" && arg && arg !== sportId))) {
-      navStack.push({ v: S.view, a: S.view === "profile" ? profileId : ["sport", "sportorg", "sportrate", "sportlist"].includes(S.view) ? sportId : S.view === "cevent" ? ceId : S.view === "chat" ? chatPeer : S.view === "game" ? gameId : S.view === "shron" ? SH.page : undefined });
+      navStack.push({ v: S.view, a: S.view === "profile" ? profileId : ["sport", "sportorg", "sportrate", "sportlist"].includes(S.view) ? sportId : S.view === "cevent" ? ceId : S.view === "chat" ? chatPeer : S.view === "game" ? gameId : undefined });
       if (navStack.length > 40) navStack.shift();
     }
     if (view === "hub") navStack.length = 0;
@@ -3931,7 +3932,6 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (["sport", "sportorg", "sportrate", "sportlist"].includes(view)) sportId = SPORTS[arg] ? arg : sportId;
     if (view === "cevent" && arg) ceId = arg;
     if (view === "game" && arg) gameId = arg;
-    if (view === "shron") SH.page = arg === "host" ? "host" : "player";
     if (view === "chat" && arg) chatPeer = arg;
     if (view === "world") { view = "crew"; crewTab = "map"; }
     if (view === "pay" && S.view !== "pay") payFrom = S.view;
@@ -6453,7 +6453,8 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     $("spNext").hidden = rate || org || lst; $("spNew").hidden = rate || lst; $("spList").hidden = !lst;
     $("spOrgBtn").hidden = org || rate || lst || !isSportHost(X.id);
     $("spPlrBtn").hidden = org || rate || lst || X.id !== "bunker";
-    $("spOrgBtn").querySelector(".mode-text").textContent = X.id === "bunker" ? "Собрать стол и вести игру, даты и расписание" : "Итоги дня: кто сколько выиграл и проиграл, даты и расписание";
+    $("spDates").hidden = org || rate || lst || X.id !== "bunker" || !isSportHost(X.id);
+    $("spOrgBtn").querySelector(".mode-text").textContent = X.id === "bunker" ? "Настроить стол и начать игру" : "Итоги дня: кто сколько выиграл и проиграл, даты и расписание";
     if (X.id === "bunker" && !org && !rate && !lst) drawSpTables(); else $("spTables").innerHTML = "";
     const hosts = sp.hosts.filter((h) => h.sport === X.id).map((h) => personOf(h.user_id));
     const hostsRow = `<div class="sh-hosts">${hosts.length ? `<span>${hosts.length > 1 ? "Ведущие:" : "Ведущий:"}</span>${hosts.map((p) => `<span class="ev-who">${avaP(p)}<span>${esc(p.nick)}</span></span>`).join("")}` : `<span>Ведущего пока нет: его назначает @tivishka</span>`}</div>`;
@@ -6474,6 +6475,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     drawSportNext(); drawSportNew(); drawSportPast(); drawSportBoard();
     $("spOrgBtn").hidden = sp.mode !== "player" || !isSportHost(X.id);
     $("spPlrBtn").hidden = sp.mode !== "player" || X.id !== "bunker";
+    $("spDates").hidden = sp.mode !== "player" || X.id !== "bunker" || !isSportHost(X.id);
     if (sp.mode === "org") { if (!isSportHost(X.id)) return go("sport", X.id); drawOrgDay(); }
     if (sp.mode === "list") drawSportList();
   };
@@ -6600,8 +6602,9 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   $("vSport").addEventListener("click", (e) => {
     const card = e.target.closest("[data-spev]"), b = e.target.closest("button");
     if (!b) return;
-    if (b.id === "spOrgBtn") { haptic("tap"); return sportId === "bunker" ? go("shron", "host") : go("sportorg", sportId); }
-    if (b.id === "spPlrBtn") { haptic("tap"); return go("shron", "player"); }
+    if (b.id === "spOrgBtn") { haptic("tap"); return sportId === "bunker" ? shSetup() : go("sportorg", sportId); }
+    if (b.id === "spDates") { haptic("tap"); return go("sportorg", "bunker"); }
+    if (b.id === "spPlrBtn") { haptic("tap"); return go("shron"); }
     if (b.dataset.shopen) { haptic("tap"); return go("game", b.dataset.shopen); }
     if (b.closest("#spHero")) { const w = b.closest(".ev-who"); void w; return; }
     if (!card) return;
@@ -8099,17 +8102,14 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const { data } = await sb.from("world_games").select("*").eq("kind", "shron").in("status", ["invite", "active"]).contains("players", [me.id]).order("updated_at", { ascending: false }).limit(10);
     if (S.view !== "shron") return;
     const mine = (data || []).filter((g) => g.lobby?.[me.id] !== "declined");
-    const page = SH.page === "host" && shLead() ? "host" : "player";
     box.innerHTML = `<div class="shr-home">
-      <div class="shr-phd"><div class="eyebrow">Бункерные · ${page === "host" ? "ORG" : "PLR"}</div><h1>${page === "host" ? "Я ведущий" : "Я игрок"}</h1><p>${page === "host" ? "Собери стол, раздай карты и веди игру." : "Введи код, который назвал ведущий, и карты придут на телефон."}</p></div>
-      <div class="shr-actions">${page === "host" ? `<button class="shr-btn" type="button" data-shnew>Собрать стол</button><button class="shr-btn dark" type="button" data-shdates>Даты и расписание</button>` : `<form class="shr-code" id="shCodeF"><input id="shCodeI" inputmode="numeric" maxlength="4" placeholder="код" autocomplete="off" aria-label="Код стола"><button class="shr-btn dark" type="submit">Войти</button></form>`}</div>
+      <div class="shr-phd"><div class="eyebrow">Бункерные · PLR</div><h1>Я игрок</h1><p>Введи код, который назвал ведущий, и карты придут на телефон.</p></div>
+      <div class="shr-actions"><form class="shr-code" id="shCodeF"><input id="shCodeI" inputmode="numeric" maxlength="4" placeholder="код" autocomplete="off" aria-label="Код стола"><button class="shr-btn dark" type="submit">Войти</button></form></div>
       ${mine.length ? `<div class="shr-list">${shTableRows(mine)}</div>` : ""}
       ${shHomeRules()}</div>`;
     box.querySelectorAll(".shr-row .gl").forEach((x) => { x.style.width = "34px"; x.style.height = "34px"; x.style.flex = "none"; });
   };
   $("shronBox").addEventListener("click", (e) => {
-    if (e.target.closest("[data-shdates]")) return go("sportorg", "bunker");
-    if (e.target.closest("[data-shnew]")) { haptic("tap"); return shSetup(); }
     const o = e.target.closest("[data-shopen]"); if (o) return go("game", o.dataset.shopen);
   });
   $("shronBox").addEventListener("submit", async (e) => {
