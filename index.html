@@ -2928,6 +2928,109 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 .lg-h { grid-template-columns: minmax(0, 1fr) 54px 54px 58px; }
 .lg-f { display: grid; gap: 4px; padding: 9px 2px 2px; border-top: 1px solid var(--hair); font: 700 12.5px/1.3 var(--f-body); color: #071B4D; } .lg-f b { font-weight: 900; } .lg-f small { font: 600 11.5px/1.35 var(--f-body); color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .fx-say, .fx-flash { animation-duration: .01s; animation-delay: 0s !important; } .dk-pair.fx-in, .dk-card.fx-cover, .g-line.fx-go { animation: none; } }
+
+/* ===== 08.11: «Схрон» ===== */
+.gl { display: block; overflow: visible; }
+.gl * { fill: none; stroke: #071B4D; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.scn * { stroke-width: 3.2; }
+.gl .w { fill: #fff; } .gl .y { fill: #FFC83D; } .gl .r { fill: #F2465A; } .gl .b { fill: #6E9BFF; } .gl .g { fill: #5BCB8B; } .gl .o { fill: #FF9F4A; } .gl .p { fill: #FF9FD0; } .gl .t { fill: #5FD8C8; } .gl .s { fill: #F4D9A8; } .gl .l { fill: #D9DFEA; } .gl .n { fill: #071B4D; }
+.sc { --cw: 150px; --c: #2458F5; --l: #BFD0FF; position: relative; flex: none; width: var(--cw); aspect-ratio: 63 / 94; font-size: calc(var(--cw) / 15); border-radius: 1.15em; background: #FFFBF0; box-shadow: 0 0 0 .22em #071B4D, 0 1em 1.5em -.7em rgba(0,0,0,.55); display: flex; flex-direction: column; overflow: hidden; color: #071B4D; text-align: left; box-sizing: border-box; }
+.sc-top { display: flex; align-items: center; gap: .4em; padding: .55em .7em; background: var(--c); color: #fff; font: 900 .84em/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; }
+.sc-top svg { width: 1.35em; height: 1.35em; flex: none; } .sc-top .gl * { stroke: #fff; stroke-width: 5; fill: none !important; }
+.sc-art { position: relative; flex: 1 1 0; min-height: 0; margin: .55em .55em 0; border-radius: .8em; background: var(--l); box-shadow: inset 0 0 0 .17em #071B4D; display: grid; place-items: center; overflow: hidden; }
+.sc-art::before { content: ""; position: absolute; inset: -40%; background: repeating-conic-gradient(from 8deg, rgba(255,255,255,.42) 0 12deg, transparent 12deg 30deg); }
+.sc-art .gl { position: relative; width: 66%; height: 72%; filter: drop-shadow(.14em .22em 0 rgba(7,27,77,.28)); }
+.sc-tx { padding: .6em .75em .7em; min-height: 5.3em; box-sizing: border-box; }
+.sc-tx b { display: block; font: italic 800 1.14em/1.12 var(--f-display); overflow-wrap: anywhere; }
+.sc-tx small { display: block; margin-top: .3em; font: 600 .86em/1.2 var(--f-body); color: #4A5575; }
+.sc.big { --cw: min(72vw, 290px); } .sc.big .sc-tx { min-height: 4.6em; }
+.sc-trump { background: #171B28; color: #fff; box-shadow: 0 0 0 .22em #FFC83D, 0 1em 1.5em -.7em rgba(0,0,0,.7); } .sc-trump .sc-top { color: #171B28; background: #FFC83D; } .sc-trump .sc-top .gl * { stroke: #171B28; }
+.sc-trump .sc-art { background: #2A3146; box-shadow: inset 0 0 0 .17em #FFC83D; } .sc-trump .sc-art::before { background: repeating-conic-gradient(from 8deg, rgba(255,200,61,.22) 0 12deg, transparent 12deg 30deg); } .sc-trump .sc-tx small { color: #C6CEE0; }
+.sc-trump .gl * { stroke: #fff; } .sc-trump .sc-art .gl .n { fill: #fff; } .sc-trump .sc-art .gl .w { fill: #3A4359; }
+.sc-room { --c: #3E4A63; --l: #CDD5E4; } .sc-room.bad { --c: #B3261E; --l: #F7C9C4; } .sc-room.good { --c: #16895B; --l: #BDEBD3; }
+.sc-tag { position: absolute; top: 3.1em; right: .75em; padding: .24em .5em; border-radius: 1em; background: #071B4D; color: #FFD76A; font: 900 .74em/1 var(--f-body); letter-spacing: .02em; z-index: 2; }
+.sc-tag.mine { background: #fff; color: #071B4D; box-shadow: inset 0 0 0 .14em #071B4D; }
+.sc-back { position: relative; flex: none; width: var(--cw, 150px); --cw: 150px; aspect-ratio: 63 / 94; font-size: calc(var(--cw) / 15); border-radius: 1.15em; overflow: hidden; background: #1A2133; box-shadow: 0 0 0 .22em #071B4D, 0 1em 1.5em -.7em rgba(0,0,0,.55); display: grid; place-items: center; color: #FFC83D; box-sizing: border-box; }
+.sc-back::before, .sc-back::after { content: ""; position: absolute; left: 0; right: 0; height: 1.25em; background: repeating-linear-gradient(-45deg, #FFC83D 0 .8em, #1A2133 .8em 1.6em); } .sc-back::before { top: 0; } .sc-back::after { bottom: 0; }
+.sc-back .gl { width: 58%; } .sc-back .gl * { stroke: #FFC83D; stroke-width: 3; fill: none; }
+.sc-back span { position: absolute; left: 0; right: 0; bottom: 2.1em; text-align: center; font: 900 .84em/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; }
+.sc-scene { display: block; width: 100%; height: auto; }
+
+/* the home of the game */
+.game-tile.g-shron { grid-column: span 2; min-height: 170px; background: linear-gradient(135deg, #12161F 0%, #252C3D 55%, #6A4A0B 100%); }
+.game-tile.g-shron::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 9px; background: repeating-linear-gradient(-45deg, #FFC83D 0 12px, #12161F 12px 24px); }
+.g-shron .gt-art { position: absolute; right: 8px; top: 16px; width: 190px; height: 150px; z-index: -1; } .g-shron .gt-emoji { display: none; }
+.shr-home { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.shr-hero { position: relative; overflow: hidden; padding: 22px 18px 18px; border-radius: 24px; background: linear-gradient(145deg, #12161F, #2A3144 70%, #5E4310); color: #fff; box-shadow: var(--sh); }
+.shr-hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: repeating-linear-gradient(-45deg, #FFC83D 0 12px, #12161F 12px 24px); }
+.shr-hero h1 { margin: 6px 0 6px; font: italic 900 38px/1 var(--f-display); color: #FFC83D; }
+.shr-hero p { margin: 0; max-width: 62%; font: 600 14px/1.35 var(--f-body); color: #D9DEEA; }
+.shr-fan { position: absolute; right: -14px; top: 22px; width: 150px; height: 150px; }
+.shr-fan .sc { position: absolute; --cw: 84px; } .shr-fan .sc:nth-child(1) { right: 62px; top: 14px; transform: rotate(-16deg); } .shr-fan .sc:nth-child(2) { right: 32px; top: 2px; transform: rotate(-3deg); } .shr-fan .sc:nth-child(3) { right: 2px; top: 16px; transform: rotate(11deg); }
+.shr-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.shr-btn { display: block; width: 100%; padding: 16px 18px; border: 0; border-radius: 18px; background: #FFC83D; color: #071B4D; font: 900 16px/1.1 var(--f-body); cursor: pointer; box-shadow: 0 4px 0 #B8860B; }
+.shr-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #B8860B; } .shr-btn:disabled { background: #3A4359; color: #9AA5BD; box-shadow: none; cursor: default; }
+.shr-btn.dark { background: #2A3144; color: #fff; box-shadow: 0 4px 0 #12161F; } .shr-btn.red { background: #E3263A; color: #fff; box-shadow: 0 4px 0 #8A1422; } .shr-btn.sm { padding: 11px 14px; font-size: 14px; border-radius: 14px; }
+.shr-code { display: flex; gap: 8px; } .shr-code input { flex: 1; min-width: 0; padding: 14px; border: 0; border-radius: 16px; background: #fff; box-shadow: var(--sh); font: 900 22px/1 var(--f-display); letter-spacing: .3em; text-align: center; color: #071B4D; } .shr-code .shr-btn { width: auto; flex: none; }
+.shr-rules { padding: 4px 16px 14px; border-radius: 20px; background: #fff; box-shadow: var(--sh); } .shr-rules summary { padding: 14px 0 10px; font: 800 15px/1.2 var(--f-body); color: #071B4D; cursor: pointer; } .shr-rules ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; font: 600 14px/1.4 var(--f-body); color: #3A4563; } .shr-rules b { color: #071B4D; }
+.shr-list { display: grid; gap: 8px; }
+.shr-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px; border: 0; border-radius: 18px; background: #fff; box-shadow: var(--sh); text-align: left; cursor: pointer; color: #071B4D; } .shr-row b { display: block; font: 800 14.5px/1.2 var(--f-body); } .shr-row small { display: block; font: 600 12.5px/1.25 var(--f-body); color: var(--muted); margin-top: 2px; } .shr-row em { margin-left: auto; font: 900 16px/1 var(--f-body); font-style: normal; color: #B07A00; }
+
+/* the table */
+.shr { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px 12px 18px; border-radius: 24px; background: radial-gradient(120% 60% at 50% 0, #2A3144 0%, #171B28 60%, #10131C 100%); color: #fff; }
+.shr-h { display: flex; align-items: center; gap: 8px; padding: 2px 2px 0; } .shr-h b.t { font: italic 900 22px/1 var(--f-display); color: #FFC83D; }
+.shr-h .shr-pl { margin-left: auto; display: flex; gap: 6px; } .shr-h .shr-pl span { padding: 6px 9px; border-radius: 12px; background: rgba(255,255,255,.1); font: 800 12px/1 var(--f-body); white-space: nowrap; } .shr-h .shr-pl span b { color: #FFC83D; }
+.shr-stripe { height: 8px; border-radius: 4px; background: repeating-linear-gradient(-45deg, #FFC83D 0 10px, #171B28 10px 20px); }
+.shr-cat { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: #000; cursor: pointer; box-shadow: 0 0 0 2px #FFC83D; text-align: left; color: #fff; } .shr-cat .sc-scene { aspect-ratio: 16 / 7; object-fit: cover; }
+.shr-cat span { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 12px 9px; background: linear-gradient(transparent, rgba(0,0,0,.82)); } .shr-cat span small { display: block; font: 800 10.5px/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: #FFC83D; margin-bottom: 4px; } .shr-cat span b { display: block; font: italic 800 18px/1.1 var(--f-display); }
+.shr-rooms { display: flex; gap: 7px; justify-content: space-between; } .shr-rooms button { flex: 1 1 0; min-width: 0; padding: 0; border: 0; background: none; cursor: pointer; } .shr-rooms .sc, .shr-rooms .sc-back { --cw: 100%; width: 100%; font-size: 4.4px; }
+.shr-rooms .sc-tx { display: none; } .shr-rooms .sc-art { margin-bottom: .55em; }
+.shr-ph { padding: 12px 13px; border-radius: 18px; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.14); } .shr-ph.me { background: #FFC83D; color: #071B4D; box-shadow: none; } .shr-ph.bad { background: #E3263A; color: #fff; box-shadow: none; }
+.shr-ph .tt { display: flex; align-items: flex-start; gap: 10px; } .shr-ph h3 { margin: 0; font: italic 800 17px/1.2 var(--f-display); } .shr-ph p { margin: 4px 0 0; font: 600 13.5px/1.35 var(--f-body); opacity: .92; }
+.shr-time { margin-left: auto; flex: none; min-width: 48px; padding: 7px 8px; border-radius: 11px; background: rgba(0,0,0,.28); font: 900 15px/1 var(--f-body); font-variant-numeric: tabular-nums; text-align: center; color: #fff; } .shr-time.low { background: #E3263A; animation: shPulse 1s ease-in-out infinite; } @keyframes shPulse { 50% { transform: scale(1.09); } }
+.shr-ph .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; } .shr-ph .acts .shr-btn { flex: 1 1 auto; width: auto; }
+.shr-offer { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 16px; background: #fff; color: #071B4D; } .shr-offer .tx { flex: 1; min-width: 0; font: 700 13.5px/1.3 var(--f-body); } .shr-offer .acts2 { display: flex; gap: 6px; flex: none; }
+.shr-sec { display: flex; align-items: baseline; justify-content: space-between; margin: 3px 2px -4px; font: 800 12px/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: #AEB7CC; } .shr-sec small { font: 600 11.5px/1 var(--f-body); letter-spacing: 0; text-transform: none; color: #8F99B0; }
+.shr-hand { display: flex; gap: 12px; padding: 6px 4px 12px; margin: 0 -12px; padding-left: 16px; padding-right: 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; } .shr-hand::-webkit-scrollbar { display: none; }
+.shr-hand button { flex: none; padding: 0; border: 0; background: none; border-radius: 14px; cursor: pointer; } .shr-hand .sc { --cw: 128px; } .shr-hand button.can .sc { animation: shCan 1.2s ease-in-out infinite; } @keyframes shCan { 50% { transform: translateY(-5px); box-shadow: 0 0 0 .22em #071B4D, 0 0 0 .6em #FFC83D; } }
+.shr-hand button.is-open .sc { opacity: .78; }
+.shr-ppl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.shr-p { position: relative; display: grid; gap: 7px; padding: 9px; border: 0; border-radius: 16px; background: rgba(255,255,255,.08); color: #fff; text-align: left; cursor: pointer; } .shr-p.act { box-shadow: 0 0 0 2px #FFC83D; background: rgba(255,200,61,.13); } .shr-p.out { opacity: .5; } .shr-p .hd { display: flex; align-items: center; gap: 8px; min-width: 0; } .shr-p .ava, .shr-p .prem { width: 34px; height: 34px; flex: none; }
+.shr-p .nm { min-width: 0; } .shr-p .nm b { display: block; font: 800 13px/1.15 var(--f-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .shr-p .nm small { display: block; margin-top: 2px; font: 700 11px/1.15 var(--f-body); color: #AEB7CC; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .shr-p.act .nm small { color: #FFD76A; }
+.shr-mini { display: flex; gap: 3px; } .shr-mini i { flex: 1 1 0; aspect-ratio: 3 / 4; border-radius: 4px; background: rgba(255,255,255,.1); display: grid; place-items: center; padding: 1px; box-sizing: border-box; } .shr-mini i .gl { width: 90%; } .shr-mini i .gl * { stroke-width: 4; } .shr-mini i.on { background: var(--l); box-shadow: inset 0 0 0 1px #071B4D; }
+.shr-stamp { position: absolute; right: 7px; top: 7px; padding: 3px 6px; border-radius: 6px; transform: rotate(5deg); background: #E3263A; color: #fff; font: 900 9.5px/1 var(--f-body); letter-spacing: .05em; text-transform: uppercase; } .shr-stamp.dark { background: #475069; }
+.shr-vote { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .shr-v { display: flex; align-items: center; gap: 8px; padding: 10px; border: 0; border-radius: 15px; background: #fff; color: #071B4D; text-align: left; font: 800 13.5px/1.15 var(--f-body); cursor: pointer; min-width: 0; } .shr-v .ava, .shr-v .prem { width: 34px; height: 34px; flex: none; } .shr-v span { min-width: 0; overflow: hidden; } .shr-v span small { display: block; font: 700 11px/1.15 var(--f-body); color: #667; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .shr-v[aria-pressed="true"] { background: #E3263A; color: #fff; } .shr-v[aria-pressed="true"] span small { color: #FFD3D8; }
+.shr-feed { display: grid; gap: 5px; max-height: 190px; overflow-y: auto; padding: 8px 10px; border-radius: 14px; background: rgba(0,0,0,.2); font: 600 12.5px/1.35 var(--f-body); color: #CBD3E4; } .shr-feed b { color: #fff; font-weight: 800; } .shr-feed .ev-out { color: #FF9AA6; } .shr-feed .ev-tr { color: #FFD76A; }
+.shr-lob { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 14px 12px; border-radius: 24px; background: radial-gradient(120% 60% at 50% 0, #2A3144 0%, #171B28 100%); color: #fff; }
+.shr-codebox { padding: 14px; border-radius: 18px; background: #FFC83D; color: #071B4D; text-align: center; } .shr-codebox small { display: block; font: 800 11.5px/1.2 var(--f-body); letter-spacing: .1em; text-transform: uppercase; } .shr-codebox b { display: block; margin-top: 6px; font: italic 900 46px/1 var(--f-display); letter-spacing: .14em; }
+.shr-note { font: 600 13px/1.35 var(--f-body); color: #C4CDE0; text-align: center; margin: 0; }
+.shr-tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; } .shr-tags span { padding: 6px 10px; border-radius: 12px; background: rgba(255,255,255,.1); font: 800 12px/1 var(--f-body); }
+.shr-lob-p { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 10px; } .shr-lob-p div { display: grid; justify-items: center; gap: 4px; text-align: center; font: 700 11.5px/1.15 var(--f-body); } .shr-lob-p .ava, .shr-lob-p .prem { width: 48px; height: 48px; } .shr-lob-p span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 76px; } .shr-lob-p .wait { opacity: .5; }
+.shr-bank { box-sizing: border-box; width: 100%; max-width: 480px; } .shr-bank .shr-opt button { min-width: 0; }
+.shr-setup { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; } .shr-setup h2 { margin: 0; font: italic 800 22px/1.15 var(--f-display); color: #071B4D; } .shr-opt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .shr-opt button { display: grid; gap: 4px; padding: 13px 12px; border: 0; border-radius: 16px; background: #EEF1F8; text-align: left; color: #071B4D; cursor: pointer; } .shr-opt button b { font: 800 14.5px/1.15 var(--f-body); } .shr-opt button small { font: 600 12px/1.3 var(--f-body); color: #55607C; } .shr-opt button[aria-pressed="true"] { background: #071B4D; color: #fff; } .shr-opt button[aria-pressed="true"] small { color: #C3CDE6; }
+.shr-switch { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border: 0; border-radius: 16px; background: #EEF1F8; color: #071B4D; font: 700 14px/1.25 var(--f-body); text-align: left; cursor: pointer; width: 100%; } .shr-switch i { flex: none; width: 44px; height: 26px; border-radius: 13px; background: #B8C1D6; position: relative; } .shr-switch i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left .15s; } .shr-switch[aria-pressed="true"] i { background: #16A34A; } .shr-switch[aria-pressed="true"] i::after { left: 21px; }
+
+/* big card view */
+.shr-veil { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; overflow-y: auto; padding: 20px 16px; background: rgba(8,10,18,.84); animation: shFade .18s ease-out both; } @keyframes shFade { from { opacity: 0; } }
+.shr-view { display: grid; gap: 16px; justify-items: center; max-width: 340px; width: 100%; color: #fff; text-align: center; } .shr-view .sc { animation: shFlip .42s cubic-bezier(.2,1.2,.4,1) both; } @keyframes shFlip { from { transform: perspective(700px) rotateY(80deg) scale(.82); } }
+.shr-view h3 { margin: 0; font: italic 800 20px/1.2 var(--f-display); } .shr-view p { margin: 0; font: 600 14px/1.4 var(--f-body); color: #D3DAE9; } .shr-view .acts { display: grid; gap: 9px; width: 100%; }
+.shr-picks { display: grid; gap: 7px; width: 100%; max-height: 46vh; overflow-y: auto; } .shr-picks button { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 0; border-radius: 14px; background: #fff; color: #071B4D; font: 800 14px/1.2 var(--f-body); text-align: left; cursor: pointer; } .shr-picks .ava, .shr-picks .prem { width: 32px; height: 32px; flex: none; }
+.shr-allcards { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-height: 62vh; overflow-y: auto; padding: 4px; } .shr-allcards .sc, .shr-allcards .sc-back { --cw: 132px; }
+.shr-scenecard { width: 100%; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 2px #FFC83D; }
+
+/* events over the table */
+.shr-toast { position: fixed; left: 50%; bottom: 96px; z-index: 75; transform: translateX(-50%); max-width: 88vw; padding: 10px 14px; border-radius: 14px; background: #071B4D; color: #fff; font: 700 13.5px/1.3 var(--f-body); text-align: center; pointer-events: none; animation: shT 3s ease-out both; } @keyframes shT { 0% { opacity: 0; transform: translate(-50%, 12px); } 8%, 88% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
+.shr-big { position: fixed; inset: 0; z-index: 78; display: grid; place-items: center; padding: 22px; background: rgba(8,10,18,.9); text-align: center; animation: shFade .2s ease-out both; color: #fff; }
+.shr-big .in { display: grid; gap: 12px; justify-items: center; max-width: 340px; } .shr-big h2 { margin: 0; font: italic 900 26px/1.15 var(--f-display); color: #FFC83D; } .shr-big.bad h2 { color: #FF7A8A; } .shr-big p { margin: 0; font: 600 14.5px/1.4 var(--f-body); color: #DCE2EF; } .shr-big .ava, .shr-big .prem { width: 84px; height: 84px; } .shr-big .stamp { padding: 7px 14px; border: 3px solid #FF7A8A; border-radius: 10px; color: #FF7A8A; font: 900 18px/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; transform: rotate(-6deg); animation: shStamp .4s cubic-bezier(.2,1.5,.4,1) both; } @keyframes shStamp { from { opacity: 0; transform: rotate(-6deg) scale(2.4); } }
+.shr-tally { display: grid; gap: 6px; width: 100%; } .shr-tally div { display: flex; align-items: center; gap: 8px; font: 700 13.5px/1.2 var(--f-body); } .shr-tally span { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .shr-tally i { flex: 0 0 auto; height: 10px; border-radius: 5px; background: #FF7A8A; } .shr-tally b { width: 18px; text-align: right; }
+.shr-big button { margin-top: 2px; } .shr-big .sc { --cw: 180px; animation: shFlip .42s cubic-bezier(.2,1.2,.4,1) both; }
+
+/* the ending */
+.shr-end { display: grid; gap: 12px; }
+.shr-verdict { padding: 20px 16px; border-radius: 20px; text-align: center; background: linear-gradient(150deg, #16895B, #0E5F40); } .shr-verdict.bad { background: linear-gradient(150deg, #B3261E, #741810); } .shr-verdict.mid { background: linear-gradient(150deg, #B07A00, #6F4C00); } .shr-verdict small { display: block; font: 800 11.5px/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; opacity: .85; } .shr-verdict b { display: block; margin: 8px 0 6px; font: italic 900 26px/1.1 var(--f-display); } .shr-verdict em { font: 900 15px/1 var(--f-body); font-style: normal; } .shr-verdict p { margin: 8px 0 0; font: 600 13.5px/1.4 var(--f-body); }
+.shr-chron { display: grid; gap: 8px; } .shr-m { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,.08); } .shr-m > b { font: italic 800 13px/1.1 var(--f-display); color: #FFC83D; } .shr-m div b { display: block; font: 800 13.5px/1.2 var(--f-body); color: #fff; } .shr-m div span { font: 600 13px/1.35 var(--f-body); color: #CBD3E4; } .shr-m.no div b { color: #FF9AA6; } .shr-m.ok div b { color: #7BE3AB; }
+.shr-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .shr-sum > div { padding: 12px; border-radius: 16px; background: rgba(255,255,255,.08); } .shr-sum h4 { margin: 0; font: 800 12px/1.2 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: #AEB7CC; } .shr-sum em { display: block; margin: 5px 0 8px; font: italic 900 24px/1 var(--f-display); font-style: italic; color: #fff; } .shr-sum button { display: flex; align-items: center; gap: 6px; width: 100%; padding: 4px 0; border: 0; background: none; color: #E6EBF5; font: 700 12.5px/1.15 var(--f-body); text-align: left; cursor: pointer; } .shr-sum .ava, .shr-sum .prem { width: 24px; height: 24px; flex: none; } .shr-sum span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+@media (prefers-reduced-motion: reduce) { .shr-time.low, .shr-hand button.can .sc, .shr-view .sc, .shr-big .sc, .shr-big .stamp { animation: none; } }
 </style>
 </head>
 <body>
@@ -2956,6 +3059,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   <section id="vGame" class="col" hidden><div id="gameBox"></div><div id="gameChat"></div></section>
   <section id="vInbox" class="col" hidden><div id="inboxBox"></div></section>
   <section id="vChat" class="col" hidden><div id="chatBox"></div></section>
+  <section id="vShron" class="col" hidden><div id="shronBox"></div></section>
   <section id="vOnline" class="col" hidden><div class="sec-title" style="margin:2px 2px 10px">Онлайн-игры</div><div id="hubOnline"></div></section>
   <section id="vHub" class="col" hidden>
     <div class="game-on" id="gameOnHub" hidden></div>
@@ -3420,7 +3524,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261108083435"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261108105142"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -3740,7 +3844,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   });
 
   /* ---------- navigation ---------- */
-  const VIEWS = ["vInbox", "vChat", "vOnline", "vGame", "vWorld", "vRat", "vCev", "vReq", "vPremium", "vPay", "vHub", "vCrew", "vSport", "vHome", "vAuth", "vProfile", "vPeople", "vMonth", "vDeck", "vPick", "vCount", "vRoles", "vLive", "vDeal", "vDone", "vCard", "vNotes", "vEvents", "vPlayer"];
+  const VIEWS = ["vShron", "vInbox", "vChat", "vOnline", "vGame", "vWorld", "vRat", "vCev", "vReq", "vPremium", "vPay", "vHub", "vCrew", "vSport", "vHome", "vAuth", "vProfile", "vPeople", "vMonth", "vDeck", "vPick", "vCount", "vRoles", "vLive", "vDeal", "vDone", "vCard", "vNotes", "vEvents", "vPlayer"];
   let profileId = null;
   const online = () => S.hostMode === "online";
   const hostView = () => {
@@ -3777,7 +3881,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (view === "pay" && S.view !== "pay") payFrom = S.view;
     if (view === "profile" && !profileId) view = "auth";
     S.view = view;
-    const id = { inbox: "vInbox", chat: "vChat", online: "vOnline", game: "vGame", world: "vWorld", ratings: "vRat", cevent: "vCev", sportlist: "vSport", sportrate: "vSport", sportorg: "vSport", requests: "vReq", premium: "vPremium", pay: "vPay", hub: "vHub", crew: "vCrew", sport: "vSport", home: "vHome", auth: "vAuth", profile: "vProfile", people: "vPeople", month: "vMonth", deck: "vDeck", host: null, card: "vCard", notes: "vNotes", events: "vEvents", player: "vPlayer" }[view] || hostView();
+    const id = { shron: "vShron", inbox: "vInbox", chat: "vChat", online: "vOnline", game: "vGame", world: "vWorld", ratings: "vRat", cevent: "vCev", sportlist: "vSport", sportrate: "vSport", sportorg: "vSport", requests: "vReq", premium: "vPremium", pay: "vPay", hub: "vHub", crew: "vCrew", sport: "vSport", home: "vHome", auth: "vAuth", profile: "vProfile", people: "vPeople", month: "vMonth", deck: "vDeck", host: null, card: "vCard", notes: "vNotes", events: "vEvents", player: "vPlayer" }[view] || hostView();
     VIEWS.forEach((v) => ($(v).hidden = v !== id));
     $("topbar").hidden = view === "hub";
     if (typeof checkBlock === "function") try { checkBlock(); } catch {}
@@ -3785,7 +3889,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     renderTabs(view);
     if (id !== "vLive") stopLive();
     ({
-      vInbox: () => renderInbox(), vChat: () => renderChat(), vOnline: () => drawHubOnline(), vGame: () => renderGame(), vWorld: () => renderWorld(), vRat: renderRat, vCev: renderCev, vReq: renderReq, vPremium: renderPremium, vPay: renderPay, vHub: renderHub, vCrew: renderCrew, vSport: () => renderSport(),
+      vShron: renderShron, vInbox: () => renderInbox(), vChat: () => renderChat(), vOnline: () => drawHubOnline(), vGame: () => renderGame(), vWorld: () => renderWorld(), vRat: renderRat, vCev: renderCev, vReq: renderReq, vPremium: renderPremium, vPay: renderPay, vHub: renderHub, vCrew: renderCrew, vSport: () => renderSport(),
       vHome: renderHome, vAuth: renderAuth, vProfile: renderProfile, vPeople: renderPeople, vMonth: () => { boardMonth = null; drawMonth(); }, vDeck: renderDeck,
       vPick: renderPick, vCount: renderCount, vRoles: renderRoles, vLive: renderLive, vDeal: renderDeal, vDone: renderDone,
       vCard: renderCard, vNotes: () => renderNotes(false), vEvents: renderEvents, vPlayer: renderPlayer,
@@ -5748,9 +5852,9 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
         ${k === "mafia" ? `<span class="gt-cards" aria-hidden="true">${mafArt.map((src) => `<img src="${src}" alt="">`).join("")}</span>` : ""}
         <span class="gt-emoji" aria-hidden="true">${M.emoji}</span>
         <span class="gt-code">${M.code}</span><b class="gt-name">${M.name}</b><small class="gt-next">${line(k)}</small></button>`;
-    }).join("");
+    }).join("") + `<button class="game-tile g-shron" type="button" data-game="shron"><img class="gt-art" src="shron/tile.svg" alt="" aria-hidden="true"><span class="gt-code">SHR · 4–16 игроков</span><b class="gt-name">Схрон</b><small class="gt-next">кто останется снаружи?</small></button>`;
   };
-  $("hubGames").onclick = (e) => { const b = e.target.closest("[data-game]"); if (!b) return; haptic("tap"); b.dataset.game === "mafia" ? go("home") : go("sport", b.dataset.game); };
+  $("hubGames").onclick = (e) => { const b = e.target.closest("[data-game]"); if (!b) return; haptic("tap"); b.dataset.game === "mafia" ? go("home") : b.dataset.game === "shron" ? go("shron") : go("sport", b.dataset.game); };
 
   /* ---------- birthdays (day + month only) ---------- */
   const bdays = new Map(); let bdaysAt = 0;
@@ -7382,7 +7486,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     });
     document.body.append(v);
   };
-  const GAMES_W = { chess: { name: "Шахматы", code: "CHS" }, checkers: { name: "Шашки", code: "CHK" }, durak: { name: "Дурак", code: "CRD" }, poker: { name: "Ривер", code: "RVR" } };
+  const GAMES_W = { chess: { name: "Шахматы", code: "CHS" }, checkers: { name: "Шашки", code: "CHK" }, durak: { name: "Дурак", code: "CRD" }, poker: { name: "Ривер", code: "RVR" }, shron: { name: "Схрон", code: "SHR" } };
 
   const renderWorld = async () => {
     const box = $("worldBox");
@@ -7561,7 +7665,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const { data } = await q();
     W.games = data || [];
     // a game where somebody sat on his move for 5 minutes is over
-    const late = W.games.filter((g) => g.status === "active" && g.turn && Date.now() - new Date(g.updated_at).getTime() > MOVE_MS);
+    const late = W.games.filter((g) => g.kind !== "shron" && g.status === "active" && g.turn && Date.now() - new Date(g.updated_at).getTime() > MOVE_MS);
     if (late.length) { await Promise.all(late.map((g) => sb.rpc("game_timeout", { g: g.id }))); const { data: d2 } = await q(); W.games = d2 || []; }
   };
   // the move clock under the board
@@ -7600,7 +7704,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       <div class="w-gtiles">${["chess", "checkers", "durak", "poker"].map((k) => `<div class="w-gtile g-${k}">${gameArt(k)}<span class="gt-code">${GAMES_W[k].code}</span><b class="gt-name">${GAMES_W[k].name}</b>
         ${gMulti({ kind: k }) ? `<small class="gt-next">${k === "poker" ? "фишки" : "подкидной"} · 2–8 игроков</small><div class="w-gacts"><button type="button" data-gnew="${k}">собрать стол</button></div>` : `<div class="w-gacts"><button type="button" data-gnew="${k}">позвать</button><button type="button" data-glocal="${k}">вдвоём</button></div>`}</div>`).join("")}</div>
       ${mine.length ? `<div class="ticket" style="margin-top:12px"><div class="ticket-in"><div class="t-body" style="padding-bottom:6px"><div class="eyebrow">Мои партии</div></div>
-        ${mine.map((g) => { const multi = gMulti(g), ps = gPlayers(g), opp = gOpp(g), pp = personOf(opp), myTurn = g.status === "active" && g.turn === me.id, inv = gInv(g);
+        ${mine.map((g) => { const multi = gMulti(g) || g.kind === "shron", ps = gPlayers(g), opp = gOpp(g), pp = personOf(opp), myTurn = g.status === "active" && g.turn === me.id, inv = gInv(g);
           const inN = multi ? ps.filter((u) => g.lobby?.[u] === "in").length : 0;
           const st = inv && g.status === "active" ? "зовут за стол · игра уже идёт" : g.status === "invite" ? (inv ? (g.a === me.id ? "зовёт тебя" : `${esc(personOf(g.a).nick)} зовёт за стол`) : multi ? `собираем стол · ${inN} из ${ps.length}` : "ждём, пока примет")
             : myTurn ? "твой ход" : g.kind === "poker" && g.state?.street === "result" ? "вскрытие" : g.turn ? (ps.length > 2 ? `ходит ${esc(personOf(g.turn).nick)}` : "ход соперника") : "идёт игра";
@@ -7846,9 +7950,367 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (!data) return; const changed = !G.row || data.ver !== G.row.ver || data.status !== G.row.status;
     const before = G.row && G.row.id === data.id ? G.row : null;
     G.row = data;
+    if (data.kind === "shron" && data.status !== "invite") { const { data: h } = await sb.from("shron_hands").select("cards").eq("game_id", data.id).eq("user_id", me.id).maybeSingle(); G.shHand = h?.cards || {}; }
     if (gMulti(data) && data.status !== "invite") { const { data: h } = await sb.from("durak_hands").select("cards").eq("game_id", data.id).eq("user_id", me.id).maybeSingle(); G.hand = h?.cards || []; }
     if (changed) { G.sel = null; const ops = before && gMulti(data) ? fxDiff(before, data) : []; drawGame(); fxRun(ops); }
   };
+  // ---------- «Схрон»: 4–16 человек, у каждого свои карты на телефоне ----------
+  const SH = { D: null, A: null, idx: {}, rooms: {}, loading: null, seen: {}, tickAt: 0, clock: null, busy: false, q: [], showing: false, vote: null, doneShown: {}, turnKey: "" };
+  const SH_ORDER = ["prof", "bio", "health", "hobby", "bag", "fact"];
+  const SH_MIN = 4, SH_MAX = 16;
+  const shLoad = () => SH.loading || (SH.loading = (async () => {
+    const [d] = await Promise.all([fetch("shron/deck.json?v=1").then((x) => x.json()), SH.A ? null : new Promise((ok, no) => { const s0 = document.createElement("script"); s0.src = "shron/art.js?v=1"; s0.onload = ok; s0.onerror = no; document.head.append(s0); })]);
+    SH.A = window.SHRON_ART;
+    ["prof", "health", "hobby", "bag", "fact", "trump"].forEach((c) => d[c].forEach((x) => (SH.idx[x[0]] = { cat: c, id: x[0], t: x[1], n: x[2], g: x[3], tags: c === "trump" ? [] : (x[4] || "").split(" ").filter(Boolean), fx: c === "trump" ? x[4] : null, fc: c === "trump" ? x[5] : null })));
+    d.shelter.forEach((x) => (SH.rooms[x[0]] = { id: x[0], t: x[1], n: x[2], g: x[3], tags: (x[4] || "").split(" ").filter(Boolean), d: x[5] }));
+    SH.D = d;
+  })().catch((e) => { SH.loading = null; throw e; }));
+  const shBio = (id) => { const m = /^([mf])(\d+)([a-f])$/.exec(id || ""); if (!m) return null; const age = +m[2], body = SH.D.bio.bodies.find((b) => b[0] === m[3]);
+    return { cat: "bio", id, t: `${m[1] === "f" ? "Женщина" : "Мужчина"}, ${age} ${plural(age, "год", "года", "лет")}`, n: body ? body[1] : "", g: m[1] === "f" ? "woman" : "man", tags: [], sex: m[1], age }; };
+  const shGet = (c, id) => (!id ? null : c === "bio" ? shBio(id) : SH.idx[id] || null);
+  const shGl = (k, cls = "") => `<svg class="gl ${cls}" viewBox="0 0 64 64" aria-hidden="true">${SH.A.glyphs[k] || ""}</svg>`;
+  const shCard = (c, id, tag = "", cls = "") => { const x = shGet(c, id), C = SH.D.cats[c]; if (!x) return "";
+    return `<div class="sc ${c === "trump" ? "sc-trump" : ""} ${cls}" style="--c:${C.c};--l:${C.l}">
+      <div class="sc-top">${shGl(C.ic)}<span>${C.name}</span></div>${tag ? `<em class="sc-tag ${tag === "только ты" ? "mine" : ""}" style="font-style:normal">${tag}</em>` : ""}
+      <div class="sc-art">${shGl(x.g)}</div><div class="sc-tx"><b>${esc(x.t)}</b><small>${esc(x.n)}</small></div></div>`; };
+  const shBack = (c, label) => `<div class="sc-back">${shGl("door")}<span>${esc(label || (c ? SH.D.cats[c].name : ""))}</span></div>`;
+  const shRoom = (id, cls = "") => { const x = SH.rooms[id]; if (!x) return "";
+    return `<div class="sc sc-room ${x.d > 0 ? "good" : "bad"} ${cls}"><div class="sc-top">${shGl("door")}<span>${x.d > 0 ? "Находка" : "Беда"}</span></div><div class="sc-art">${shGl(x.g)}</div><div class="sc-tx"><b>${esc(x.t)}</b><small>${esc(x.n)}</small></div></div>`; };
+  const shCatOf = (st) => SH.D.catastrophes.find((c) => c.id === st.cat);
+  let shGrad = 0;
+  const shScene = (c) => { const S0 = SH.A.scenes[c.art], k = `shg${++shGrad}`;
+    return `<svg class="gl scn sc-scene" viewBox="0 0 320 180" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${S0.bg[0]}"/><stop offset="1" stop-color="${S0.bg[1]}"/></linearGradient></defs><rect width="320" height="180" style="fill:url(#${k});stroke:none"/>${S0.art}</svg>`; };
+  const shVeil = (html, onClick) => { const v = document.createElement("div"); v.className = "shr-veil"; v.innerHTML = `<div class="shr-view">${html}</div>`;
+    v.addEventListener("click", (e) => { if (e.target === v || e.target.closest("[data-close]")) return v.remove(); onClick?.(e, v); }); document.body.append(v); return v; };
+  const shErr = (e) => { const m = e?.message || ""; const k = ["not your turn", "not now", "already open", "already used", "already", "bad target", "no vote this round", "profession first", "need four", "table full", "no table", "too many", "host only", "one per round", "muted", "you are out", "not voting", "no offer", "not active"].find((x) => m.includes(x));
+    return { "not your turn": "Сейчас не твой ход", "not now": "Сейчас так нельзя", "already open": "Эта карта уже открыта", "already used": "Козырь уже разыгран", already: "Ты уже открыл карту", "bad target": "Этого игрока выбрать нельзя", "no vote this round": "В этом раунде голосования нет", "profession first": "В первом раунде открывают профессию", "need four": "Нужно минимум 4 человека", "table full": "За столом уже 16 человек", "no table": "Стола с таким кодом нет", "too many": "Слишком много столов — подожди немного", "host only": "Это может только ведущий", "one per round": "Обмен можно предложить один раз за раунд", muted: "В этом голосовании у тебя нет голоса", "you are out": "Ты уже не в игре", "not voting": "Голосование уже закончилось", "no offer": "Предложение уже неактуально", "not active": "Партия уже закончилась" }[k] || "Не получилось: " + humanErr(e); };
+  const shAct = async (fn, args) => { if (SH.busy) return null; SH.busy = true; try { const res = await sb.rpc(fn, args); if (res.error) { toast(shErr(res.error)); return null; } await refreshGame(); return res; } finally { SH.busy = false; } };
+  const shIsHost = (r) => (r.state.host || r.a) === me.id;
+  const shName = (u) => esc(personOf(u).nick);
+  const shCloses = (st, u) => SH_ORDER.filter((c) => !st.open?.[u]?.[c]);
+
+  const shHomeRules = () => `<details class="shr-rules"><summary>Как играть</summary><ol>
+      <li><b>Случилась катастрофа.</b> В Схроне мест только на половину стола. Кто попадёт внутрь, решаете вы сами.</li>
+      <li><b>У каждого 7 карт на телефоне:</b> профессия, анкета, здоровье, хобби, рюкзак, секрет и козырь. Чужие карты никто не видит, пока хозяин их не откроет.</li>
+      <li><b>Пять раундов.</b> В начале раунда открывается новая комната Схрона. Потом каждый по очереди открывает одну карту и доказывает, что без него не выжить. В первом раунде открывают профессию.</li>
+      <li><b>Голосование.</b> Обсудили и тайно проголосовали, кого не берёте. В первых раундах голосований меньше, к концу больше. Ничья: кандидаты оправдываются, голосуете снова, а если опять ничья, решит жребий.</li>
+      <li><b>Изгнанные</b> уже не попадут внутрь, но голосуют до конца и могут отомстить.</li>
+      <li><b>Козырь</b> одноразовый и меняет игру: подсмотреть, поменяться, защитить, добавить место. Ещё закрытыми картами можно обменяться с другим игроком, если он согласен.</li>
+      <li><b>Финал.</b> Все карты на стол, и приложение пишет хронику на год: кто спас Схрон, а кто его погубил.</li></ol></details>`;
+
+  const renderShron = async () => {
+    const box = $("shronBox");
+    if (!sb || !me) { box.innerHTML = loginPrompt(); return; }
+    box.innerHTML = `<div class="empty-note"><div class="wait"><span class="pulse"></span>Открываю люк…</div></div>`;
+    try { await shLoad(); } catch { box.innerHTML = `<div class="empty-note">Не удалось загрузить карты. Проверь интернет и зайди снова.</div>`; return; }
+    if (!people.length) await loadPeople();
+    const { data } = await sb.from("world_games").select("*").eq("kind", "shron").in("status", ["invite", "active"]).contains("players", [me.id]).order("updated_at", { ascending: false }).limit(10);
+    if (S.view !== "shron") return;
+    const mine = (data || []).filter((g) => g.lobby?.[me.id] !== "declined");
+    box.innerHTML = `<div class="shr-home">
+      <div class="shr-hero"><div class="shr-fan" aria-hidden="true">${shCard("prof", "p01")}${shCard("bag", "b08")}${shCard("trump", "t16")}</div>
+        <div class="eyebrow" style="color:#C9D1E2;margin-top:6px">4–16 игроков · 18+</div><h1>Схрон</h1><p>Мир рухнул, мест в убежище половина. Докажи, что нужен, или вылетишь за дверь.</p></div>
+      <div class="shr-actions"><button class="shr-btn" type="button" data-shnew>Собрать стол</button>
+        <form class="shr-code" id="shCodeF"><input id="shCodeI" inputmode="numeric" maxlength="4" placeholder="код" autocomplete="off" aria-label="Код стола"><button class="shr-btn dark" type="submit">Войти</button></form></div>
+      ${mine.length ? `<div class="shr-list">${mine.map((g) => { const n = gPlayers(g).filter((u) => g.lobby?.[u] === "in").length;
+        return `<button class="shr-row" type="button" data-shopen="${g.id}">${shGl("door")}<span><b>${g.status === "invite" ? `Стол ${esc(g.state?.code || "")}` : `Идёт партия · раунд ${g.state?.round || 1}`}</b><small>${g.lobby?.[me.id] === "invited" ? "тебя зовут" : `${n} ${plural(n, "игрок", "игрока", "игроков")}${g.turn === me.id ? " · твой ход" : ""}`}</small></span><em>›</em></button>`; }).join("")}</div>` : ""}
+      ${shHomeRules()}</div>`;
+    box.querySelectorAll(".shr-row .gl").forEach((x) => { x.style.width = "34px"; x.style.height = "34px"; x.style.flex = "none"; });
+  };
+  $("shronBox").addEventListener("click", (e) => {
+    if (e.target.closest("[data-shnew]")) { haptic("tap"); return shSetup(); }
+    const o = e.target.closest("[data-shopen]"); if (o) return go("game", o.dataset.shopen);
+  });
+  $("shronBox").addEventListener("submit", async (e) => {
+    e.preventDefault(); const v = $("shCodeI")?.value.trim(); if (!v || v.length !== 4) return toast("Введи 4 цифры кода");
+    const { data: id, error } = await sb.rpc("sh_join", { code_: v }); if (error) return toast(shErr(error));
+    haptic("card"); go("game", id);
+  });
+
+  // a new table: at one table in real life, or everybody at their own phone
+  const shSetup = (preset) => {
+    const o = { mode: preset?.mode || "live", mission: preset?.mission || "survive", trumps: preset?.trumps ?? true };
+    const v = document.createElement("div"); v.className = "veil bank-veil";
+    const body = () => `<div class="shr-setup"><div><div class="eyebrow">Новый стол</div><h2>Как играем?</h2></div>
+      <div class="shr-opt"><button type="button" data-shm="live" aria-pressed="${o.mode === "live"}"><b>Вживую</b><small>Сидим вместе и говорим вслух. Телефон хранит карты и считает голоса</small></button>
+        <button type="button" data-shm="online" aria-pressed="${o.mode === "online"}"><b>Онлайн</b><small>Каждый у себя, чат стола, минута на ход</small></button></div>
+      <div class="shr-opt"><button type="button" data-shg="survive" aria-pressed="${o.mission === "survive"}"><b>Выжить</b><small>Хватит продержаться год</small></button>
+        <button type="button" data-shg="revive" aria-pressed="${o.mission === "revive"}"><b>Возродить</b><small>Нужна пара, способная продолжить род</small></button></div>
+      <button class="shr-switch" type="button" data-sht aria-pressed="${o.trumps}"><span>Козыри: по одной сильной карте каждому</span><i></i></button>
+      <button class="shr-btn" type="button" data-shgo>Создать стол</button></div>`;
+    v.innerHTML = `<div class="bank shr-bank" role="dialog" aria-modal="true" aria-label="Новый стол">${body()}<button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`;
+    const redraw = () => { v.querySelector(".shr-setup").outerHTML = body(); };
+    v.addEventListener("click", async (e) => {
+      if (e.target === v || e.target.closest("[data-close]")) return v.remove();
+      const m = e.target.closest("[data-shm]"); if (m) { o.mode = m.dataset.shm; haptic("tap"); return redraw(); }
+      const g = e.target.closest("[data-shg]"); if (g) { o.mission = g.dataset.shg; haptic("tap"); return redraw(); }
+      if (e.target.closest("[data-sht]")) { o.trumps = !o.trumps; haptic("tap"); return redraw(); }
+      if (e.target.closest("[data-shgo]")) {
+        const { data: id, error } = await sb.rpc("sh_create", { o }); if (error) return toast(shErr(error));
+        haptic("card"); v.remove(); if (preset?.players?.length) { const { data: added } = await sb.rpc("sh_invite", { g: id, uids: preset.players }); (added || []).forEach((to) => sb.functions.invoke("tg", { body: { action: "world_invite", to, what: "сыграть в Схрон", game: id } }).catch(() => {})); }
+        go("game", id);
+      }
+    });
+    document.body.append(v);
+  };
+
+  const shInvite = async () => {
+    if (!people.length) await loadPeople();
+    const r = G.row, inT = new Set(gPlayers(r)), sel = new Set();
+    const list = people.filter((p) => !inT.has(p.id) && !lockedIds.has(p.id)).sort((a, b) => a.nick.localeCompare(b.nick));
+    const v = document.createElement("div"); v.className = "veil bank-veil";
+    v.innerHTML = `<div class="bank pick-sheet ts-sheet" role="dialog" aria-modal="true" aria-label="Позвать за стол"><div class="ts-top"><h2 class="h2">Кого позвать?</h2></div>
+      <input class="field" type="search" placeholder="Найти по нику или @username" data-q autocomplete="off" enterkeyhint="search">
+      <div class="ps-list">${list.map((p) => `<button class="ps-row ts-row" type="button" data-tpick="${p.id}" aria-pressed="false" data-s="${esc((p.nick + " " + (p.tg_username || "")).toLowerCase())}">${avaP(p)}<span class="nm"><b>${esc(p.nick)}</b><small>${esc(tgLine(p) || "дачник")}</small></span><span class="ts-check"></span></button>`).join("")}</div>
+      <button class="pill wide ts-go" type="button" data-tgo disabled>выбери, кого позвать</button><button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`;
+    v.addEventListener("input", (e) => { if (!e.target.matches("[data-q]")) return; const q = e.target.value.trim().toLowerCase().replace(/^@/, ""); v.querySelectorAll("[data-tpick]").forEach((x) => (x.hidden = !!q && !x.dataset.s.includes(q))); });
+    v.addEventListener("click", async (e) => {
+      if (e.target === v || e.target.closest("[data-close]")) return v.remove();
+      const p0 = e.target.closest("[data-tpick]");
+      if (p0) { const id = p0.dataset.tpick; sel.has(id) ? sel.delete(id) : sel.add(id); p0.setAttribute("aria-pressed", sel.has(id)); haptic("tap"); const b = v.querySelector("[data-tgo]"); b.disabled = !sel.size; b.textContent = sel.size ? `позвать ${sel.size}` : "выбери, кого позвать"; return; }
+      if (e.target.closest("[data-tgo]") && sel.size) {
+        const { data: added, error } = await sb.rpc("sh_invite", { g: r.id, uids: [...sel] }); if (error) return toast(shErr(error));
+        (added || []).forEach((to) => sb.functions.invoke("tg", { body: { action: "world_invite", to, what: "сыграть в Схрон", game: r.id } }).catch(() => {}));
+        haptic("card"); v.remove(); toast("Позвал — придёт сообщение от бота"); refreshGame();
+      }
+    });
+    document.body.append(v);
+  };
+
+  const shLobby = () => {
+    const r = G.row, st = r.state, box = $("gameBox");
+    if (r.status === "declined") { box.innerHTML = `<div class="shr-lob"><h2 class="h2" style="color:#fff;text-align:center;margin:0">Стол отменён</h2><button class="shr-btn dark" type="button" data-shhome>к Схрону</button></div>`; return; }
+    const lb = r.lobby || {}, ps = gPlayers(r).filter((u) => lb[u] !== "declined"), inP = ps.filter((u) => lb[u] === "in"), host = shIsHost(r), invited = lb[me.id] === "invited", n = inP.length, seats = Math.floor(n / 2);
+    box.innerHTML = `<div class="shr-lob"><div class="shr-h"><b class="t">Схрон</b><div class="shr-pl"><span>${st.mode === "live" ? "вживую" : "онлайн"}</span><span>${st.mission === "revive" ? "возродить" : "выжить"}</span></div></div>
+      <div class="shr-stripe"></div>
+      <div class="shr-codebox"><small>Код стола</small><b>${esc(st.code)}</b></div>
+      <p class="shr-note">${st.mode === "live" ? "Покажи код тем, кто рядом: Дача → Схрон → ввести код." : "Отправь код друзьям или позови их кнопкой ниже."}</p>
+      <div class="shr-lob-p">${ps.map((u) => `<div class="${lb[u] === "in" ? "" : "wait"}">${avaP({ ...personOf(u), id: u })}<span>${shName(u)}</span></div>`).join("")}</div>
+      <div class="shr-tags"><span>${n} из ${SH_MAX}</span><span>${n >= SH_MIN ? `мест в Схроне: ${seats}` : `нужно ещё ${SH_MIN - n}`}</span>${st.trumps ? "<span>с козырями</span>" : ""}</div>
+      ${invited ? `<button class="shr-btn" type="button" data-shans="1">Сесть за стол</button><button class="shr-btn dark" type="button" data-shans="0">Отказаться</button>` : `<button class="shr-btn dark" type="button" data-shinv>Позвать дачников</button>
+      ${host ? `<button class="shr-btn" type="button" data-shstart ${n >= SH_MIN ? "" : "disabled"}>${n >= SH_MIN ? "Раздать карты" : `Ждём минимум ${SH_MIN} игроков`}</button>` : `<p class="shr-note">Карты раздаст ведущий: ${shName(st.host || r.a)}</p>`}
+      <button class="shr-btn dark sm" type="button" data-shleave>${host ? "Отменить стол" : "Выйти"}</button>`}</div>`;
+  };
+
+  const shFeedLine = (e) => {
+    const nm = (u) => `<b>${shName(u)}</b>`, cn = (c) => esc(SH.D.cats[c]?.name || "карта");
+    if (e.k === "round") return `<b>Раунд ${e.r}.</b> Открылась комната: ${esc(SH.rooms[e.id]?.t || "")}`;
+    if (e.k === "rev") return `${nm(e.u)}: ${cn(e.c)} — ${esc(shGet(e.c, e.id)?.t || "")}${e.auto ? " (время вышло)" : ""}`;
+    if (e.k === "out") return `<span class="ev-out">Изгнание: ${nm(e.u)}${e.rand ? " (жребий)" : ""}</span>`;
+    if (e.k === "tie") return `Ничья: ${e.c.map(nm).join(", ")}`;
+    if (e.k === "trump") return `<span class="ev-tr">${nm(e.u)} разыгрывает «${esc(SH.idx[e.id]?.t || "козырь")}»${e.t ? ` → ${nm(e.t)}` : ""}</span>`;
+    if (e.k === "offer") return `${nm(e.u)} предлагает обмен (${cn(e.c)}) → ${nm(e.t)}`;
+    if (e.k === "deal") return `${nm(e.u)} и ${nm(e.t)} обменялись: ${cn(e.c)}`;
+    if (e.k === "nodeal") return `${nm(e.t)} отказывается меняться`;
+    if (e.k === "left") return `${nm(e.u)} покидает стол`;
+    return "";
+  };
+
+  const shMini = (st, u) => `<span class="shr-mini">${[...SH_ORDER, ...(st.open?.[u]?.trump ? ["trump"] : [])].map((c) => { const id = st.open?.[u]?.[c], x = shGet(c, id), C = SH.D.cats[c]; return `<i class="${x ? "on" : ""}" style="--l:${C.l}">${x ? shGl(x.g) : ""}</i>`; }).join("")}</span>`;
+  const shProf = (st, u) => shGet("prof", st.open?.[u]?.prof)?.t || "";
+
+  const shTable = () => {
+    const r = G.row, st = r.state, h = G.shHand || {}, box = $("gameBox"), ph = st.phase, alive = st.alive || [], outs = st.out || [], left = st.left || [], order = st.order || gPlayers(r), meAlive = alive.includes(me.id), host = shIsHost(r), myTurn = r.turn === me.id, rev = !!st.rev, live = st.mode === "live", cat = shCatOf(st);
+    const scrollX = box.querySelector(".shr-hand")?.scrollLeft || 0;
+    const secs = (st.dl || 0) ? `<span class="shr-time" id="shTime"></span>` : "";
+    const muted = (st.mods?.mute || []).includes(me.id), voted = (st.voted || []).includes(me.id), left_ = left.includes(me.id);
+    const voters = gPlayers(r).filter((u) => r.lobby?.[u] === "in" && !left.includes(u) && !(st.mods?.mute || []).includes(u));
+    const needV = +st.ex || 0;
+    let phaseHTML = "", voteHTML = "";
+    const hostBtn = (label) => `<button class="shr-btn sm dark" type="button" data-shnext>${label}</button>`;
+    if (ph === "intro") {
+      phaseHTML = `<div class="shr-ph"><div class="tt"><div><h3>Катастрофа случилась</h3><p>Изучи карты в руке: их видишь только ты. Мест в Схроне: ${st.seats} из ${alive.length}.${live ? " Говорите вслух, телефон нужен для карт и голосов." : ""}</p></div>${secs}</div>${host ? `<div class="acts"><button class="shr-btn sm" type="button" data-shnext>Начать первый раунд</button></div>` : ""}</div>`;
+    } else if (ph === "reveal") {
+      const name = shName(r.turn);
+      if (myTurn && !rev) phaseHTML = `<div class="shr-ph me"><div class="tt"><div><h3>Твой ход: открой карту</h3><p>${(+st.round === 1 && !st.open?.[me.id]?.prof) ? "В первом раунде все открывают профессию." : "Нажми на карту в руке и открой её всем."}</p></div>${secs}</div></div>`;
+      else if (myTurn) phaseHTML = `<div class="shr-ph me"><div class="tt"><div><h3>Объясни, зачем ты нужен</h3><p>${live ? "Говори вслух, потом передай ход." : "Напиши в чат стола и передай ход."}</p></div>${secs}</div><div class="acts"><button class="shr-btn sm dark" type="button" data-shpass>Готово, передаю ход</button></div></div>`;
+      else phaseHTML = `<div class="shr-ph"><div class="tt"><div><h3>Ходит ${name}</h3><p>${rev ? "Карта открыта, идёт речь." : "Сейчас откроет карту."}</p></div>${secs}</div>${live && host ? `<div class="acts">${hostBtn("Пропустить ход")}</div>` : ""}</div>`;
+    } else if (ph === "talk") {
+      phaseHTML = `<div class="shr-ph"><div class="tt"><div><h3>Обсуждение</h3><p>Кого не берём? В этом раунде ${needV > 1 ? `изгнать нужно ${needV} человек` : "изгоняем одного"}.</p></div>${secs}</div>${host ? `<div class="acts">${hostBtn("К голосованию")}</div>` : ""}</div>`;
+    } else if (ph === "defense") {
+      phaseHTML = `<div class="shr-ph bad"><div class="tt"><div><h3>Ничья</h3><p>${(st.cand || []).map(shName).join(", ")} ${live ? "оправдываются вслух" : "оправдываются в чате"}, потом голосуем снова.</p></div>${secs}</div>${host ? `<div class="acts">${hostBtn("К переголосованию")}</div>` : ""}</div>`;
+    } else if (ph === "vote") {
+      const pool = (st.rv && (st.cand || []).length > 1 ? st.cand : alive).filter((u) => u !== me.id);
+      const key = `${st.round}:${st.ex}:${st.rv ? 1 : 0}:${(st.feed || []).filter((e) => e.k === "out").length}`, chosen = SH.vote?.key === key ? SH.vote.u : null;
+      phaseHTML = `<div class="shr-ph bad"><div class="tt"><div><h3>${st.rv ? "Переголосование" : "Голосование"}</h3><p>${left_ ? "Ты вышел из игры." : muted ? "В этот раз у тебя нет голоса." : voted ? "Голос принят. Можно передумать, пока голосуют другие." : "Кого не берём в Схрон? Голос тайный."} Проголосовали ${(st.voted || []).length} из ${voters.length}.</p></div>${secs}</div>${live && host ? `<div class="acts">${hostBtn("Закрыть голосование")}</div>` : ""}</div>`;
+      if (!muted && !left_) voteHTML = `<div class="shr-vote">${pool.map((u) => `<button class="shr-v" type="button" data-shvote="${u}" aria-pressed="${chosen === u}">${avaP({ ...personOf(u), id: u })}<span>${shName(u)}<small>${esc(shProf(st, u))}</small></span></button>`).join("")}</div>`;
+    }
+    const offers = (st.deals || []).filter((d) => d.to === me.id).map((d) => `<div class="shr-offer"><span class="tx"><b>${shName(d.from)}</b> предлагает поменяться: ${esc(SH.D.cats[d.c].name)}. Карты закрыты, что получишь, узнаешь после обмена.</span><span class="acts2"><button class="shr-btn sm" type="button" data-shdeal="${d.id}:1">Да</button><button class="shr-btn sm dark" type="button" data-shdeal="${d.id}:0">Нет</button></span></div>`).join("");
+    const players = order.map((u) => { const o = outs.find((x) => x.u === u), isL = left.includes(u), turnP = ph === "reveal" && r.turn === u;
+      const sub = isL ? "вышел" : o ? `изгнан в ${o.r} раунде` : turnP ? "ходит" : ph === "vote" && (st.voted || []).includes(u) ? "голос принят" : shProf(st, u) || "профессия закрыта";
+      return `<button class="shr-p ${turnP ? "act" : ""} ${o ? "out" : ""}" type="button" data-shp="${u}"><span class="hd">${avaP({ ...personOf(u), id: u })}<span class="nm"><b>${shName(u)}${u === me.id ? " · ты" : ""}</b><small>${esc(sub)}</small></span></span>${shMini(st, u)}${o ? `<span class="shr-stamp ${isL ? "dark" : ""}">${isL ? "вышел" : "изгнан"}</span>` : ""}</button>`; }).join("");
+    const canReveal = (c) => ph === "reveal" && myTurn && !rev && c !== "trump" && !st.open?.[me.id]?.[c] && !(+st.round === 1 && !st.open?.[me.id]?.prof && c !== "prof");
+    const handCats = [...SH_ORDER, ...(h.trump ? ["trump"] : [])];
+    const hand = handCats.map((c) => { const open = !!st.open?.[me.id]?.[c]; const tag = open ? "видят все" : "только ты";
+      return `<button type="button" class="${canReveal(c) ? "can" : ""} ${open ? "is-open" : ""}" data-shcard="${c}" aria-label="${esc(SH.D.cats[c].name)}">${shCard(c, h[c], tag)}</button>`; }).join("");
+    const feed = [...(st.feed || [])].slice(-30).reverse().map((e) => shFeedLine(e)).filter(Boolean).map((x) => `<div>${x}</div>`).join("");
+    box.innerHTML = `<div class="shr">
+      <div class="shr-h"><b class="t">Схрон</b><div class="shr-pl"><span>раунд <b>${Math.max(1, +st.round || 1)}</b>/5</span><span>мест <b>${st.seats}</b></span><span>в игре <b>${alive.length}</b></span><button type="button" data-shsnd aria-label="Звук" style="border:0;background:rgba(255,255,255,.1);border-radius:12px;padding:0 9px;color:#fff;font-size:13px">${SND.on ? "🔊" : "🔇"}</button></div></div>
+      <div class="shr-stripe"></div>
+      <button class="shr-cat" type="button" data-shcat>${shScene(cat)}<span><small>Катастрофа</small><b>${esc(cat.name)}</b></span></button>
+      <div class="shr-sec"><span>Комнаты Схрона</span><small>${+st.shOpen || 0} из 5</small></div>
+      <div class="shr-rooms">${(st.sh || []).map((id, i) => i < (+st.shOpen || 0) ? `<button type="button" data-shroom="${id}" aria-label="${esc(SH.rooms[id].t)}">${shRoom(id)}</button>` : `<button type="button" disabled aria-label="Закрыта">${shBack(null, "")}</button>`).join("")}</div>
+      ${offers}${phaseHTML}${voteHTML}
+      ${h.prof ? `<div class="shr-sec"><span>Мои карты</span><small>листай и нажимай</small></div><div class="shr-hand">${hand}</div>` : ""}
+      <div class="shr-sec"><span>За столом</span><small>нажми на игрока</small></div><div class="shr-ppl">${players}</div>
+      ${feed ? `<div class="shr-sec"><span>Что было</span></div><div class="shr-feed">${feed}</div>` : ""}
+      ${left_ ? "" : `<button class="shr-btn dark sm" type="button" data-shleave>Выйти из игры</button>`}
+    </div>`;
+    const hs = box.querySelector(".shr-hand"); if (hs) hs.scrollLeft = scrollX;
+  };
+
+  // what the table has lived through: one year, told from the cards that were really on the table
+  const shSeed = (s) => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+  const shEpilogue = (r) => {
+    const st = r.state, D = SH.D, rnd = shSeed(r.id), pick = (a) => a[Math.floor(rnd() * a.length)];
+    const cardsOf = (u) => SH_ORDER.map((c) => ({ c, card: shGet(c, st.open?.[u]?.[c]) })).filter((x) => x.card);
+    const withTag = (u, t) => cardsOf(u).find((x) => x.card.tags.includes(t));
+    const inside = st.alive || [], outside = (st.out || []).filter((o) => o.why !== "left").map((o) => o.u);
+    const rooms = (st.sh || []).map((id) => SH.rooms[id]).filter(Boolean), good = rooms.filter((x) => x.d > 0), bad = rooms.filter((x) => x.d < 0);
+    const threats = (st.threats || []).map((id) => D.threats.find((t) => t.id === id)).filter(Boolean);
+    const step = 12 / Math.max(threats.length, 1);
+    let ok = 0;
+    const events = threats.map((t, i) => { const needs = t.need.split(" "), heroes = [];
+      inside.forEach((u) => needs.forEach((n) => { const x = withTag(u, n); if (x) heroes.push({ u, x }); }));
+      const room = good.find((x) => x.tags.some((q) => needs.includes(q)));
+      const month = Math.round(step * (i + 1));
+      if (heroes.length) { const h0 = pick(heroes); ok += 1; return { month, title: t.name, cls: "ok", text: t.ok.replace("{who}", personOf(h0.u).nick).replace("{card}", h0.x.card.t) }; }
+      if (room) { ok += 0.6; return { month, title: t.name, cls: "ok", text: `Людей не нашлось, зато выручила комната: ${room.t}.` }; }
+      return { month, title: t.name, cls: "no", text: t.no }; });
+    const allTags = new Set(inside.flatMap((u) => cardsOf(u).flatMap((x) => x.card.tags)));
+    const plague = inside.filter((u) => cardsOf(u).some((x) => x.card.tags.includes("plague"))).length;
+    const catNeeds = (shCatOf(st)?.need || "").split(" ").filter((t) => allTags.has(t)).length;
+    let pct = !inside.length ? 0 : Math.round(18 + (threats.length ? (ok / threats.length) * 62 : 30) + good.length * 3 - bad.length * 5 - plague * 7 + catNeeds * 3);
+    pct = Math.max(inside.length ? 3 : 0, Math.min(97, pct));
+    let note = "";
+    if (st.mission === "revive") {
+      const fertile = (u, s) => { const b = shGet("bio", st.open?.[u]?.bio); return b && b.sex === s && b.age <= (s === "f" ? 45 : 60) && !withTag(u, "sterile"); };
+      const pair = inside.some((u) => fertile(u, "f")) && inside.some((u) => fertile(u, "m"));
+      if (!pair) { pct = Math.min(pct, 25); note = "Пары, способной продолжить род, внутри нет. Человечество закончится на этом поколении."; }
+      else note = "Внутри есть пара, способная продолжить род.";
+    }
+    const uniq = new Set(outside.flatMap((u) => cardsOf(u).flatMap((x) => x.card.tags).filter((t) => !["sick", "weak", "plague", "sterile"].includes(t))));
+    const outPct = !outside.length ? 0 : Math.max(3, Math.min(40, 6 + uniq.size * 5));
+    const hero = outside.length ? pick(outside) : null;
+    const outLine = hero ? pick([`${personOf(hero).nick} собрал изгнанных у костра и повёл искать другое укрытие.`, `Снаружи всех тянул ${personOf(hero).nick}, но ночи становились всё холоднее.`, `${personOf(hero).nick} до последнего стучал в люк. Никто не открыл.`]) : "";
+    return { pct, verdict: pct >= 60 ? "Схрон выжил" : pct >= 35 ? "Выжили, но какой ценой" : "Схрон не выдержал", cls: pct >= 60 ? "" : pct >= 35 ? "mid" : "bad", events, outPct, outLine, note, inside, outside };
+  };
+
+  const shFinal = () => {
+    const r = G.row, st = r.state, box = $("gameBox"), E = shEpilogue(r), cat = shCatOf(st), wasIn = E.inside.includes(me.id), wasLeft = (st.left || []).includes(me.id);
+    const rows = (a) => a.map((u) => `<button type="button" data-shp="${u}">${avaP({ ...personOf(u), id: u })}<span>${shName(u)}</span></button>`).join("") || `<span style="font:600 12.5px var(--f-body);color:#AEB7CC">никого</span>`;
+    box.innerHTML = `<div class="shr shr-end"><div class="shr-h"><b class="t">Схрон</b><div class="shr-pl"><span>финал</span></div></div><div class="shr-stripe"></div>
+      <div class="shr-verdict ${E.cls}"><small>${esc(cat?.name || "")} · через год</small><b>${E.verdict}</b><em>шанс выжить ${E.pct} %</em>${E.note ? `<p>${esc(E.note)}</p>` : ""}<p>${wasIn ? "Ты внутри. +30 XP" : wasLeft ? "Ты вышел из игры. +5 XP" : "Ты остался снаружи. +10 XP"}</p></div>
+      <div class="shr-sum"><div><h4>Внутри</h4><em>${E.pct} %</em>${rows(E.inside)}</div><div><h4>Снаружи</h4><em>${E.outPct} %</em>${rows(E.outside)}</div></div>
+      <div class="shr-sec"><span>Хроника</span></div>
+      <div class="shr-chron">${E.events.map((e) => `<div class="shr-m ${e.cls}"><b>${e.month} мес.</b><div><b>${esc(e.title)}</b><span>${esc(e.text)}</span></div></div>`).join("")}</div>
+      ${E.outLine ? `<div class="shr-m"><b>Снаружи</b><div><span>${esc(E.outLine)}</span></div></div>` : ""}
+      <button class="shr-btn" type="button" data-shagain>Сыграть ещё раз</button><button class="shr-btn dark" type="button" data-shhome>К Схрону</button></div>`;
+    if (!SH.doneShown[r.id]) { SH.doneShown[r.id] = 1; sfx(wasIn ? "win" : "lose"); haptic("card"); }
+  };
+
+  const shShowBig = () => {
+    if (SH.showing || !SH.q.length) return;
+    SH.showing = true; const it = SH.q.shift(), v = document.createElement("div"); v.className = `shr-big ${it.cls || ""}`;
+    v.innerHTML = `<div class="in">${it.html}<button class="shr-btn sm dark" type="button">Понятно</button></div>`;
+    const end = () => { if (!v.isConnected) return; v.remove(); SH.showing = false; setTimeout(shShowBig, 120); };
+    v.addEventListener("click", end); document.body.append(v); setTimeout(end, it.ms || 4500); it.snd && sfx(it.snd);
+  };
+  const shToast = (html) => { const t0 = document.createElement("div"); t0.className = "shr-toast"; t0.innerHTML = html; document.body.append(t0); setTimeout(() => t0.remove(), 3100); };
+  const shFxEvent = (e) => {
+    if (e.k === "round" && e.r > 1) { SH.q.push({ snd: "flip", ms: 3000, html: `<h2>Раунд ${e.r}</h2>${shRoom(e.id)}<p>В Схроне открылась новая комната</p>` }); }
+    else if (e.k === "rev") { if (e.u !== me.id) { sfx("card"); shToast(`<b>${shName(e.u)}</b>: ${esc(SH.D.cats[e.c].name)} — ${esc(shGet(e.c, e.id)?.t || "")}`); } }
+    else if (e.k === "out") { const t = Object.entries(e.tally || {}).sort((a, b) => b[1] - a[1]), mx = Math.max(1, ...t.map((x) => x[1]));
+      SH.q.push({ cls: "bad", ms: 7000, snd: e.u === me.id ? "lose" : "take", html: `${avaP({ ...personOf(e.u), id: e.u })}<div class="stamp">Изгнан</div><h2>${shName(e.u)}</h2><p>${e.rand ? "Голоса разделились поровну, решил жребий." : e.u === me.id ? "Дверь закрылась. Но голосовать ты ещё можешь." : "Больше за стол Схрона не вернётся."}</p>${t.length ? `<div class="shr-tally">${t.map(([u, n0]) => `<div><span>${shName(u)}</span><i style="width:${Math.round((n0 / mx) * 110)}px"></i><b>${n0}</b></div>`).join("")}</div>` : ""}` }); }
+    else if (e.k === "tie") { SH.q.push({ cls: "bad", ms: 3200, snd: "check", html: `<h2>Ничья</h2><p>${e.c.map(shName).join(", ")} оправдываются, потом голосуем снова</p>` }); }
+    else if (e.k === "trump") { SH.q.push({ ms: 4200, snd: "flip", html: `<h2>Козырь!</h2>${shCard("trump", e.id)}<p><b>${shName(e.u)}</b>${e.t ? ` → <b>${shName(e.t)}</b>` : ""}</p>` }); }
+    else if (e.k === "deal") { sfx("deal"); shToast(`<b>${shName(e.u)}</b> и <b>${shName(e.t)}</b> обменялись картой: ${esc(SH.D.cats[e.c].name)}`); }
+    else if (e.k === "offer" && e.t === me.id) { sfx("turn"); haptic("card"); }
+    else if (e.k === "nodeal" && e.u === me.id) shToast(`<b>${shName(e.t)}</b> отказывается меняться`);
+    else if (e.k === "left") shToast(`<b>${shName(e.u)}</b> покидает стол`);
+  };
+  const shRunFeed = (r) => { const st = r.state, n = +st.n || 0;
+    if (SH.seen[r.id] === undefined) { SH.seen[r.id] = n; return; }
+    if (n > SH.seen[r.id]) { const fresh = (st.feed || []).filter((e) => e.n > SH.seen[r.id]); SH.seen[r.id] = n; fresh.slice(-3).forEach(shFxEvent); shShowBig(); }
+    const tk = r.turn === me.id && st.phase === "reveal" && !st.rev ? `${r.id}:${st.round}` : "";
+    if (tk && tk !== SH.turnKey) { sfx("turn"); haptic("card"); } SH.turnKey = tk;
+  };
+  const shTickUi = () => {
+    const r = G.row;
+    if (S.view !== "game" || r?.kind !== "shron" || r.status !== "active") return clearInterval(SH.clock);
+    const dl = +r.state.dl || 0; if (!dl) return;
+    const left = dl - Date.now() / 1000, sec = Math.max(0, Math.ceil(left)), el = $("shTime");
+    if (el) { el.textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`; el.classList.toggle("low", sec <= 10); }
+    if (r.turn === me.id && sec <= 10 && sec > 0 && SH.tickSec !== sec) { SH.tickSec = sec; sfx("tick"); }
+    if (left < -(r.state.mode === "live" ? 181 : 1.5) && Date.now() - SH.tickAt > 4000) { SH.tickAt = Date.now(); sb.rpc("sh_tick", { g: r.id }).then(({ data }) => { if (data) refreshGame(); }); }
+  };
+  const drawShron = () => {
+    const box = $("gameBox"), r = G.row; if (!box || !r) return;
+    if (!SH.D) { box.innerHTML = `<div class="empty-note"><div class="wait"><span class="pulse"></span>Раздаю карты…</div></div>`; shLoad().then(() => { if (S.view === "game" && G.row?.kind === "shron") drawShron(); }).catch(() => (box.innerHTML = `<div class="empty-note">Не удалось загрузить карты. Проверь интернет.</div>`)); return; }
+    if (["invite", "declined"].includes(r.status)) shLobby(); else if (r.status === "done") shFinal(); else shTable();
+    if (r.state.mode === "online") mountGameChat(); else { const c0 = $("gameChat"); if (c0) c0.innerHTML = ""; GC.gid = null; }
+    if (r.status === "active") { shRunFeed(r); clearInterval(SH.clock); SH.clock = setInterval(shTickUi, 1000); shTickUi(); }
+    else if (r.status === "done" && SH.seen[r.id] !== undefined) shRunFeed(r);
+  };
+
+  const shOpenCard = (c) => {
+    const r = G.row, st = r.state, h = G.shHand || {}, id = h[c], open = !!st.open?.[me.id]?.[c], meAlive = (st.alive || []).includes(me.id), ph = st.phase;
+    const canRev = ph === "reveal" && r.turn === me.id && !st.rev && c !== "trump" && !open && !(+st.round === 1 && !st.open?.[me.id]?.prof && c !== "prof");
+    const canDeal = meAlive && !open && ["bag", "hobby", "fact", "health"].includes(c) && !(st.dealt || []).includes(me.id) && ph !== "intro";
+    const canTrump = c === "trump" && meAlive && !(st.used || []).includes(me.id) && ph !== "intro";
+    const v = shVeil(`${shCard(c, id, open ? "видят все" : "только ты", "big")}<div class="acts">${canRev ? `<button class="shr-btn" type="button" data-do="rev">Открыть всем</button>` : ""}${canTrump ? `<button class="shr-btn" type="button" data-do="tr">Разыграть козырь</button>` : ""}${canDeal ? `<button class="shr-btn dark" type="button" data-do="deal">Предложить обмен</button>` : ""}<button class="shr-btn dark" type="button" data-close>Закрыть</button></div>`, async (e, ve) => {
+      const b = e.target.closest("[data-do]"); if (!b) return;
+      if (b.dataset.do === "rev") { ve.remove(); sfx("flip"); haptic("card"); return shAct("sh_reveal", { g: r.id, c }); }
+      if (b.dataset.do === "tr") { ve.remove(); return shPlayTrump(); }
+      if (b.dataset.do === "deal") { ve.remove(); return shPick((st.alive || []).filter((u) => u !== me.id && !st.open?.[u]?.[c]), "С кем поменяться?", `Обмен вслепую: ${SH.D.cats[c].name}. Закрытая карта на закрытую.`, async (u) => { const res = await shAct("sh_offer", { g: r.id, to_: u, c }); if (res) toast("Предложил — ждём ответа"); }); }
+    });
+    return v;
+  };
+  const shPick = (ids, title, text, cb) => {
+    if (!ids.length) return toast("Выбрать некого");
+    shVeil(`<h3>${esc(title)}</h3>${text ? `<p>${esc(text)}</p>` : ""}<div class="shr-picks">${ids.map((u) => `<button type="button" data-u="${u}">${avaP({ ...personOf(u), id: u })}<span>${shName(u)}</span></button>`).join("")}</div><button class="shr-btn dark" type="button" data-close style="width:100%">Отмена</button>`, (e, v) => { const b = e.target.closest("[data-u]"); if (!b) return; v.remove(); cb(b.dataset.u); });
+  };
+  const shShowResult = (d) => { if (!d) return;
+    if (d.shelter) return shVeil(`<h3>Следующая комната</h3>${shRoom(d.shelter, "big")}<p>Видишь только ты</p><button class="shr-btn dark" type="button" data-close style="width:100%">Закрыть</button>`);
+    if (d.card && d.cat) shVeil(`<h3>${d.who ? `Карта игрока ${shName(d.who)}` : "Твоя новая карта"}</h3>${shCard(d.cat, d.card, "только ты", "big")}<button class="shr-btn dark" type="button" data-close style="width:100%">Закрыть</button>`);
+  };
+  const shPlayTrump = () => {
+    const r = G.row, st = r.state, x = SH.idx[G.shHand?.trump]; if (!x) return;
+    const alive = (st.alive || []).filter((u) => u !== me.id), fire = async (t, c) => { sfx("flip"); haptic("card"); const res = await shAct("sh_trump", { g: r.id, t: t || null, c: c || null }); if (res) shShowResult(res.data); };
+    const fx0 = x.fx, ask = (ids, title) => shPick(ids, title, x.n, (u) => {
+      if (fx0 === "peek" && !x.fc) { const cl = shCloses(st, u); if (!cl.length) return toast("У этого игрока всё открыто"); return shVeil(`<h3>Какую карту посмотреть?</h3><div class="shr-picks">${cl.map((c) => `<button type="button" data-c="${c}"><span>${esc(SH.D.cats[c].name)}</span></button>`).join("")}</div><button class="shr-btn dark" type="button" data-close style="width:100%">Отмена</button>`, (e, v) => { const b = e.target.closest("[data-c]"); if (!b) return; v.remove(); fire(u, b.dataset.c); }); }
+      fire(u);
+    });
+    if (["peek", "swap", "reroll_target", "protect", "mute"].includes(fx0)) return ask(alive, "На кого?");
+    if (fx0 === "force") return ask(alive.filter((u) => !st.open?.[u]?.[x.fc]), "На кого?");
+    if (fx0 === "return") return ask((st.out || []).filter((o) => o.why !== "left").map((o) => o.u), "Кого вернуть?");
+    return shVeil(`${shCard("trump", x.id, "", "big")}<p>${esc(x.n)}</p><div class="acts"><button class="shr-btn" type="button" data-do="go">Разыграть</button><button class="shr-btn dark" type="button" data-close>Отмена</button></div>`, (e, v) => { if (e.target.closest("[data-do]")) { v.remove(); fire(); } });
+  };
+  const shPlayerSheet = (u) => {
+    const r = G.row, st = r.state, cats = [...SH_ORDER, ...(st.open?.[u]?.trump ? ["trump"] : [])];
+    shVeil(`<h3>${shName(u)}${u === me.id ? " · ты" : ""}</h3><div class="shr-allcards">${cats.map((c) => st.open?.[u]?.[c] ? shCard(c, st.open[u][c]) : shBack(c)).join("")}</div><button class="shr-btn dark" type="button" data-close style="width:100%">Закрыть</button>`);
+  };
+  const shAgain = () => { const r = G.row, st = r.state; shSetup({ mode: st.mode, mission: st.mission, trumps: st.trumps, players: gPlayers(r).filter((u) => u !== me.id && r.lobby?.[u] === "in") }); };
+  $("gameBox").addEventListener("click", async (e) => {
+    const r = G.row; if (r?.kind !== "shron" || !SH.D) return;
+    const b = e.target.closest("[data-shcard],[data-shcat],[data-shroom],[data-shp],[data-shnext],[data-shpass],[data-shvote],[data-shdeal],[data-shinv],[data-shstart],[data-shans],[data-shleave],[data-shhome],[data-shagain],[data-shsnd]"); if (!b) return;
+    const st = r.state;
+    if (b.hasAttribute("data-shcard")) { haptic("tap"); return shOpenCard(b.dataset.shcard); }
+    if (b.hasAttribute("data-shcat")) { const c0 = shCatOf(st); return shVeil(`<div class="shr-scenecard">${shScene(c0)}</div><h3>${esc(c0.name)}</h3><p>${esc(c0.text)}</p><p>Сидеть внутри: ${c0.months} мес.</p><button class="shr-btn dark" type="button" data-close style="width:100%">Закрыть</button>`); }
+    if (b.hasAttribute("data-shroom")) return shVeil(`${shRoom(b.dataset.shroom, "big")}<button class="shr-btn dark" type="button" data-close style="width:100%">Закрыть</button>`);
+    if (b.hasAttribute("data-shp")) return shPlayerSheet(b.dataset.shp);
+    if (b.hasAttribute("data-shnext")) { haptic("tap"); return shAct("sh_next", { g: r.id }); }
+    if (b.hasAttribute("data-shpass")) { haptic("tap"); return shAct("sh_pass", { g: r.id }); }
+    if (b.hasAttribute("data-shvote")) { const key = `${st.round}:${st.ex}:${st.rv ? 1 : 0}:${(st.feed || []).filter((x) => x.k === "out").length}`; SH.vote = { key, u: b.dataset.shvote }; haptic("card"); sfx("beat"); return shAct("sh_vote", { g: r.id, t: b.dataset.shvote }); }
+    if (b.hasAttribute("data-shdeal")) { const [id, ok] = b.dataset.shdeal.split(":"); const res = await shAct("sh_deal", { g: r.id, id_: id, ok: ok === "1" }); if (res?.data?.done && res.data.card) shShowResult({ cat: res.data.cat, card: res.data.card }); return; }
+    if (b.hasAttribute("data-shinv")) return shInvite();
+    if (b.hasAttribute("data-shstart")) { haptic("card"); sfx("deal"); return shAct("sh_start", { g: r.id }); }
+    if (b.hasAttribute("data-shans")) return shAct("sh_answer", { g: r.id, ok: b.dataset.shans === "1" });
+    if (b.hasAttribute("data-shleave")) return sheet({ eyebrow: "Схрон", title: r.status === "invite" ? (shIsHost(r) ? "Отменить стол?" : "Выйти из-за стола?") : "Выйти из игры?", text: r.status === "active" ? "Твоё место закроется, игра продолжится без тебя." : "", ok: "выйти", okClass: "red", onOk: async () => { const { error } = await sb.rpc("sh_leave", { g: r.id }); if (error) return toast(shErr(error)); if (r.status === "invite" || r.status === "active") go("shron"); } });
+    if (b.hasAttribute("data-shhome")) return go("shron");
+    if (b.hasAttribute("data-shagain")) return shAgain();
+    if (b.hasAttribute("data-shsnd")) { SND.on = !SND.on; try { localStorage.setItem("gameSnd", SND.on ? "1" : "0"); } catch {} if (SND.on) { sndCtx(); sfx("turn"); } b.textContent = SND.on ? "🔊" : "🔇"; return; }
+  });
   const renderGame = async () => {
     const box = $("gameBox");
     box.innerHTML = `<div class="empty-note"><div class="wait"><span class="pulse"></span>Открываю доску…</div></div>`;
@@ -7858,7 +8320,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       if (!W.chan) W.chan = sb.channel("world").on("postgres_changes", { event: "*", schema: "public", table: "world_games" }, worldAgain).subscribe();
       if (!people.length) await loadPeople(); }
     G.sel = null; drawGame();
-    clearInterval(G.poll); G.poll = setInterval(() => { if (S.view !== "game" || !G.row) return clearInterval(G.poll); if (!document.hidden && gMulti(G.row) && ["invite", "active"].includes(G.row.status)) refreshGame(); }, 3000);
+    clearInterval(G.poll); G.poll = setInterval(() => { if (S.view !== "game" || !G.row) return clearInterval(G.poll); if (!document.hidden && (gMulti(G.row) || G.row.kind === "shron") && ["invite", "active"].includes(G.row.status)) refreshGame(); }, 3000);
   };
   const CH_GLYPH = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" }, CH_LINE = { k: "♔", q: "♕", r: "♖", b: "♗", n: "♘", p: "♙" };
   // ---------- durak ----------
@@ -7890,7 +8352,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const gMulti = (g) => ["durak", "poker"].includes(g?.kind);
   const gInv = (g) => !!me && (g.status === "invite" || (g.status === "active" && g.kind === "poker")) && (g.lobby && Object.keys(g.lobby).length ? g.lobby[me.id] === "invited" : g.status === "invite" && g.b === me.id);
   const gOpp = (g) => (g.a === me.id ? g.b || gPlayers(g).find((x) => x !== me.id) : g.a);
-  const gTitle = (g) => `${GAMES_W[g.kind].name}${gMulti(g) && gPlayers(g).length > 2 ? ` · ${gPlayers(g).length} ${plural(gPlayers(g).length, "игрок", "игрока", "игроков")}` : ` · ${esc(personOf(gOpp(g)).nick)}`}`;
+  const gTitle = (g) => g.kind === "shron" ? `Схрон · ${gPlayers(g).length} ${plural(gPlayers(g).length, "игрок", "игрока", "игроков")}` : `${GAMES_W[g.kind].name}${gMulti(g) && gPlayers(g).length > 2 ? ` · ${gPlayers(g).length} ${plural(gPlayers(g).length, "игрок", "игрока", "игроков")}` : ` · ${esc(personOf(gOpp(g)).nick)}`}`;
   const seatOrder = (ps) => { const i0 = ps.indexOf(me.id); return i0 < 0 ? ps : [...ps.slice(i0 + 1), ...ps.slice(0, i0)]; };
   const chipSvg = (c = "") => `<svg class="pchip ${c}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><circle class="ce" cx="12" cy="12" r="9.6"/><circle class="ci" cx="12" cy="12" r="6"/></svg>`;
   const PK_STACKS = [300, 500, 1000, 2000];
@@ -8260,6 +8722,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   };
   const drawGame = () => {
     const box = $("gameBox"); if (!box || S.view !== "game") return;
+    if (G.row?.kind === "shron") return drawShron();
     if (gMulti(G.row)) { if (["invite", "declined"].includes(G.row.status)) drawLobby(); else if (G.row.kind === "durak") drawDurak(); else drawPoker(); mountGameChat(); return dkAfter(); }
     const k = gKind(), st = gState(), flip = !G.local && myColor() === "b";
     let squares = [], status = "", over = null, targets = [], last = st.last || [], took = null;
