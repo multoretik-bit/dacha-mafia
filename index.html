@@ -3063,14 +3063,24 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 .shr-big .evg { width: 112px; height: 112px; margin: 8px auto; display: block; } .shr-big.ev .eyebrow { color: #FFC83D; }
 .shr-tmset { display: grid; gap: 7px; } .shr-tmset > span { font: 800 14px/1.2 var(--f-body); } .shr-tmset > div { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .shr-tmset button { min-height: 42px; padding: 6px 2px; border: 0; border-radius: 12px; background: #EDF0F7; color: #071B4D; font: 800 13px/1 var(--f-body); cursor: pointer; } .shr-tmset button[aria-pressed="true"] { background: #071B4D; color: #FFC83D; } .shr-tmset small { font: 600 12.5px/1.3 var(--f-body); color: #55607C; }
 
-.maf-fan { position: absolute; z-index: -1; right: 6px; top: 22px; width: 186px; height: 150px; } .maf-fan img { position: absolute; left: 50%; top: 0; width: 42%; margin-left: -21%; border-radius: 7px; transform-origin: 50% 50%; box-shadow: 0 9px 16px -6px rgba(0,0,0,.75); } .maf-fan img:nth-child(1) { transform: translate(-96%, 8%) rotate(-20deg) scale(.8); filter: brightness(.82); } .maf-fan img:nth-child(2) { transform: translate(108%, 15%) rotate(20deg) scale(.86); filter: brightness(.82); } .maf-fan img:nth-child(3) { transform: translate(-58%, 5%) rotate(-11deg) scale(.95); } .maf-fan img:nth-child(4) { transform: translate(58%, 5%) rotate(11deg) scale(.95); } .maf-fan img:nth-child(5) { box-shadow: 0 12px 22px -6px #000; }
-.game-tile.g-mafia, .sport-hero.mafia { background: #12091F url("cards/mafia-stage.svg?v=1") center / cover no-repeat; } .game-tile.g-mafia::before, .sport-hero.mafia::before { content: ""; position: absolute; inset: 7px; border-radius: 17px; border: 1px solid rgba(255,208,138,.42); pointer-events: none; }
-.g-mafia .gt-code { color: #FFD08A; opacity: 1; } .g-mafia .gt-name { font-size: 25px; color: #FFE7BE; text-shadow: 0 2px 10px rgba(0,0,0,.65); } .g-mafia .gt-next { max-width: 50%; text-shadow: 0 1px 6px #000; }
-.sport-hero.mafia { width: 100%; box-sizing: border-box; min-height: 252px; align-content: end; padding: 22px 20px 20px; } .sport-hero.mafia .maf-fan { right: 4px; top: 16px; width: 200px; height: 170px; } .sport-hero.mafia h1 { font-size: 31px; color: #FFE7BE; text-shadow: 0 2px 12px rgba(0,0,0,.65); } .sport-hero.mafia .eyebrow { color: #FFD08A; } .sport-hero.mafia p { max-width: 48%; font-size: 13.5px; line-height: 1.3; text-shadow: 0 1px 6px #000; }
+.maf-art { position: absolute; z-index: -1; right: 2px; top: -16px; width: 186px; height: 186px; } .maf-art .boss { position: absolute; right: 0; top: 0; width: 100%; height: auto; }
+.maf-art .fan { position: absolute; right: 22px; bottom: 6px; width: 124px; height: 78px; } .maf-art .fan img { position: absolute; left: 50%; top: 0; width: 42%; margin-left: -21%; border-radius: 6px; box-shadow: 0 8px 14px -5px #000; } .maf-art .fan img:nth-child(1) { transform: translate(-62%, 7%) rotate(-13deg); } .maf-art .fan img:nth-child(2) { transform: translate(62%, 7%) rotate(13deg); }
+.game-tile.g-mafia, .sport-hero.mafia { background: #070708 url("cards/mafia-stage.svg?v=2") center / cover no-repeat; }
+.g-mafia .gt-code { color: #F0505E; opacity: 1; } .g-mafia .gt-name { font: 700 38px/.95 var(--f-code); letter-spacing: .05em; text-transform: uppercase; color: #F2E9DA; text-shadow: 0 2px 10px #000; } .g-mafia .gt-next { max-width: 50%; color: #E6DCCB; text-shadow: 0 1px 6px #000; opacity: 1; }
+.sport-hero.mafia { width: 100%; box-sizing: border-box; min-height: 244px; align-content: end; padding: 22px 20px 20px; } .sport-hero.mafia .maf-art { right: -6px; top: -4px; width: 238px; height: 248px; } .sport-hero.mafia .maf-art .fan { right: 26px; bottom: 8px; width: 160px; height: 96px; } .sport-hero.mafia .eyebrow { color: #F0505E; } .sport-hero.mafia h1 { position: relative; width: fit-content; padding-bottom: 8px; font: 700 50px/.95 var(--f-code); letter-spacing: .05em; text-transform: uppercase; color: #F2E9DA; text-shadow: 0 2px 12px #000; } .sport-hero.mafia h1::after { content: ""; position: absolute; left: 0; bottom: 0; width: 62px; height: 4px; background: #C8141F; } .sport-hero.mafia p { max-width: 40%; color: #E6DCCB; font: 600 13.5px/1.3 var(--f-body); opacity: 1; text-shadow: 0 1px 6px #000; }
 #vHome .home-hero { padding-top: 0; }
 .shr-hero.sp { min-height: 320px; align-content: end; } .shr-hero.sp::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, #12161F 34%, rgba(18,22,31,.86) 48%, rgba(18,22,31,0) 68%); } #homeMe:empty { display: none; } .shr-hero.sp .sh-every { width: fit-content; margin-top: 8px; } .shr-hero.sp .sh-hosts { margin-top: 8px; color: #fff; text-shadow: 0 1px 4px #000; }
 #spPlrBtn { margin-top: -4px; } #spTables:empty { display: none; }
 .shr-phd .eyebrow { color: #9A6B00; } .shr-phd h1 { margin: 5px 0 4px; font: italic 900 30px/1.05 var(--f-display); color: #071B4D; } .shr-phd p { margin: 0; font: 600 14px/1.35 var(--f-body); color: #55607C; }
+
+.online-row.v2 { display: grid; gap: 2px; padding: 13px 14px 12px; border-radius: 22px; color: #fff; background: linear-gradient(120deg, rgba(10,20,70,.0), rgba(10,20,70,.35)), repeating-conic-gradient(rgba(255,255,255,.055) 0 25%, transparent 0 50%) 0 0 / 34px 34px, linear-gradient(120deg, #1E3BE6 0%, #2A4BFF 45%, #6A2BE8 100%); box-shadow: 0 12px 22px -12px rgba(30,59,230,.75); }
+.or-top { display: flex; align-items: center; gap: 8px; } .or-top b { font: 800 19px/1.1 var(--f-display); } .online-row.v2 .or-n { margin-left: auto; padding: 4px 9px; border-radius: 99px; background: #FFC83D; color: #071B4D; font: 800 12px/1 var(--f-body); font-style: normal; } .online-row.v2 .or-go { margin-left: auto; font: 800 22px/1 var(--f-body); color: #fff; } .online-row.v2 .or-n:not([hidden]) + .or-go { margin-left: 0; }
+.or-sub { font: 600 12.5px/1.25 var(--f-body); color: rgba(255,255,255,.82); }
+.or-games { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-top: 9px; } .or-g { display: grid; justify-items: center; gap: 4px; padding: 8px 2px 7px; border-radius: 14px; background: rgba(255,255,255,.16); } .or-g small { font: 800 11.5px/1 var(--f-body); color: #fff; } .or-a { display: grid; place-items: center; height: 36px; }
+.or-a .pc.ch { width: 36px; height: 36px; filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); }
+.or-ck { display: flex; } .or-ck i { width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFFDF6, #F2E3C2 70%); border: 2px solid #071B4D; box-shadow: inset 0 -3px 0 rgba(0,0,0,.14); } .or-ck i + i { margin-left: -9px; margin-top: 8px; background: radial-gradient(circle at 35% 30%, #4A4A55, #111 70%); }
+.or-cd { display: flex; } .or-cd .dk-card { --cw: 25px; transform: rotate(-9deg); } .or-cd .dk-card + .dk-card { margin-left: -11px; transform: rotate(9deg); } .or-cd .ci { display: none; } .or-cd .dk-card .cf b { font-size: 11px; }
+.or-ch { display: flex; } .or-ch svg { width: 30px; height: 30px; filter: drop-shadow(0 3px 3px rgba(0,0,0,.3)); } .or-ch svg + svg { margin-left: -13px; margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -3123,7 +3133,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     <div id="hubBdays" hidden></div>
     <div class="sec-title">Ивенты</div>
     <div class="games" id="hubGames"></div>
-    <button class="online-row" id="goOnline" type="button"><span class="or-ic"><i>♚︎</i><i class="ck"></i><i class="cd">A</i></span><span class="or-t"><b>Онлайн-игры</b><small>шахматы · шашки · дурак</small></span><em class="or-n" id="onlineN" hidden></em><span class="or-go">›</span></button>
+    <button class="online-row v2" id="goOnline" type="button"><span class="or-top"><b>Онлайн-игры</b><em class="or-n" id="onlineN" hidden></em><span class="or-go">›</span></span><span class="or-sub">Играй с дачниками прямо в телефоне</span><span class="or-games" id="orGames"></span></button>
     <div class="sec-title" id="ceTitle">Ивенты дачников</div>
     <div id="hubCev"></div>
     <button class="pm-card" type="button" id="hubPrem" hidden><span class="pm-mark">DACHA <b>PREMIUM</b></span><span class="pm-card-t">50 🍅 каждый месяц, без рекламы, своя иконка</span><span class="pm-card-p">от 400 ฿ / мес ›</span></button>
@@ -3569,7 +3579,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261108161530"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261108163301"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -4040,10 +4050,10 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   };
 
   /* ---------- home ---------- */
-  const MAF_FAN = ["doc", "man", "maf", "kom-3", "don"];
-  const mafFan = `<span class="maf-fan" aria-hidden="true">${MAF_FAN.map((c) => `<img src="cards/${c}.webp" alt="">`).join("")}</span>`;
+  const MAF_FAN = ["maf", "kom-3", "don"];
+  const mafFan = `<span class="maf-art" aria-hidden="true"><img class="boss" src="cards/mafia-boss.svg?v=1" alt=""><span class="fan">${MAF_FAN.map((c) => `<img src="cards/${c}.webp" alt="">`).join("")}</span></span>`;
   const renderHome = () => {
-    if (!$("mafHero").firstChild) $("mafHero").innerHTML = `${mafFan}<div class="eyebrow">DACHA · MAF</div><h1>Мафия</h1><p>Роли приходят на телефон, заметки под рукой, победы в рейтинг</p>`;
+    if (!$("mafHero").firstChild) $("mafHero").innerHTML = `${mafFan}<div class="eyebrow">DACHA · MAF</div><h1>Мафия</h1><p>Город засыпает. Просыпается мафия</p>`;
     drawGameOn();
     drawHomeEvent();
     const box = $("homeMe");
@@ -9004,6 +9014,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (bt) bt.textContent = G.pkRaise >= mx ? `Ва-банк · ${mx}` : `${(G.row.state?.cur || 0) > (G.row.state?.bet?.[me.id] || 0) ? "Рейз до" : "Поставить"} ${G.pkRaise}`;
     document.querySelectorAll("[data-pkset]").forEach((x) => x.setAttribute("aria-pressed", +x.dataset.pkset === G.pkRaise));
   });
+  $("orGames").innerHTML = [["Шахматы", `<i class="pc ch w">${pcSvg("k")}</i>`], ["Шашки", `<span class="or-ck"><i></i><i></i></span>`], ["Дурак", `<span class="or-cd">${dkCard("AS")}${dkCard("KH")}</span>`], ["Ривер", `<span class="or-ch">${chipSvg("c1")}${chipSvg("c2")}</span>`]].map(([t, a]) => `<span class="or-g"><span class="or-a">${a}</span><small>${t}</small></span>`).join("");
   $("goOnline").onclick = () => { haptic("tap"); go("online"); };
   $("hubOnline").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
