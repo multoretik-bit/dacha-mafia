@@ -551,7 +551,7 @@ const bkkToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangko
 const nextDay = (ev: any) => { if (!ev.weekly) return ev.day; let d = ev.day; const t = bkkToday(); while (d < t) { const [y, m, dd] = d.split("-").map(Number); d = new Date(Date.UTC(y, m - 1, dd + 7)).toISOString().slice(0, 10); } return d; };
 async function ceventText(ev: any) {
   const links = Array.isArray(ev.links) ? ev.links : [];
-  return (await ceventTextBase(ev)) + (links.length ? "\n\n" + links.map((l: any) => `🔗 ${l.label ? l.label + ": " : ""}${l.url}`).join("\n") : "");
+  return (ev.kind === "trip" ? "🧭 Поездка\n" : "") + (await ceventTextBase(ev)) + (links.length ? "\n\n" + links.map((l: any) => `🔗 ${l.label ? l.label + ": " : ""}${l.url}`).join("\n") : "");
 }
 async function ceventTextBase(ev: any) {
   const { data: org } = await admin.from("profiles").select("nick,tg_username").eq("id", ev.created_by).maybeSingle();

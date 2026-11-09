@@ -3124,6 +3124,14 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 .ce-link { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) 40px; gap: 6px; align-items: center; } .ce-link .field { min-height: 44px; padding: 8px 10px; font-size: 14px; } .ce-link button { width: 40px; height: 44px; border: 0; border-radius: 12px; background: #EEF1F8; color: var(--navy-ink); font: 800 20px/1 var(--f-body); cursor: pointer; }
 .ce-addl { justify-self: start; min-height: 44px; padding: 0 14px; border: 1.5px dashed var(--hair); border-radius: 12px; background: none; color: var(--navy-ink); font: 800 13.5px/1 var(--f-body); cursor: pointer; }
 .ce-links { display: grid; gap: 6px; } .ce-link-a { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 8px 12px; border-radius: 13px; background: #EEF1F8; color: var(--navy-ink); text-decoration: none; } .ce-link-a b { min-width: 0; font: 800 14px/1.2 var(--f-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ce-link-a small { margin-left: auto; flex: none; max-width: 42%; font: 600 12px/1.2 var(--f-body); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+#hubTrips:empty { display: none; } .tr-list { display: grid; gap: 12px; } .tr-card { display: grid; gap: 11px; padding: 15px; border-radius: 24px; color: #fff; background: radial-gradient(90% 130% at 100% 0%, rgba(255,255,255,.2), transparent 60%), linear-gradient(135deg, #0B7A8C 0%, #0FA3A3 55%, #28C08F 100%); box-shadow: 0 14px 26px -14px rgba(11,122,140,.8); cursor: pointer; }
+.tr-top { display: flex; align-items: center; gap: 12px; } .tr-em { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; background: rgba(255,255,255,.2); font-size: 29px; } .tr-t { flex: 1; min-width: 0; } .tr-t small { display: block; font: 800 11.5px/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.85); } .tr-t b { display: block; margin: 4px 0 3px; font: 800 18px/1.15 var(--f-display); } .tr-t em { display: block; font: 700 13px/1.3 var(--f-body); font-style: normal; } .tr-top .wk-go { color: #fff; }
+.tr-who { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 28px; } .tr-who b { font: 800 14px/1 var(--f-body); } .tr-who small { font: 700 12.5px/1.2 var(--f-body); color: rgba(255,255,255,.9); } .tr-faces { display: flex; } .tr-faces .ava { width: 28px; height: 28px; margin-left: -8px; box-shadow: 0 0 0 2px #0FA3A3; } .tr-faces .ava:first-child { margin-left: 0; }
+.tr-ctl { display: grid; gap: 9px; } .tr-yn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .tr-yn button { min-height: 44px; border: 0; border-radius: 13px; background: rgba(255,255,255,.2); color: #fff; font: 800 14.5px/1 var(--f-body); cursor: pointer; } .tr-yn button[aria-pressed="true"]:first-child { background: #FFC83D; color: #071B4D; } .tr-yn button[aria-pressed="true"]:last-child { background: #071B4D; color: #fff; }
+.tr-how { display: grid; gap: 6px; } .tr-how > span { font: 800 12.5px/1 var(--f-body); } .tr-how > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } .tr-how button { min-height: 42px; padding: 6px 4px; border: 0; border-radius: 12px; background: rgba(255,255,255,.2); color: #fff; font: 800 13px/1.1 var(--f-body); cursor: pointer; } .tr-how button[aria-pressed="true"] { background: #fff; color: #071B4D; }
+#cevBody .tr-yn button, #cevBody .tr-how button { background: #EEF1F8; color: #071B4D; } #cevBody .tr-yn button[aria-pressed="true"]:first-child { background: #FFC83D; } #cevBody .tr-yn button[aria-pressed="true"]:last-child { background: #071B4D; color: #fff; } #cevBody .tr-how button[aria-pressed="true"] { background: #071B4D; color: #FFC83D; } #cevBody .tr-how > span { color: var(--navy-ink); }
+.tr-tag { display: block; margin-top: 2px; font: 700 12px/1.2 var(--f-body); color: var(--muted); } .ce-kind { box-shadow: none; background: #EEF1F8; } .ce-dd { display: grid; gap: 4px; font-weight: 800; font-size: 12px; color: var(--muted); } .ce-dd .field { min-height: 44px; padding: 8px 10px; }
 </style>
 </head>
 <body>
@@ -3168,6 +3176,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     </div>
     <div id="hubHello"></div>
     <div id="hubInv"></div>
+    <div id="hubTrips" class="tr-list"></div>
     <div class="ticket week"><div class="ticket-in">
       <div class="week-h"><div class="eyebrow">Неделя на даче</div><h2 class="h2" id="weekTitle">Ближайшие 7 дней</h2></div>
       <div class="week-days" id="weekDays" role="tablist" aria-label="Дни недели"></div>
@@ -3633,7 +3642,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261109091219"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261109091845"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -7412,7 +7421,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const ceMine = (e, day) => ceGoing(e, day).some((x) => x.user_id === me?.id);
   const loadCevents = () => ce.loading || (ce.loading = (async () => {
     if (!sb || !me) return;
-    const { data, error } = await sb.from("cevents").select("*, pl:places(id,name,maps_url), csignups(day,user_id,created_at)").neq("status", "removed").gte("day", addDays(bkkToday(), -400)).order("day");
+    const { data, error } = await sb.from("cevents").select("*, pl:places(id,name,maps_url), csignups(day,user_id,created_at), ctrip(day,user_id,going,how)").neq("status", "removed").gte("day", addDays(bkkToday(), -400)).order("day");
     if (error) throw error;
     ce.list = (data || []).filter((e) => e.status === "approved" ? (e.weekly || e.day >= bkkToday()) : e.created_by === me.id || canGrant);
     ce.loaded = true;
@@ -7421,7 +7430,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (ce.chan || !sb || !me) return;
     let t = 0;
     const again = () => { clearTimeout(t); t = setTimeout(async () => { try { await loadCevents(); } catch { return; } if (S.view === "hub") { drawWeek(); drawHubCev(); } if (S.view === "cevent") drawCev(); if (S.view === "requests") renderReq(); }, 600); };
-    ce.chan = sb.channel("cevents").on("postgres_changes", { event: "*", schema: "public", table: "cevents" }, again).on("postgres_changes", { event: "*", schema: "public", table: "csignups" }, again).subscribe();
+    ce.chan = sb.channel("cevents").on("postgres_changes", { event: "*", schema: "public", table: "cevents" }, again).on("postgres_changes", { event: "*", schema: "public", table: "csignups" }, again).on("postgres_changes", { event: "*", schema: "public", table: "ctrip" }, again).subscribe();
   };
   const ceJoin = async (e, day, on) => {
     const { error } = on ? await sb.from("csignups").insert({ event_id: e.id, day, user_id: me.id }) : await sb.from("csignups").delete().eq("event_id", e.id).eq("day", day).eq("user_id", me.id);
@@ -7429,13 +7438,29 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     haptic("tap"); toast(on ? "Записал тебя ✓" : "Запись отменена");
     await loadCevents(); return true;
   };
+  const TRIP_HOW = [["bike", "🏍", "На байке"], ["car", "🚗", "На машине"], ["need", "🙋", "Нужно место"], ["self", "🚶", "Доберусь сам"]];
+  const isTrip = (e) => e.kind === "trip";
+  const tripRow = (e, d, u) => (e.ctrip || []).find((x) => x.day === d && x.user_id === u);
+  const tripHowTag = (e, d, u) => { const h = TRIP_HOW.find((x) => x[0] === tripRow(e, d, u)?.how); return h ? `${h[1]} ${h[2]}` : ""; };
+  const tripCtl = (e, d) => { const going = ceMine(e, d), a = tripRow(e, d, me?.id), no = !going && a?.going === false;
+    return `<div class="tr-ctl" data-tre="${e.id}" data-trd="${d}"><div class="tr-yn"><button type="button" data-trgo="1" aria-pressed="${going}">Еду</button><button type="button" data-trgo="0" aria-pressed="${no}">Не еду</button></div>${going ? `<div class="tr-how"><span>Как едешь?</span><div>${TRIP_HOW.map(([k, ic, l]) => `<button type="button" data-trhow="${k}" aria-pressed="${a?.how === k}">${ic} ${l}</button>`).join("")}</div></div>` : ""}</div>`; };
+  let tripBusy = false;
+  const tripClick = async (t) => { const b = t.closest("[data-trgo],[data-trhow]"); if (!b) return false; const w = b.closest("[data-tre]"), e = ce.list.find((x) => x.id === w.dataset.tre), d = w.dataset.trd; if (!e || tripBusy) return true; tripBusy = true; haptic("tap");
+    try { const going = b.dataset.trgo ? b.dataset.trgo === "1" : true, how = b.dataset.trhow || (going ? tripRow(e, d, me.id)?.how || null : null); const { error } = await sb.rpc("trip_answer", { event_: e.id, day_: d, going_: going, how_: how }); if (error) { toast("Не получилось: " + humanErr(error)); return true; } await loadCevents(); if (S.view === "hub") { drawHubCev(); drawWeek(); } if (S.view === "cevent") drawCev(); } finally { tripBusy = false; } return true; };
+  // trips are pinned above the calendar
+  const drawHubTrips = () => { const box = $("hubTrips"); if (!box) return; const t = bkkToday();
+    box.innerHTML = !me ? "" : ce.list.filter((e) => e.status === "approved" && isTrip(e) && e.day >= t).sort((a, b) => (a.day + a.start_time).localeCompare(b.day + b.start_time)).slice(0, 3).map((e) => { const d = e.day, g = ceGoing(e, d), pl = placeName(e);
+      const ways = TRIP_HOW.map(([k, ic]) => [ic, g.filter((x) => tripRow(e, d, x.user_id)?.how === k).length]).filter((x) => x[1]).map(([ic, n]) => `${ic} ${n}`).join(" · ");
+      return `<div class="tr-card" data-ce="${e.id}"><div class="tr-top"><span class="tr-em" aria-hidden="true">${esc(e.emoji)}</span><span class="tr-t"><small>Поездка</small><b>${esc(e.title)}</b><em>${esc(dayLabel(d))} · ${hm(e.start_time)}${pl ? ` · ${esc(pl)}` : ""}</em></span><span class="wk-go" aria-hidden="true">›</span></div><div class="tr-who">${g.length ? `<span class="tr-faces">${g.slice(0, 5).map((x) => avaP(personOf(x.user_id))).join("")}</span><b>${g.length} ${plural(g.length, "едет", "едут", "едут")}</b>${ways ? `<small>${ways}</small>` : ""}` : `<small>Пока никто не отметился</small>`}</div>${tripCtl(e, d)}</div>`; }).join(""); };
+  $("hubTrips").addEventListener("click", async (e) => { if (await tripClick(e.target)) return; const c = e.target.closest("[data-ce]"); if (c) { haptic("tap"); go("cevent", c.dataset.ce); } });
   // hub: upcoming community events + "create"
   const drawHubCev = () => {
+    drawHubTrips();
     const box = $("hubCev"); if (!box) return;
     if (!me) { box.innerHTML = ""; $("ceTitle").hidden = true; return; }
     $("ceTitle").hidden = false;
     const t = bkkToday();
-    const ok = ce.list.filter((e) => e.status === "approved").map((e) => ({ e, d: ceNext(e) })).filter((x) => x.d >= t).sort((a, b) => (a.d + a.e.start_time).localeCompare(b.d + b.e.start_time)).slice(0, 6);
+    const ok = ce.list.filter((e) => e.status === "approved" && !isTrip(e)).map((e) => ({ e, d: ceNext(e) })).filter((x) => x.d >= t).sort((a, b) => (a.d + a.e.start_time).localeCompare(b.d + b.e.start_time)).slice(0, 6);
     const mine = ce.list.filter((e) => e.created_by === me.id && e.status !== "approved");
     box.innerHTML = `<div class="ce-list">${ok.map(({ e, d }) => { const g = ceGoing(e, d), org = personOf(e.created_by);
         return `<button class="ce-card" type="button" data-ce="${e.id}"><span class="ce-ic">${esc(e.emoji)}</span><span class="ce-t"><b>${esc(e.title)}</b><small>${esc(dayLabel(d))} · ${hm(e.start_time)}${e.weekly ? " · каждую неделю" : ""} · ${e.price ? e.price + " ฿" : "бесплатно"}</small><small>от ${esc(org.nick)}${g.length ? ` · ${g.length} ${plural(g.length, "идёт", "идут", "идут")}` : ""}</small></span><span class="wk-go">›</span></button>`; }).join("")
@@ -7468,7 +7493,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const dates = ceDates(e, t, addDays(t, 35)).slice(0, 5);
     if (!dates.includes(ceDay)) ceDay = dates[0] || e.day;
     const g = ceGoing(e, ceDay), going = ceMine(e, ceDay);
-    box.innerHTML = `<div class="ce-hero"><span class="ce-big">${esc(e.emoji)}</span><div class="pm-mark">ИВЕНТ ДАЧНИКОВ${e.weekly ? " · каждую неделю" : ""}</div><h1>${esc(e.title)}</h1>
+    box.innerHTML = `<div class="ce-hero"><span class="ce-big">${esc(e.emoji)}</span><div class="pm-mark">${isTrip(e) ? "ПОЕЗДКА" : "ИВЕНТ ДАЧНИКОВ"}${e.weekly ? " · каждую неделю" : ""}</div><h1>${esc(e.title)}</h1>
         <button class="ce-org" type="button" data-orgp="${e.created_by}">${avaP(org)}<span>организатор <b>${esc(org.nick)}</b></span></button>
         ${e.status === "pending" ? `<span class="ce-state">⏳ на проверке у @tivishka</span>` : e.status === "rejected" ? `<span class="ce-state bad">❌ не прошёл проверку</span>` : ""}</div>
       ${dates.length > 1 ? `<div class="ev-days so-days" role="group" aria-label="Дата">${dates.map((d) => `<button class="chip" type="button" data-ceday="${d}" aria-pressed="${d === ceDay}">${esc(dayLabel(d))}</button>`).join("")}</div>` : ""}
@@ -7477,15 +7502,16 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
         ${placeChip(e)}
         ${e.description ? `<p class="ce-desc">${ceRich(e.description)}</p>` : ""}
         ${ceLinks(e)}
-        <h2 class="h2" style="margin-top:4px">${g.length ? `Идут ${g.length}` : "Пока никто не записался"}</h2>
+        <h2 class="h2" style="margin-top:4px">${g.length ? `${isTrip(e) ? "Едут" : "Идут"} ${g.length}` : isTrip(e) ? "Пока никто не отметился" : "Пока никто не записался"}</h2>
       </div>
-      ${g.map((x) => { const pp = personOf(x.user_id); return `<div class="sl-row"><span class="so-who">${avaP(pp)}<b>${esc(pp.nick)}${x.user_id === me.id ? " · ты" : ""}</b></span>${mineOrg && x.user_id !== me.id ? `<button class="x-rm" type="button" data-cerm="${x.user_id}" aria-label="Убрать">×</button>` : ""}</div>`; }).join("")}
-      <div class="ev-act" style="padding-top:12px">${ok ? (going ? `<span class="tag ok mine">ты идёшь ✓</span><button class="linkish" type="button" data-leave>не смогу</button>` : `<button class="pill sm" type="button" data-cejoin>я буду</button>`) : ""}</div>
+      ${g.map((x) => { const pp = personOf(x.user_id); return `<div class="sl-row"><span class="so-who">${avaP(pp)}<b>${esc(pp.nick)}${x.user_id === me.id ? " · ты" : ""}</b>${isTrip(e) && tripHowTag(e, ceDay, x.user_id) ? `<small class="tr-tag">${tripHowTag(e, ceDay, x.user_id)}</small>` : ""}</span>${mineOrg && x.user_id !== me.id ? `<button class="x-rm" type="button" data-cerm="${x.user_id}" aria-label="Убрать">×</button>` : ""}</div>`; }).join("")}
+      ${ok && isTrip(e) ? (() => { const no = (e.ctrip || []).filter((x) => x.day === ceDay && !x.going); return `<div class="t-body" style="padding-top:12px;gap:10px">${tripCtl(e, ceDay)}${no.length ? `<p class="bio-meta" style="margin:0">Не едут: ${no.map((x) => esc(personOf(x.user_id).nick)).join(", ")}</p>` : ""}</div>`; })() : `<div class="ev-act" style="padding-top:12px">${ok ? (going ? `<span class="tag ok mine">ты идёшь ✓</span><button class="linkish" type="button" data-leave>не смогу</button>` : `<button class="pill sm" type="button" data-cejoin>я буду</button>`) : ""}</div>`}
       ${mineOrg || canGrant ? `<div class="t-body" style="padding-top:0"><button class="linkish" type="button" data-cecancel style="justify-self:start;color:var(--red)">отменить ивент</button></div>` : ""}
       </div></div>`;
   };
   $("cevBody").addEventListener("click", async (ev2) => {
     const e = ce.list.find((x) => x.id === ceId); if (!e) return;
+    if (await tripClick(ev2.target)) return;
     const b = ev2.target.closest("button"); if (!b) return;
     if (b.dataset.ceday) { ceDay = b.dataset.ceday; return drawCev(); }
     if (b.dataset.orgp) return go("profile", b.dataset.orgp);
@@ -7498,23 +7524,25 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const openCevCreate = () => {
     if (!me) return go("auth");
     const t = bkkToday(), days = Array.from({ length: 14 }, (_, i) => addDays(t, i));
-    let emoji = "✨", day = t, weekly = false, busy = false, links = [];
+    let emoji = "✨", day = t, weekly = false, busy = false, links = [], kind = "event";
     const v = document.createElement("div"); v.className = "veil bank-veil";
     const syncLinks = () => { links = [...v.querySelectorAll(".ce-link")].map((r) => ({ label: r.querySelector("[name=ll]").value, url: r.querySelector("[name=lu]").value })); };
     const draw = (linksReady) => {
       if (!linksReady) syncLinks();
       const f0 = v.querySelector("form"), keepNew = f0 ? [f0.elements.pln.value, f0.elements.plu.value] : ["", ""], keep = f0 ? Object.fromEntries(["ti", "de", "tm", "pr"].map((k) => [k, f0.elements[k].value])) : { ti: "", de: "", tm: "19:00", pr: "0" };
-      const keepPl = f0?.elements.plid?.value || "";
+      const keepPl = f0?.elements.plid?.value || "", keepDd = f0?.elements.dd?.value || "", trip = kind === "trip";
       v.innerHTML = `<div class="bank ce-sheet" role="dialog" aria-modal="true" aria-label="Свой ивент"><form id="ceForm" onsubmit="return false">
-        <div class="ps-h"><div class="eyebrow">Свой ивент · пройдёт проверку</div><h2 class="h2">Организуй что-нибудь</h2></div>
-        <div class="ce-emojis">${CE_EMOJI.map((x) => `<button type="button" data-cee="${x}" aria-pressed="${x === emoji}">${x}</button>`).join("")}</div>
-        <input class="field" name="ti" maxlength="60" placeholder="Тема: например, Чайная церемония" value="${esc(keep.ti)}" required>
+        <div class="ps-h"><div class="eyebrow">Свой ивент · пройдёт проверку</div><h2 class="h2">${trip ? "Куда едем?" : "Организуй что-нибудь"}</h2></div>
+        <div class="fm-tabs ce-kind" role="tablist" aria-label="Тип"><button type="button" role="tab" data-cekind="event" aria-selected="${!trip}">Ивент</button><button type="button" role="tab" data-cekind="trip" aria-selected="${trip}">Поездка</button></div>
+        <div class="ce-emojis">${[...new Set([emoji, ...CE_EMOJI])].map((x) => `<button type="button" data-cee="${x}" aria-pressed="${x === emoji}">${x}</button>`).join("")}</div>
+        <input class="field" name="ti" maxlength="60" placeholder="${trip ? "Например, поездка на Пхи-Пхи" : "Тема: например, Чайная церемония"}" value="${esc(keep.ti)}" required>
         <textarea class="field" name="de" maxlength="600" placeholder="Что будет, что взять с собой. Можно писать адрес, ссылки и @контакты">${esc(keep.de)}</textarea>
-        <span class="eyebrow">Когда</span>
+        <span class="eyebrow">${trip ? "Когда выезжаем" : "Когда"}</span>
         <div class="an-days">${days.map((d) => { const q = dayParts(d); return `<button type="button" class="wd${d === t ? " today" : ""}" data-ced="${d}" aria-selected="${d === day}"><small>${d === t ? "сег" : DOW[q.w]}</small><b>${q.d}</b><span class="wd-dots"></span></button>`; }).join("")}</div>
-        <div class="an-fields"><label>начало<input class="field" type="time" name="tm" value="${keep.tm}" required></label><label>цена, ฿<input class="field" type="number" name="pr" min="0" max="10000" step="1" value="${keep.pr}"></label>
-          <label>повтор<button class="field ce-wk" type="button" data-cewk aria-pressed="${weekly}">${weekly ? "каждую неделю" : "один раз"}</button></label>
-          <label class="wide">локация${placeSelect(keepPl)}</label></div>
+        ${trip ? `<label class="ce-dd">или другая дата<input class="field" type="date" name="dd" min="${t}" max="${addDays(t, 90)}" value="${keepDd}"></label>` : ""}
+        <div class="an-fields"><label>${trip ? "выезд" : "начало"}<input class="field" type="time" name="tm" value="${keep.tm}" required></label><label>цена, ฿<input class="field" type="number" name="pr" min="0" max="10000" step="1" value="${keep.pr}"></label>
+          ${trip ? "" : `<label>повтор<button class="field ce-wk" type="button" data-cewk aria-pressed="${weekly}">${weekly ? "каждую неделю" : "один раз"}</button></label>`}
+          <label class="wide">${trip ? "куда или место сбора" : "локация"}${placeSelect(keepPl)}</label></div>
         <span class="eyebrow">Ссылки</span>
         ${links.map((l) => `<div class="ce-link"><input class="field" name="ll" maxlength="40" placeholder="Подпись" aria-label="Подпись к ссылке" value="${esc(l.label)}"><input class="field" name="lu" maxlength="500" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="Ссылка или @контакт" aria-label="Ссылка" value="${esc(l.url)}"><button type="button" data-cerl aria-label="Убрать ссылку">×</button></div>`).join("")}
         ${links.length < 5 ? `<button class="ce-addl" type="button" data-cealn>+ добавить ссылку</button>` : ""}
@@ -7531,6 +7559,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       const b = e.target.closest("button"); if (!b) return;
       if (b.hasAttribute("data-cealn")) { syncLinks(); links = [...links, { label: "", url: "" }]; draw(true); const r0 = v.querySelectorAll(".ce-link"); r0[r0.length - 1]?.querySelector("[name=lu]").focus(); return; }
       if (b.hasAttribute("data-cerl")) { syncLinks(); const i0 = [...v.querySelectorAll("[data-cerl]")].indexOf(b); links = links.filter((_, k) => k !== i0); return draw(true); }
+      if (b.dataset.cekind) { kind = b.dataset.cekind; if (kind === "trip") { weekly = false; if (emoji === "✨") emoji = "🏝️"; } else if (emoji === "🏝️") emoji = "✨"; return draw(); }
       if (b.dataset.cee) { emoji = b.dataset.cee; return draw(); }
       if (b.dataset.ced) { day = b.dataset.ced; return draw(); }
       if (b.hasAttribute("data-cewk")) { weekly = !weekly; return draw(); }
@@ -7540,7 +7569,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
           syncLinks();
           let place_id = f.elements.plid.value || null, place = null, mapLink = [];
           if (place_id === "new") { place_id = null; place = f.elements.pln.value.trim(); if (!place) throw new Error("Напиши название локации"); const mu = ceUrl(f.elements.plu.value); if (mu) mapLink = [{ label: "Локация на карте", url: mu }]; }
-          const { data: id, error } = await sb.rpc("create_cevent", { title: f.elements.ti.value, emoji, description: f.elements.de.value, day, start_time: f.elements.tm.value || "19:00", weekly, place_id, place, price: parseInt(f.elements.pr.value, 10) || 0, links: [...mapLink, ...links.map((l) => ({ label: l.label.trim(), url: ceUrl(l.url) })).filter((l) => l.url)] });
+          const { data: id, error } = await sb.rpc("create_cevent", { kind, title: f.elements.ti.value, emoji, description: f.elements.de.value, day: f.elements.dd?.value || day, start_time: f.elements.tm.value || "19:00", weekly: kind === "trip" ? false : weekly, place_id, place, price: parseInt(f.elements.pr.value, 10) || 0, links: [...mapLink, ...links.map((l) => ({ label: l.label.trim(), url: ceUrl(l.url) })).filter((l) => l.url)] });
           if (error) throw error;
           sb.functions.invoke("tg", { body: { action: "cevent_submitted", id } }).catch(() => {});
           haptic("card"); toast("Отправлено на проверку ✓ Бот напишет, когда одобрят"); v.remove();
