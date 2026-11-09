@@ -3092,6 +3092,27 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 .fm-al { display: flex; align-items: center; gap: 14px; padding: 14px; } .fm-al-t { min-width: 0; } .fm-al h2 { margin: 3px 0 4px; } .fm-al p { margin: 0; font: 600 13.5px/1.35 var(--f-body); color: var(--muted); }
 .fm-sleeve { position: relative; flex: none; display: grid; place-items: center; width: 92px; height: 92px; border-radius: 14px; overflow: hidden; color: #FFC83D; background: linear-gradient(135deg, #17125C, #5A25D6 45%, #E5368C 80%, #FF9A3D); } .fm-sleeve i:first-child { position: absolute; right: -22px; bottom: -22px; width: 74px; height: 74px; border-radius: 50%; background: repeating-radial-gradient(circle, #101018 0 2px, #1E1E2A 2px 4px); } .fm-sleeve .fm-eq { position: relative; height: 26px; gap: 4px; } .fm-sleeve .fm-eq i { width: 6px; }
 .fm-empty { display: grid; justify-items: center; gap: 5px; padding: 30px 20px; border-radius: 22px; background: #fff; box-shadow: var(--sh); text-align: center; color: #071B4D; } .fm-empty span { display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 5px; border-radius: 50%; background: #EEF1F8; } .fm-empty svg { width: 26px; height: 26px; } .fm-empty b { font: 800 16px/1.2 var(--f-body); } .fm-empty small { font: 600 13.5px/1.35 var(--f-body); color: var(--muted); }
+
+.fm-mini-on .app { padding-bottom: 92px; } .fm-mini { position: fixed; z-index: 40; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; align-items: center; gap: 2px; width: min(calc(100% - 20px), 480px); box-sizing: border-box; padding: 7px 6px 9px 7px; border-radius: 18px; overflow: hidden; background: #17125C; color: #fff; box-shadow: 0 14px 26px -10px rgba(10,5,50,.75); } .fm-mini[hidden] { display: none; }
+.fm-mini-i { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; } .fm-mini-i img { flex: none; width: 44px; height: 44px; border-radius: 10px; object-fit: cover; object-position: 75% center; } .fm-mini-i span { min-width: 0; } .fm-mini-i b, .fm-mini-i small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fm-mini-i b { font: 800 14px/1.2 var(--f-body); } .fm-mini-i small { margin-top: 2px; font: 600 12px/1.2 var(--f-body); color: #C9C4F2; }
+.fm-mini-b { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: #FFC83D; cursor: pointer; } .fm-mini-b svg { width: 25px; height: 25px; } .fm-mini-l { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.16); } .fm-mini-l u { display: block; width: 0; height: 100%; background: #FFC83D; }
+#vFmP:not([hidden]) { position: fixed; inset: 0; z-index: 70; overflow: hidden; background: #0E0A36; color: #fff; }
+.fmp { position: relative; isolation: isolate; box-sizing: border-box; display: flex; flex-direction: column; height: 100%; max-width: 520px; margin: 0 auto; padding: calc(8px + env(safe-area-inset-top, 0px)) 22px calc(14px + env(safe-area-inset-bottom, 0px)); }
+.fmp-bg { position: fixed; inset: -60px; z-index: -1; background-size: cover; background-position: 75% center; filter: blur(44px) saturate(1.3) brightness(.55); }
+.fmp-top { flex: none; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; text-align: center; } .fmp-top button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: #fff; cursor: pointer; } .fmp-top svg { width: 28px; height: 28px; } .fmp-top small { display: block; font: 700 11.5px/1.2 var(--f-body); letter-spacing: .05em; color: rgba(255,255,255,.72); } .fmp-top b { display: block; margin-top: 2px; font: 800 14px/1.2 var(--f-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fmp-main { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 8px 0 12px; } .fmp-cover { position: relative; width: min(100%, 44vh); aspect-ratio: 1; } .fmp-cover > img { width: 100%; height: 100%; border-radius: 22px; object-fit: cover; object-position: 75% center; box-shadow: 0 26px 44px -18px rgba(0,0,0,.8); transform: scale(.94); transition: transform .35s ease; } .playing .fmp-cover > img { transform: scale(1); }
+.fmp-cam { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 0; border-radius: 99px; background: rgba(10,8,40,.72); color: #fff; font: 800 12.5px/1 var(--f-body); cursor: pointer; } .fmp-cam svg { width: 18px; height: 18px; }
+.fmp-meta { flex: none; } .fmp-meta h1 { margin: 0; font: 800 22px/1.2 var(--f-display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fmp-meta p { margin: 4px 0 0; font: 600 15px/1.25 var(--f-body); color: rgba(255,255,255,.76); }
+.fmp-seek { --p: 0%; flex: none; width: 100%; height: 26px; margin: 8px 0 0; padding: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; } .fmp-seek::-webkit-slider-runnable-track { height: 5px; border-radius: 3px; background: linear-gradient(to right, #FFC83D var(--p), rgba(255,255,255,.26) var(--p)); } .fmp-seek::-moz-range-track { height: 5px; border-radius: 3px; background: linear-gradient(to right, #FFC83D var(--p), rgba(255,255,255,.26) var(--p)); } .fmp-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -5.5px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.4); } .fmp-seek::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: #fff; }
+.fmp-times { flex: none; display: flex; justify-content: space-between; font: 700 12px/1 var(--f-body); font-variant-numeric: tabular-nums; color: rgba(255,255,255,.7); }
+.fmp-ctl { flex: none; display: flex; align-items: center; justify-content: space-between; margin: 8px 0 8px; } .fmp-ctl button { position: relative; display: grid; place-items: center; width: 56px; height: 56px; border: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; } .fmp-ctl svg { width: 34px; height: 34px; } .fmp-ctl .sm { width: 46px; height: 46px; color: rgba(255,255,255,.62); } .fmp-ctl .sm svg { width: 23px; height: 23px; } .fmp-ctl .sm.act { color: #FFC83D; } .fmp-ctl sup { position: absolute; right: 7px; top: 7px; font: 900 10px/1 var(--f-body); } .fmp-ctl .big { width: 76px; height: 76px; background: #FFC83D; color: #17125C; box-shadow: 0 12px 22px -8px rgba(255,200,61,.6); } .fmp-ctl .big svg { width: 38px; height: 38px; }
+.fmp-tabs { flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .fmp-tabs button { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; border: 0; border-radius: 14px; background: rgba(255,255,255,.12); color: #fff; font: 800 13.5px/1 var(--f-body); cursor: pointer; } .fmp-tabs svg { width: 18px; height: 18px; } .fmp-tabs button[aria-pressed="true"] { background: #fff; color: #17125C; }
+.fmp-main.lyrics, .fmp-main.queue { align-items: stretch; justify-content: stretch; } .fmp-lyr { position: relative; flex: 1; min-width: 0; overflow-y: auto; padding: 12px 0 40%; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 86%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 86%, transparent); scrollbar-width: none; } .fmp-lyr::-webkit-scrollbar { display: none; } .fmp-lyr button, .fmp-lyr p { display: block; width: 100%; margin: 0; padding: 7px 0; border: 0; background: none; text-align: left; font: 800 25px/1.28 var(--f-body); color: rgba(255,255,255,.42); } .fmp-lyr p { color: #fff; font-size: 21px; } .fmp-lyr .gap { padding: 10px 0; } .fmp-lyr button { cursor: pointer; transition: color .25s; } .fmp-lyr button.past { color: rgba(255,255,255,.62); } .fmp-lyr button.on { color: #fff; }
+.fmp-nolyr { display: grid; justify-items: center; gap: 10px; padding-top: 18%; color: rgba(255,255,255,.72); } .fmp-nolyr svg { width: 34px; height: 34px; } .fmp-nolyr b { font: 800 16px/1.2 var(--f-body); }
+.fmp-q { flex: 1; min-width: 0; overflow-y: auto; display: grid; align-content: start; gap: 4px; scrollbar-width: none; } .fmp-q-h { font: 800 13px/1.2 var(--f-body); color: rgba(255,255,255,.7); margin-bottom: 4px; } .fmp-q button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 7px; border: 0; border-radius: 13px; background: none; color: #fff; text-align: left; cursor: pointer; } .fmp-q button.on { background: rgba(255,255,255,.14); } .fmp-q img { flex: none; width: 46px; height: 46px; border-radius: 9px; object-fit: cover; object-position: 75% center; } .fmp-q span { flex: 1; min-width: 0; } .fmp-q b, .fmp-q small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fmp-q b { font: 800 14.5px/1.2 var(--f-body); } .fmp-q small { margin-top: 2px; font: 600 12.5px/1.2 var(--f-body); color: rgba(255,255,255,.66); } .fmp-q em { font: 700 12.5px/1 var(--f-body); font-style: normal; color: rgba(255,255,255,.66); }
+.fm-demo { display: flex; align-items: center; gap: 13px; width: 100%; padding: 12px; border: 0; border-radius: 22px; background: linear-gradient(120deg, #17125C, #5A25D6 60%, #E5368C); color: #fff; text-align: left; box-shadow: var(--sh); cursor: pointer; } .fm-demo img { flex: none; width: 82px; height: 82px; border-radius: 14px; object-fit: cover; object-position: 75% center; } .fm-demo small { display: block; font: 800 11.5px/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: #FFD08A; } .fm-demo b { display: block; margin: 5px 0 4px; font: 800 17px/1.2 var(--f-display); } .fm-demo em { display: block; font: 600 13px/1.3 var(--f-body); font-style: normal; color: rgba(255,255,255,.82); }
+.fm-list { display: grid; gap: 2px; padding: 6px; border-radius: 20px; background: #fff; box-shadow: var(--sh); } .fm-row { display: flex; align-items: center; gap: 11px; width: 100%; padding: 7px; border: 0; border-radius: 13px; background: none; color: #071B4D; text-align: left; cursor: pointer; } .fm-row.on { background: #EEF1F8; } .fm-row img { flex: none; width: 46px; height: 46px; border-radius: 9px; object-fit: cover; object-position: 75% center; } .fm-row span { flex: 1; min-width: 0; } .fm-row b, .fm-row small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fm-row b { font: 800 14.5px/1.2 var(--f-body); } .fm-row small { margin-top: 2px; font: 600 12.5px/1.2 var(--f-body); color: var(--muted); } .fm-row em { font: 700 12.5px/1 var(--f-body); font-style: normal; color: var(--muted); }
+.fm-note { margin: -6px 4px 0; font: 600 12.5px/1.3 var(--f-body); color: var(--muted); text-align: center; }
 </style>
 </head>
 <body>
@@ -3162,6 +3183,8 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     <div class="sport-hero fm"><span class="fm-rec" aria-hidden="true"><span class="fm-vinyl"><span class="fm-label"><img src="logo-dacha-mini.webp?v=2" alt=""></span></span><svg class="fm-arm" viewBox="0 0 60 100"><path d="M50 8L44 58 22 86" fill="none" stroke="#F2F4FA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="9" r="8" fill="#F2F4FA"/><path d="M15 80l11 9-7 8-10-9z" fill="#FFC83D"/></svg></span><div class="eyebrow"><span class="fm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>РАДИО ДАЧИ</div><h1>DACHA FM</h1><p>Альбомы, треки и подкасты дачников</p></div>
     <div id="fmBox"></div>
   </section>
+
+  <section id="vFmP" hidden></section>
 
   <!-- ALL RATINGS (from «Дачники») -->
   <section id="vRat" class="col" hidden>
@@ -3590,6 +3613,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     </div>
   </section>
 </main>
+<div class="fm-mini" id="fmMini" hidden><button class="fm-mini-i" type="button" data-fpm="open" aria-label="Открыть плеер"><img id="fmMiniC" alt=""><span><b id="fmMiniT"></b><small id="fmMiniA"></small></span></button><button class="fm-mini-b" type="button" data-fpm="play" id="fmMiniP" aria-label="Играть"></button><button class="fm-mini-b" type="button" data-fpm="next" id="fmMiniN" aria-label="Следующий трек"></button><i class="fm-mini-l"><u id="fmMiniL"></u></i></div>
 
 <template id="logoTpl">
   <img src="logo-dacha.png" alt="DACHA · мафия" draggable="false">
@@ -3598,7 +3622,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261109071427"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261109073812"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -3918,7 +3942,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   });
 
   /* ---------- navigation ---------- */
-  const VIEWS = ["vFm", "vShron", "vInbox", "vChat", "vOnline", "vGame", "vWorld", "vRat", "vCev", "vReq", "vPremium", "vPay", "vHub", "vCrew", "vSport", "vHome", "vAuth", "vProfile", "vPeople", "vMonth", "vDeck", "vPick", "vCount", "vRoles", "vLive", "vDeal", "vDone", "vCard", "vNotes", "vEvents", "vPlayer"];
+  const VIEWS = ["vFmP", "vFm", "vShron", "vInbox", "vChat", "vOnline", "vGame", "vWorld", "vRat", "vCev", "vReq", "vPremium", "vPay", "vHub", "vCrew", "vSport", "vHome", "vAuth", "vProfile", "vPeople", "vMonth", "vDeck", "vPick", "vCount", "vRoles", "vLive", "vDeal", "vDone", "vCard", "vNotes", "vEvents", "vPlayer"];
   let profileId = null;
   const online = () => S.hostMode === "online";
   const hostView = () => {
@@ -3933,6 +3957,9 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const navStack = [];
   let navBack = false, navReady = false;
   const goBack = () => { haptic("tap"); const t = navStack.pop(); navBack = true; try { go(t ? t.v : "hub", t?.a); } finally { navBack = false; } };
+  const FP = { list: [], order: [], pos: 0, on: false, t: 0, d: 0, shuffle: false, repeat: 0, panel: "cover", audio: null, sim: null, lyr: -1, covers: null, drag: false };
+  const FP_BAR = ["hub", "fm", "home", "sport", "sportrate", "sportlist", "profile", "crew", "ratings", "people", "inbox", "events"];
+  const fpBar = (view) => { const show = !!FP.list.length && FP_BAR.includes(view); $("fmMini").hidden = !show; document.body.classList.toggle("fm-mini-on", show); };
   const go = (view, arg) => {
     // whatever screen DACHA opens on, the map point of those who share it gets refreshed
     if (me && !window.__geoBoot) { window.__geoBoot = 1; setTimeout(() => autoHere(), 2500); setTimeout(() => { startInvites().then(() => startDM()).catch(() => startDM()); }, 800); }
@@ -3956,15 +3983,16 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (view === "pay" && S.view !== "pay") payFrom = S.view;
     if (view === "profile" && !profileId) view = "auth";
     S.view = view;
-    const id = { fm: "vFm", shron: "vShron", inbox: "vInbox", chat: "vChat", online: "vOnline", game: "vGame", world: "vWorld", ratings: "vRat", cevent: "vCev", sportlist: "vSport", sportrate: "vSport", sportorg: "vSport", requests: "vReq", premium: "vPremium", pay: "vPay", hub: "vHub", crew: "vCrew", sport: "vSport", home: "vHome", auth: "vAuth", profile: "vProfile", people: "vPeople", month: "vMonth", deck: "vDeck", host: null, card: "vCard", notes: "vNotes", events: "vEvents", player: "vPlayer" }[view] || hostView();
+    const id = { fmplayer: "vFmP", fm: "vFm", shron: "vShron", inbox: "vInbox", chat: "vChat", online: "vOnline", game: "vGame", world: "vWorld", ratings: "vRat", cevent: "vCev", sportlist: "vSport", sportrate: "vSport", sportorg: "vSport", requests: "vReq", premium: "vPremium", pay: "vPay", hub: "vHub", crew: "vCrew", sport: "vSport", home: "vHome", auth: "vAuth", profile: "vProfile", people: "vPeople", month: "vMonth", deck: "vDeck", host: null, card: "vCard", notes: "vNotes", events: "vEvents", player: "vPlayer" }[view] || hostView();
     VIEWS.forEach((v) => ($(v).hidden = v !== id));
-    $("topbar").hidden = view === "hub";
+    $("topbar").hidden = view === "hub" || view === "fmplayer";
+    fpBar(view);
     if (typeof checkBlock === "function") try { checkBlock(); } catch {}
     try { if (inTG && tg?.BackButton) view === "hub" ? tg.BackButton.hide() : tg.BackButton.show(); } catch {}
     renderTabs(view);
     if (id !== "vLive") stopLive();
     ({
-      vFm: renderFm, vShron: renderShron, vInbox: () => renderInbox(), vChat: () => renderChat(), vOnline: () => drawHubOnline(), vGame: () => renderGame(), vWorld: () => renderWorld(), vRat: renderRat, vCev: renderCev, vReq: renderReq, vPremium: renderPremium, vPay: renderPay, vHub: renderHub, vCrew: renderCrew, vSport: () => renderSport(),
+      vFmP: renderFmP, vFm: renderFm, vShron: renderShron, vInbox: () => renderInbox(), vChat: () => renderChat(), vOnline: () => drawHubOnline(), vGame: () => renderGame(), vWorld: () => renderWorld(), vRat: renderRat, vCev: renderCev, vReq: renderReq, vPremium: renderPremium, vPay: renderPay, vHub: renderHub, vCrew: renderCrew, vSport: () => renderSport(),
       vHome: renderHome, vAuth: renderAuth, vProfile: renderProfile, vPeople: renderPeople, vMonth: () => { boardMonth = null; drawMonth(); }, vDeck: renderDeck,
       vPick: renderPick, vCount: renderCount, vRoles: renderRoles, vLive: renderLive, vDeal: renderDeal, vDone: renderDone,
       vCard: renderCard, vNotes: () => renderNotes(false), vEvents: renderEvents, vPlayer: renderPlayer,
@@ -3980,6 +4008,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const upOf = (v) => {
     if (v === "profile") return profileFrom && profileFrom !== "profile" && profileFrom !== "auth" ? profileFrom : "hub";
     if (v === "month") return "people";
+    if (v === "fmplayer") return "fm";
     if (v === "pay") return payFrom && payFrom !== "pay" && payFrom !== "auth" ? payFrom : "hub";
     if (["card", "notes", "host", "events", "player", "people", "deck"].includes(v)) return "home";
     return "hub";
@@ -8132,6 +8161,64 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     box.querySelectorAll(".shr-row .gl").forEach((x) => { x.style.width = "34px"; x.style.height = "34px"; x.style.flex = "none"; });
   };
   const EQ_HTML = `<span class="fm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>`;
+  // a track: { id, title, artist, album, cover, src, dur, lyrics }. lyrics: [{ t: seconds, x: line }] follow the music, plain strings are just read
+  const FM_DEMO = [
+    { id: "demo1", title: "Пример трека 1", artist: "DACHA FM", album: "Пример альбома", dur: 96, lyrics: [{ t: 0, x: "Это пример текста песни" }, { t: 6, x: "Строка подсвечивается" }, { t: 12, x: "вместе с музыкой" }, { t: 18, x: "и сама едет вверх" }, { t: 26, x: "Нажми на любую строку" }, { t: 33, x: "и песня перейдёт к ней" }, { t: 42, x: "Здесь будет настоящий текст" }, { t: 50, x: "когда ты загрузишь альбом" }, { t: 60, x: "У каждой строки своё время" }, { t: 72, x: "как в больших плеерах" }, { t: 84, x: "Конец примера" }] },
+    { id: "demo2", title: "Пример трека 2", artist: "DACHA FM", album: "Пример альбома", dur: 168, lyrics: ["Текст можно добавить и без времени", "Тогда он просто читается", "как обычные стихи", "", "Второй куплет", "выглядит вот так"] },
+    { id: "demo3", title: "Пример трека 3", artist: "DACHA FM", album: "Пример альбома", dur: 231, lyrics: null },
+  ];
+  const FP_I = (d, f) => `<svg viewBox="0 0 24 24" ${f ? `fill="currentColor"` : `fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"`} aria-hidden="true">${d}</svg>`;
+  const FP_IC = { play: FP_I(`<path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/>`, 1), pause: FP_I(`<rect x="6" y="4.5" width="4.4" height="15" rx="1.3"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="1.3"/>`, 1), next: FP_I(`<path d="M5 5.6v12.8a1 1 0 0 0 1.55.83L15 13.3V18a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v4.7L6.55 4.77A1 1 0 0 0 5 5.6z"/>`, 1), prev: FP_I(`<path d="M19 5.6v12.8a1 1 0 0 1-1.55.83L9 13.3V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4.7l8.45-5.93A1 1 0 0 1 19 5.6z"/>`, 1), shuffle: FP_I(`<path d="M16 4h4v4M4 20L20 4M20 16v4h-4M15 15l5 5M4 4l5 5"/>`), repeat: FP_I(`<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>`), down: FP_I(`<path d="M6 9l6 6 6-6"/>`), text: FP_I(`<path d="M4 6h16M4 11h16M4 16h10"/>`), list: FP_I(`<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>`), cam: FP_I(`<path d="M3 8a2 2 0 0 1 2-2h2.5L9 4h6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/>`) };
+  const fpFmt = (x) => { const v = Math.max(0, Math.floor(x || 0)); return `${Math.floor(v / 60)}:${String(v % 60).padStart(2, "0")}`; };
+  const fpCur = () => FP.list[FP.order[FP.pos]];
+  const fpCovers = () => { if (!FP.covers) { try { FP.covers = JSON.parse(localStorage.getItem("dacha_fm_covers") || "{}"); } catch { FP.covers = {}; } } return FP.covers; };
+  const fpCover = (t) => fpCovers()[t.id] || t.cover || "fm/sunset.svg?v=1";
+  const fpMedia = () => { if (!("mediaSession" in navigator)) return; const t = fpCur(); try { navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: t.artist, album: t.album || "DACHA FM", artwork: t.cover ? [{ src: t.cover, sizes: "512x512" }] : [] }); [["play", () => fpSet(true)], ["pause", () => fpSet(false)], ["nexttrack", () => fpStep(1)], ["previoustrack", () => fpPrev()]].forEach(([a, f]) => navigator.mediaSession.setActionHandler(a, f)); } catch {} };
+  const fpStart = (list, i) => { FP.list = list; FP.order = list.map((_, k) => k); FP.pos = i; if (FP.shuffle) fpShuffle(); FP.panel = "cover"; fpLoad(true); go("fmplayer"); };
+  const fpShuffle = () => { const cur = FP.order[FP.pos], rest = FP.order.filter((x) => x !== cur); for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; } FP.order = [cur, ...rest]; FP.pos = 0; };
+  const fpAudio = () => { if (FP.audio) return FP.audio; const a = (FP.audio = new Audio()); a.preload = "metadata"; a.setAttribute("playsinline", ""); a.addEventListener("timeupdate", () => { if (!fpCur()?.src) return; FP.t = a.currentTime; fpTick(); }); a.addEventListener("loadedmetadata", () => { if (isFinite(a.duration)) { FP.d = a.duration; fpTick(); } }); a.addEventListener("ended", fpEnded); a.addEventListener("error", () => { if (a.getAttribute("src")) { FP.on = false; fpState(); toast("Не получилось загрузить трек"); } }); return a; };
+  const fpLoad = (play) => { const t = fpCur(), a = fpAudio(); clearInterval(FP.sim); FP.t = 0; FP.d = t.dur || 0; FP.lyr = -1; if (t.src) { a.src = t.src; a.load(); } else { a.pause(); a.removeAttribute("src"); } fpMedia(); fpSet(play); fpPaint(); };
+  const fpSet = (play) => { const t = fpCur(); if (!t) return; FP.on = play; clearInterval(FP.sim); if (t.src) { if (play) FP.audio.play().catch(() => { FP.on = false; fpState(); }); else FP.audio.pause(); } else if (play) FP.sim = setInterval(() => { FP.t += 0.25; if (FP.t >= FP.d) return fpEnded(); fpTick(); }, 250); fpState(); };
+  const fpSeek = (x) => { FP.t = Math.max(0, Math.min(x, FP.d || x)); if (fpCur()?.src) FP.audio.currentTime = FP.t; fpTick(); };
+  const fpStep = (dir, auto) => { const n = FP.order.length; let p = FP.pos + dir; if (p >= n) { if (auto && FP.repeat === 0) { FP.pos = 0; return fpLoad(false); } p = 0; } if (p < 0) p = n - 1; const keep = FP.on || auto; FP.pos = p; fpLoad(keep); };
+  const fpPrev = () => (FP.t > 3 ? fpSeek(0) : fpStep(-1));
+  function fpEnded() { if (FP.repeat === 2) { fpSeek(0); fpSet(true); } else fpStep(1, true); }
+  const fpLyrIdx = (t) => { const L = t.lyrics; if (!L?.length || typeof L[0] !== "object") return -1; let k = -1; L.forEach((l, i) => { if (l.t <= FP.t + 0.05) k = i; }); return k; };
+  const fpTick = () => { const d = FP.d || 1, pct = Math.min(100, (FP.t / d) * 100), s0 = $("fmpSeek"); $("fmMiniL").style.width = pct + "%";
+    if (s0 && !FP.drag) { s0.value = FP.t; s0.style.setProperty("--p", pct + "%"); $("fmpNow").textContent = fpFmt(FP.t); $("fmpLeft").textContent = "-" + fpFmt(d - FP.t); }
+    const t = fpCur(), box = $("fmpLyr"); if (!box || !t) return; const k = fpLyrIdx(t); if (k === FP.lyr) return; FP.lyr = k; box.querySelectorAll("[data-fpt]").forEach((b, i) => { b.classList.toggle("on", i === k); b.classList.toggle("past", i < k); }); const el = box.querySelectorAll("[data-fpt]")[k]; if (el) box.scrollTo({ top: el.offsetTop - box.clientHeight * 0.34, behavior: "smooth" }); };
+  const fpState = () => { const ic = FP.on ? FP_IC.pause : FP_IC.play, lab = FP.on ? "Пауза" : "Играть"; [$("fmMiniP"), $("fmpPlay")].forEach((b) => { if (b) { b.innerHTML = ic; b.setAttribute("aria-label", lab); } }); $("vFmP").classList.toggle("playing", FP.on); try { if ("mediaSession" in navigator) navigator.mediaSession.playbackState = FP.on ? "playing" : "paused"; } catch {} fpTick(); };
+  const fpPaint = () => { const t = fpCur(); if (!t) return; $("fmMiniC").src = fpCover(t); $("fmMiniT").textContent = t.title; $("fmMiniA").textContent = t.artist; $("fmMiniN").innerHTML = FP_IC.next; if (S.view === "fmplayer") renderFmP(); if (S.view === "fm") renderFm(); fpBar(S.view); fpState(); };
+  const fpLyricsHTML = (t) => { const L = t.lyrics; if (!L?.length) return `<div class="fmp-nolyr">${FP_IC.text}<b>Текста пока нет</b></div>`; return L.map((l) => typeof l === "object" ? `<button type="button" data-fpt="${l.t}">${esc(l.x)}</button>` : l ? `<p>${esc(l)}</p>` : `<p class="gap"></p>`).join(""); };
+  const fpPanelHTML = (t) => FP.panel === "lyrics" ? `<div class="fmp-lyr" id="fmpLyr">${fpLyricsHTML(t)}</div>`
+    : FP.panel === "queue" ? `<div class="fmp-q"><div class="fmp-q-h">Дальше</div>${FP.order.map((k, i) => { const x = FP.list[k]; return `<button type="button" class="${i === FP.pos ? "on" : ""}" data-fpq="${i}"><img src="${esc(fpCover(x))}" alt=""><span><b>${esc(x.title)}</b><small>${esc(x.artist)}</small></span><em>${fpFmt(x.dur)}</em></button>`; }).join("")}</div>`
+    : `<div class="fmp-cover"><img src="${esc(fpCover(t))}" alt="Обложка">${canGrant ? `<button class="fmp-cam" type="button" data-fp="cover" aria-label="Поменять обложку">${FP_IC.cam}<span>обложка</span></button>` : ""}</div>`;
+  const renderFmP = () => { const t = fpCur(); if (!t) return go("fm");
+    $("vFmP").innerHTML = `<div class="fmp"><div class="fmp-bg" style="background-image:url('${esc(fpCover(t))}')"></div>
+      <div class="fmp-top"><button type="button" data-fp="close" aria-label="Свернуть">${FP_IC.down}</button><div><small>${t.src ? "Сейчас играет" : "Пример без звука"}</small><b>${esc(t.album || "DACHA FM")}</b></div><i></i></div>
+      <div class="fmp-main ${FP.panel}">${fpPanelHTML(t)}</div>
+      <div class="fmp-meta"><h1>${esc(t.title)}</h1><p>${esc(t.artist)}</p></div>
+      <input class="fmp-seek" id="fmpSeek" type="range" min="0" max="${FP.d || 1}" step="0.25" value="${FP.t}" aria-label="Перемотка"><div class="fmp-times"><span id="fmpNow">0:00</span><span id="fmpLeft">0:00</span></div>
+      <div class="fmp-ctl"><button type="button" data-fp="shuffle" class="sm ${FP.shuffle ? "act" : ""}" aria-label="Перемешать" aria-pressed="${FP.shuffle}">${FP_IC.shuffle}</button><button type="button" data-fp="prev" aria-label="Предыдущий трек">${FP_IC.prev}</button><button type="button" data-fp="play" class="big" id="fmpPlay" aria-label="Играть"></button><button type="button" data-fp="next" aria-label="Следующий трек">${FP_IC.next}</button><button type="button" data-fp="repeat" class="sm ${FP.repeat ? "act" : ""}" aria-label="Повтор">${FP_IC.repeat}${FP.repeat === 2 ? "<sup>1</sup>" : ""}</button></div>
+      <div class="fmp-tabs"><button type="button" data-fp="lyrics" aria-pressed="${FP.panel === "lyrics"}">${FP_IC.text}Текст</button><button type="button" data-fp="queue" aria-pressed="${FP.panel === "queue"}">${FP_IC.list}Очередь</button></div></div>`;
+    FP.lyr = -1; fpState(); };
+  const fpPickCover = () => { const t = fpCur(), inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*"; inp.onchange = () => { const f = inp.files?.[0]; if (!f) return; const img = new Image(), u = URL.createObjectURL(f); img.onload = () => { const c = document.createElement("canvas"), z = 700, m = Math.min(img.width, img.height); c.width = c.height = z; c.getContext("2d").drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, z, z); URL.revokeObjectURL(u); fpCovers()[t.id] = c.toDataURL("image/jpeg", 0.84); try { localStorage.setItem("dacha_fm_covers", JSON.stringify(FP.covers)); } catch { toast("Обложка покажется только до закрытия приложения"); } fpPaint(); }; img.onerror = () => toast("Не получилось открыть картинку"); img.src = u; }; inp.click(); };
+  $("vFmP").addEventListener("click", (e) => {
+    const q = e.target.closest("[data-fpq]"); if (q) { FP.pos = +q.dataset.fpq; return fpLoad(true); }
+    const l = e.target.closest("[data-fpt]"); if (l) return fpSeek(+l.dataset.fpt);
+    const b = e.target.closest("[data-fp]"); if (!b) return; haptic("tap"); const a = b.dataset.fp;
+    if (a === "close") return goBack();
+    if (a === "play") return fpSet(!FP.on);
+    if (a === "next") return fpStep(1);
+    if (a === "prev") return fpPrev();
+    if (a === "cover") return fpPickCover();
+    if (a === "shuffle") { FP.shuffle = !FP.shuffle; if (FP.shuffle) fpShuffle(); else { FP.pos = FP.order[FP.pos]; FP.order = FP.list.map((_, k) => k); } return renderFmP(); }
+    if (a === "repeat") { FP.repeat = (FP.repeat + 1) % 3; return renderFmP(); }
+    if (a === "lyrics" || a === "queue") { FP.panel = FP.panel === a ? "cover" : a; return renderFmP(); }
+  });
+  $("vFmP").addEventListener("input", (e) => { if (e.target.id !== "fmpSeek") return; FP.drag = true; const v = +e.target.value, d = FP.d || 1; e.target.style.setProperty("--p", (v / d) * 100 + "%"); $("fmpNow").textContent = fpFmt(v); $("fmpLeft").textContent = "-" + fpFmt(d - v); });
+  $("vFmP").addEventListener("change", (e) => { if (e.target.id !== "fmpSeek") return; FP.drag = false; fpSeek(+e.target.value); });
+  $("fmMini").addEventListener("click", (e) => { const b = e.target.closest("[data-fpm]"); if (!b) return; haptic("tap"); const a = b.dataset.fpm; if (a === "open") return go("fmplayer"); if (a === "play") return fpSet(!FP.on); if (a === "next") return fpStep(1); });
   const FM = { tab: "albums" };
   const FM_TABS = [["albums", "Альбомы"], ["tracks", "Треки"], ["pods", "Подкасты"]];
   const FM_IC = {
@@ -8139,14 +8226,16 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     mic: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>`,
   };
   const renderFm = () => {
-    const shelf = FM.tab === "albums"
-      ? `<div class="ticket fm-album"><div class="ticket-in"><div class="fm-al"><span class="fm-sleeve" aria-hidden="true"><i></i>${EQ_HTML}</span><div class="fm-al-t"><div class="eyebrow">Скоро</div><h2 class="h2">Первый альбом</h2><p>Появится здесь, слушать можно будет прямо в приложении</p></div></div></div></div>`
+    const demo = canGrant ? FM_DEMO : [], cur = FP.list.length ? fpCur() : null;
+    const rows = demo.map((t, i) => `<button class="fm-row ${cur?.id === t.id ? "on" : ""}" type="button" data-fmplay="${i}"><img src="${esc(fpCover(t))}" alt=""><span><b>${esc(t.title)}</b><small>${esc(t.artist)}</small></span><em>${fpFmt(t.dur)}</em></button>`).join("");
+    const shelf = FM.tab === "tracks" && demo.length ? `<div class="fm-list">${rows}</div><p class="fm-note">Пример без звука. Его видишь только ты</p>` : FM.tab === "albums"
+      ? (demo.length ? `<button class="fm-demo" type="button" data-fmplay="0"><img src="${esc(fpCover(demo[0]))}" alt=""><span><small>Пример</small><b>Пример альбома</b><em>${demo.length} трека · нажми, чтобы открыть плеер</em></span></button><div class="fm-list">${rows}</div><p class="fm-note">Пример без звука. Его видишь только ты</p>` : "") + `<div class="ticket fm-album"><div class="ticket-in"><div class="fm-al"><span class="fm-sleeve" aria-hidden="true"><i></i>${EQ_HTML}</span><div class="fm-al-t"><div class="eyebrow">Скоро</div><h2 class="h2">Первый альбом</h2><p>Появится здесь, слушать можно будет прямо в приложении</p></div></div></div></div>`
       : FM.tab === "tracks"
         ? `<div class="fm-empty"><span>${FM_IC.note}</span><b>Треков пока нет</b><small>Они появятся вместе с первым альбомом</small></div>`
         : `<div class="fm-empty"><span>${FM_IC.mic}</span><b>Подкастов пока нет</b><small>Первые выпуски появятся здесь</small></div>`;
     $("fmBox").innerHTML = `<div class="fm-tabs" role="tablist" aria-label="Разделы DACHA FM">${FM_TABS.map(([k, l]) => `<button type="button" role="tab" aria-selected="${FM.tab === k}" data-fmtab="${k}">${l}</button>`).join("")}</div>${shelf}`;
   };
-  $("fmBox").addEventListener("click", (e) => { const b = e.target.closest("[data-fmtab]"); if (!b || b.dataset.fmtab === FM.tab) return; haptic("tap"); FM.tab = b.dataset.fmtab; renderFm(); });
+  $("fmBox").addEventListener("click", (e) => { const pl = e.target.closest("[data-fmplay]"); if (pl) { haptic("tap"); return fpStart(FM_DEMO, +pl.dataset.fmplay); } const b = e.target.closest("[data-fmtab]"); if (!b || b.dataset.fmtab === FM.tab) return; haptic("tap"); FM.tab = b.dataset.fmtab; renderFm(); });
   const renderShron = async () => {
     const box = $("shronBox"); box.onclick = null; clearInterval(SH.wait); box.dataset.w = "";
     if (!sb || !me) { box.innerHTML = loginPrompt(); return; }
