@@ -13,7 +13,7 @@ revoke all on fm_plays from anon, authenticated;
 create or replace function fm_listen(track_ text) returns void language plpgsql security definer set search_path = public as $$
 declare me_ uuid := auth.uid();
 begin
-  if me_ is null or track_ !~ '^[a-z0-9_-]{1,24}$' then return; end if;
+  if me_ is null or track_ !~ '^[a-z0-9_-]{1,24}$' or can_grant_premium() then return; end if;   -- прослушивания @tivishka не считаются
   if exists (select 1 from fm_plays where track = track_ and user_id = me_ and at > now() - interval '10 minutes') then return; end if;
   insert into fm_plays (track, user_id) values (track_, me_);
 end $$;
@@ -22,12 +22,13 @@ create or replace function fm_stats() returns jsonb language plpgsql stable secu
 declare res jsonb;
 begin
   if not can_grant_premium() then raise exception 'only tivishka'; end if;
+  with x as (select * from fm_plays where user_id not in (select id from profiles where lower(tg_username) = 'tivishka'))
   select jsonb_build_object(
     'listeners', count(distinct user_id),
     'plays', count(*),
     'today', count(distinct user_id) filter (where (at at time zone 'Asia/Bangkok')::date = (now() at time zone 'Asia/Bangkok')::date),
-    'tracks', coalesce((select jsonb_object_agg(track, jsonb_build_array(l, p)) from (select track, count(distinct user_id) l, count(*) p from fm_plays group by 1) z), '{}'::jsonb)
-  ) into res from fm_plays;
+    'tracks', coalesce((select jsonb_object_agg(track, jsonb_build_array(l, p)) from (select track, count(distinct user_id) l, count(*) p from x group by 1) z), '{}'::jsonb)
+  ) into res from x;
   return res;
 end $$;
 
