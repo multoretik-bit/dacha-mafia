@@ -3627,7 +3627,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261109081808"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261109082204"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -3964,7 +3964,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const goBack = () => { haptic("tap"); const t = navStack.pop(); navBack = true; try { go(t ? t.v : "hub", t?.a); } finally { navBack = false; } };
   const FP = { list: [], order: [], pos: 0, on: false, t: 0, d: 0, shuffle: false, repeat: 0, panel: "cover", audio: null, lyr: -1, covers: null, drag: false };
   const FP_BAR = ["hub", "fm", "home", "sport", "sportrate", "sportlist", "profile", "crew", "ratings", "people", "inbox", "events"];
-  const fpBar = (view) => { const show = !!FP.list.length && FP_BAR.includes(view); $("fmMini").hidden = !show; document.body.classList.toggle("fm-mini-on", show); };
+  const fpBar = (view) => { if (FP.list.length) fpSave(true); const show = !!FP.list.length && FP_BAR.includes(view); $("fmMini").hidden = !show; document.body.classList.toggle("fm-mini-on", show); };
   const go = (view, arg) => {
     // whatever screen DACHA opens on, the map point of those who share it gets refreshed
     if (me && !window.__geoBoot) { window.__geoBoot = 1; setTimeout(() => autoHere(), 2500); setTimeout(() => { startInvites().then(() => startDM()).catch(() => startDM()); }, 800); }
@@ -8172,23 +8172,26 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const FP_IC = { play: FP_I(`<path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/>`, 1), pause: FP_I(`<rect x="6" y="4.5" width="4.4" height="15" rx="1.3"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="1.3"/>`, 1), next: FP_I(`<path d="M5 5.6v12.8a1 1 0 0 0 1.55.83L15 13.3V18a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v4.7L6.55 4.77A1 1 0 0 0 5 5.6z"/>`, 1), prev: FP_I(`<path d="M19 5.6v12.8a1 1 0 0 1-1.55.83L9 13.3V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4.7l8.45-5.93A1 1 0 0 1 19 5.6z"/>`, 1), shuffle: FP_I(`<path d="M16 4h4v4M4 20L20 4M20 16v4h-4M15 15l5 5M4 4l5 5"/>`), repeat: FP_I(`<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>`), down: FP_I(`<path d="M6 9l6 6 6-6"/>`), text: FP_I(`<path d="M4 6h16M4 11h16M4 16h10"/>`), list: FP_I(`<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>`), cam: FP_I(`<path d="M3 8a2 2 0 0 1 2-2h2.5L9 4h6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/>`) };
   const fpFmt = (x) => { const v = Math.max(0, Math.floor(x || 0)); return `${Math.floor(v / 60)}:${String(v % 60).padStart(2, "0")}`; };
   const fpCur = () => FP.list[FP.order[FP.pos]];
+  function fpSave(force) { if (!FP.list.length) return; const now = Date.now(); if (!force && now - (FP.savedAt || 0) < 3000) return; FP.savedAt = now; try { localStorage.setItem("dacha_fm_now", JSON.stringify({ order: FP.order.map((k) => FP.list[k].id), pos: FP.pos, t: Math.floor(FP.t), shuffle: FP.shuffle, repeat: FP.repeat, panel: FP.panel, open: S.view === "fmplayer" })); } catch {} }
+  // after a restart: the same track at the same second, on pause (a phone won't start sound by itself)
+  const fpRestore = () => { let d = null; try { d = JSON.parse(localStorage.getItem("dacha_fm_now") || "null"); } catch {} if (!d?.order?.length) return null; const all = FM_ALBUM.tracks, order = d.order.map((id) => all.findIndex((x) => x.id === id)); if (order.some((k) => k < 0) || !all[order[d.pos]]) return null; FP.list = all; FP.order = order; FP.pos = d.pos; FP.shuffle = !!d.shuffle; FP.repeat = d.repeat || 0; FP.panel = d.panel || "cover"; fpLoad(false); const t0 = d.t >= (fpCur().dur || 0) - 2 ? 0 : d.t || 0; FP.t = t0; FP.resume = t0; fmLyrics(); fpTick(); return d; };
   const fpCovers = () => { if (!FP.covers) { try { FP.covers = JSON.parse(localStorage.getItem("dacha_fm_covers") || "{}"); } catch { FP.covers = {}; } } return FP.covers; };
   const fpCover = (t) => fpCovers()[t.id] || t.cover || "fm/sunset.svg?v=1";
   const fpMedia = () => { if (!("mediaSession" in navigator)) return; const t = fpCur(); try { navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: t.artist, album: t.album || "DACHA FM", artwork: t.cover ? [{ src: t.cover, sizes: "512x512" }] : [] }); [["play", () => fpSet(true)], ["pause", () => fpSet(false)], ["nexttrack", () => fpStep(1)], ["previoustrack", () => fpPrev()]].forEach(([a, f]) => navigator.mediaSession.setActionHandler(a, f)); } catch {} };
   const fpStart = (list, i) => { FP.list = list; FP.order = list.map((_, k) => k); FP.pos = i; if (FP.shuffle) fpShuffle(); FP.panel = "cover"; fpLoad(true); go("fmplayer"); };
   const fpShuffle = () => { const cur = FP.order[FP.pos], rest = FP.order.filter((x) => x !== cur); for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; } FP.order = [cur, ...rest]; FP.pos = 0; };
-  const fpAudio = () => { if (FP.audio) return FP.audio; const a = (FP.audio = new Audio()); a.preload = "metadata"; a.setAttribute("playsinline", ""); a.addEventListener("timeupdate", () => { const cur = fpCur(); if (!cur?.src) return; const dt = a.currentTime - FP.t; if (dt > 0 && dt < 1.5 && !FP.counted && (FP.heard = (FP.heard || 0) + dt) >= 30) { FP.counted = true; if (sb && me) sb.rpc("fm_listen", { track_: cur.id }).then(() => {}, () => {}); } FP.t = a.currentTime; fpTick(); }); a.addEventListener("loadedmetadata", () => { if (isFinite(a.duration)) { FP.d = a.duration; fpTick(); } }); a.addEventListener("ended", fpEnded); a.addEventListener("error", () => { if (a.getAttribute("src")) { FP.on = false; fpState(); toast("Не получилось загрузить трек"); } }); return a; };
-  const fpLoad = (play) => { const t = fpCur(), a = fpAudio(); FP.t = 0; FP.heard = 0; FP.counted = false; FP.d = t.dur || 0; FP.lyr = -1; if (t.src) { a.src = t.src; a.load(); } else { a.pause(); a.removeAttribute("src"); } fpMedia(); fpSet(play, true); fpPaint(); };
+  const fpAudio = () => { if (FP.audio) return FP.audio; const a = (FP.audio = new Audio()); a.preload = "metadata"; a.setAttribute("playsinline", ""); a.addEventListener("timeupdate", () => { const cur = fpCur(); if (!cur?.src || FP.resume != null) return; const dt = a.currentTime - FP.t; if (dt > 0 && dt < 1.5 && !FP.counted && (FP.heard = (FP.heard || 0) + dt) >= 30) { FP.counted = true; if (sb && me) sb.rpc("fm_listen", { track_: cur.id }).then(() => {}, () => {}); } FP.t = a.currentTime; fpTick(); }); a.addEventListener("loadedmetadata", () => { if (FP.resume != null) { a.currentTime = FP.resume; FP.resume = null; } if (isFinite(a.duration)) { FP.d = a.duration; fpTick(); } }); a.addEventListener("ended", fpEnded); a.addEventListener("error", () => { if (a.getAttribute("src")) { FP.on = false; fpState(); toast("Не получилось загрузить трек"); } }); return a; };
+  const fpLoad = (play) => { const t = fpCur(), a = fpAudio(); FP.t = 0; FP.resume = null; FP.heard = 0; FP.counted = false; FP.d = t.dur || 0; FP.lyr = -1; if (t.src) { a.src = t.src; a.load(); } else { a.pause(); a.removeAttribute("src"); } fpMedia(); fpSet(play, true); fpPaint(); };
   const fpSet = (play, quiet) => { const t = fpCur(); if (!t) return; if (!t.src) { FP.on = false; if (play && !quiet) toast("Звук этого трека ещё не загружен"); return fpState(); } FP.on = play; if (play) FP.audio.play().catch(() => { FP.on = false; fpState(); }); else FP.audio.pause(); fpState(); };
-  const fpSeek = (x) => { FP.t = Math.max(0, Math.min(x, FP.d || x)); if (fpCur()?.src) FP.audio.currentTime = FP.t; fpTick(); };
+  const fpSeek = (x) => { FP.t = Math.max(0, Math.min(x, FP.d || x)); if (FP.resume != null) FP.resume = FP.t; else if (fpCur()?.src) FP.audio.currentTime = FP.t; fpTick(); };
   const fpStep = (dir, auto) => { const n = FP.order.length; let p = FP.pos + dir; if (p >= n) { if (auto && FP.repeat === 0) { FP.pos = 0; return fpLoad(false); } p = 0; } if (p < 0) p = n - 1; const keep = FP.on || auto; FP.pos = p; fpLoad(keep); };
   const fpPrev = () => (FP.t > 3 ? fpSeek(0) : fpStep(-1));
   function fpEnded() { if (FP.repeat === 2) { FP.heard = 0; FP.counted = false; fpSeek(0); fpSet(true); } else fpStep(1, true); }
   const fpLyrIdx = (t) => { const L = t.lyrics; if (!L?.length || typeof L[0] !== "object") return -1; let k = -1; L.forEach((l, i) => { if (l.t <= FP.t + 0.05) k = i; }); return k; };
-  const fpTick = () => { const d = FP.d || 1, pct = Math.min(100, (FP.t / d) * 100), s0 = $("fmpSeek"); $("fmMiniL").style.width = pct + "%";
+  const fpTick = () => { if (FP.on) fpSave(); const d = FP.d || 1, pct = Math.min(100, (FP.t / d) * 100), s0 = $("fmpSeek"); $("fmMiniL").style.width = pct + "%";
     if (s0 && !FP.drag) { s0.value = FP.t; s0.style.setProperty("--p", pct + "%"); $("fmpNow").textContent = FP.d ? fpFmt(FP.t) : "–:––"; $("fmpLeft").textContent = FP.d ? "-" + fpFmt(d - FP.t) : "–:––"; }
     const t = fpCur(), box = $("fmpLyr"); if (!box || !t) return; const k = fpLyrIdx(t); if (k === FP.lyr) return; FP.lyr = k; box.querySelectorAll("[data-fpt]").forEach((b, i) => { b.classList.toggle("on", i === k); b.classList.toggle("past", i < k); }); const el = box.querySelectorAll("[data-fpt]")[k]; if (el) box.scrollTo({ top: el.offsetTop - box.clientHeight * 0.34, behavior: "smooth" }); };
-  const fpState = () => { const ic = FP.on ? FP_IC.pause : FP_IC.play, lab = FP.on ? "Пауза" : "Играть"; [$("fmMiniP"), $("fmpPlay")].forEach((b) => { if (b) { b.innerHTML = ic; b.setAttribute("aria-label", lab); } }); $("vFmP").classList.toggle("playing", FP.on); try { if ("mediaSession" in navigator) navigator.mediaSession.playbackState = FP.on ? "playing" : "paused"; } catch {} fpTick(); };
+  const fpState = () => { fpSave(true); const ic = FP.on ? FP_IC.pause : FP_IC.play, lab = FP.on ? "Пауза" : "Играть"; [$("fmMiniP"), $("fmpPlay")].forEach((b) => { if (b) { b.innerHTML = ic; b.setAttribute("aria-label", lab); } }); $("vFmP").classList.toggle("playing", FP.on); try { if ("mediaSession" in navigator) navigator.mediaSession.playbackState = FP.on ? "playing" : "paused"; } catch {} fpTick(); };
   const fpPaint = () => { const t = fpCur(); if (!t) return; $("fmMiniC").src = fpCover(t); $("fmMiniT").textContent = t.title; $("fmMiniA").textContent = t.artist; $("fmMiniN").innerHTML = FP_IC.next; if (S.view === "fmplayer") renderFmP(); if (S.view === "fm") renderFm(); fpBar(S.view); fpState(); };
   const fpLyricsHTML = (t) => { const L = t.lyrics; if (!L?.length) return `<div class="fmp-nolyr">${FP_IC.text}<b>Текста пока нет</b></div>`; return L.map((l) => typeof l === "object" ? `<button type="button" data-fpt="${l.t}">${esc(l.x)}</button>` : l ? `<p>${esc(l)}</p>` : `<p class="gap"></p>`).join(""); };
   const fpPanelHTML = (t) => FP.panel === "lyrics" ? `<div class="fmp-lyr" id="fmpLyr">${fpLyricsHTML(t)}</div>`
@@ -8219,6 +8222,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   });
   $("vFmP").addEventListener("input", (e) => { if (e.target.id !== "fmpSeek") return; FP.drag = true; const v = +e.target.value, d = FP.d || 1; e.target.style.setProperty("--p", (v / d) * 100 + "%"); $("fmpNow").textContent = fpFmt(v); $("fmpLeft").textContent = "-" + fpFmt(d - v); });
   $("vFmP").addEventListener("change", (e) => { if (e.target.id !== "fmpSeek") return; FP.drag = false; fpSeek(+e.target.value); });
+  ["pagehide", "visibilitychange"].forEach((ev) => addEventListener(ev, () => fpSave(true)));
   $("fmMini").addEventListener("click", (e) => { const b = e.target.closest("[data-fpm]"); if (!b) return; haptic("tap"); const a = b.dataset.fpm; if (a === "open") return go("fmplayer"); if (a === "play") return fpSet(!FP.on); if (a === "next") return fpStep(1); });
   const FM = { tab: "albums" };
   const FM_TABS = [["albums", "Альбомы"], ["tracks", "Треки"], ["pods", "Подкасты"]];
@@ -10432,6 +10436,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     renderMeBtn();
     // DACHA opens on the hub; a running mafia game keeps its screen
     let startView = ["card", "notes", "host", "player"].includes(S.view) ? S.view : "hub";
+    let fpWas = null; try { fpWas = fpRestore(); } catch {}
     const deep = new URLSearchParams(location.search).get("v") || tg?.initDataUnsafe?.start_param || "";
     if (deep === "card") startView = "card";
     if (deep === "events") startView = "events";
@@ -10445,6 +10450,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (deep === "world" || deep === "map") { startView = "crew"; crewTab = "map"; }
     if (deep === "chat") startView = "inbox";
     if (deep === "inbox") startView = "inbox";
+    if (!deep && fpWas?.open) startView = "fmplayer";
     const deepInv = deep === "invite" ? new URLSearchParams(location.search).get("i") : null;
     if (deepInv) setTimeout(async () => { await startInvites(); if (!INV.list.some((y) => y.id === deepInv)) await loadInvites(); openInvite(deepInv); }, 2500);
     if (inTG) {
@@ -10476,6 +10482,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     go(startView);
     navReady = true;
     if (startView !== "hub") navStack.push({ v: "hub" });
+    if (startView === "fmplayer") navStack.push({ v: "fm" });
   };
   start();
 })();
