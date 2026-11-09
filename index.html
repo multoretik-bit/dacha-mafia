@@ -3118,6 +3118,8 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 
 #fmStat:empty { display: none; } .fm-stat { gap: 12px; } .fm-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .fm-tiles div { padding: 11px 6px 10px; border-radius: 14px; background: #EEF1F8; text-align: center; } .fm-tiles b { display: block; font: 800 26px/1 var(--f-display); font-variant-numeric: tabular-nums; color: #071B4D; } .fm-tiles small { display: block; margin-top: 5px; font: 700 11.5px/1.15 var(--f-body); color: var(--muted); }
 .fm-stat table { width: 100%; border-collapse: collapse; } .fm-stat caption { padding-bottom: 4px; text-align: left; font: 800 13px/1.2 var(--f-body); color: var(--navy-ink); } .fm-stat th, .fm-stat td { padding: 8px 0; border-top: 1px solid var(--hair); font: 700 13.5px/1.25 var(--f-body); color: var(--navy-ink); vertical-align: top; } .fm-stat th { text-align: left; padding-right: 10px; } .fm-stat td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; } .fm-stat td small { display: block; margin-top: 2px; font: 600 12px/1.2 var(--f-body); color: var(--muted); }
+
+.fm-mini-x { width: 38px; color: #C9C4F2; } .fm-mini-x svg { width: 21px; height: 21px; }
 </style>
 </head>
 <body>
@@ -3618,7 +3620,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     </div>
   </section>
 </main>
-<div class="fm-mini" id="fmMini" hidden><button class="fm-mini-i" type="button" data-fpm="open" aria-label="Открыть плеер"><img id="fmMiniC" alt=""><span><b id="fmMiniT"></b><small id="fmMiniA"></small></span></button><button class="fm-mini-b" type="button" data-fpm="play" id="fmMiniP" aria-label="Играть"></button><button class="fm-mini-b" type="button" data-fpm="next" id="fmMiniN" aria-label="Следующий трек"></button><i class="fm-mini-l"><u id="fmMiniL"></u></i></div>
+<div class="fm-mini" id="fmMini" hidden><button class="fm-mini-i" type="button" data-fpm="open" aria-label="Открыть плеер"><img id="fmMiniC" alt=""><span><b id="fmMiniT"></b><small id="fmMiniA"></small></span></button><button class="fm-mini-b" type="button" data-fpm="play" id="fmMiniP" aria-label="Играть"></button><button class="fm-mini-b" type="button" data-fpm="next" id="fmMiniN" aria-label="Следующий трек"></button><button class="fm-mini-b fm-mini-x" type="button" data-fpm="close" id="fmMiniX" aria-label="Закрыть плеер"></button><i class="fm-mini-l"><u id="fmMiniL"></u></i></div>
 
 <template id="logoTpl">
   <img src="logo-dacha.png" alt="DACHA · мафия" draggable="false">
@@ -3627,7 +3629,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261109084135"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261109084313"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -8192,7 +8194,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (s0 && !FP.drag) { s0.value = FP.t; s0.style.setProperty("--p", pct + "%"); $("fmpNow").textContent = FP.d ? fpFmt(FP.t) : "–:––"; $("fmpLeft").textContent = FP.d ? "-" + fpFmt(d - FP.t) : "–:––"; }
     const t = fpCur(), box = $("fmpLyr"); if (!box || !t) return; const k = fpLyrIdx(t); if (k === FP.lyr) return; FP.lyr = k; box.querySelectorAll("[data-fpt]").forEach((b, i) => { b.classList.toggle("on", i === k); b.classList.toggle("past", i < k); }); const el = box.querySelectorAll("[data-fpt]")[k]; if (el && Date.now() - (FP.hold || 0) > 4000) box.scrollTo({ top: el.offsetTop - box.clientHeight * 0.34, behavior: "smooth" }); };
   const fpState = () => { fpSave(true); const ic = FP.on ? FP_IC.pause : FP_IC.play, lab = FP.on ? "Пауза" : "Играть"; [$("fmMiniP"), $("fmpPlay")].forEach((b) => { if (b) { b.innerHTML = ic; b.setAttribute("aria-label", lab); } }); $("vFmP").classList.toggle("playing", FP.on); try { if ("mediaSession" in navigator) navigator.mediaSession.playbackState = FP.on ? "playing" : "paused"; } catch {} fpTick(); };
-  const fpPaint = () => { const t = fpCur(); if (!t) return; $("fmMiniC").src = fpCover(t); $("fmMiniT").textContent = t.title; $("fmMiniA").textContent = t.artist; $("fmMiniN").innerHTML = FP_IC.next; if (S.view === "fmplayer") renderFmP(); if (S.view === "fm") renderFm(); fpBar(S.view); fpState(); };
+  const fpPaint = () => { const t = fpCur(); if (!t) return; $("fmMiniC").src = fpCover(t); $("fmMiniT").textContent = t.title; $("fmMiniA").textContent = t.artist; $("fmMiniN").innerHTML = FP_IC.next; $("fmMiniX").innerHTML = FP_I(`<path d="M6 6l12 12M18 6L6 18"/>`); if (S.view === "fmplayer") renderFmP(); if (S.view === "fm") renderFm(); fpBar(S.view); fpState(); };
   const fpLyricsHTML = (t) => { const L = t.lyrics; if (!L?.length) return `<div class="fmp-nolyr">${FP_IC.text}<b>Текста пока нет</b></div>`; return L.map((l) => typeof l === "object" ? `<button type="button" data-fpt="${l.t}">${esc(l.x)}</button>` : l ? `<p>${esc(l)}</p>` : `<p class="gap"></p>`).join(""); };
   const fpPanelHTML = (t) => FP.panel === "lyrics" ? `<div class="fmp-lyr" id="fmpLyr">${fpLyricsHTML(t)}</div>`
     : FP.panel === "queue" ? `<div class="fmp-q"><div class="fmp-q-h">Дальше</div>${FP.order.map((k, i) => { const x = FP.list[k]; return `<button type="button" class="${i === FP.pos ? "on" : ""}" data-fpq="${i}"><img src="${esc(fpCover(x))}" alt=""><span><b>${esc(x.title)}</b><small>${esc(x.artist)}</small></span><em>${x.dur ? fpFmt(x.dur) : "скоро"}</em></button>`; }).join("")}</div>`
@@ -8224,7 +8226,8 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   $("vFmP").addEventListener("input", (e) => { if (e.target.id !== "fmpSeek") return; FP.drag = true; const v = +e.target.value, d = FP.d || 1; e.target.style.setProperty("--p", (v / d) * 100 + "%"); $("fmpNow").textContent = fpFmt(v); $("fmpLeft").textContent = "-" + fpFmt(d - v); });
   $("vFmP").addEventListener("change", (e) => { if (e.target.id !== "fmpSeek") return; FP.drag = false; fpSeek(+e.target.value); });
   ["pagehide", "visibilitychange"].forEach((ev) => addEventListener(ev, () => fpSave(true)));
-  $("fmMini").addEventListener("click", (e) => { const b = e.target.closest("[data-fpm]"); if (!b) return; haptic("tap"); const a = b.dataset.fpm; if (a === "open") return go("fmplayer"); if (a === "play") return fpSet(!FP.on); if (a === "next") return fpStep(1); });
+  const fpClose = () => { FP.on = false; FP.resume = null; if (FP.audio) { FP.audio.pause(); FP.audio.removeAttribute("src"); FP.audio.load(); } FP.list = []; FP.order = []; FP.pos = 0; FP.t = 0; FP.d = 0; $("fmMiniL").style.width = "0%"; try { localStorage.removeItem("dacha_fm_now"); } catch {} try { if ("mediaSession" in navigator) { navigator.mediaSession.metadata = null; navigator.mediaSession.playbackState = "none"; } } catch {} fpBar(S.view); if (S.view === "fm") renderFm(); };
+  $("fmMini").addEventListener("click", (e) => { const b = e.target.closest("[data-fpm]"); if (!b) return; haptic("tap"); const a = b.dataset.fpm; if (a === "close") return fpClose(); if (a === "open") return go("fmplayer"); if (a === "play") return fpSet(!FP.on); if (a === "next") return fpStep(1); });
   const FM = { tab: "albums" };
   const FM_TABS = [["albums", "Альбомы"], ["tracks", "Треки"], ["pods", "Подкасты"]];
   const FM_IC = {
