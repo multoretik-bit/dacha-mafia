@@ -3080,6 +3080,18 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 .or-ck { display: flex; } .or-ck i { width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFFDF6, #F2E3C2 70%); border: 2px solid #071B4D; box-shadow: inset 0 -3px 0 rgba(0,0,0,.14); } .or-ck i + i { margin-left: -9px; margin-top: 8px; background: radial-gradient(circle at 35% 30%, #4A4A55, #111 70%); }
 .or-cd { display: flex; } .or-cd .dk-card { --cw: 25px; transform: rotate(-9deg); } .or-cd .dk-card + .dk-card { margin-left: -11px; transform: rotate(9deg); } .or-cd .ci { display: none; } .or-cd .dk-card .cf b { font-size: 11px; }
 .or-ch { display: flex; } .or-ch svg { width: 30px; height: 30px; filter: drop-shadow(0 3px 3px rgba(0,0,0,.3)); } .or-ch svg + svg { margin-left: -13px; margin-top: 6px; }
+
+.game-tile.g-fm { width: 100%; min-height: 148px; background: #17125C url("fm/sunset.svg?v=1") center / cover no-repeat; } .g-fm .gt-code { display: flex; align-items: center; gap: 7px; color: #FFD08A; opacity: 1; } .g-fm .gt-name { font-size: 27px; text-shadow: 0 2px 10px rgba(10,5,50,.6); } .g-fm .gt-next { font-weight: 700; text-shadow: 0 1px 6px rgba(10,5,50,.7); } .fm-soon { width: fit-content; margin-top: 5px; padding: 5px 10px; border-radius: 99px; background: #FFC83D; color: #071B4D; font: 800 12px/1 var(--f-body); }
+.fm-rec { position: absolute; z-index: -1; right: -18px; top: 14px; width: 150px; height: 150px; } .fm-vinyl { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: conic-gradient(from 20deg, rgba(255,255,255,.2), transparent 12%, transparent 44%, rgba(255,255,255,.16) 52%, transparent 62%), repeating-radial-gradient(circle, #101018 0 2px, #1E1E2A 2px 4px); box-shadow: 0 12px 24px -8px rgba(10,5,50,.8), inset 0 0 0 2px #05050A; animation: fmSpin 7s linear infinite; } @keyframes fmSpin { to { transform: rotate(360deg); } }
+.fm-label { display: grid; place-items: center; width: 42%; aspect-ratio: 1; border-radius: 50%; background: #FFC83D; box-shadow: 0 0 0 3px #E5368C; } .fm-label img { width: 78%; }
+.fm-arm { position: absolute; right: 6px; top: -8px; width: 56px; height: 94px; filter: drop-shadow(0 4px 4px rgba(10,5,50,.55)); }
+.fm-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 13px; } .fm-eq i { display: block; width: 3px; height: 100%; border-radius: 2px; background: currentColor; transform-origin: bottom; transform: scaleY(.55); animation: fmEq 1s ease-in-out infinite alternate; } .fm-eq i:nth-child(2) { transform: scaleY(.9); animation-delay: -.3s; } .fm-eq i:nth-child(3) { transform: scaleY(.4); animation-delay: -.6s; } .fm-eq i:nth-child(4) { transform: scaleY(1); animation-delay: -.15s; } .fm-eq i:nth-child(5) { transform: scaleY(.65); animation-delay: -.45s; } @keyframes fmEq { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
+.sport-hero.fm { min-height: 226px; align-content: end; background: #17125C url("fm/sunset.svg?v=1") center / cover no-repeat; } .sport-hero.fm .fm-rec { right: -30px; top: 16px; width: 188px; height: 188px; } .sport-hero.fm .fm-arm { right: 8px; top: -8px; width: 70px; height: 118px; } .sport-hero.fm .eyebrow { display: flex; align-items: center; gap: 7px; color: #FFD08A; } .sport-hero.fm h1 { font-size: 34px; text-shadow: 0 2px 12px rgba(10,5,50,.6); } .sport-hero.fm p { max-width: 54%; text-shadow: 0 1px 6px rgba(10,5,50,.7); }
+#fmBox { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.fm-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 16px; background: #fff; box-shadow: var(--sh); } .fm-tabs button { min-height: 42px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); font: 800 13.5px/1 var(--f-body); cursor: pointer; } .fm-tabs button[aria-selected="true"] { background: #071B4D; color: #FFC83D; }
+.fm-al { display: flex; align-items: center; gap: 14px; padding: 14px; } .fm-al-t { min-width: 0; } .fm-al h2 { margin: 3px 0 4px; } .fm-al p { margin: 0; font: 600 13.5px/1.35 var(--f-body); color: var(--muted); }
+.fm-sleeve { position: relative; flex: none; display: grid; place-items: center; width: 92px; height: 92px; border-radius: 14px; overflow: hidden; color: #FFC83D; background: linear-gradient(135deg, #17125C, #5A25D6 45%, #E5368C 80%, #FF9A3D); } .fm-sleeve i:first-child { position: absolute; right: -22px; bottom: -22px; width: 74px; height: 74px; border-radius: 50%; background: repeating-radial-gradient(circle, #101018 0 2px, #1E1E2A 2px 4px); } .fm-sleeve .fm-eq { position: relative; height: 26px; gap: 4px; } .fm-sleeve .fm-eq i { width: 6px; }
+.fm-empty { display: grid; justify-items: center; gap: 5px; padding: 30px 20px; border-radius: 22px; background: #fff; box-shadow: var(--sh); text-align: center; color: #071B4D; } .fm-empty span { display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 5px; border-radius: 50%; background: #EEF1F8; } .fm-empty svg { width: 26px; height: 26px; } .fm-empty b { font: 800 16px/1.2 var(--f-body); } .fm-empty small { font: 600 13.5px/1.35 var(--f-body); color: var(--muted); }
 </style>
 </head>
 <body>
@@ -3130,6 +3142,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       <div class="week-list" id="weekList"></div>
     </div></div>
     <div id="hubBdays" hidden></div>
+    <button class="game-tile g-fm" id="goFm" type="button"><span class="fm-rec" aria-hidden="true"><span class="fm-vinyl"><span class="fm-label"><img src="logo-dacha-mini.webp?v=2" alt=""></span></span><svg class="fm-arm" viewBox="0 0 60 100"><path d="M50 8L44 58 22 86" fill="none" stroke="#F2F4FA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="9" r="8" fill="#F2F4FA"/><path d="M15 80l11 9-7 8-10-9z" fill="#FFC83D"/></svg></span><span class="gt-code"><span class="fm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>РАДИО ДАЧИ</span><b class="gt-name">DACHA FM</b><small class="gt-next">Музыка и подкасты дачников</small><span class="fm-soon">скоро первый альбом</span></button>
     <div class="sec-title">Ивенты</div>
     <div class="games" id="hubGames"></div>
     <button class="online-row v2" id="goOnline" type="button"><span class="or-top"><b>Онлайн-игры</b><em class="or-n" id="onlineN" hidden></em><span class="or-go">›</span></span><span class="or-sub">Играй с дачниками прямо в телефоне</span><span class="or-games" id="orGames"></span></button>
@@ -3142,6 +3155,12 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       <button class="pill dark sm" id="goAnnounce" hidden>сделать анонс</button>
       <button class="pill dark sm" id="goPolls" hidden>опрос в боте</button>
     </div>
+  </section>
+
+  <!-- DACHA FM -->
+  <section id="vFm" class="col" hidden>
+    <div class="sport-hero fm"><span class="fm-rec" aria-hidden="true"><span class="fm-vinyl"><span class="fm-label"><img src="logo-dacha-mini.webp?v=2" alt=""></span></span><svg class="fm-arm" viewBox="0 0 60 100"><path d="M50 8L44 58 22 86" fill="none" stroke="#F2F4FA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="9" r="8" fill="#F2F4FA"/><path d="M15 80l11 9-7 8-10-9z" fill="#FFC83D"/></svg></span><div class="eyebrow"><span class="fm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>РАДИО ДАЧИ</div><h1>DACHA FM</h1><p>Альбомы, треки и подкасты дачников</p></div>
+    <div id="fmBox"></div>
   </section>
 
   <!-- ALL RATINGS (from «Дачники») -->
@@ -3579,7 +3598,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261108170123"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261109071427"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -3899,7 +3918,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   });
 
   /* ---------- navigation ---------- */
-  const VIEWS = ["vShron", "vInbox", "vChat", "vOnline", "vGame", "vWorld", "vRat", "vCev", "vReq", "vPremium", "vPay", "vHub", "vCrew", "vSport", "vHome", "vAuth", "vProfile", "vPeople", "vMonth", "vDeck", "vPick", "vCount", "vRoles", "vLive", "vDeal", "vDone", "vCard", "vNotes", "vEvents", "vPlayer"];
+  const VIEWS = ["vFm", "vShron", "vInbox", "vChat", "vOnline", "vGame", "vWorld", "vRat", "vCev", "vReq", "vPremium", "vPay", "vHub", "vCrew", "vSport", "vHome", "vAuth", "vProfile", "vPeople", "vMonth", "vDeck", "vPick", "vCount", "vRoles", "vLive", "vDeal", "vDone", "vCard", "vNotes", "vEvents", "vPlayer"];
   let profileId = null;
   const online = () => S.hostMode === "online";
   const hostView = () => {
@@ -3937,7 +3956,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (view === "pay" && S.view !== "pay") payFrom = S.view;
     if (view === "profile" && !profileId) view = "auth";
     S.view = view;
-    const id = { shron: "vShron", inbox: "vInbox", chat: "vChat", online: "vOnline", game: "vGame", world: "vWorld", ratings: "vRat", cevent: "vCev", sportlist: "vSport", sportrate: "vSport", sportorg: "vSport", requests: "vReq", premium: "vPremium", pay: "vPay", hub: "vHub", crew: "vCrew", sport: "vSport", home: "vHome", auth: "vAuth", profile: "vProfile", people: "vPeople", month: "vMonth", deck: "vDeck", host: null, card: "vCard", notes: "vNotes", events: "vEvents", player: "vPlayer" }[view] || hostView();
+    const id = { fm: "vFm", shron: "vShron", inbox: "vInbox", chat: "vChat", online: "vOnline", game: "vGame", world: "vWorld", ratings: "vRat", cevent: "vCev", sportlist: "vSport", sportrate: "vSport", sportorg: "vSport", requests: "vReq", premium: "vPremium", pay: "vPay", hub: "vHub", crew: "vCrew", sport: "vSport", home: "vHome", auth: "vAuth", profile: "vProfile", people: "vPeople", month: "vMonth", deck: "vDeck", host: null, card: "vCard", notes: "vNotes", events: "vEvents", player: "vPlayer" }[view] || hostView();
     VIEWS.forEach((v) => ($(v).hidden = v !== id));
     $("topbar").hidden = view === "hub";
     if (typeof checkBlock === "function") try { checkBlock(); } catch {}
@@ -3945,7 +3964,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     renderTabs(view);
     if (id !== "vLive") stopLive();
     ({
-      vShron: renderShron, vInbox: () => renderInbox(), vChat: () => renderChat(), vOnline: () => drawHubOnline(), vGame: () => renderGame(), vWorld: () => renderWorld(), vRat: renderRat, vCev: renderCev, vReq: renderReq, vPremium: renderPremium, vPay: renderPay, vHub: renderHub, vCrew: renderCrew, vSport: () => renderSport(),
+      vFm: renderFm, vShron: renderShron, vInbox: () => renderInbox(), vChat: () => renderChat(), vOnline: () => drawHubOnline(), vGame: () => renderGame(), vWorld: () => renderWorld(), vRat: renderRat, vCev: renderCev, vReq: renderReq, vPremium: renderPremium, vPay: renderPay, vHub: renderHub, vCrew: renderCrew, vSport: () => renderSport(),
       vHome: renderHome, vAuth: renderAuth, vProfile: renderProfile, vPeople: renderPeople, vMonth: () => { boardMonth = null; drawMonth(); }, vDeck: renderDeck,
       vPick: renderPick, vCount: renderCount, vRoles: renderRoles, vLive: renderLive, vDeal: renderDeal, vDone: renderDone,
       vCard: renderCard, vNotes: () => renderNotes(false), vEvents: renderEvents, vPlayer: renderPlayer,
@@ -4008,7 +4027,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     $("goPeople").setAttribute("aria-label", ["sport", "sportorg", "sportlist", "sportrate"].includes(view) ? "Рейтинг: " + (SPORTS[sportId]?.name || "") : "Рейтинг мафии");
     $("goPeople").setAttribute("aria-label", view === "sport" ? "Рейтинг: " + (SPORTS[sportId]?.name || "") : "Рейтинг мафии");
     $("topTitle").hidden = !!set.length;
-    $("topTitle").textContent = { inbox: "уведомления", chat: "чат", online: "онлайн", game: "игра", world: "dacha world", ratings: "рейтинги", cevent: "ивент", host: "раздача", events: "запись", sportlist: "запись", sportrate: "рейтинг", sportorg: "организатор", requests: "запросы", premium: "premium", pay: "баланс и оплата", home: "мафия", shron: view === "shron" && SH.page === "host" ? "новая игра" : "бункерные", profile: "профиль", people: "рейтинг мафии", month: "мафия · месяц", auth: "вход", deck: "колода", crew: "дачники", sport: SPORTS[sportId]?.name.toLowerCase() }[view] || "";
+    $("topTitle").textContent = { inbox: "уведомления", chat: "чат", online: "онлайн", game: "игра", world: "dacha world", ratings: "рейтинги", cevent: "ивент", host: "раздача", events: "запись", sportlist: "запись", sportrate: "рейтинг", sportorg: "организатор", requests: "запросы", premium: "premium", pay: "баланс и оплата", home: "мафия", fm: "DACHA FM", shron: view === "shron" && SH.page === "host" ? "новая игра" : "бункерные", profile: "профиль", people: "рейтинг мафии", month: "мафия · месяц", auth: "вход", deck: "колода", crew: "дачники", sport: SPORTS[sportId]?.name.toLowerCase() }[view] || "";
   };
 
   const renderHostAccess = () => {
@@ -8112,6 +8131,22 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     box.innerHTML = `<div class="shr-home"><div class="modes"><div class="mode shr-wait"><div class="ticket"><div class="ticket-in"><div class="mode-main"><div class="mode-code">CRD</div><div class="mode-title">Получить карты</div><div class="mode-text">Твои карты придут сюда, когда ведущий раздаст</div><div class="resume">ожидание раздачи</div></div><div class="mode-stub"><span>Card</span></div></div></div></div></div>${html}${shHomeRules()}</div>`;
     box.querySelectorAll(".shr-row .gl").forEach((x) => { x.style.width = "34px"; x.style.height = "34px"; x.style.flex = "none"; });
   };
+  const EQ_HTML = `<span class="fm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>`;
+  const FM = { tab: "albums" };
+  const FM_TABS = [["albums", "Альбомы"], ["tracks", "Треки"], ["pods", "Подкасты"]];
+  const FM_IC = {
+    note: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>`,
+    mic: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>`,
+  };
+  const renderFm = () => {
+    const shelf = FM.tab === "albums"
+      ? `<div class="ticket fm-album"><div class="ticket-in"><div class="fm-al"><span class="fm-sleeve" aria-hidden="true"><i></i>${EQ_HTML}</span><div class="fm-al-t"><div class="eyebrow">Скоро</div><h2 class="h2">Первый альбом</h2><p>Появится здесь, слушать можно будет прямо в приложении</p></div></div></div></div>`
+      : FM.tab === "tracks"
+        ? `<div class="fm-empty"><span>${FM_IC.note}</span><b>Треков пока нет</b><small>Они появятся вместе с первым альбомом</small></div>`
+        : `<div class="fm-empty"><span>${FM_IC.mic}</span><b>Подкастов пока нет</b><small>Первые выпуски появятся здесь</small></div>`;
+    $("fmBox").innerHTML = `<div class="fm-tabs" role="tablist" aria-label="Разделы DACHA FM">${FM_TABS.map(([k, l]) => `<button type="button" role="tab" aria-selected="${FM.tab === k}" data-fmtab="${k}">${l}</button>`).join("")}</div>${shelf}`;
+  };
+  $("fmBox").addEventListener("click", (e) => { const b = e.target.closest("[data-fmtab]"); if (!b || b.dataset.fmtab === FM.tab) return; haptic("tap"); FM.tab = b.dataset.fmtab; renderFm(); });
   const renderShron = async () => {
     const box = $("shronBox"); box.onclick = null; clearInterval(SH.wait); box.dataset.w = "";
     if (!sb || !me) { box.innerHTML = loginPrompt(); return; }
@@ -9027,6 +9062,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   });
   $("orGames").innerHTML = [["Шахматы", `<i class="pc ch w">${pcSvg("k")}</i>`], ["Шашки", `<span class="or-ck"><i></i><i></i></span>`], ["Дурак", `<span class="or-cd">${dkCard("AS")}${dkCard("KH")}</span>`], ["Ривер", `<span class="or-ch">${chipSvg("c1")}${chipSvg("c2")}</span>`]].map(([t, a]) => `<span class="or-g"><span class="or-a">${a}</span><small>${t}</small></span>`).join("");
   $("goOnline").onclick = () => { haptic("tap"); go("online"); };
+  $("goFm").onclick = () => { haptic("tap"); go("fm"); };
   $("hubOnline").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     if (!me) return go("auth");
