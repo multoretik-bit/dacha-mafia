@@ -130,18 +130,18 @@ async function broadcast(req: Request, body: any) {
   if (!user) return json({ error: "Нужно войти" }, 401);
   const { data: me } = await admin.from("profiles").select("tg_id,tg_username").eq("id", user.id).maybeSingle();
   // announcements: @tivishka for any game, a host only for the game he hosts
-  const game = ["mafia", "volley", "foot", "bunker"].includes(body.game) ? body.game : "mafia";
+  const game = ["mafia", "volley", "foot", "bunker", "fm"].includes(body.game) ? body.game : "mafia";
   const uname = (me?.tg_username || "").toLowerCase();
   let allowed = uname === "tivishka";
   if (!allowed && game === "mafia" && uname) { const { data: h } = await admin.from("host_allowlist").select("tg_username").eq("tg_username", uname).maybeSingle(); allowed = !!h; }
   if (!allowed && game !== "mafia") { const { data: h } = await admin.from("sport_hosts").select("user_id").eq("user_id", user.id).eq("sport", game).maybeSingle(); allowed = !!h; }
   if (!allowed) return json({ error: "Анонсы по этой игре делает её ведущий" }, 403);
   const text = String(body.text || "").trim().slice(0, 4000);
-  const ours = (u: unknown) => typeof u === "string" && u.startsWith(SB_URL + "/storage/v1/object/public/announce/") ? u : null;
+  const ours = (u: unknown) => typeof u === "string" && (u.startsWith(SB_URL + "/storage/v1/object/public/announce/") || (game === "fm" && u.startsWith(APP + "fm/album1/"))) ? u : null;
   const video = ours(body.video_url);
   const photo = video ? null : ours(body.photo_url);
   if (!text && !photo && !video) return json({ error: "Пустой анонс" }, 400);
-  const btn = ({ mafia: ["Записаться на мафию", "?v=events"], volley: ["Записаться на волейбол", "?v=volley"], foot: ["Записаться на футбол", "?v=foot"], bunker: ["Записаться на Бункерные", "?v=bunker"] } as Record<string, string[]>)[game];
+  const btn = ({ mafia: ["Записаться на мафию", "?v=events"], volley: ["Записаться на волейбол", "?v=volley"], foot: ["Записаться на футбол", "?v=foot"], bunker: ["Записаться на Бункерные", "?v=bunker"], fm: ["🎧 Слушать альбом", "?v=fm"] } as Record<string, string[]>)[game];
   // a date to sign up for straight from the post: "✋ Я буду" writes the sign-up into the app
   let eventId: string | null = null;
   if (typeof body.event_id === "string" && /^[0-9a-f-]{36}$/i.test(body.event_id)) {
@@ -152,7 +152,7 @@ async function broadcast(req: Request, body: any) {
   }
   const joinBtn = eventId ? [{ text: "✋ Я буду", callback_data: `j:${game}:${eventId}` }] : null;
   const markup = body.button ? { inline_keyboard: [...(joinBtn ? [joinBtn] : []), [{ text: joinBtn ? "Открыть в приложении" : btn[0], web_app: { url: APP + btn[1] } }]] } : undefined;
-  const groupMarkup = body.button ? { inline_keyboard: [...(joinBtn ? [joinBtn] : []), [{ text: "Открыть DACHA", url: "https://t.me/dacha_play_game" }]] } : undefined;
+  const groupMarkup = body.button ? { inline_keyboard: [...(joinBtn ? [joinBtn] : []), [game === "fm" ? { text: "🎧 Слушать альбом", url: "https://t.me/dacha_play_game?startapp=fm" } : { text: "Открыть DACHA", url: "https://t.me/dacha_play_game" }]] } : undefined;
   let chats: number[];
   if (body.test) chats = [me!.tg_id];
   else {

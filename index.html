@@ -3113,6 +3113,8 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 .fm-demo { display: flex; align-items: center; gap: 13px; width: 100%; padding: 12px; border: 0; border-radius: 22px; background: linear-gradient(120deg, #17125C, #5A25D6 60%, #E5368C); color: #fff; text-align: left; box-shadow: var(--sh); cursor: pointer; } .fm-demo img { flex: none; width: 82px; height: 82px; border-radius: 14px; object-fit: cover; object-position: 75% center; } .fm-demo small { display: block; font: 800 11.5px/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: #FFD08A; } .fm-demo b { display: block; margin: 5px 0 4px; font: 800 17px/1.2 var(--f-display); } .fm-demo em { display: block; font: 600 13px/1.3 var(--f-body); font-style: normal; color: rgba(255,255,255,.82); }
 .fm-list { display: grid; gap: 2px; padding: 6px; border-radius: 20px; background: #fff; box-shadow: var(--sh); } .fm-row { display: flex; align-items: center; gap: 11px; width: 100%; padding: 7px; border: 0; border-radius: 13px; background: none; color: #071B4D; text-align: left; cursor: pointer; } .fm-row.on { background: #EEF1F8; } .fm-row img { flex: none; width: 46px; height: 46px; border-radius: 9px; object-fit: cover; object-position: 75% center; } .fm-row span { flex: 1; min-width: 0; } .fm-row b, .fm-row small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fm-row b { font: 800 14.5px/1.2 var(--f-body); } .fm-row small { margin-top: 2px; font: 600 12.5px/1.2 var(--f-body); color: var(--muted); } .fm-row em { font: 700 12.5px/1 var(--f-body); font-style: normal; color: var(--muted); }
 .fm-note { margin: -6px 4px 0; font: 600 12.5px/1.3 var(--f-body); color: var(--muted); text-align: center; }
+
+.fm-ann { gap: 10px; } .fm-ann img { width: 100%; border-radius: 14px; } .fm-ann p { margin: 0; white-space: pre-line; font: 600 14px/1.4 var(--f-body); color: var(--navy-ink); } .fm-ann-b { display: flex; flex-wrap: wrap; gap: 8px; }
 </style>
 </head>
 <body>
@@ -3163,7 +3165,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       <div class="week-list" id="weekList"></div>
     </div></div>
     <div id="hubBdays" hidden></div>
-    <button class="game-tile g-fm" id="goFm" type="button"><span class="fm-rec" aria-hidden="true"><span class="fm-vinyl"><span class="fm-label"><img src="logo-dacha-mini.webp?v=2" alt=""></span></span><svg class="fm-arm" viewBox="0 0 60 100"><path d="M50 8L44 58 22 86" fill="none" stroke="#F2F4FA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="9" r="8" fill="#F2F4FA"/><path d="M15 80l11 9-7 8-10-9z" fill="#FFC83D"/></svg></span><span class="gt-code"><span class="fm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>РАДИО ДАЧИ</span><b class="gt-name">DACHA FM</b><small class="gt-next">Музыка и подкасты дачников</small><span class="fm-soon">скоро первый альбом</span></button>
+    <button class="game-tile g-fm" id="goFm" type="button"><span class="fm-rec" aria-hidden="true"><span class="fm-vinyl"><span class="fm-label"><img src="logo-dacha-mini.webp?v=2" alt=""></span></span><svg class="fm-arm" viewBox="0 0 60 100"><path d="M50 8L44 58 22 86" fill="none" stroke="#F2F4FA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="9" r="8" fill="#F2F4FA"/><path d="M15 80l11 9-7 8-10-9z" fill="#FFC83D"/></svg></span><span class="gt-code"><span class="fm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>РАДИО ДАЧИ</span><b class="gt-name">DACHA FM</b><small class="gt-next">Музыка и подкасты дачников</small><span class="fm-soon">новый альбом · Дача Мафия</span></button>
     <div class="sec-title">Ивенты</div>
     <div class="games" id="hubGames"></div>
     <button class="online-row v2" id="goOnline" type="button"><span class="or-top"><b>Онлайн-игры</b><em class="or-n" id="onlineN" hidden></em><span class="or-go">›</span></span><span class="or-sub">Играй с дачниками прямо в телефоне</span><span class="or-games" id="orGames"></span></button>
@@ -3622,7 +3624,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261109080051"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261109080707"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -8162,7 +8164,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   };
   const EQ_HTML = `<span class="fm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>`;
   // a track: { id, title, artist, album, cover, src, dur, lyrics }. lyrics: [{ t: seconds, x: line }] follow the music, plain strings are just read
-  const FM_ALBUM = { title: "Дача Мафия", released: false, tracks: ["Доброе утро, Дача!", "Бородатый Специалист", "Опорная любовь", "Хотите верьте, хотите нет", "Леська Крипи"].map((title, i) => ({ id: `dm${i + 1}`, title, artist: "DACHA FM", album: "Дача Мафия", cover: ["fm/album1/track1.webp?v=1", "fm/album1/track2.webp?v=1", "fm/album1/track3.webp?v=1", "fm/album1/track4.webp?v=1", "fm/album1/track5.webp?v=1"][i] || "", src: "", dur: 0, lyrics: null })) };
+  const FM_ALBUM = { title: "Дача Мафия", released: true, tracks: ["Доброе утро, Дача!", "Бородатый Специалист", "Опорная любовь", "Хотите верьте, хотите нет", "Леська Крипи"].map((title, i) => ({ id: `dm${i + 1}`, title, artist: "DACHA FM", album: "Дача Мафия", cover: ["fm/album1/track1.webp?v=1", "fm/album1/track2.webp?v=1", "fm/album1/track3.webp?v=1", "fm/album1/track4.webp?v=1", "fm/album1/track5.webp?v=1"][i] || "", src: `fm/album1/track${i + 1}.mp3?v=1`, dur: [174, 170, 200, 195, 180][i], lyrics: null })) };
   const FP_I = (d, f) => `<svg viewBox="0 0 24 24" ${f ? `fill="currentColor"` : `fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"`} aria-hidden="true">${d}</svg>`;
   const FP_IC = { play: FP_I(`<path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/>`, 1), pause: FP_I(`<rect x="6" y="4.5" width="4.4" height="15" rx="1.3"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="1.3"/>`, 1), next: FP_I(`<path d="M5 5.6v12.8a1 1 0 0 0 1.55.83L15 13.3V18a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v4.7L6.55 4.77A1 1 0 0 0 5 5.6z"/>`, 1), prev: FP_I(`<path d="M19 5.6v12.8a1 1 0 0 1-1.55.83L9 13.3V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4.7l8.45-5.93A1 1 0 0 1 19 5.6z"/>`, 1), shuffle: FP_I(`<path d="M16 4h4v4M4 20L20 4M20 16v4h-4M15 15l5 5M4 4l5 5"/>`), repeat: FP_I(`<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>`), down: FP_I(`<path d="M6 9l6 6 6-6"/>`), text: FP_I(`<path d="M4 6h16M4 11h16M4 16h10"/>`), list: FP_I(`<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>`), cam: FP_I(`<path d="M3 8a2 2 0 0 1 2-2h2.5L9 4h6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/>`) };
   const fpFmt = (x) => { const v = Math.max(0, Math.floor(x || 0)); return `${Math.floor(v / 60)}:${String(v % 60).padStart(2, "0")}`; };
@@ -8223,6 +8225,9 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   };
   // the words live in their own file: nobody downloads them until the album is visible to him
   const fmLyrics = () => FM_ALBUM.lyr || (FM_ALBUM.lyr = fetch("fm/album1/lyrics.json?v=1").then((r) => r.json()).then((L) => { FM_ALBUM.tracks.forEach((t, i) => { t.lyrics = L[i] || null; }); if (S.view === "fmplayer" && FP.panel === "lyrics") renderFmP(); }).catch(() => { FM_ALBUM.lyr = null; }));
+  const FM_POST = { photo: "https://dacha-mafia.vercel.app/fm/album1/announce.jpg?v=1", text: `🎉 ВЫХОД ПЕРВОГО ДАЧНОГО АЛЬБОМА\n\n💿 «Дача Мафия»\n5 уникальных треков про нас:\n\n1. Доброе утро, Дача!\n2. Бородатый Специалист\n3. Опорная любовь\n4. Хотите верьте, хотите нет\n5. Леська Крипи\n\n🎧 Слушай прямо сейчас, жми кнопку ниже` };
+  const fmSent = () => { try { return !!localStorage.getItem("dacha_fm_announced"); } catch { return false; } };
+  const fmSend = async (test) => { if (FM.sending) return; FM.sending = true; try { const { data, error } = await sb.functions.invoke("tg", { body: { action: "broadcast", game: "fm", text: FM_POST.text, photo_url: FM_POST.photo, button: true, test } }); if (error || data?.error) throw new Error(data?.error || error.message); if (test) toast(data.sent ? "Анонс пришёл тебе в Telegram" : "Не дошло: открой чат с ботом и нажми Start"); else { try { localStorage.setItem("dacha_fm_announced", "1"); } catch {} FM.done = `Разослано ${data.sent} из ${data.total}${data.group === "ok" ? " и в группу" : data.group ? `, группа: ${data.group}` : ""}`; toast(FM.done); renderFm(); } } catch (x) { toast("Не получилось: " + humanErr(x)); } finally { FM.sending = false; } };
   const renderFm = () => {
     const al = FM_ALBUM, demo = al.released || canGrant ? al.tracks : [], cur = FP.list.length ? fpCur() : null, hint = al.released ? "" : `<p class="fm-note">Альбом пока видишь только ты</p>`;
     if (demo.length) fmLyrics();
@@ -8233,9 +8238,10 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       : FM.tab === "tracks"
         ? `<div class="fm-empty"><span>${FM_IC.note}</span><b>Треков пока нет</b><small>Они появятся вместе с первым альбомом</small></div>`
         : `<div class="fm-empty"><span>${FM_IC.mic}</span><b>Подкастов пока нет</b><small>Первые выпуски появятся здесь</small></div>`;
-    $("fmBox").innerHTML = `<div class="fm-tabs" role="tablist" aria-label="Разделы DACHA FM">${FM_TABS.map(([k, l]) => `<button type="button" role="tab" aria-selected="${FM.tab === k}" data-fmtab="${k}">${l}</button>`).join("")}</div>${shelf}`;
+    const annEl = !canGrant ? "" : FM.done || fmSent() ? (FM.done ? `<p class="fm-note">${esc(FM.done)}</p>` : "") : `<div class="ticket"><div class="ticket-in"><div class="t-body fm-ann"><div class="eyebrow">Анонс в боте · видишь только ты</div><img src="${FM_POST.photo}" alt="Картинка анонса"><p>${esc(FM_POST.text)}</p><div class="fm-ann-b"><button class="pill sm" type="button" data-fmann="test">только мне</button><button class="pill dark sm" type="button" data-fmann="all">разослать всем</button></div></div></div></div>`;
+    $("fmBox").innerHTML = `${annEl}<div class="fm-tabs" role="tablist" aria-label="Разделы DACHA FM">${FM_TABS.map(([k, l]) => `<button type="button" role="tab" aria-selected="${FM.tab === k}" data-fmtab="${k}">${l}</button>`).join("")}</div>${shelf}`;
   };
-  $("fmBox").addEventListener("click", (e) => { const pl = e.target.closest("[data-fmplay]"); if (pl) { haptic("tap"); return fpStart(FM_ALBUM.tracks, +pl.dataset.fmplay); } const b = e.target.closest("[data-fmtab]"); if (!b || b.dataset.fmtab === FM.tab) return; haptic("tap"); FM.tab = b.dataset.fmtab; renderFm(); });
+  $("fmBox").addEventListener("click", (e) => { const an = e.target.closest("[data-fmann]"); if (an) { haptic("tap"); if (an.dataset.fmann === "test") return fmSend(true); return sheet({ eyebrow: "DACHA FM", title: "Разослать анонс всем?", text: "Пост с картинкой и кнопкой «Слушать альбом» уйдёт всем в боте и в группу. Отменить рассылку будет нельзя.", ok: "Разослать", onOk: () => fmSend(false) }); } const pl = e.target.closest("[data-fmplay]"); if (pl) { haptic("tap"); return fpStart(FM_ALBUM.tracks, +pl.dataset.fmplay); } const b = e.target.closest("[data-fmtab]"); if (!b || b.dataset.fmtab === FM.tab) return; haptic("tap"); FM.tab = b.dataset.fmtab; renderFm(); });
   const renderShron = async () => {
     const box = $("shronBox"); box.onclick = null; clearInterval(SH.wait); box.dataset.w = "";
     if (!sb || !me) { box.innerHTML = loginPrompt(); return; }
@@ -10423,6 +10429,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (deep === "card") startView = "card";
     if (deep === "events") startView = "events";
     if (deep === "mafia") startView = "home";
+    if (deep === "fm") startView = "fm";
     if (deep === "premium" || deep === "requests") startView = deep;
     if (deep === "fund" || deep === "pay") { const t0 = Date.now(); const soon = () => (me ? openFund() : Date.now() - t0 < 15000 && setTimeout(soon, 500)); setTimeout(soon, 1200); }
     if (deep === "cevent") { const qe = new URLSearchParams(location.search).get("e"); if (qe) { startView = "cevent"; ceId = qe; } }
