@@ -3132,6 +3132,8 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 .tr-how { display: grid; gap: 6px; } .tr-how > span { font: 800 12.5px/1 var(--f-body); } .tr-how > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } .tr-how button { min-height: 42px; padding: 6px 4px; border: 0; border-radius: 12px; background: rgba(255,255,255,.2); color: #fff; font: 800 13px/1.1 var(--f-body); cursor: pointer; } .tr-how button[aria-pressed="true"] { background: #fff; color: #071B4D; }
 #cevBody .tr-yn button, #cevBody .tr-how button { background: #EEF1F8; color: #071B4D; } #cevBody .tr-yn button[aria-pressed="true"]:first-child { background: #FFC83D; } #cevBody .tr-yn button[aria-pressed="true"]:last-child { background: #071B4D; color: #fff; } #cevBody .tr-how button[aria-pressed="true"] { background: #071B4D; color: #FFC83D; } #cevBody .tr-how > span { color: var(--navy-ink); }
 .tr-tag { display: block; margin-top: 2px; font: 700 12px/1.2 var(--f-body); color: var(--muted); } .ce-kind { box-shadow: none; background: #EEF1F8; } .ce-dd { display: grid; gap: 4px; font-weight: 800; font-size: 12px; color: var(--muted); } .ce-dd .field { min-height: 44px; padding: 8px 10px; }
+
+.ce-org-a { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 0; } .ce-move { gap: 10px; padding-top: 4px; } .ce-move-f { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px; } .ce-move-f label { display: grid; gap: 4px; font-weight: 800; font-size: 12px; color: var(--muted); } .ce-move-f .field { min-height: 44px; padding: 8px 10px; } .ce-move-b { display: flex; flex-wrap: wrap; gap: 8px; }
 </style>
 </head>
 <body>
@@ -3642,7 +3644,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261109092234"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261109100727"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -7482,7 +7484,9 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const ceLinks = (e) => { const L = (e.links || []).filter((l) => /^https?:\/\//i.test(l?.url || "")); return L.length ? `<div class="ce-links">${L.map((l) => ceAnchor(l.url, `<span aria-hidden="true">🔗</span><b>${esc(l.label || ceHost(l.url))}</b>${l.label ? `<small>${esc(ceHost(l.url))}</small>` : ""}`, "ce-link-a")).join("")}</div>` : ""; };
   // links and @names written right in the description become tappable
   const ceRich = (txt) => esc(txt).replace(/(https?:\/\/[^\s<]+|www\.[^\s<]+|t\.me\/[^\s<]+)|(^|[\s(])@([a-z0-9_]{4,32})/gi, (m, url, pre, nick) => { if (nick) return `${pre}${ceAnchor("https://t.me/" + nick, "@" + nick, "linkish")}`; const tail = (url.match(/(?:[.,;:!?)]|&quot;|&#39;)+$/) || [""])[0], clean = url.slice(0, url.length - tail.length); return ceAnchor(/^http/i.test(clean) ? clean.replace(/&amp;/g, "&") : "https://" + clean.replace(/&amp;/g, "&"), clean, "linkish") + tail; });
+  let ceEdit = false;
   const renderCev = async () => {
+    ceEdit = false;
     const box = $("cevBody");
     if (!sb || !me) { box.innerHTML = loginPrompt(); return; }
     if (!ce.loaded) box.innerHTML = `<div class="ticket"><div class="ticket-in"><div class="t-body"><div class="wait"><span class="pulse"></span>Загружаю…</div></div></div></div>`;
@@ -7496,6 +7500,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const dates = ceDates(e, t, addDays(t, 35)).slice(0, 5);
     if (!dates.includes(ceDay)) ceDay = dates[0] || e.day;
     const g = ceGoing(e, ceDay), going = ceMine(e, ceDay);
+    const mvD = $("ceMvD")?.value || ceDay, mvT = $("ceMvT")?.value || hm(e.start_time), canMove = (mineOrg || canGrant) && e.status !== "rejected";
     box.innerHTML = `<div class="ce-hero"><span class="ce-big">${esc(e.emoji)}</span><div class="pm-mark">${isTrip(e) ? "ПОЕЗДКА" : "ИВЕНТ ДАЧНИКОВ"}${e.weekly ? " · каждую неделю" : ""}</div><h1>${esc(e.title)}</h1>
         <button class="ce-org" type="button" data-orgp="${e.created_by}">${avaP(org)}<span>организатор <b>${esc(org.nick)}</b></span></button>
         ${e.status === "pending" ? `<span class="ce-state">⏳ на проверке у @tivishka</span>` : e.status === "rejected" ? `<span class="ce-state bad">❌ не прошёл проверку</span>` : ""}</div>
@@ -7509,7 +7514,8 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       </div>
       ${g.map((x) => { const pp = personOf(x.user_id); return `<div class="sl-row"><span class="so-who">${avaP(pp)}<b>${esc(pp.nick)}${x.user_id === me.id ? " · ты" : ""}</b>${isTrip(e) && tripHowTag(e, ceDay, x.user_id) ? `<small class="tr-tag">${tripHowTag(e, ceDay, x.user_id)}</small>` : ""}</span>${mineOrg && x.user_id !== me.id ? `<button class="x-rm" type="button" data-cerm="${x.user_id}" aria-label="Убрать">×</button>` : ""}</div>`; }).join("")}
       ${ok && isTrip(e) ? (() => { const no = (e.ctrip || []).filter((x) => x.day === ceDay && !x.going); return `<div class="t-body" style="padding-top:12px;gap:10px">${tripCtl(e, ceDay)}${no.length ? `<p class="bio-meta" style="margin:0">Не едут: ${no.map((x) => esc(personOf(x.user_id).nick)).join(", ")}</p>` : ""}</div>`; })() : `<div class="ev-act" style="padding-top:12px">${ok ? (going ? `<span class="tag ok mine">ты идёшь ✓</span><button class="linkish" type="button" data-leave>не смогу</button>` : `<button class="pill sm" type="button" data-cejoin>я буду</button>`) : ""}</div>`}
-      ${mineOrg || canGrant ? `<div class="t-body" style="padding-top:0"><button class="linkish" type="button" data-cecancel style="justify-self:start;color:var(--red)">отменить ивент</button></div>` : ""}
+      ${canMove && ceEdit ? `<div class="t-body ce-move"><span class="eyebrow">${e.weekly ? "Следующая дата серии" : "Новая дата"}</span><div class="ce-move-f"><label>дата<input class="field" id="ceMvD" type="date" min="${t}" max="${addDays(t, 90)}" value="${mvD}"></label><label>время<input class="field" id="ceMvT" type="time" value="${mvT}"></label></div>${g.length ? `<p class="bio-meta" style="margin:0">Записавшиеся перейдут на новую дату</p>` : ""}<div class="ce-move-b"><button class="pill sm" type="button" data-cesave>сохранить</button><button class="pill sm ghost" type="button" data-cemove>отмена</button></div></div>` : ""}
+      ${mineOrg || canGrant ? `<div class="t-body ce-org-a">${canMove && !ceEdit ? `<button class="pill sm ghost" type="button" data-cemove>изменить дату</button>` : ""}<button class="linkish" type="button" data-cecancel style="color:var(--red)">отменить ивент</button></div>` : ""}
       </div></div>`;
   };
   $("cevBody").addEventListener("click", async (ev2) => {
@@ -7521,6 +7527,8 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (b.hasAttribute("data-cejoin")) { if (await ceJoin(e, ceDay, true)) drawCev(); return; }
     if (b.hasAttribute("data-leave")) return sheet({ eyebrow: "Ивент", title: "Не сможешь прийти?", text: "Запись отменится.", ok: "не смогу", okClass: "red", onOk: async () => { if (await ceJoin(e, ceDay, false)) drawCev(); } });
     if (b.dataset.cerm) return sheet({ eyebrow: "Ивент", title: `Убрать ${personOf(b.dataset.cerm).nick}?`, ok: "убрать", okClass: "red", onOk: async () => { const { error } = await sb.from("csignups").delete().eq("event_id", e.id).eq("day", ceDay).eq("user_id", b.dataset.cerm); if (error) return toast("Не получилось: " + humanErr(error)); await loadCevents(); drawCev(); } });
+    if (b.hasAttribute("data-cemove")) { haptic("tap"); ceEdit = !ceEdit; return drawCev(); }
+    if (b.hasAttribute("data-cesave")) { const nd = $("ceMvD").value, nt = $("ceMvT").value; if (!nd || !nt) return toast("Укажи дату и время"); b.disabled = true; const { error } = await sb.rpc("move_cevent", { e: e.id, new_day: nd, new_time: nt }); if (error) { b.disabled = false; return toast("Не получилось: " + humanErr(error)); } haptic("card"); ceEdit = false; ceDay = nd; await loadCevents(); toast("Дата изменена"); if (S.view === "cevent") drawCev(); return; }
     if (b.hasAttribute("data-cecancel")) return sheet({ eyebrow: "Ивент", title: "Отменить ивент?", text: "Он пропадёт из календаря у всех.", ok: "отменить", okClass: "red", onOk: async () => { const { error } = await sb.rpc("remove_cevent", { e: e.id }); if (error) return toast("Не получилось: " + humanErr(error)); toast("Ивент отменён"); await loadCevents(); go("hub"); } });
   });
   // create
