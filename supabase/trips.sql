@@ -44,7 +44,7 @@ grant execute on function trip_answer(uuid, date, boolean, text) to authenticate
 drop function if exists create_cevent(text, text, text, date, time, boolean, uuid, text, int, jsonb);
 create function create_cevent(title text, emoji text, description text, day date, start_time time, weekly boolean, place_id uuid, place text, price int, links jsonb default '[]'::jsonb, kind text default 'event')
 returns uuid language plpgsql security definer set search_path = public as $$
-declare me_ uuid := auth.uid(); rid uuid; t text := trim(coalesce(title, '')); d text := trim(coalesce(description, '')); clean jsonb := '[]'::jsonb; x jsonb; u text; n text; txt text; k_ text := case when kind = 'trip' then 'trip' else 'event' end;
+declare me_ uuid := auth.uid(); rid uuid; t text := trim(coalesce(title, '')); d text := trim(coalesce(description, '')); clean jsonb := '[]'::jsonb; x jsonb; u text; n text; txt text; k_ text := case when kind = 'trip' or (not coalesce(weekly, false) and t ~* '(выезд|поездк|экскурси|(^|[^а-яё])(едем|поедем|поехали)([^а-яё]|$))') then 'trip' else 'event' end;
 begin
   if me_ is null then raise exception 'login'; end if;
   if char_length(t) < 3 then raise exception 'check: тема слишком короткая'; end if;

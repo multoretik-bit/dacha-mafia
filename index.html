@@ -3642,7 +3642,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261109091845"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261109092234"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -7448,8 +7448,10 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const tripClick = async (t) => { const b = t.closest("[data-trgo],[data-trhow]"); if (!b) return false; const w = b.closest("[data-tre]"), e = ce.list.find((x) => x.id === w.dataset.tre), d = w.dataset.trd; if (!e || tripBusy) return true; tripBusy = true; haptic("tap");
     try { const going = b.dataset.trgo ? b.dataset.trgo === "1" : true, how = b.dataset.trhow || (going ? tripRow(e, d, me.id)?.how || null : null); const { error } = await sb.rpc("trip_answer", { event_: e.id, day_: d, going_: going, how_: how }); if (error) { toast("Не получилось: " + humanErr(error)); return true; } await loadCevents(); if (S.view === "hub") { drawHubCev(); drawWeek(); } if (S.view === "cevent") drawCev(); } finally { tripBusy = false; } return true; };
   // trips are pinned above the calendar
-  const drawHubTrips = () => { const box = $("hubTrips"); if (!box) return; const t = bkkToday();
-    box.innerHTML = !me ? "" : ce.list.filter((e) => e.status === "approved" && isTrip(e) && e.day >= t).sort((a, b) => (a.day + a.start_time).localeCompare(b.day + b.start_time)).slice(0, 3).map((e) => { const d = e.day, g = ceGoing(e, d), pl = placeName(e);
+  // on top: trips of the next two weeks; those further away wait in the usual list
+  const tripsTop = () => { const t = bkkToday(), end = addDays(t, 14); return ce.list.filter((e) => e.status === "approved" && isTrip(e) && e.day >= t && e.day <= end).sort((a, b) => (a.day + a.start_time).localeCompare(b.day + b.start_time)).slice(0, 3); };
+  const drawHubTrips = () => { const box = $("hubTrips"); if (!box) return;
+    box.innerHTML = !me ? "" : tripsTop().map((e) => { const d = e.day, g = ceGoing(e, d), pl = placeName(e);
       const ways = TRIP_HOW.map(([k, ic]) => [ic, g.filter((x) => tripRow(e, d, x.user_id)?.how === k).length]).filter((x) => x[1]).map(([ic, n]) => `${ic} ${n}`).join(" · ");
       return `<div class="tr-card" data-ce="${e.id}"><div class="tr-top"><span class="tr-em" aria-hidden="true">${esc(e.emoji)}</span><span class="tr-t"><small>Поездка</small><b>${esc(e.title)}</b><em>${esc(dayLabel(d))} · ${hm(e.start_time)}${pl ? ` · ${esc(pl)}` : ""}</em></span><span class="wk-go" aria-hidden="true">›</span></div><div class="tr-who">${g.length ? `<span class="tr-faces">${g.slice(0, 5).map((x) => avaP(personOf(x.user_id))).join("")}</span><b>${g.length} ${plural(g.length, "едет", "едут", "едут")}</b>${ways ? `<small>${ways}</small>` : ""}` : `<small>Пока никто не отметился</small>`}</div>${tripCtl(e, d)}</div>`; }).join(""); };
   $("hubTrips").addEventListener("click", async (e) => { if (await tripClick(e.target)) return; const c = e.target.closest("[data-ce]"); if (c) { haptic("tap"); go("cevent", c.dataset.ce); } });
@@ -7460,7 +7462,8 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (!me) { box.innerHTML = ""; $("ceTitle").hidden = true; return; }
     $("ceTitle").hidden = false;
     const t = bkkToday();
-    const ok = ce.list.filter((e) => e.status === "approved" && !isTrip(e)).map((e) => ({ e, d: ceNext(e) })).filter((x) => x.d >= t).sort((a, b) => (a.d + a.e.start_time).localeCompare(b.d + b.e.start_time)).slice(0, 6);
+    const pinned = tripsTop().map((e) => e.id);
+    const ok = ce.list.filter((e) => e.status === "approved" && !pinned.includes(e.id)).map((e) => ({ e, d: ceNext(e) })).filter((x) => x.d >= t).sort((a, b) => (a.d + a.e.start_time).localeCompare(b.d + b.e.start_time)).slice(0, 6);
     const mine = ce.list.filter((e) => e.created_by === me.id && e.status !== "approved");
     box.innerHTML = `<div class="ce-list">${ok.map(({ e, d }) => { const g = ceGoing(e, d), org = personOf(e.created_by);
         return `<button class="ce-card" type="button" data-ce="${e.id}"><span class="ce-ic">${esc(e.emoji)}</span><span class="ce-t"><b>${esc(e.title)}</b><small>${esc(dayLabel(d))} · ${hm(e.start_time)}${e.weekly ? " · каждую неделю" : ""} · ${e.price ? e.price + " ฿" : "бесплатно"}</small><small>от ${esc(org.nick)}${g.length ? ` · ${g.length} ${plural(g.length, "идёт", "идут", "идут")}` : ""}</small></span><span class="wk-go">›</span></button>`; }).join("")
