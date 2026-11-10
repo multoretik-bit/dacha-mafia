@@ -3226,6 +3226,117 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   .sa-ship, .sa-wave, .sa-ret, .sa-spl circle, .sa-smoke circle, .sea-water, .sea-radar, .sea-ship i, .sea-ship.sel i, .sea-ship.drop i, .sea-c.m-h .mk::before, .sea-c.m-k .mk::before, .sea-c.aim::before, .sea-grid.shake, .sea-end, .sea-end .se-ic { animation: none !important; }
   .sea-radar { display: none; } .sea-ship { transition: none; }
 }
+
+/* ---------- DACHA · игры: один стиль для всех онлайн-игр ---------- */
+.g-wrap .g-title .gt-code { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 8px; border-radius: 99px; background: #071B4D; color: #FFC83D; opacity: 1; font: 600 11px/1 var(--f-code); letter-spacing: .12em; }
+.g-wrap .g-title .gt-code::before { content: "DACHA"; padding: 2px 6px; border-radius: 99px; background: #FFC83D; color: #071B4D; font: 800 9.5px/1 var(--f-display); letter-spacing: .06em; }
+.g-wrap .g-title b { justify-self: start; padding: 0 4px; margin-left: -4px; background: linear-gradient(transparent 60%, rgba(254,201,72,.6) 60% 90%, transparent 90%); }
+.dk-felt, .pk-table, .lob-felt, .felt2, .dk-felt.felt2, .pk-table.felt2, .lob-felt.felt2 { background: repeating-linear-gradient(0deg, rgba(255,255,255,.075) 0 14px, transparent 14px 28px), repeating-linear-gradient(90deg, rgba(255,255,255,.075) 0 14px, transparent 14px 28px), radial-gradient(120% 100% at 50% 0%, #2563EB 0%, #0B3BA8 55%, #072A7A 100%) !important;
+  box-shadow: inset 0 0 0 4px #C27C3E, inset 0 0 0 8px #8A5426, inset 0 0 0 10px rgba(255,200,61,.7), 0 18px 32px -16px rgba(7,27,77,.75) !important; }
+.g-chess .g-board, .g-checkers .g-board { background: linear-gradient(145deg, #D08C4C, #8A5426) !important; box-shadow: 0 0 0 3px #FFC83D, inset 0 0 0 2px rgba(255,255,255,.18), 0 22px 36px -18px rgba(7,27,77,.75) !important; }
+.g-chess .sq.l, .g-checkers .sq.l { background: #FFF4DC; } .g-chess .sq.d { background: linear-gradient(145deg, #6F8FE0, #4F72CF); } .g-checkers .sq.d { background: linear-gradient(145deg, #2D55C9, #1B3C9E); }
+.g-chess .sq.l .crd, .g-checkers .sq.l .crd { color: #8A5426; } .g-chess .sq.d .crd, .g-checkers .sq.d .crd { color: #FFF4DC; }
+.g-snd { width: 40px; height: 40px; }
+.w-gtile.g-magnat { grid-column: span 2; min-height: 150px; background: linear-gradient(150deg, #FFB347 0%, #F07A1A 45%, #8E2A6B 100%); box-shadow: inset 0 0 0 2px rgba(255,221,134,.7), var(--sh); }
+.gg-art.mg2 { right: 2px; top: -4px; width: 42%; max-width: 190px; } .gg-art.mg2 svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mga-house { transform-box: fill-box; transform-origin: 50% 100%; animation: saBob 3.6s ease-in-out infinite; }
+.mga-dice { transform-box: fill-box; transform-origin: center; animation: mgaDice 3s ease-in-out infinite; } @keyframes mgaDice { 0%, 70%, 100% { transform: none; } 80% { transform: translateY(-10px) rotate(90deg); } 90% { transform: rotate(180deg); } }
+.mga-coin { transform-box: fill-box; transform-origin: center; animation: mgaCoin 2.4s ease-in-out infinite; } @keyframes mgaCoin { 50% { transform: translateY(-5px) scaleX(.6); } }
+.or-games { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* rating */
+.gr-card { margin-top: 12px; } .gr-head { padding-bottom: 8px; gap: 10px; }
+.gr-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px 4px; } .gr-tabs::-webkit-scrollbar { display: none; }
+.gr-tabs button { flex: none; padding: 8px 12px; border-radius: 99px; border: 0; background: var(--soft, #EEF0F5); color: var(--navy-ink); font: 800 12.5px/1 var(--f-body); cursor: pointer; }
+.gr-tabs button[aria-selected="true"] { background: #071B4D; color: #FFC83D; }
+.gr-row .w-rt { display: grid; gap: 3px; flex: 1; min-width: 0; } .gr-row .w-rt b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .gr-row .w-rt small { font: 600 12px/1.25 var(--f-body); color: var(--muted); }
+.gr-row.me { background: #FFF7DD; } .gr-row .w-rn { font-size: 17px; text-align: center; }
+.gr-bar { display: block; height: 4px; border-radius: 99px; background: #E9ECF3; overflow: hidden; } .gr-bar em { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #FFC83D, #F07A1A); }
+.gr-gap { padding: 4px 16px; text-align: center; color: var(--muted); letter-spacing: .3em; }
+
+/* ---------- «Дачный магнат» ---------- */
+.g-magnat { gap: 12px; }
+.mgm { display: inline-flex; align-items: center; gap: 3px; font-weight: 800; white-space: nowrap; }
+.mgc { display: inline-grid; place-items: center; width: 1.15em; height: 1.15em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFE79A, #FFC83D 60%, #E2A612); color: #7A4E00; font: 900 .62em/1 var(--f-display); font-style: normal; box-shadow: inset 0 -1px 0 rgba(0,0,0,.18); }
+.mg-nm { color: var(--navy-ink); box-shadow: inset 0 -.32em 0 color-mix(in srgb, var(--pc) 30%, transparent); }
+.mg-board { position: relative; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); gap: 2px; width: 100%; max-width: 460px; aspect-ratio: 1; margin: 0 auto; padding: 6px; box-sizing: border-box; border-radius: 20px;
+  background: linear-gradient(145deg, #D08C4C, #8A5426); box-shadow: 0 0 0 3px #FFC83D, inset 0 0 0 2px rgba(255,255,255,.2), 0 22px 36px -18px rgba(7,27,77,.75); }
+.mg-c { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 7px; overflow: hidden; background: #FFFBF0; box-shadow: inset 0 0 0 1px rgba(7,27,77,.1); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mg-c.own { background: color-mix(in srgb, var(--oc) 17%, #FFFBF0); box-shadow: inset 0 0 0 2.5px var(--oc); }
+.mg-c.t-card { background: #E8EEFF; } .mg-c.t-tax { background: #FFEDEA; } .mg-c.t-tr:not(.own) { background: #F1F3F8; }
+.mg-c.k { background: #071B4D; color: #FFC83D; gap: 1px; align-content: center; } .mg-c.k.t-go { background: linear-gradient(150deg, #1E9E55, #0E6B39); } .mg-c.k.t-gojail { background: linear-gradient(150deg, #E3263A, #9E1022); } .mg-c.k.t-rest { background: linear-gradient(150deg, #22B0F5, #0B5FCC); }
+.mg-c:focus-visible { outline: 3px solid #FFC83D; outline-offset: -2px; }
+.mg-band { position: absolute; background: var(--gc); }
+.mg-c.b .mg-band { left: 0; right: 0; top: 0; height: 20%; } .mg-c.t .mg-band { left: 0; right: 0; bottom: 0; height: 20%; } .mg-c.l .mg-band { top: 0; bottom: 0; right: 0; width: 20%; } .mg-c.r .mg-band { top: 0; bottom: 0; left: 0; width: 20%; }
+.mg-e { font-size: clamp(14px, 4.6vw, 21px); line-height: 1; } .mg-c.k .mg-e { font-size: clamp(16px, 5.4vw, 24px); }
+.mg-cn { font: 800 clamp(6.5px, 1.9vw, 9px)/1.05 var(--f-body); text-align: center; color: #fff; padding: 0 2px; }
+.mg-pr { position: absolute; bottom: 2px; left: 0; right: 0; text-align: center; font: 600 clamp(7.5px, 2.1vw, 9.5px)/1 var(--f-code); color: var(--muted); }
+.mg-c.t .mg-pr { bottom: auto; top: 2px; } .mg-c.l .mg-pr { right: 20%; } .mg-c.r .mg-pr { left: 20%; }
+.mg-h { position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%); display: flex; gap: 1px; } .mg-c.t .mg-h { bottom: auto; top: 2px; }
+.mg-h b { width: 5px; height: 5px; border-radius: 1px; background: #1E9E55; box-shadow: 0 0 0 1px #fff; } .mg-h b.v { width: 10px; height: 7px; background: #E3263A; border-radius: 2px 2px 1px 1px; }
+.mg-flag { position: absolute; right: 2px; top: 2px; width: 7px; height: 7px; border-radius: 50%; background: var(--oc); box-shadow: 0 0 0 1.5px #fff; } .mg-c.b .mg-flag { top: 24%; } .mg-c.r .mg-flag { right: 2px; }
+.mg-c.pend { animation: mgPend 1s ease-in-out infinite; z-index: 1; } @keyframes mgPend { 50% { box-shadow: inset 0 0 0 3px #FFC83D, 0 0 14px 3px rgba(255,200,61,.8); } }
+.mg-mid { grid-row: 2 / 8; grid-column: 2 / 8; position: relative; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 8px; border-radius: 12px; overflow: hidden; color: #fff; text-align: center;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 12px, transparent 12px 24px), repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 12px, transparent 12px 24px), radial-gradient(120% 100% at 50% 0%, #2563EB, #0B3BA8 60%, #072A7A); }
+.mg-logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-12deg); font: 900 clamp(22px, 7vw, 34px)/.95 var(--f-display); color: rgba(255,255,255,.07); pointer-events: none; white-space: nowrap; }
+.mg-dice { position: relative; display: flex; gap: 8px; } .mg-die { display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); width: clamp(30px, 9vw, 40px); aspect-ratio: 1; padding: 13%; box-sizing: border-box; border-radius: 22%; background: linear-gradient(160deg, #fff, #EEF1F8); box-shadow: inset 0 -3px 0 rgba(7,27,77,.15), 0 6px 12px rgba(0,0,0,.35); }
+.mg-die i.on { width: 78%; aspect-ratio: 1; place-self: center; border-radius: 50%; background: #071B4D; } .mg-dice.dbl .mg-die { box-shadow: 0 0 0 3px #FFC83D, 0 6px 14px rgba(255,200,61,.45); }
+.mg-dice.roll .mg-die { animation: mgRoll .75s cubic-bezier(.3,1.4,.5,1) both; } .mg-dice.roll .mg-die:nth-child(2) { animation-delay: .09s; }
+.mg-dice.shake .mg-die { animation: mgShake .25s linear infinite; } .mg-dice.shake .mg-die:nth-child(2) { animation-direction: reverse; }
+@keyframes mgRoll { 0% { transform: translate(-30px, -40px) rotate(-260deg) scale(.6); opacity: 0; } 55% { opacity: 1; } 100% { transform: none; } }
+@keyframes mgShake { 25% { transform: rotate(-14deg) translateY(-3px); } 75% { transform: rotate(14deg) translateY(2px); } }
+.mg-now { display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 99px; background: rgba(7,27,77,.55); box-shadow: inset 0 0 0 2px var(--pc); max-width: 100%; }
+.mg-now .ava, .mg-now .prem { width: 22px; height: 22px; flex: none; } .mg-now .prem .ava { width: 100%; height: 100%; } .mg-now b { font: 800 12px/1.1 var(--f-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mg-last { display: grid; gap: 3px; max-width: 100%; } .mg-last p { margin: 0; font: 600 clamp(9.5px, 2.8vw, 11.5px)/1.25 var(--f-body); color: rgba(255,255,255,.88); } .mg-last p + p { opacity: .6; }
+.mg-last .mg-nm, .mg-card .mg-nm { color: #fff; box-shadow: inset 0 -.32em 0 color-mix(in srgb, var(--pc) 60%, transparent); }
+.mg-card { position: absolute; inset: 12% 8%; z-index: 5; display: grid; align-content: center; justify-items: center; gap: 4px; padding: 10px; border-radius: 14px; background: #FFFBF0; color: var(--navy-ink); box-shadow: 0 0 0 3px #FFC83D, 0 18px 30px rgba(0,0,0,.45); animation: mgCard 3.4s ease both; }
+.mg-card span { font-size: 26px; line-height: 1; } .mg-card b { font: 800 13px/1 var(--f-display); } .mg-card p { margin: 0; font: 700 12.5px/1.3 var(--f-body); } .mg-card .mg-nm { color: var(--navy-ink); }
+@keyframes mgCard { 0% { opacity: 0; transform: perspective(600px) rotateY(80deg) scale(.8); } 14% { opacity: 1; transform: none; } 86% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-10px) scale(.95); } }
+.mg-tok { position: absolute; inset: 6px; pointer-events: none; z-index: 3; }
+.mg-pawn { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2.5px var(--pc), 0 3px 6px rgba(0,0,0,.45); transition: left .15s ease-out, top .15s ease-out; }
+.mg-pawn { overflow: hidden; } .mg-pawn .ava { width: 100% !important; height: 100% !important; font-size: 10px; box-shadow: none; border: 0; } .mg-pawn.mine { z-index: 2; } .mg-pawn.turn { box-shadow: 0 0 0 2.5px var(--pc), 0 0 0 5px rgba(255,200,61,.85), 0 3px 8px rgba(0,0,0,.45); }
+.mg-pawn.hop { animation: mgHop .17s ease-out; } @keyframes mgHop { 50% { transform: translateY(-8px) scale(1.12); } }
+.mg-act { display: grid; gap: 8px; padding: 12px; border-radius: 20px; background: #fff; box-shadow: var(--sh); }
+.mg-act.wait { grid-auto-flow: column; justify-content: center; align-items: center; gap: 10px; font: 700 14px/1.3 var(--f-body); color: var(--muted); }
+.mg-roll { width: 100%; min-height: 54px; font-size: 17px; }
+.mg-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .mg-row > .pill { flex: 1 1 auto; } .mg-row.tools { justify-content: center; } .mg-row.tools .pill { flex: 0 1 auto; }
+.mg-hint { margin: 0; font: 600 12.5px/1.35 var(--f-body); color: var(--muted); }
+.mg-deed { display: grid; border-radius: 16px; overflow: hidden; background: #FFFBF0; box-shadow: inset 0 0 0 2px var(--gc, #A3ABBD); }
+.md-top { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; padding: 10px 12px; background: var(--gc, #A3ABBD); color: #fff; }
+.mg-deed.tr .md-top, .mg-deed.sp .md-top { background: #071B4D; } .md-e { grid-row: span 2; font-size: 28px; line-height: 1; } .md-top b { font: 800 16px/1.1 var(--f-display); } .md-top small { font: 700 12px/1.2 var(--f-body); opacity: .9; }
+.md-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; padding: 8px 12px; } .md-rows span { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 4px 6px; border-radius: 8px; font: 600 12.5px/1.2 var(--f-body); color: var(--navy-ink); }
+.md-rows span.now { background: #FFE7A0; } .md-rows em { font-style: normal; color: var(--muted); }
+.md-foot { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 8px 12px 10px; border-top: 1px dashed rgba(7,27,77,.15); font: 600 12.5px/1.3 var(--f-body); color: var(--navy-ink); }
+.mg-deed.sp p { margin: 0; padding: 10px 12px; font: 600 13px/1.4 var(--f-body); color: var(--navy-ink); }
+.mg-ppl { display: grid; gap: 6px; }
+.mg-pl { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 16px; background: #fff; box-shadow: var(--sh), inset 4px 0 0 var(--pc); }
+.mg-pl.turn { box-shadow: 0 0 0 2.5px #FFC83D, var(--sh), inset 4px 0 0 var(--pc); } .mg-pl.out { opacity: .5; filter: grayscale(.6); }
+.mg-pav { width: 36px; height: 36px; flex: none; border-radius: 50%; box-shadow: 0 0 0 2.5px var(--pc); } .mg-pav .ava, .mg-pav .prem { width: 100%; height: 100%; }
+.mg-pl .nm { display: grid; gap: 2px; flex: 1; min-width: 0; } .mg-pl .nm b { font: 800 14px/1.15 var(--f-body); color: var(--navy-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .mg-pl .nm small { font: 600 12px/1.25 var(--f-body); color: var(--muted); }
+.mg-pl > .mgm { font-size: 16px; color: var(--navy-ink); }
+.mg-mine { display: grid; gap: 8px; } .mg-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.mg-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 10px 6px 6px; border: 0; border-radius: 12px; background: #fff; color: var(--navy-ink); box-shadow: var(--sh); font: 700 12.5px/1.1 var(--f-body); cursor: pointer; }
+.mg-chip > i { width: 6px; align-self: stretch; border-radius: 4px; background: var(--gc); } .mg-chip em { font-style: normal; color: #1E9E55; }
+.mg-chip[aria-pressed="true"] { background: #071B4D; color: #fff; box-shadow: 0 0 0 2px #FFC83D; }
+.mg-trade { display: grid; gap: 10px; padding: 12px; border-radius: 18px; background: #fff; box-shadow: var(--sh); } .mg-trade.hot { box-shadow: 0 0 0 2.5px #FFC83D, var(--sh); animation: mgPend 1.4s ease-in-out 3; }
+.mg-trade > b { font: 700 13.5px/1.35 var(--f-body); color: var(--navy-ink); } .mg-tgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mg-tside { display: flex; flex-wrap: wrap; gap: 5px; align-content: flex-start; padding: 8px; border-radius: 12px; background: var(--soft, #EEF0F5); } .mg-tside > small { width: 100%; font: 800 11px/1 var(--f-code); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.mg-tside .mg-chip { min-height: 30px; box-shadow: none; }
+.mg-end { display: grid; justify-items: center; gap: 6px; padding: 18px 14px; border-radius: 22px; color: #fff; text-align: center; background: linear-gradient(150deg, #FFB347, #F07A1A 50%, #8E2A6B); box-shadow: inset 0 0 0 2px rgba(255,221,134,.7), var(--sh); animation: seaEnd .55s cubic-bezier(.2,1.3,.4,1) both; }
+.mg-end .me-ic { font-size: 40px; line-height: 1; } .mg-end > b { font: 800 22px/1.1 var(--f-display); } .mg-end > small { font: 700 13px/1.3 var(--f-body); }
+.me-list { display: grid; gap: 4px; width: 100%; margin-top: 6px; } .me-list span { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 12px; background: rgba(255,255,255,.92); color: var(--navy-ink); font: 700 13px/1.2 var(--f-body); }
+.me-list em { font-style: normal; width: 18px; color: var(--muted); } .me-list .mgm, .me-list small { margin-left: auto; } .me-list small { color: var(--muted); }
+.mg-log, .mg-rules { padding: 12px 14px; border-radius: 18px; background: #fff; box-shadow: var(--sh); } .mg-log summary, .mg-rules summary { cursor: pointer; font: 800 14px/1.2 var(--f-body); color: var(--navy-ink); }
+.mg-log p { margin: 8px 0 0; font: 600 12.5px/1.35 var(--f-body); color: var(--navy-ink); } .mg-rules ol { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; font: 600 13px/1.4 var(--f-body); color: var(--navy-ink); }
+.mg-sheet { display: grid; gap: 12px; max-height: 86vh; overflow-y: auto; }
+.mg-bg { display: grid; gap: 6px; padding: 10px; border-radius: 16px; background: var(--soft, #EEF0F5); } .mg-bgh { font: 800 12.5px/1.2 var(--f-body); color: var(--navy-ink); box-shadow: inset 4px 0 0 var(--gc); padding-left: 10px; }
+.mg-brow { display: grid; gap: 6px; padding: 8px 10px; border-radius: 12px; background: #fff; } .mg-brow > span { display: flex; align-items: center; gap: 6px; font: 600 13px/1.2 var(--f-body); color: var(--navy-ink); } .mg-brow small { margin-left: auto; color: var(--muted); }
+.mg-whos { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; } .mg-whos button { display: grid; justify-items: center; gap: 4px; flex: none; width: 72px; padding: 8px 4px; border: 0; border-radius: 14px; background: var(--soft, #EEF0F5); cursor: pointer; }
+.mg-whos button .ava, .mg-whos button .prem { width: 40px; height: 40px; } .mg-whos button small { font: 700 11.5px/1.1 var(--f-body); color: var(--navy-ink); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mg-whos button[aria-pressed="true"] { background: #fff; box-shadow: 0 0 0 2.5px var(--pc); }
+.mg-tside2 { display: grid; gap: 8px; } .mg-tside2 > b { font: 800 14px/1.2 var(--f-body); color: var(--navy-ink); }
+.mg-money { display: flex; align-items: center; gap: 8px; font: 700 13px/1 var(--f-body); color: var(--muted); } .mg-money .field { max-width: 130px; min-height: 42px; }
+@media (prefers-reduced-motion: reduce) { .mga-house, .mga-dice, .mga-coin, .mg-c.pend, .mg-dice.roll .mg-die, .mg-dice.shake .mg-die, .mg-card, .mg-pawn.hop, .mg-trade.hot { animation: none !important; } .mg-pawn { transition: none; } }
 </style>
 </head>
 <body>
@@ -3736,7 +3847,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261110091105"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261110102731"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -7768,7 +7879,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     });
     document.body.append(v);
   };
-  const GAMES_W = { chess: { name: "Шахматы", code: "CHS" }, checkers: { name: "Шашки", code: "CHK" }, durak: { name: "Дурак", code: "CRD" }, poker: { name: "Ривер", code: "RVR" }, sea: { name: "Морской бой", code: "SEA" }, shron: { name: "Бункерные", code: "BNK" } };
+  const GAMES_W = { chess: { name: "Шахматы", code: "CHS" }, checkers: { name: "Шашки", code: "CHK" }, durak: { name: "Дурак", code: "CRD" }, poker: { name: "Ривер", code: "RVR" }, sea: { name: "Морской бой", code: "SEA" }, magnat: { name: "Дачный магнат", code: "MGN" }, shron: { name: "Бункерные", code: "BNK" } };
 
   const renderWorld = async () => {
     const box = $("worldBox");
@@ -7949,7 +8060,14 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     <path class="sa-wave" d="M0 104q10-7 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0v30H0z" fill="#3FB8FF" opacity=".6"/>
     <path class="sa-wave b" d="M-20 114q10-6 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0v20H-20z" fill="#fff" opacity=".22"/>
   </svg></span>`;
-  const gameArt = (k) => k === "sea" ? SEA_ART : k === "chess" ? `<span class="gg-art chess2"><i class="pc ch w">${pcSvg("k")}</i><i class="pc ch b">${pcSvg("n")}</i></span>`
+  const MG_ART = `<span class="gg-art mg2"><svg viewBox="0 0 200 130" aria-hidden="true">
+    <ellipse cx="98" cy="113" rx="74" ry="13" fill="#7BD389"/><ellipse cx="98" cy="111" rx="62" ry="9" fill="#95E3A1"/>
+    <g class="mga-house"><rect x="112" y="40" width="9" height="20" fill="#B4141F"/><rect x="64" y="64" width="66" height="46" rx="4" fill="#FBF0D9"/><path d="M54 70L97 34l43 36z" fill="#E3263A"/><path d="M54 70h86" stroke="#B4141F" stroke-width="5" stroke-linecap="round"/>
+      <rect x="89" y="84" width="16" height="26" rx="3" fill="#092F80"/><rect x="70" y="77" width="13" height="12" rx="2" fill="#FFDD86"/><rect x="111" y="77" width="13" height="12" rx="2" fill="#FFDD86"/></g>
+    <g class="mga-dice"><g transform="translate(160 66) rotate(16)"><rect x="-16" y="-16" width="32" height="32" rx="8" fill="#fff"/><circle cx="-7.5" cy="-7.5" r="3.4" fill="#071B4D"/><circle r="3.4" fill="#071B4D"/><circle cx="7.5" cy="7.5" r="3.4" fill="#071B4D"/></g></g>
+    <g class="mga-coin"><circle cx="30" cy="84" r="13" fill="#FFC83D" stroke="#E2A612" stroke-width="3"/><path d="M25 78h10v4h-3v8h-4v-8h-3z" fill="#8A5A00"/></g>
+  </svg></span>`;
+  const gameArt = (k) => k === "magnat" ? MG_ART : k === "sea" ? SEA_ART : k === "chess" ? `<span class="gg-art chess2"><i class="pc ch w">${pcSvg("k")}</i><i class="pc ch b">${pcSvg("n")}</i></span>`
     : k === "checkers" ? `<span class="gg-art checkers"><i></i><i></i><i class="k"></i></span>`
     : k === "poker" ? `<span class="gg-art poker2">${dkCard("AH")}${dkCard("AS")}<span class="gg-chips">${chipSvg("c1")}${chipSvg("c2")}${chipSvg("c3")}</span></span>`
     : `<span class="gg-art durak2">${dkCard("AS")}${dkCard("KH")}${dkCard("QD")}</span>`;
@@ -7986,6 +8104,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     drawWorldGames();
     if (!me || !sb) return;
     await loadMyGames(); drawOnlineBadge(); drawBell(); if (S.view === "inbox") drawInbox(); if (S.view !== "online") return; drawWorldGames();
+    if (!W.grateAt || Date.now() - W.grateAt > 60000) { W.grateAt = Date.now(); loadGamesRating(); }
     if (!W.gchan) W.gchan = sb.channel("mygames").on("postgres_changes", { event: "*", schema: "public", table: "world_games" }, worldAgain).subscribe();
   };
   const drawOnlineBadge = () => {
@@ -7996,15 +8115,31 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const box = $("hubOnline"); if (!box) return;
     const mine = me ? W.games.filter((g) => g.a === me.id || g.b === me.id || gPlayers(g).includes(me.id)) : [];
     box.innerHTML = `
-      <div class="w-gtiles">${["sea", "chess", "checkers", "durak", "poker"].map((k) => `<div class="w-gtile g-${k}">${gameArt(k)}${k === "sea" ? `<em class="gt-new">новинка</em>` : ""}<span class="gt-code">${GAMES_W[k].code}</span><b class="gt-name">${GAMES_W[k].name}</b>
-        ${gMulti({ kind: k }) ? `<small class="gt-next">${k === "poker" ? "фишки" : "подкидной"} · 2–8 игроков</small><div class="w-gacts"><button type="button" data-gnew="${k}">собрать стол</button></div>` : `${k === "sea" ? `<small class="gt-next">10×10 · попал — стреляй ещё</small>` : ""}<div class="w-gacts"><button type="button" data-gnew="${k}">позвать</button><button type="button" data-glocal="${k}">${k === "sea" ? "с ботом" : "вдвоём"}</button></div>`}</div>`).join("")}</div>
+      <div class="w-gtiles">${["sea", "chess", "checkers", "durak", "poker", "magnat"].map((k) => `<div class="w-gtile g-${k}">${gameArt(k)}${k === "sea" || k === "magnat" ? `<em class="gt-new">новинка</em>` : ""}<span class="gt-code">${GAMES_W[k].code}</span><b class="gt-name">${GAMES_W[k].name}</b>
+        ${gMulti({ kind: k }) ? `<small class="gt-next">${k === "magnat" ? "участки Пхукета, домики и сделки · 2–6 игроков" : `${k === "poker" ? "фишки" : "подкидной"} · 2–8 игроков`}</small><div class="w-gacts"><button type="button" data-gnew="${k}">собрать стол</button></div>` : `${k === "sea" ? `<small class="gt-next">10×10 · попал — стреляй ещё</small>` : ""}<div class="w-gacts"><button type="button" data-gnew="${k}">позвать</button><button type="button" data-glocal="${k}">${k === "sea" ? "с ботом" : "вдвоём"}</button></div>`}</div>`).join("")}</div>
       ${mine.length ? `<div class="ticket" style="margin-top:12px"><div class="ticket-in"><div class="t-body" style="padding-bottom:6px"><div class="eyebrow">Мои партии</div></div>
         ${mine.map((g) => { const multi = gMulti(g) || g.kind === "shron", ps = gPlayers(g), opp = gOpp(g), pp = personOf(opp), myTurn = g.status === "active" && (g.turn === me.id || seaMustPlace(g)), inv = gInv(g);
           const inN = multi ? ps.filter((u) => g.lobby?.[u] === "in").length : 0;
           const st = inv && g.status === "active" ? "зовут за стол · игра уже идёт" : g.status === "invite" ? (inv ? (g.a === me.id ? "зовёт тебя" : `${esc(personOf(g.a).nick)} зовёт за стол`) : multi ? `собираем стол · ${inN} из ${ps.length}` : "ждём, пока примет")
             : g.kind === "sea" && g.state?.phase === "place" ? (g.state?.ready?.[me.id] ? "ждём, пока расставит флот" : "расставь флот") : myTurn ? "твой ход" : g.kind === "poker" && g.state?.street === "result" ? "вскрытие" : g.turn ? (ps.length > 2 ? `ходит ${esc(personOf(g.turn).nick)}` : "ход соперника") : "идёт игра";
           const faces = multi && ps.length > 2 ? `<span class="wg-faces">${ps.filter((u) => u !== me.id).slice(0, 3).map((u) => avaP({ ...personOf(u), id: u })).join("")}</span>` : avaP({ ...pp, id: opp });
-          return `<button class="w-grow ${inv || myTurn ? "hot" : ""}" type="button" data-gopen="${g.id}">${faces}<span class="wg-t"><b>${gTitle(g)}</b><small>${st}</small></span><em>›</em></button>`; }).join("")}</div></div>` : ""}`;
+          return `<button class="w-grow ${inv || myTurn ? "hot" : ""}" type="button" data-gopen="${g.id}">${faces}<span class="wg-t"><b>${gTitle(g)}</b><small>${st}</small></span><em>›</em></button>`; }).join("")}</div></div>` : ""}<div id="gRate"></div>`;
+    drawGamesRating();
+  };
+  const GR_K = [["all", "Все игры"], ["sea", "⚓ Морской бой"], ["magnat", "🏡 Магнат"], ["chess", "♚\uFE0E Шахматы"], ["checkers", "⛀ Шашки"], ["durak", "🃏 Дурак"], ["poker", "🪙 Ривер"]];
+  const GR_IC = { sea: "⚓", magnat: "🏡", chess: "♚\uFE0E", checkers: "⛀", durak: "🃏", poker: "🪙" };
+  const loadGamesRating = async () => { if (!sb || !me) return; const { data, error } = await sb.rpc("games_rating"); if (error) return; W.grate = data || []; drawGamesRating(); };
+  const drawGamesRating = () => {
+    const box = $("gRate"); if (!box) return; const k = W.grk || "all", rows = W.grate;
+    const head = `<div class="t-body gr-head"><div class="eyebrow">Рейтинг DACHA · онлайн-игры</div><div class="gr-tabs" role="tablist" aria-label="Игра">${GR_K.map(([key, l]) => `<button type="button" role="tab" data-grk="${key}" aria-selected="${key === k}">${l}</button>`).join("")}</div></div>`;
+    if (!rows) { box.innerHTML = `<div class="ticket gr-card"><div class="ticket-in">${head}<div class="empty-note"><div class="wait"><span class="pulse"></span>Считаю победы…</div></div></div></div>`; return; }
+    const agg = new Map();
+    rows.filter((x) => k === "all" || x.kind === k).forEach((x) => { const a = agg.get(x.user_id) || { u: x.user_id, p: 0, w: 0, by: {} }; a.p += x.played; a.w += x.wins; a.by[x.kind] = (a.by[x.kind] || 0) + x.played; agg.set(x.user_id, a); });
+    const list = [...agg.values()].filter((a) => a.p > 0).sort((a, b) => b.w - a.w || b.w / b.p - a.w / a.p || b.p - a.p);
+    const mineI = list.findIndex((a) => a.u === me?.id), top = list.slice(0, 15);
+    const row = (a, i) => { const pp = personOf(a.u), pct = Math.round((a.w / a.p) * 100);
+      return `<button class="w-rrow gr-row${a.u === me?.id ? " me" : ""}" type="button" data-gprof="${a.u}"><span class="w-rn">${i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1}</span><span class="w-rav">${avaP({ ...pp, id: a.u })}</span><span class="w-rt"><b>${esc(pp.nick)}${a.u === me?.id ? " · ты" : ""}</b><small>${a.p} ${plural(a.p, "партия", "партии", "партий")} · ${pct}% побед${k === "all" ? ` · ${Object.keys(a.by).map((x) => GR_IC[x] || "").join(" ")}` : ""}</small><i class="gr-bar"><em style="width:${pct}%"></em></i></span><span class="w-rl">${a.w}<small>${plural(a.w, "победа", "победы", "побед")}</small></span></button>`; };
+    box.innerHTML = `<div class="ticket gr-card"><div class="ticket-in">${head}${top.length ? top.map(row).join("") + (mineI >= 15 ? `<div class="gr-gap">···</div>${row(list[mineI], mineI)}` : "") : `<div class="empty-note">Тут ещё никто не доиграл партию — будь первым.</div>`}</div></div>`;
   };
   const drawWorldHead = () => {
     const box = $("wHead"); if (!box) return;
@@ -8059,7 +8194,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     pickPerson({ title: "Кого позвать?", exclude: [me.id], onPick: ask });
   };
   const newGame = async (k, uid) => {
-    if (k === "durak" || k === "poker") return openTableSetup(k, uid);
+    if (k === "durak" || k === "poker" || k === "magnat") return openTableSetup(k, uid);
     const start = async (u) => {
       const { data: id, error } = await sb.rpc("game_invite", { k, opp: u });
       if (error) return toast("Не получилось: " + humanErr(error));
@@ -8246,10 +8381,12 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const before = G.row && G.row.id === data.id ? G.row : null;
     G.row = data;
     if (data.kind === "shron" && data.status !== "invite") { const { data: h } = await sb.from("shron_hands").select("cards").eq("game_id", data.id).eq("user_id", me.id).maybeSingle(); G.shHand = h?.cards || {}; }
-    if (gMulti(data) && data.status !== "invite") { const { data: h } = await sb.from("durak_hands").select("cards").eq("game_id", data.id).eq("user_id", me.id).maybeSingle(); G.hand = h?.cards || []; }
+    if (gMulti(data) && data.kind !== "magnat" && data.status !== "invite") { const { data: h } = await sb.from("durak_hands").select("cards").eq("game_id", data.id).eq("user_id", me.id).maybeSingle(); G.hand = h?.cards || []; }
     if (data.kind === "sea" && data.status !== "invite" && (G.seaFleetFor !== data.id || !G.seaFleet)) { const { data: f } = await sb.from("sea_fleet").select("ships").eq("game_id", data.id).eq("user_id", me.id).maybeSingle(); if (f?.ships) { G.seaFleet = f.ships; G.seaFleetFor = data.id; } }
     if (data.kind === "sea" && before && changed) seaDiff(before, data);
-    if (changed) { G.sel = null; const ops = before && gMulti(data) ? fxDiff(before, data) : []; drawGame(); fxRun(ops); }
+    if (data.kind === "magnat" && before && changed) mgDiff(before, data);
+    if (before && before.status === "invite" && data.status === "active") sfx("start");
+    if (changed) { G.sel = null; const ops = before && gMulti(data) && data.kind !== "magnat" ? fxDiff(before, data) : []; drawGame(); fxRun(ops); }
   };
   // ---------- «Схрон»: 4–16 человек, у каждого свои карты на телефоне ----------
   const SH = { hosts: new Set(), D: null, A: null, idx: {}, rooms: {}, loading: null, seen: {}, tickAt: 0, clock: null, busy: false, q: [], showing: false, vote: null, doneShown: {}, turnKey: "" };
@@ -8825,7 +8962,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   };
   // ---------- tables for a company: lobby, «Дурак» на 2–8, «Ривер» (2 карты + 5 на столе, фишки) ----------
   const gPlayers = (g) => (g?.players?.length ? g.players : [g?.a, g?.b].filter(Boolean));
-  const gMulti = (g) => ["durak", "poker"].includes(g?.kind);
+  const gMulti = (g) => ["durak", "poker", "magnat"].includes(g?.kind);
   const gInv = (g) => !!me && (g.status === "invite" || (g.status === "active" && g.kind === "poker")) && (g.lobby && Object.keys(g.lobby).length ? g.lobby[me.id] === "invited" : g.status === "invite" && g.b === me.id);
   const gOpp = (g) => (g.a === me.id ? g.b || gPlayers(g).find((x) => x !== me.id) : g.a);
   const gTitle = (g) => g.kind === "shron" ? `Бункерные · ${gPlayers(g).length} ${plural(gPlayers(g).length, "игрок", "игрока", "игроков")}` : `${GAMES_W[g.kind].name}${gMulti(g) && gPlayers(g).length > 2 ? ` · ${gPlayers(g).length} ${plural(gPlayers(g).length, "игрок", "игрока", "игроков")}` : ` · ${esc(personOf(gOpp(g)).nick)}`}`;
@@ -8837,12 +8974,13 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const openTableSetup = async (k, pre) => {
     if (!me) return go("auth");
     if (!people.length) await loadPeople();
-    const sel = new Set(pre ? [pre] : []); let stack = 500;
+    const sel = new Set(pre ? [pre] : []); let stack = 500, mins = 0; const maxF = k === "magnat" ? 5 : 7;
     const list = people.filter((p) => p.id !== me.id && !lockedIds.has(p.id)).sort((a, b) => a.nick.localeCompare(b.nick));
     const v = document.createElement("div"); v.className = "veil bank-veil";
-    const head = () => `<div class="ts-head"><span class="ts-art">${gameArt(k)}</span><div><div class="eyebrow">${k === "poker" ? "Ривер · 2 карты в руке, 5 на столе" : "Дурак · подкидной · 52 карты"}</div>
-        <h2 class="h2">Кого зовём за стол?</h2><small>до 7 друзей · ${sel.size ? `выбрано ${sel.size}` : "выбери хотя бы одного"}</small></div></div>
-      ${k === "poker" ? `<div class="ts-stack" role="group" aria-label="Стек">${PK_STACKS.map((s) => `<button type="button" data-tstack="${s}" aria-pressed="${s === stack}">${chipSvg()}<b>${s}</b><small>блайнды ${s / 100}/${s / 50}</small></button>`).join("")}</div>` : ""}`;
+    const head = () => `<div class="ts-head"><span class="ts-art">${gameArt(k)}</span><div><div class="eyebrow">${k === "magnat" ? "Дачный магнат · участки, домики, сделки" : k === "poker" ? "Ривер · 2 карты в руке, 5 на столе" : "Дурак · подкидной · 52 карты"}</div>
+        <h2 class="h2">Кого зовём за стол?</h2><small>до ${maxF} друзей · ${sel.size ? `выбрано ${sel.size}` : "выбери хотя бы одного"}</small></div></div>
+      ${k === "poker" ? `<div class="ts-stack" role="group" aria-label="Стек">${PK_STACKS.map((s) => `<button type="button" data-tstack="${s}" aria-pressed="${s === stack}">${chipSvg()}<b>${s}</b><small>блайнды ${s / 100}/${s / 50}</small></button>`).join("")}</div>` : ""}
+      ${k === "magnat" ? `<div class="ts-stack" role="group" aria-label="Сколько играем">${[[0, "до конца", "пока не останется один"], [30, "30 минут", "потом побеждает богатейший"], [45, "45 минут", "потом побеждает богатейший"], [60, "час", "потом побеждает богатейший"]].map(([m, t, d]) => `<button type="button" data-tmins="${m}" aria-pressed="${m === mins}"><b>${t}</b><small>${d}</small></button>`).join("")}</div>` : ""}`;
     v.innerHTML = `<div class="bank pick-sheet ts-sheet" role="dialog" aria-modal="true" aria-label="Собрать стол">
         <div class="ts-top">${head()}</div>
         <input class="field" type="search" placeholder="Найти по нику или @username" data-q autocomplete="off" enterkeyhint="search">
@@ -8854,14 +8992,15 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     v.addEventListener("click", async (e) => {
       if (e.target === v || e.target.closest("[data-close]")) return v.remove();
       const sb0 = e.target.closest("[data-tstack]"); if (sb0) { stack = +sb0.dataset.tstack; haptic("tap"); return sync(); }
+      const mb0 = e.target.closest("[data-tmins]"); if (mb0) { mins = +mb0.dataset.tmins; haptic("tap"); return sync(); }
       const r0 = e.target.closest("[data-tpick]");
-      if (r0) { const id = r0.dataset.tpick; if (sel.has(id)) sel.delete(id); else { if (sel.size >= 7) return toast("За столом максимум 8 человек"); sel.add(id); }
+      if (r0) { const id = r0.dataset.tpick; if (sel.has(id)) sel.delete(id); else { if (sel.size >= maxF) return toast(k === "magnat" ? "В магната играют до 6 человек" : "За столом максимум 8 человек"); sel.add(id); }
         r0.setAttribute("aria-pressed", sel.has(id)); haptic("tap"); return sync(); }
       if (e.target.closest("[data-tgo]") && sel.size) {
         const ids = [...sel];
-        const { data: id, error } = await sb.rpc("game_create", { k, opps: ids, o: { stack } });
+        const { data: id, error } = await sb.rpc("game_create", { k, opps: ids, o: { stack, mins } });
         if (error) return toast(/too many/.test(error.message) ? "Слишком много приглашений — подожди немного" : "Не получилось: " + humanErr(error));
-        const what = k === "poker" ? "сыграть в Ривер" : ids.length > 1 ? "сыграть в дурака компанией" : "сыграть в дурака";
+        const what = k === "magnat" ? "сыграть в Дачного магната" : k === "poker" ? "сыграть в Ривер" : ids.length > 1 ? "сыграть в дурака компанией" : "сыграть в дурака";
         ids.forEach((to) => sb.functions.invoke("tg", { body: { action: "world_invite", to, what, game: id } }).catch(() => {}));
         haptic("card"); v.remove(); toast(ids.length > 1 ? `Позвал ${ids.length} человек — как сядут, начнёте` : `Позвал ${personOf(ids[0]).nick} — как примет, начнёте`);
         go("game", id);
@@ -8876,15 +9015,15 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const inN = ps.filter((u) => lb[u] === "in").length, stack = +r.opts?.stack || 500, dead = r.status === "declined";
     const tag = { in: ["за столом", "✓"], invited: ["ждём ответа…", "⏳"], declined: ["не сможет", "✕"] };
     box.innerHTML = `<div class="g-wrap g-lobby">
-      <div class="g-title"><span class="gt-code">${GAMES_W[r.kind].code} · ${r.kind === "poker" ? "стол на компанию" : "подкидной"}</span><b>${GAMES_W[r.kind].name}</b></div>
+      <div class="g-title"><span class="gt-code">${GAMES_W[r.kind].code} · ${r.kind === "poker" ? "стол на компанию" : r.kind === "magnat" ? "2–6 дачников" : "подкидной"}</span><b>${GAMES_W[r.kind].name}</b></div>
       <div class="lob-felt felt2"><span class="lob-art">${gameArt(r.kind)}</span>
         <div class="lob-info"><b>${dead ? "Стол не собрался" : `За столом ${inN} из ${ps.length}`}</b>
-          <small>${r.kind === "poker" ? `Стек ${stack} фишек у каждого · блайнды ${stack / 100}/${stack / 50}, растут каждые 10 раздач` : "52 карты · по 6 в руку · подкидывают все · последний с картами — дурак"}</small></div></div>
+          <small>${r.kind === "magnat" ? `У всех по 1500 · участки, домики и сделки · ${+r.opts?.mins ? `игра на ${r.opts.mins} минут, побеждает самый богатый` : "до последнего, кто не обанкротится"}` : r.kind === "poker" ? `Стек ${stack} фишек у каждого · блайнды ${stack / 100}/${stack / 50}, растут каждые 10 раздач` : "52 карты · по 6 в руку · подкидывают все · последний с картами — дурак"}</small></div></div>
       <div class="lob-list">${ps.map((u) => { const p = personOf(u), s = lb[u] || "invited";
         return `<div class="lob-row ${s}">${avaP({ ...p, id: u })}<span class="nm"><b>${esc(p.nick)}${u === me.id ? " · ты" : ""}</b><small>${u === r.a ? "собрал стол · " : ""}${tag[s][0]}</small></span><i>${tag[s][1]}</i></div>`; }).join("")}</div>
       <p class="lob-note">${dead ? "Никто не сел — можно собрать новый стол." : host ? (inN >= 2 ? "Можно начинать, остальные подтянутся в следующий раз. Или подожди всех — игра начнётся сама." : r.kind === "poker" ? "Как только сядет хотя бы один — сразу начнём, остальные подсядут позже." : "Ждём, пока кто-нибудь сядет за стол.") : mine === "invited" ? `${esc(personOf(r.a).nick)} зовёт тебя за стол.` : "Ты за столом. Начнём, когда все ответят или хозяин нажмёт «начать»."}</p>
       <div class="g-acts">${dead ? `<button class="pill" type="button" data-gnew2="${r.kind}">собрать новый стол</button>`
-        : host ? `<button class="pill" type="button" data-lbstart ${inN >= 2 ? "" : "disabled"}>начать · ${inN} ${plural(inN, "игрок", "игрока", "игроков")}</button>${ps.length < 8 ? `<button class="pill ghost" type="button" data-lbadd>позвать ещё</button>` : ""}`
+        : host ? `<button class="pill" type="button" data-lbstart ${inN >= 2 ? "" : "disabled"}>начать · ${inN} ${plural(inN, "игрок", "игрока", "игроков")}</button>${ps.length < (r.kind === "magnat" ? 6 : 8) ? `<button class="pill ghost" type="button" data-lbadd>позвать ещё</button>` : ""}`
         : mine === "invited" ? `<button class="pill" type="button" data-gaccept>сесть за стол</button><button class="pill ghost" type="button" data-gdecline>не могу</button>` : ""}
         ${!dead ? `<button class="pill sm ghost" type="button" data-gresign>${host ? "отменить стол" : mine === "in" ? "выйти" : "закрыть"}</button>` : ""}<button class="pill sm ghost" type="button" data-gworld>к играм</button></div>
     </div>`;
@@ -8894,7 +9033,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     pickPerson({ title: "Кого ещё позвать?", sub: "за столом максимум 8", exclude: [...gPlayers(r)], onPick: async (u) => {
       const { error } = await sb.rpc("game_add", { g: r.id, opps: [u] });
       if (error) return toast(/too many/.test(error.message) ? "За столом максимум 8 человек" : "Не получилось: " + humanErr(error));
-      sb.functions.invoke("tg", { body: { action: "world_invite", to: u, what: r.kind === "poker" ? "сыграть в Ривер" : "сыграть в дурака компанией", game: r.id } }).catch(() => {});
+      sb.functions.invoke("tg", { body: { action: "world_invite", to: u, what: r.kind === "magnat" ? "сыграть в Дачного магната" : r.kind === "poker" ? "сыграть в Ривер" : "сыграть в дурака компанией", game: r.id } }).catch(() => {});
       haptic("card"); toast(`Позвал ${personOf(u).nick}`); refreshGame();
     } });
   };
@@ -9088,6 +9227,14 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     boom: (ac, t) => { fxNoise(ac, t, 0.55, 380, 0.6, 0.6, 80); fxTone(ac, t, 120, 0.42, "sine", 0.5, 38); },
     sink: (ac, t) => { fxNoise(ac, t, 0.7, 420, 0.5, 0.6, 70); fxTone(ac, t, 130, 0.6, "sine", 0.5, 34); [392, 330, 262].forEach((f, i) => fxTone(ac, t + 0.55 + i * 0.13, f, 0.16, "triangle", 0.12)); },
     ping: (ac, t) => { fxTone(ac, t, 1320, 0.55, "sine", 0.09, 1180); fxTone(ac, t + 0.42, 1320, 0.4, "sine", 0.04, 1200); },
+    wood: (ac, t) => { fxNoise(ac, t, 0.05, 1900, 1.4, 0.5, 900); fxTone(ac, t, 230, 0.08, "sine", 0.28, 150); },
+    woodcap: (ac, t) => { [0, 0.11].forEach((d) => { fxNoise(ac, t + d, 0.05, 2100, 1.4, 0.5, 900); fxTone(ac, t + d, 250, 0.08, "sine", 0.26, 160); }); fxTone(ac, t + 0.2, 660, 0.12, "triangle", 0.08); },
+    dice: (ac, t) => { for (let i = 0; i < 7; i++) { const d = i * 0.06 + Math.random() * 0.03; fxNoise(ac, t + d, 0.035, 2600 + Math.random() * 1400, 1.6, 0.36); fxTone(ac, t + d, 380 + Math.random() * 200, 0.03, "square", 0.04); } },
+    coin: (ac, t) => { fxTone(ac, t, 1980, 0.08, "triangle", 0.12); fxTone(ac, t + 0.07, 2640, 0.22, "triangle", 0.12); fxTone(ac, t + 0.07, 5280, 0.12, "sine", 0.04); },
+    build: (ac, t) => { [0, 0.12, 0.24].forEach((d) => fxNoise(ac, t + d, 0.05, 1700, 1.2, 0.42, 800)); fxTone(ac, t + 0.36, 784, 0.12, "triangle", 0.12); fxTone(ac, t + 0.46, 1047, 0.26, "triangle", 0.12); },
+    siren: (ac, t) => { for (let i = 0; i < 2; i++) { fxTone(ac, t + i * 0.36, 740, 0.18, "triangle", 0.12, 990); fxTone(ac, t + i * 0.36 + 0.18, 990, 0.18, "triangle", 0.12, 740); } },
+    bonus: (ac, t) => [784, 988, 1175, 1568].forEach((f, i) => fxTone(ac, t + i * 0.07, f, i === 3 ? 0.3 : 0.1, "triangle", 0.12)),
+    start: (ac, t) => { [523, 659, 784].forEach((f, i) => fxTone(ac, t + i * 0.1, f, 0.16, "triangle", 0.16)); fxTone(ac, t + 0.32, 1047, 0.45, "triangle", 0.16); fxTone(ac, t + 0.32, 1568, 0.3, "sine", 0.05); },
   };
   const sfx = (name, delay = 0) => { if (!SND.on || document.hidden) return; const ac = sndCtx(); if (!ac || ac.state !== "running") return; try { SFX[name]?.(ac, ac.currentTime + 0.01 + delay); } catch {} };
   const SAY_MS = 2300, FLASH_MS = 1500;
@@ -9166,7 +9313,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const fxRun = (ops) => { (ops || []).forEach((f) => { try { f(); } catch {} }); G.dkFx = null; G.pkFresh = null; G.pkDealt = false; };
   const fxAfterDraw = () => {
     const t = document.querySelector("#gameBox .g-title");
-    if (t && gMulti(G.row) && !t.querySelector(".g-snd")) t.insertAdjacentHTML("beforeend", `<button class="g-snd ${SND.on ? "" : "off"}" type="button" data-gsnd aria-label="${SND.on ? "Выключить звук" : "Включить звук"}" aria-pressed="${SND.on}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/>${SND.on ? `<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>` : `<path d="m22 9-6 6"/><path d="m16 9 6 6"/>`}</svg></button>`);
+    if (t && !t.querySelector(".g-snd")) t.insertAdjacentHTML("beforeend", `<button class="g-snd ${SND.on ? "" : "off"}" type="button" data-gsnd aria-label="${SND.on ? "Выключить звук" : "Включить звук"}" aria-pressed="${SND.on}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/>${SND.on ? `<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>` : `<path d="m22 9-6 6"/><path d="m16 9 6 6"/>`}</svg></button>`);
     fxPaint();
   };
   // chips, exactly: what everybody has, what is in the pot, and how it changed since the start
@@ -9305,6 +9452,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const resign = !L && r.status === "active" ? `<button class="pill sm ghost" type="button" data-gresign>сдаться</button>` : "";
     box.innerHTML = `<div class="g-wrap g-sea"><div class="g-title"><span class="gt-code">SEA${L ? " · с ботом" : ""}</span><b>Морской бой</b></div>${body}<div class="g-acts">${acts}${resign}<button class="pill sm ghost" type="button" data-gworld>к играм</button></div></div>`;
     if (!L) { moveClock(); seaPlaceClock(); mountGameChat(); }
+    fxAfterDraw();
     if (L && L.turn === "bot" && !L.over) seaBotTurn();
   };
   const seaPlaceClock = () => { clearInterval(G.seaTick); const el = $("seaClock"), r = G.row; if (!el || !r || r.status !== "active") return;
@@ -9355,11 +9503,164 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     drawSea();
   };
   const seaBotTurn = () => { clearTimeout(G.seaBotT); G.seaBotT = setTimeout(() => { const L = G.local; if (!L || L.kind !== "sea" || L.turn !== "bot" || L.over || S.view !== "game") return; seaLocalShot("bot", seaBotPick(L.shots.bot, L.sunk.bot)); }, 950 + Math.random() * 650); };
+  /* ---------- «Дачный магнат»: участки Пхукета на 2–6 дачников, всё решает сервер ---------- */
+  const MG_B = [["go", "Старт", "🏁"], ["p", "Ночной рынок", "🌙", 0, 60, 50], ["p", "Рынок Банзаан", "🛍️", 0, 60, 50], ["card", "Дачный чат", "💬"], ["tr", "Тук-тук", "🛺", null, 200], ["p", "Смузи-бар", "🥤", 1, 100, 50], ["p", "Кафе на Кароне", "☕", 1, 120, 50],
+    ["jail", "Визаран", "🛂"], ["p", "Ката-Ной", "🏝️", 2, 140, 100], ["tax", "Штраф за шлем", "⛑️", null, null, null, 100], ["p", "Ката-Бич", "🏄", 2, 160, 100], ["tr", "Байк-прокат", "🛵", null, 200], ["p", "Олд-Таун", "🏮", 3, 180, 100], ["p", "Пхукет-Таун", "🏙️", 3, 200, 100],
+    ["rest", "Пляж", "🏖️"], ["p", "Сурин", "🌴", 4, 220, 150], ["card", "Дачный чат", "💬"], ["p", "Камала", "🐚", 4, 240, 150], ["tr", "Лонгтейл", "🚤", null, 200], ["p", "Раваи", "🦐", 5, 260, 150], ["p", "Найхарн", "🌅", 5, 280, 150],
+    ["gojail", "На визаран", "👮"], ["p", "ALI BBQ", "🍖", 6, 300, 200], ["p", "Банг-Тао", "⛳", 6, 320, 200], ["tr", "Сонгтэо", "🚐", null, 200], ["tax", "Счёт за свет", "💡", null, null, null, 150], ["p", "Патонг", "🎉", 7, 350, 200], ["p", "Дача", "🏡", 7, 400, 200]]
+    .map(([t, n, e, g = null, p = null, h = null, x = null]) => ({ t, n, e, g, p, h, x }));
+  const MG_GC = ["#9A6232", "#38B6F0", "#F06AA8", "#FF8A1F", "#E3263A", "#F2B705", "#1E9E55", "#0033FF"];
+  const MG_GN = ["Рынки", "Кафе", "Ката", "Город", "Запад", "Юг", "Банг-Тао", "Патонг и Дача"];
+  const MG_PC = ["#E3263A", "#0033FF", "#1E9E55", "#FF8A1F", "#8E44EC", "#0F0F11"];
+  const MG_TXT = { go: "Каждый проход через старт приносит 200.", card: "Тянешь карточку из дачного чата: деньги, поездка или визаран.", jail: "Просто в гостях. А если попал сюда с клетки «На визаран» — выбирайся дублем, платой 50 или продлением визы.",
+    rest: "Пляж: отдыхаешь, ничего не платишь.", gojail: "Отправляешься на визаран. Старт не проходишь.", tax: "Платишь банку." };
+  const mgCell = (i) => (i === 0 ? [7, 7] : i < 7 ? [7, 7 - i] : i === 7 ? [7, 0] : i < 14 ? [14 - i, 0] : i === 14 ? [0, 0] : i < 21 ? [0, i - 14] : i === 21 ? [0, 7] : [i - 21, 7]);
+  const mgSide = (i) => (i > 0 && i < 7 ? "b" : i > 7 && i < 14 ? "l" : i > 14 && i < 21 ? "t" : i > 21 ? "r" : "k");
+  const mgRent = (c, lv, full) => Math.round(MG_B[c].p * 0.08) * [1, 5, 15, 40, 55, 70][lv] * (lv === 0 && full ? 2 : 1);
+  const mgLv = (st, i) => +(st.lvl?.[i] || 0);
+  const mgOut = (st, u) => (st.out || []).includes(u);
+  const mgFull = (st, ow, g) => MG_B.every((c, i) => c.g !== g || st.own?.[i] === ow);
+  const mgGrpLv = (st, g, hi) => { const l = MG_B.map((c, i) => (c.g === g ? mgLv(st, i) : null)).filter((x) => x != null); return hi ? Math.max(...l) : Math.min(...l); };
+  const mgMine = (st, u) => Object.entries(st.own || {}).filter(([, o]) => o === u).map(([i]) => +i).sort((a, b) => a - b);
+  const mgWorth = (st, u) => (+st.cash?.[u] || 0) + mgMine(st, u).reduce((s, i) => s + MG_B[i].p + mgLv(st, i) * (MG_B[i].h || 0), 0);
+  const mgCol = (u) => MG_PC[Math.max(0, gPlayers(G.row).indexOf(u)) % MG_PC.length];
+  const mgName = (u) => esc(personOf(u).nick);
+  const mgM = (n) => `<span class="mgm">${n}<i class="mgc" aria-hidden="true">Д</i></span>`;
+  const mgWho = (u) => `<b class="mg-nm" style="--pc:${mgCol(u)}">${mgName(u)}</b>`;
+  const mgLine = (e) => `${mgWho(e.u)} ${esc(e.x).replace("{o}", e.o ? mgWho(e.o) : "")}`;
+  const mgDie = (v) => { const on = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] }[v] || []; return `<span class="mg-die">${Array.from({ length: 9 }, (_, k) => `<i class="${on.includes(k) ? "on" : ""}"></i>`).join("")}</span>`; };
+  const MG_ERR = { "no money": "Не хватает денег", "need group": "Сначала собери все участки этого цвета", even: "Строй ровно: сначала подтяни другие участки этого цвета", max: "Тут уже вилла", "houses first": "Сначала продай домики этого цвета",
+    "not your turn": "Сейчас не твой ход", "not now": "Сейчас так нельзя", "cannot build": "Здесь строить нельзя", "no card": "Нет продления визы", "trade pending": "Уже ждём ответа на сделку", "too many": "Не больше трёх сделок за ход", "bad money": "Столько денег нет",
+    "not yours": "Это не твой участок", "not theirs": "Этот участок уже не его", "empty deal": "Сделка пустая", "no trade": "Сделки уже нет" };
+  const mgErr = (e) => { const k = Object.keys(MG_ERR).find((x) => (e?.message || "").includes(x)); return k ? MG_ERR[k] : "Не получилось: " + humanErr(e); };
+  const mgPlay = async (a, c = null) => {
+    if (G.busy || !G.row) return; G.busy = true;
+    if (a === "roll") { document.querySelector("#gameBox .mg-dice")?.classList.add("shake"); sfx("dice"); }
+    const { error } = await sb.rpc("mg_play", { g: G.row.id, a, c }); G.busy = false;
+    if (error) toast(mgErr(error)); else haptic(a === "buy" || a === "build" ? "card" : "tap");
+    await refreshGame();
+  };
+  // what to play when the state moves on: dice, coins, houses, sirens
+  const mgDiff = (a, b) => { const s0 = a.state || {}, s1 = b.state || {};
+    if ((s1.rolls || 0) !== (s0.rolls || 0)) { G.mgRollAt = Date.now(); if (b.turn !== me.id || s0.phase !== "roll") sfx("dice"); }
+    const fresh = (s1.log || []).slice(-Math.max(0, Math.min(12, (s1.n || 0) - (s0.n || 0))));
+    let d = 0.45; const once = new Set();
+    fresh.forEach((e) => { const x = e.x || "", k = /банкрот|выбывает/.test(x) ? "lose" : /визаран/.test(x) && !/уезжает/.test(x) ? "siren" : /строит/.test(x) ? "build" : /старт/.test(x) ? "bonus" : /покупает|платит|продаёт|соглашается|\+\d+/.test(x) ? "coin" : null;
+      if (k && !once.has(k)) { once.add(k); sfx(k, d); d += 0.25; } });
+    if (s1.card && s1.card.n !== s0.card?.n) { G.mgCardAt = Date.now(); sfx("flip", 0.4); }
+    if (b.turn === me.id && a.turn !== me.id && b.status === "active") { sfx("turn", d); haptic("card"); }
+    if (s1.trade && s1.trade.to === me.id && !s0.trade) { sfx("ping"); haptic("card"); }
+    if (a.status === "active" && b.status === "done") setTimeout(() => sfx(b.winner === me.id ? "win" : "lose"), 900);
+  };
+  const mgDeed = (i, st) => { const c = MG_B[i], ow = st.own?.[i], lv = mgLv(st, i);
+    if (c.t === "p") { const full = ow ? mgFull(st, ow, c.g) : false, rows = [["Рента", mgRent(i, 0, false)], ["Весь цвет", mgRent(i, 0, true)], ["1 домик", mgRent(i, 1)], ["2 домика", mgRent(i, 2)], ["3 домика", mgRent(i, 3)], ["4 домика", mgRent(i, 4)], ["Вилла", mgRent(i, 5)]];
+      const cur = ow ? (lv ? lv + 1 : full ? 1 : 0) : -1;
+      return `<div class="mg-deed" style="--gc:${MG_GC[c.g]}"><div class="md-top"><span class="md-e">${c.e}</span><b>${esc(c.n)}</b><small>${MG_GN[c.g]} · ${c.p}</small></div>
+        <div class="md-rows">${rows.map(([t, v], k) => `<span class="${k === cur ? "now" : ""}"><em>${t}</em>${mgM(v)}</span>`).join("")}</div>
+        <div class="md-foot"><span>Домик ${mgM(c.h)}</span><span>${ow ? `Владелец ${mgWho(ow)}${lv ? ` · ${lv === 5 ? "вилла" : lv + " " + plural(lv, "домик", "домика", "домиков")}` : ""}` : "Свободен"}</span></div></div>`; }
+    if (c.t === "tr") { const n = ow ? mgMine(st, ow).filter((k) => MG_B[k].t === "tr").length : 0;
+      return `<div class="mg-deed tr"><div class="md-top"><span class="md-e">${c.e}</span><b>${esc(c.n)}</b><small>Транспорт · ${c.p}</small></div><div class="md-rows">${[1, 2, 3, 4].map((k) => `<span class="${k === n ? "now" : ""}"><em>${k} ${plural(k, "транспорт", "транспорта", "транспортов")}</em>${mgM(25 * 2 ** (k - 1))}</span>`).join("")}</div>
+        <div class="md-foot"><span>${ow ? `Владелец ${mgWho(ow)}` : "Свободен"}</span></div></div>`; }
+    return `<div class="mg-deed sp"><div class="md-top"><span class="md-e">${c.e}</span><b>${esc(c.n)}</b>${c.x ? `<small>−${c.x}</small>` : ""}</div><p>${MG_TXT[c.t] || ""}</p></div>`;
+  };
+  const mgBoard = (r, st) => {
+    const ps = gPlayers(r), turnP = r.turn, d = st.dice || [], rolling = G.mgRollAt && Date.now() - G.mgRollAt < 900;
+    const cells = MG_B.map((c, i) => { const [ro, co] = mgCell(i), sd = mgSide(i), ow = st.own?.[i], lv = mgLv(st, i);
+      return `<button type="button" class="mg-c ${sd} t-${c.t}${ow ? " own" : ""}${st.phase === "buy" && +st.pend === i ? " pend" : ""}" data-mgc="${i}" style="grid-row:${ro + 1};grid-column:${co + 1};${c.g != null ? `--gc:${MG_GC[c.g]};` : ""}${ow ? `--oc:${mgCol(ow)};` : ""}" aria-label="${esc(c.n)}${ow ? ", у " + mgName(ow) : c.p ? ", " + c.p : ""}">${c.g != null ? `<i class="mg-band"></i>` : ""}<span class="mg-e">${c.e}</span>${sd === "k" ? `<span class="mg-cn">${esc(c.n)}</span>` : c.p && !ow ? `<span class="mg-pr">${c.p}</span>` : ""}${lv ? `<span class="mg-h">${lv === 5 ? `<b class="v"></b>` : "<b></b>".repeat(lv)}</span>` : ""}${ow ? `<i class="mg-flag"></i>` : ""}</button>`; }).join("");
+    const last = (st.log || []).slice(-2).reverse(), card = st.card && G.mgCardAt && Date.now() - G.mgCardAt < 3400 ? st.card : null;
+    const mid = `<div class="mg-mid"><span class="mg-logo" aria-hidden="true">ДАЧНЫЙ<br>МАГНАТ</span>
+      <div class="mg-dice${rolling ? " roll" : ""}${d[0] && d[0] === d[1] ? " dbl" : ""}">${d.length ? mgDie(d[0]) + mgDie(d[1]) : mgDie(5) + mgDie(2)}</div>
+      ${r.status === "active" && turnP ? `<div class="mg-now" style="--pc:${mgCol(turnP)}">${avaP({ ...personOf(turnP), id: turnP })}<b>${turnP === me.id ? "Твой ход" : `Ходит ${mgName(turnP)}`}</b></div>` : ""}
+      <div class="mg-last">${last.map((e) => `<p>${mgLine(e)}</p>`).join("")}</div>
+      ${card ? `<div class="mg-card"><span>💬</span><b>Дачный чат</b><p>${mgWho(card.u)} ${esc(card.x)}</p></div>` : ""}</div>`;
+    return `<div class="mg-board" id="mgBoard">${cells}${mid}<div class="mg-tok" id="mgTok">${ps.filter((u) => !mgOut(st, u)).map((u) => `<span class="mg-pawn${u === me.id ? " mine" : ""}${u === turnP ? " turn" : ""}" data-pw="${u}" style="--pc:${mgCol(u)}">${ava(personOf(u).nick, u, "", personOf(u).tg_photo)}</span>`).join("")}</div></div>`;
+  };
+  // pawns walk cell by cell from where we last drew them
+  const mgPlace = (el, i, k) => { const [ro, co] = mgCell(i), dx = ((k % 3) - 1) * 7, dy = (Math.floor(k / 3) - 0.5) * 7; el.style.left = `calc(${((co + 0.5) / 8) * 100}% + ${dx}px)`; el.style.top = `calc(${((ro + 0.5) / 8) * 100}% + ${dy}px)`; };
+  const mgPawns = (r, st) => { (G.mgT || []).forEach(clearTimeout); G.mgT = []; G.mgShown = G.mgShownFor === r.id ? G.mgShown || {} : {}; G.mgShownFor = r.id;
+    const ps = gPlayers(r);
+    document.querySelectorAll("#mgTok .mg-pawn").forEach((el) => { const u = el.dataset.pw, k = ps.indexOf(u), to = +(st.pos?.[u] || 0), from = G.mgShown[u] ?? to, dist = (to - from + 28) % 28;
+      if (!dist || dist > 12 || matchMedia("(prefers-reduced-motion: reduce)").matches) { mgPlace(el, to, k); G.mgShown[u] = to; return; }
+      mgPlace(el, from, k);
+      for (let s = 1; s <= dist; s++) G.mgT.push(setTimeout(() => { const at = (from + s) % 28; mgPlace(el, at, k); G.mgShown[u] = at; el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); if (u === me.id || s === dist) sfx("wood"); }, 260 + s * 170));
+    });
+  };
+  const drawMagnat = () => {
+    const box = $("gameBox"), r = G.row, st = r.state || {}, ps = gPlayers(r), my = r.status === "active" && r.turn === me.id, ph = st.phase, cash = +st.cash?.[me.id] || 0;
+    const jail = !!st.jail && me.id in st.jail, done = r.status === "done", tr = st.trade;
+    const left = st.end_at ? Math.max(0, Math.round((new Date(st.end_at).getTime() - Date.now()) / 60000)) : null;
+    let act = "";
+    if (done) { const order = [...ps].sort((a, b) => (mgOut(st, a) - mgOut(st, b)) || mgWorth(st, b) - mgWorth(st, a));
+      act = `<div class="mg-end"><span class="me-ic" aria-hidden="true">🏆</span><b>${r.winner === me.id ? "Ты — дачный магнат!" : `${mgName(r.winner)} — дачный магнат`}</b><small>${r.winner === me.id ? "+40 XP" : "тебе +10 XP"}</small>
+        <div class="me-list">${order.map((u, i) => `<span><em>${i + 1}</em>${mgWho(u)}${mgOut(st, u) ? `<small>банкрот</small>` : mgM(mgWorth(st, u))}</span>`).join("")}</div></div>`; }
+    else if (my && ph === "roll") act = `<div class="mg-act">${jail ? `<p class="mg-hint">🛂 Ты на визаране: выбрось дубль, заплати 50 или продли визу</p>` : ""}<button class="pill mg-roll" type="button" data-mg="roll">🎲 ${jail ? "Бросить на дубль" : (st.dbl || 0) > 0 ? "Дубль! Бросай ещё" : "Бросить кубики"}</button>
+      ${jail ? `<div class="mg-row"><button class="pill ghost" type="button" data-mg="jailpay" ${cash < 50 ? "disabled" : ""}>заплатить 50</button>${+st.free?.[me.id] ? `<button class="pill ghost" type="button" data-mg="jailcard">продлить визу</button>` : ""}</div>` : ""}</div>`;
+    else if (my && ph === "buy") { const c = MG_B[st.pend]; act = `<div class="mg-act buy">${mgDeed(+st.pend, st)}<div class="mg-row"><button class="pill" type="button" data-mg="buy" ${cash < c.p ? "disabled" : ""}>Купить за ${c.p}</button><button class="pill ghost" type="button" data-mg="skip">Не брать</button></div>${cash < c.p ? `<p class="mg-hint">Не хватает ${c.p - cash}. Можно продать домики или участки банку</p>` : ""}</div>`; }
+    else if (my && ph === "act") act = `<div class="mg-act"><button class="pill mg-roll" type="button" data-mg="end">Передать ход</button><p class="mg-hint">Пока ход твой — строй домики и предлагай сделки</p></div>`;
+    else if (r.status === "active") act = `<div class="mg-act wait"><span class="pulse"></span>${mgWho(r.turn)} ${ph === "buy" ? "думает, покупать ли" : "ходит"}…</div>`;
+    const tools = my && ["roll", "act"].includes(ph) ? `<div class="mg-row tools"><button class="pill sm ghost" type="button" data-mgbuild>🏠 строить и продавать</button><button class="pill sm ghost" type="button" data-mgtrade ${tr ? "disabled" : ""}>🤝 сделка</button></div>` : "";
+    const trade = tr && !done ? (() => { const box2 = (side, u) => `<div class="mg-tside"><small>${side}</small>${(tr[side === "отдаёт" ? "give" : "get"].c || []).map((i) => `<span class="mg-chip" style="--gc:${MG_B[i].g != null ? MG_GC[MG_B[i].g] : "#A3ABBD"}"><i></i>${MG_B[i].e} ${esc(MG_B[i].n)}</span>`).join("")}${+tr[side === "отдаёт" ? "give" : "get"].m ? mgM(+tr[side === "отдаёт" ? "give" : "get"].m) : ""}</div>`;
+      return `<div class="mg-trade${tr.to === me.id ? " hot" : ""}"><b>🤝 ${mgWho(tr.from)} предлагает сделку ${mgWho(tr.to)}</b><div class="mg-tgrid">${box2("отдаёт")}${box2("просит")}</div>
+        ${tr.to === me.id ? `<div class="mg-row"><button class="pill" type="button" data-mgta="1">согласиться</button><button class="pill ghost" type="button" data-mgta="0">отказаться</button></div>` : tr.from === me.id ? `<div class="mg-row"><span class="mg-hint">ждём ответа…</span><button class="pill sm ghost" type="button" data-mgta="0">отменить</button></div>` : ""}</div>`; })() : "";
+    const ppl = `<div class="mg-ppl">${ps.map((u) => { const o = mgOut(st, u), n = mgMine(st, u).length;
+      return `<div class="mg-pl${u === r.turn ? " turn" : ""}${o ? " out" : ""}" style="--pc:${mgCol(u)}"><span class="mg-pav">${avaP({ ...personOf(u), id: u })}</span><span class="nm"><b>${mgName(u)}${u === me.id ? " · ты" : ""}</b><small>${o ? "банкрот" : `${n} ${plural(n, "участок", "участка", "участков")} · капитал ${mgWorth(st, u)}`}${st.jail && u in st.jail ? " · 🛂 визаран" : ""}${+st.free?.[u] ? " · 🎫" : ""}</small></span>${o ? "" : mgM(+st.cash?.[u] || 0)}</div>`; }).join("")}</div>`;
+    const mine = mgMine(st, me.id);
+    box.innerHTML = `<div class="g-wrap g-magnat"><div class="g-title"><span class="gt-code">MGN · ${ps.length} ${plural(ps.length, "игрок", "игрока", "игроков")}${left != null && !done ? ` · ещё ${left} мин` : ""}</span><b>Дачный магнат</b></div>
+      ${mgBoard(r, st)}
+      ${r.status === "active" ? `<div class="g-clock" id="gClock"></div>` : ""}
+      ${act}${tools}${trade}${ppl}
+      ${mine.length ? `<div class="mg-mine"><span class="eyebrow">Мои участки</span><div class="mg-chips">${mine.map((i) => `<button type="button" class="mg-chip" data-mgc="${i}" style="--gc:${MG_B[i].g != null ? MG_GC[MG_B[i].g] : "#A3ABBD"}"><i></i>${MG_B[i].e} ${esc(MG_B[i].n)}${mgLv(st, i) ? ` <em>${mgLv(st, i) === 5 ? "вилла" : "🏠×" + mgLv(st, i)}</em>` : ""}</button>`).join("")}</div></div>` : ""}
+      <details class="mg-log"><summary>Что было за столом</summary>${(st.log || []).slice().reverse().map((e) => `<p>${mgLine(e)}</p>`).join("")}</details>
+      <details class="mg-rules"><summary>Как играть</summary><ol><li>Бросай кубики и иди по кругу. Через старт — +200.</li><li>Свободный участок можно купить. Встал на чужой — платишь ренту хозяину.</li><li>Собрал все участки одного цвета — рента вдвое, и можно строить домики, а после четырёх — виллу. Строить ровно, по одному на участок цвета.</li><li>Транспорт: чем больше у хозяина, тем дороже проезд — 25, 50, 100, 200.</li><li>Дубль — бросаешь ещё раз, три дубля подряд — на визаран.</li><li>Не хватает денег — домики и участки сами уходят банку за полцены. Совсем нечем платить — банкрот.</li><li>Минута без хода — сервер ходит за тебя, три раза подряд — выбываешь.</li></ol></details>
+      <div class="g-acts">${done ? `<button class="pill" type="button" data-gnew2="magnat">новая партия</button>` : `<button class="pill sm ghost" type="button" data-gresign>сдаться</button>`}<button class="pill sm ghost" type="button" data-gworld>к играм</button></div></div>`;
+    mgPawns(r, st);
+    if (G.mgCardAt && Date.now() - G.mgCardAt < 3400) { clearTimeout(G.mgCardT); G.mgCardT = setTimeout(() => document.querySelector("#gameBox .mg-card")?.remove(), 3400 - (Date.now() - G.mgCardAt)); }
+  };
+  const mgSheet = (render) => { const v = document.createElement("div"); v.className = "veil bank-veil mg-veil";
+    const paint = () => { v.innerHTML = `<div class="bank mg-sheet" role="dialog" aria-modal="true">${render()}<button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`; };
+    paint(); document.body.append(v); return { v, paint, close: () => v.remove() }; };
+  const mgCanDo = () => G.row?.status === "active" && G.row.turn === me.id && ["roll", "act"].includes(G.row.state?.phase);
+  const mgCellBtns = (st, i) => { const c = MG_B[i], lv = mgLv(st, i); if (st.own?.[i] !== me.id || !mgCanDo()) return "";
+    const canB = c.t === "p" && mgFull(st, me.id, c.g) && lv < 5 && lv <= mgGrpLv(st, c.g, false), canS = lv > 0 ? lv >= mgGrpLv(st, c.g, true) : c.g == null || mgGrpLv(st, c.g, true) === 0;
+    return `<div class="mg-row">${c.t === "p" ? `<button class="pill sm" type="button" data-mgdo="build:${i}" ${canB ? "" : "disabled"}>+ ${lv === 4 ? "вилла" : "домик"} · ${c.h}</button>` : ""}<button class="pill sm ghost" type="button" data-mgdo="sell:${i}" ${canS ? "" : "disabled"}>${lv ? `продать домик · +${c.h / 2}` : `продать банку · +${c.p / 2}`}</button></div>`; };
+  const mgDoInSheet = (sh) => sh.v.addEventListener("click", async (e) => { if (e.target === sh.v || e.target.closest("[data-close]")) return sh.close();
+    const b = e.target.closest("[data-mgdo]"); if (!b || b.disabled) return; const [a, c] = b.dataset.mgdo.split(":"); b.disabled = true;
+    await mgPlay(a, +c); if (!G.row || G.row.status !== "active") return sh.close(); sh.paint(); });
+  const mgOpenCell = (i) => { if (!G.row) return; haptic("tap");
+    const sh = mgSheet(() => { const st = G.row.state || {}; return `${mgDeed(i, st)}${mgCellBtns(st, i)}`; }); mgDoInSheet(sh); };
+  const mgBuildSheet = () => { const st0 = G.row.state || {}; if (!mgMine(st0, me.id).length) return toast("У тебя пока нет участков");
+    const sh = mgSheet(() => { const st = G.row.state || {}, mine = mgMine(st, me.id), groups = [...new Set(mine.map((i) => MG_B[i].g))];
+      return `<div class="eyebrow">Дачный магнат · у тебя ${mgM(+st.cash?.[me.id] || 0)}</div><h2 class="h2">Домики и участки</h2><p class="mg-hint">Домики строятся, когда собран весь цвет. Продажа банку — за полцены.</p>
+        ${groups.map((g) => `<div class="mg-bg"><span class="mg-bgh" style="--gc:${g != null ? MG_GC[g] : "#A3ABBD"}">${g != null ? `${MG_GN[g]}${mgFull(st, me.id, g) ? " · весь цвет ✓" : ` · не хватает ${MG_B.filter((c, k) => c.g === g && st.own?.[k] !== me.id).map((c) => esc(c.n)).join(", ")}`}` : "Транспорт"}</span>
+          ${mine.filter((i) => MG_B[i].g === g).map((i) => `<div class="mg-brow"><span>${MG_B[i].e} <b>${esc(MG_B[i].n)}</b><small>${mgLv(st, i) === 5 ? "вилла" : mgLv(st, i) ? "🏠×" + mgLv(st, i) : "без домиков"}</small></span>${mgCellBtns(st, i)}</div>`).join("")}</div>`).join("")}`; });
+    mgDoInSheet(sh); };
+  const mgTradeSheet = () => {
+    const r = G.row, st = r.state || {}, others = gPlayers(r).filter((u) => u !== me.id && !mgOut(st, u)); if (!others.length) return;
+    let to = others[0], gm = 0, tm = 0; const give = new Set(), get = new Set();
+    const free = (u) => mgMine(st, u).filter((i) => mgLv(st, i) === 0 && (MG_B[i].g == null || mgGrpLv(st, MG_B[i].g, true) === 0));
+    const chip = (i, on, k) => `<button type="button" class="mg-chip" data-tg="${k}:${i}" aria-pressed="${on}" style="--gc:${MG_B[i].g != null ? MG_GC[MG_B[i].g] : "#A3ABBD"}"><i></i>${MG_B[i].e} ${esc(MG_B[i].n)}</button>`;
+    const sh = mgSheet(() => `<div class="eyebrow">Дачный магнат</div><h2 class="h2">Сделка</h2>
+      <div class="mg-whos">${others.map((u) => `<button type="button" data-tto="${u}" aria-pressed="${u === to}" style="--pc:${mgCol(u)}">${avaP({ ...personOf(u), id: u })}<small>${mgName(u)}</small></button>`).join("")}</div>
+      <div class="mg-tside2"><b>Ты отдаёшь</b><div class="mg-chips">${free(me.id).map((i) => chip(i, give.has(i), "g")).join("") || `<small class="mg-hint">нет участков без домиков</small>`}</div>
+        <label class="mg-money">и денег<input class="field" type="number" inputmode="numeric" min="0" max="${+st.cash?.[me.id] || 0}" value="${gm}" data-tm="g"></label></div>
+      <div class="mg-tside2"><b>Ты получаешь от ${mgName(to)}</b><div class="mg-chips">${free(to).map((i) => chip(i, get.has(i), "t")).join("") || `<small class="mg-hint">у него нет свободных участков</small>`}</div>
+        <label class="mg-money">и денег<input class="field" type="number" inputmode="numeric" min="0" max="${+st.cash?.[to] || 0}" value="${tm}" data-tm="t"></label></div>
+      <button class="pill wide" type="button" data-tsend>Предложить сделку</button>`);
+    sh.v.addEventListener("input", (e) => { const t = e.target.closest("[data-tm]"); if (!t) return; const v0 = Math.max(0, Math.floor(+t.value || 0)); if (t.dataset.tm === "g") gm = v0; else tm = v0; });
+    sh.v.addEventListener("click", async (e) => { if (e.target === sh.v || e.target.closest("[data-close]")) return sh.close();
+      const w = e.target.closest("[data-tto]"); if (w) { to = w.dataset.tto; get.clear(); tm = 0; haptic("tap"); return sh.paint(); }
+      const c = e.target.closest("[data-tg]"); if (c) { const [k, i] = c.dataset.tg.split(":"), set = k === "g" ? give : get; set.has(+i) ? set.delete(+i) : set.add(+i); haptic("tap"); return sh.paint(); }
+      if (e.target.closest("[data-tsend]")) {
+        if (!give.size && !get.size && !gm && !tm) return toast("Добавь в сделку участок или деньги");
+        const { error } = await sb.rpc("mg_trade", { g: r.id, to_: to, give: { m: gm, c: [...give] }, get: { m: tm, c: [...get] } });
+        if (error) return toast(mgErr(error));
+        haptic("card"); sfx("coin"); sh.close(); toast(`Предложил сделку ${personOf(to).nick}`); refreshGame(); } });
+  };
   const drawGame = () => {
     const box = $("gameBox"); if (!box || S.view !== "game") return;
     if (G.row?.kind === "shron") return drawShron();
     if (gKind() === "sea") return drawSea();
-    if (gMulti(G.row)) { if (["invite", "declined"].includes(G.row.status)) drawLobby(); else if (G.row.kind === "durak") drawDurak(); else drawPoker(); mountGameChat(); return dkAfter(); }
+    if (gMulti(G.row)) { if (["invite", "declined"].includes(G.row.status)) drawLobby(); else if (G.row.kind === "durak") drawDurak(); else if (G.row.kind === "magnat") drawMagnat(); else drawPoker(); mountGameChat(); return dkAfter(); }
     const k = gKind(), st = gState(), flip = !G.local && myColor() === "b";
     let squares = [], status = "", over = null, targets = [], last = st.last || [], took = null;
     if (k === "chess") {
@@ -9406,7 +9707,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
         : G.local ? `<button class="pill sm ghost" type="button" data-grestart>заново</button>` : ""}<button class="pill sm ghost" type="button" data-gworld>к играм</button></div>
     </div>`;
     if (over && !done && !G.busy) finishGame(over);
-    animateMove(st.last, k); moveClock(); mountGameChat();
+    animateMove(st.last, k); moveClock(); mountGameChat(); fxAfterDraw();
   };
   // a piece slides from its square; taken pieces fade away
   const animateMove = (last, k) => {
@@ -9420,7 +9721,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     requestAnimationFrame(() => requestAnimationFrame(() => { pc.style.transition = "transform .38s cubic-bezier(.3,.8,.3,1)"; pc.style.transform = ""; }));
     if (k === "checkers") last.slice(2).forEach((i) => { const t = sq(i); if (!t) return; const moved = to.querySelector(".pc");
       const col = moved?.classList.contains("w") ? "b" : "w"; t.insertAdjacentHTML("beforeend", `<span class="pc ck ${col} gone"></span>`); });
-    haptic("tap");
+    haptic("tap"); sfx(k === "checkers" && last.length > 2 ? "woodcap" : "wood"); if (k === "chess" && G.chess?.in_check?.()) sfx("check", 0.25);
   };
   const sqName = (i) => "abcdefgh"[i % 8] + (8 - Math.floor(i / 8));
   const sqIdx = (n) => (8 - +n[1]) * 8 + "abcdefgh".indexOf(n[0]);
@@ -9464,6 +9765,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   };
   $("gameBox").addEventListener("click", async (e) => {
     const scb = e.target.closest("[data-sc]"); if (scb) return seaTap(scb.dataset.b, +scb.dataset.sc);
+    const mgc = e.target.closest("[data-mgc]"); if (mgc) return mgOpenCell(+mgc.dataset.mgc);
     const sq = e.target.closest("[data-sq]"); if (sq) return tapSquare(+sq.dataset.sq);
     const dc = e.target.closest("[data-dkc]"); if (dc) return dkTapCard(dc.dataset.dkc);
     const dp = e.target.closest("[data-dkpair]"); if (dp && G.sel) return dkPlay("defend", G.sel, +dp.dataset.dkpair);
@@ -9479,6 +9781,10 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (b.hasAttribute("data-seamix")) { G.seaDraft = seaRandom(); G.seaSel = null; G.seaDropAt = Date.now(); haptic("tap"); sfx("deal"); return drawSea(); }
     if (b.hasAttribute("data-seago")) return seaGo();
     if (b.dataset.seaagain) return newGame("sea", b.dataset.seaagain);
+    if (b.dataset.mg) return mgPlay(b.dataset.mg);
+    if (b.hasAttribute("data-mgbuild")) return mgBuildSheet();
+    if (b.hasAttribute("data-mgtrade")) return mgTradeSheet();
+    if (b.dataset.mgta) { const { error } = await sb.rpc("mg_trade_answer", { g: G.row.id, ok: b.dataset.mgta === "1" }); if (error) toast(mgErr(error)); else haptic(b.dataset.mgta === "1" ? "card" : "tap"); return refreshGame(); }
     if (b.hasAttribute("data-gworld")) return go("online");
     if (b.hasAttribute("data-grestart")) { G.local = null; return renderGame(); }
     if (b.hasAttribute("data-gaccept") || b.hasAttribute("data-gdecline")) {
@@ -9499,12 +9805,14 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (bt) bt.textContent = G.pkRaise >= mx ? `Ва-банк · ${mx}` : `${(G.row.state?.cur || 0) > (G.row.state?.bet?.[me.id] || 0) ? "Рейз до" : "Поставить"} ${G.pkRaise}`;
     document.querySelectorAll("[data-pkset]").forEach((x) => x.setAttribute("aria-pressed", +x.dataset.pkset === G.pkRaise));
   });
-  $("orGames").innerHTML = [["Морской бой", `<svg class="or-sea" viewBox="0 0 40 30" aria-hidden="true"><path d="M20 12V4" stroke="#FBF0D9" stroke-width="1.6" stroke-linecap="round"/><path d="M20.6 4.4l5 1.8-5 1.8z" fill="#FFC83D"/><rect x="13" y="11" width="13" height="7" rx="1.8" fill="#092F80"/><path d="M3 18h34l-4 6H7z" fill="#FBF0D9"/><path d="M7 20.6h26" stroke="#E3263A" stroke-width="1.8" stroke-linecap="round"/><path d="M0 27q2.5-2 5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0" stroke="#7FD3FF" stroke-width="1.6" fill="none"/></svg>`], ["Шахматы", `<i class="pc ch w">${pcSvg("k")}</i>`], ["Шашки", `<span class="or-ck"><i></i><i></i></span>`], ["Дурак", `<span class="or-cd">${dkCard("AS")}${dkCard("KH")}</span>`], ["Ривер", `<span class="or-ch">${chipSvg("c1")}${chipSvg("c2")}</span>`]].map(([t, a]) => `<span class="or-g"><span class="or-a">${a}</span><small>${t}</small></span>`).join("");
+  $("orGames").innerHTML = [["Магнат", `<svg class="or-sea" viewBox="0 0 40 30" aria-hidden="true"><rect x="10" y="13" width="20" height="13" rx="1.5" fill="#FBF0D9"/><path d="M7 14.5L20 4l13 10.5z" fill="#E3263A"/><rect x="17.5" y="18" width="5" height="8" rx="1" fill="#092F80"/><rect x="12" y="16" width="4" height="4" rx=".8" fill="#FFDD86"/><rect x="24" y="16" width="4" height="4" rx=".8" fill="#FFDD86"/></svg>`], ["Морской бой", `<svg class="or-sea" viewBox="0 0 40 30" aria-hidden="true"><path d="M20 12V4" stroke="#FBF0D9" stroke-width="1.6" stroke-linecap="round"/><path d="M20.6 4.4l5 1.8-5 1.8z" fill="#FFC83D"/><rect x="13" y="11" width="13" height="7" rx="1.8" fill="#092F80"/><path d="M3 18h34l-4 6H7z" fill="#FBF0D9"/><path d="M7 20.6h26" stroke="#E3263A" stroke-width="1.8" stroke-linecap="round"/><path d="M0 27q2.5-2 5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0" stroke="#7FD3FF" stroke-width="1.6" fill="none"/></svg>`], ["Шахматы", `<i class="pc ch w">${pcSvg("k")}</i>`], ["Шашки", `<span class="or-ck"><i></i><i></i></span>`], ["Дурак", `<span class="or-cd">${dkCard("AS")}${dkCard("KH")}</span>`], ["Ривер", `<span class="or-ch">${chipSvg("c1")}${chipSvg("c2")}</span>`]].map(([t, a]) => `<span class="or-g"><span class="or-a">${a}</span><small>${t}</small></span>`).join("");
   $("goOnline").onclick = () => { haptic("tap"); go("online"); };
   $("goFm").onclick = () => { haptic("tap"); go("fm"); };
   $("hubOnline").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     if (!me) return go("auth");
+    if (b.dataset.grk) { W.grk = b.dataset.grk; haptic("tap"); return drawGamesRating(); }
+    if (b.dataset.gprof) return go("profile", b.dataset.gprof);
     if (b.dataset.gnew) return newGame(b.dataset.gnew);
     if (b.dataset.glocal) { haptic("tap"); return go("game", "local:" + b.dataset.glocal); }
     if (b.dataset.gopen) return go("game", b.dataset.gopen);
