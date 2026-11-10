@@ -3134,6 +3134,98 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 .tr-tag { display: block; margin-top: 2px; font: 700 12px/1.2 var(--f-body); color: var(--muted); } .ce-kind { box-shadow: none; background: #EEF1F8; } .ce-dd { display: grid; gap: 4px; font-weight: 800; font-size: 12px; color: var(--muted); } .ce-dd .field { min-height: 44px; padding: 8px 10px; }
 
 .ce-org-a { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 0; } .ce-move { gap: 10px; padding-top: 4px; } .ce-move-f { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px; } .ce-move-f label { display: grid; gap: 4px; font-weight: 800; font-size: 12px; color: var(--muted); } .ce-move-f .field { min-height: 44px; padding: 8px 10px; } .ce-move-b { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- «Морской бой» ---------- */
+.w-gtile.g-sea { grid-column: span 2; min-height: 150px; background: linear-gradient(150deg, #22B0F5 0%, #0B5FCC 46%, #071B4D 100%); box-shadow: inset 0 0 0 2px rgba(255,200,61,.55), var(--sh); }
+.gt-new { position: absolute; left: 14px; top: 12px; padding: 4px 9px; border-radius: 99px; background: #FFC83D; color: #071B4D; font: 800 10.5px/1 var(--f-body); font-style: normal; letter-spacing: .04em; text-transform: uppercase; box-shadow: 0 4px 10px -4px rgba(0,0,0,.4); }
+.gg-art.sea2 { right: -4px; top: 4px; width: 58%; max-width: 240px; } .gg-art.sea2 svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sa-ship { transform-box: fill-box; transform-origin: 50% 100%; animation: saBob 3.4s ease-in-out infinite; }
+.sa-wave { animation: saWave 4s linear infinite; } .sa-wave.b { animation-duration: 6.5s; }
+.sa-ret { transform-box: fill-box; transform-origin: center; animation: saRet 2.8s ease-in-out infinite; }
+.sa-spl circle { transform-box: fill-box; transform-origin: center; animation: saSpl 2.8s ease-out infinite; } .sa-spl circle:nth-child(2) { animation-delay: .15s; } .sa-spl circle:nth-child(3) { animation-delay: .3s; }
+.sa-smoke circle { transform-box: fill-box; transform-origin: center; animation: saSmoke 3.4s ease-out infinite; } .sa-smoke circle:nth-child(2) { animation-delay: .6s; } .sa-smoke circle:nth-child(3) { animation-delay: 1.2s; }
+@keyframes saBob { 50% { transform: translateY(-3px) rotate(-1.6deg); } }
+@keyframes saWave { to { transform: translateX(-40px); } }
+@keyframes saRet { 50% { transform: scale(.88) rotate(45deg); } }
+@keyframes saSpl { 0%, 55% { transform: scale(0); opacity: 0; } 65% { opacity: 1; } 100% { transform: scale(1.5) translateY(-6px); opacity: 0; } }
+@keyframes saSmoke { from { transform: translate(0, 6px) scale(.5); opacity: 0; } 30% { opacity: 1; } to { transform: translate(10px, -10px) scale(1.2); opacity: 0; } }
+.or-games { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .or-g small { text-align: center; line-height: 1.1; } .or-sea { width: 40px; height: 30px; filter: drop-shadow(0 3px 3px rgba(0,0,0,.3)); }
+
+.g-sea { gap: 12px; }
+.sea-step { display: grid; gap: 4px; padding: 0 2px; } .sea-step b { font: 800 18px/1.15 var(--f-display); color: var(--navy-ink); } .sea-step small { font: 600 12.5px/1.4 var(--f-body); color: var(--muted); }
+.sea-pl .sea-tally { margin-left: auto; }
+.sea-tally { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 5px; max-width: 132px; flex: none; }
+.sea-tally i { display: flex; gap: 1.5px; } .sea-tally b { width: 7px; height: 7px; border-radius: 2px; background: #092F80; }
+.sea-tally i.dead b { background: #E3263A; opacity: .35; }
+.sea-botav { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(150deg, #22B0F5, #071B4D); color: #FFC83D; font-size: 18px; flex: none; }
+.sea-frame { display: grid; grid-template-columns: 16px minmax(0, 1fr); grid-template-rows: 16px auto; gap: 4px; width: 100%; max-width: 440px; margin: 0 auto; }
+.sea-let { grid-column: 2; display: grid; grid-template-columns: repeat(10, 1fr); } .sea-num { grid-row: 2; display: grid; grid-template-rows: repeat(10, 1fr); }
+.sea-let span, .sea-num span { display: grid; place-items: center; font: 600 11px/1 var(--f-code); color: var(--muted); }
+.sea-grid { grid-row: 2; grid-column: 2; position: relative; aspect-ratio: 1; border-radius: 14px; overflow: hidden; isolation: isolate; background: linear-gradient(160deg, #1A72DE 0%, #0B3BA8 48%, #071B4D 100%); box-shadow: 0 0 0 3px #FFC83D, 0 20px 32px -18px rgba(7,27,77,.8); }
+.sea-water { position: absolute; inset: -30%; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 16% 5% at 28% 22%, rgba(255,255,255,.14), transparent 70%), radial-gradient(ellipse 13% 4% at 72% 58%, rgba(255,255,255,.11), transparent 70%), radial-gradient(ellipse 11% 4% at 42% 80%, rgba(255,255,255,.09), transparent 70%), repeating-linear-gradient(168deg, rgba(255,255,255,.05) 0 2px, transparent 2px 19px); animation: seaDrift 12s ease-in-out infinite alternate; }
+@keyframes seaDrift { to { transform: translate(7%, 5%); } }
+.sea-cells { position: absolute; inset: 0; z-index: 3; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-template-rows: repeat(10, minmax(0, 1fr)); }
+.sea-grid::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background-image: linear-gradient(to right, rgba(255,255,255,.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.16) 1px, transparent 1px); background-size: 10% 10%; background-position: -1px -1px; }
+.sea-c { position: relative; display: block; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; cursor: default; -webkit-tap-highlight-color: transparent; }
+.sea-frame.tgt .sea-c.can, .sea-frame.place .sea-c { cursor: pointer; }
+.sea-frame.tgt .sea-c.can:active { background: rgba(255,200,61,.3); }
+@media (hover: hover) { .sea-frame.tgt .sea-c.can:hover { background: rgba(255,200,61,.2); box-shadow: inset 0 0 0 2px rgba(255,200,61,.75); } }
+.sea-c:focus-visible { outline: 3px solid #FFC83D; outline-offset: -3px; }
+.sea-c .mk { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.sea-c.m-m .mk::before, .sea-c.m-o .mk::before { content: ""; width: 24%; height: 24%; border-radius: 50%; background: #DCEBFF; box-shadow: 0 0 0 3px rgba(220,235,255,.18); }
+.sea-c.m-o .mk::before { width: 16%; height: 16%; opacity: .4; box-shadow: none; }
+.sea-c.m-h .mk::before, .sea-c.m-k .mk::before { content: ""; width: 66%; height: 66%; border-radius: 50%; background: radial-gradient(circle at 50% 58%, #FFF4B8 0 13%, #FFC83D 27%, #FF7A1A 46%, #E3263A 63%, rgba(227,38,58,0) 71%); animation: seaFlame .8s ease-in-out infinite alternate; }
+.sea-c.m-k .mk::before { width: 46%; height: 46%; opacity: .9; animation-duration: 1.5s; }
+.sea-c.m-k .mk::after { content: ""; position: absolute; inset: 26%; background: linear-gradient(45deg, transparent 43%, rgba(255,255,255,.85) 43% 57%, transparent 57%), linear-gradient(-45deg, transparent 43%, rgba(255,255,255,.85) 43% 57%, transparent 57%); }
+@keyframes seaFlame { from { transform: scale(.84) rotate(-10deg); } to { transform: scale(1.08) rotate(10deg); filter: brightness(1.15); } }
+.sea-c.aim::before { content: ""; position: absolute; inset: 14%; z-index: 4; border: 2.5px solid #FFC83D; border-radius: 50%; animation: seaAim .35s ease-in-out infinite alternate; }
+@keyframes seaAim { to { transform: scale(.7); } }
+.sea-c.fresh .mk { animation: seaLand .3s .28s ease-out both; }
+.sea-c.fresh::before { content: ""; position: absolute; left: 34%; top: 34%; width: 32%; height: 32%; z-index: 5; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #9DB0D4 55%, #2B3A5C); animation: seaShell .3s cubic-bezier(.5,0,.9,.6) both; pointer-events: none; }
+.sea-c.fresh::after { content: ""; position: absolute; inset: 12%; z-index: 4; border-radius: 50%; border: 2.5px solid rgba(220,235,255,.95); pointer-events: none; animation: seaRing .9s .28s ease-out both; }
+.sea-c.fresh.m-h::after, .sea-c.fresh.m-k::after { border-color: #FFC83D; box-shadow: 0 0 16px 4px rgba(255,122,26,.65); animation-duration: .7s; }
+@keyframes seaShell { from { transform: translateY(-320%) scale(2.6); opacity: 0; } 35% { opacity: 1; } to { transform: none; opacity: 0; } }
+@keyframes seaLand { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
+@keyframes seaRing { from { transform: scale(.25); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
+.sea-grid.shake { animation: seaShake .42s .28s ease-in-out both; } .sea-grid.shake.big { animation: seaShake .6s .28s ease-in-out both; }
+@keyframes seaShake { 15% { transform: translate(-4px, 2px) rotate(-.4deg); } 35% { transform: translate(4px, -2px) rotate(.4deg); } 55% { transform: translate(-3px, 1px); } 75% { transform: translate(2px, -1px); } }
+.sea-radar { position: absolute; left: -50%; top: -50%; width: 200%; height: 200%; z-index: 2; pointer-events: none; background: conic-gradient(from 0deg, rgba(255,221,134,0) 0deg, rgba(255,221,134,0) 290deg, rgba(255,221,134,.16) 345deg, rgba(255,231,160,.42) 360deg); animation: seaSweep 3.4s linear infinite; }
+@keyframes seaSweep { to { transform: rotate(360deg); } }
+.sea-ship { position: absolute; z-index: 1; box-sizing: border-box; padding: .9%; pointer-events: none; transition: left .22s ease, top .22s ease, width .22s ease, height .22s ease; }
+.sea-ship i { position: relative; display: block; width: 100%; height: 100%; border-radius: 999px; background: linear-gradient(180deg, #FFFDF6 0%, #F2E3C2 58%, #D9C397 100%); box-shadow: inset 0 -3px 0 rgba(0,0,0,.14), 0 4px 8px rgba(0,0,0,.35); animation: seaBob 3.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -.37s); }
+.sea-ship.v i { background: linear-gradient(90deg, #FFFDF6 0%, #F2E3C2 58%, #D9C397 100%); box-shadow: inset -3px 0 0 rgba(0,0,0,.14), 0 4px 8px rgba(0,0,0,.35); }
+.sea-ship i::before { content: ""; position: absolute; background: #E3263A; border-radius: 99px; }
+.sea-ship.h i::before { left: 12%; right: 12%; top: 58%; height: 12%; } .sea-ship.v i::before { top: 12%; bottom: 12%; left: 58%; width: 12%; }
+.sea-ship i::after { content: ""; position: absolute; background: #092F80; border-radius: 4px; box-shadow: inset 0 2px 0 rgba(255,255,255,.22); }
+.sea-ship.h i::after { top: 18%; height: 36%; left: 22%; width: calc(56% / var(--L, 2)); } .sea-ship.v i::after { left: 18%; width: 36%; top: 22%; height: calc(56% / var(--L, 2)); }
+.sea-ship.len2 { --L: 1.4; } .sea-ship.len3 { --L: 1.9; } .sea-ship.len4 { --L: 2.4; }
+.sea-ship.len1 i::before { inset: 30%; border-radius: 50%; } .sea-ship.len1 i::after { display: none; }
+.sea-ship.sel { z-index: 2; } .sea-ship.sel i { box-shadow: 0 0 0 3px #FFC83D, 0 0 18px 2px rgba(255,200,61,.75); animation: seaBobSel .9s ease-in-out infinite; }
+@keyframes seaBob { 50% { transform: translateY(-1.5px); } }
+@keyframes seaBobSel { 50% { transform: translateY(-2px) scale(1.04); } }
+.sea-ship.drop i { animation: seaDrop .5s cubic-bezier(.2,1.4,.4,1) both; animation-delay: calc(var(--i, 0) * 45ms); }
+@keyframes seaDrop { from { opacity: 0; transform: translateY(-40%) scale(1.2); } }
+.sea-ship.sunk i { background: linear-gradient(180deg, #9A5A48, #4A231E); box-shadow: inset 0 -3px 0 rgba(0,0,0,.3), 0 0 0 1.5px rgba(255,150,90,.6); animation: none; transform: rotate(-2deg) scale(.94); opacity: .95; }
+.sea-ship.sunk i::before { background: #7A2A2A; } .sea-ship.sunk i::after { background: #15181F; box-shadow: none; }
+.sea-ship.sunk.new i { animation: seaSink .9s .3s ease-out both; }
+@keyframes seaSink { from { opacity: 0; transform: scale(1.25); filter: brightness(2.2); } 60% { opacity: 1; } to { opacity: .95; transform: rotate(-2deg) scale(.94); } }
+.sea-ship.ghost i { background: rgba(255,253,246,.14); box-shadow: inset 0 0 0 2px rgba(255,253,246,.75); animation: none; } .sea-ship.ghost i::before, .sea-ship.ghost i::after { display: none; }
+.sea-flash { position: absolute; left: 50%; top: 50%; z-index: 6; display: grid; justify-items: center; gap: 4px; padding: 11px 16px; border-radius: 14px; background: rgba(7,27,77,.82); box-shadow: 0 0 0 2px #FFC83D, 0 12px 30px rgba(0,0,0,.4); color: #fff; font: 800 22px/1 var(--f-display); text-align: center; white-space: nowrap; pointer-events: none; transform: translate(-50%, -50%); animation: seaPop 1.35s .3s ease-out both; }
+.sea-flash small { font: 700 12.5px/1.2 var(--f-body); opacity: .9; }
+.sea-flash.k { background: #E3263A; } .sea-flash.start { animation-delay: 0s; animation-duration: 2.3s; font-size: 28px; }
+@keyframes seaPop { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.5); } 15% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } 25% { transform: translate(-50%, -50%) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -64%); } }
+.sea-mine { display: grid; justify-items: center; gap: 6px; } .sea-cap { font: 600 11px/1 var(--f-code); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.sea-frame.sm { max-width: 250px; grid-template-columns: 12px minmax(0, 1fr); grid-template-rows: 12px auto; gap: 3px; }
+.sea-frame.sm span { font-size: 8.5px; } .sea-frame.sm .sea-grid { border-radius: 10px; box-shadow: 0 0 0 2px #FFC83D, 0 12px 22px -14px rgba(7,27,77,.8); }
+.sea-frame.sm .sea-flash { font-size: 15px; padding: 7px 10px; } .sea-frame.sm .sea-ship { padding: 1.1%; }
+.sea-end { display: grid; justify-items: center; gap: 5px; padding: 18px 14px; border-radius: 22px; color: #fff; text-align: center; background: linear-gradient(150deg, #22B0F5, #0B3BA8 60%, #071B4D); box-shadow: inset 0 0 0 2px rgba(255,200,61,.6), var(--sh); animation: seaEnd .55s cubic-bezier(.2,1.3,.4,1) both; }
+.sea-end.lose { background: linear-gradient(150deg, #3D4659, #171B27); }
+.sea-end .se-ic { font-size: 40px; line-height: 1; animation: seaBob 2.4s ease-in-out infinite; } .sea-end b { font: 800 26px/1.05 var(--f-display); } .sea-end small { font: 700 13px/1.35 var(--f-body); opacity: .92; }
+@keyframes seaEnd { from { opacity: 0; transform: scale(.85) translateY(10px); } }
+@media (prefers-reduced-motion: reduce) {
+  .sa-ship, .sa-wave, .sa-ret, .sa-spl circle, .sa-smoke circle, .sea-water, .sea-radar, .sea-ship i, .sea-ship.sel i, .sea-ship.drop i, .sea-c.m-h .mk::before, .sea-c.m-k .mk::before, .sea-c.aim::before, .sea-grid.shake, .sea-end, .sea-end .se-ic { animation: none !important; }
+  .sea-radar { display: none; } .sea-ship { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -3644,7 +3736,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261109100727"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261110091105"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -7676,7 +7768,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     });
     document.body.append(v);
   };
-  const GAMES_W = { chess: { name: "Шахматы", code: "CHS" }, checkers: { name: "Шашки", code: "CHK" }, durak: { name: "Дурак", code: "CRD" }, poker: { name: "Ривер", code: "RVR" }, shron: { name: "Бункерные", code: "BNK" } };
+  const GAMES_W = { chess: { name: "Шахматы", code: "CHS" }, checkers: { name: "Шашки", code: "CHK" }, durak: { name: "Дурак", code: "CRD" }, poker: { name: "Ривер", code: "RVR" }, sea: { name: "Морской бой", code: "SEA" }, shron: { name: "Бункерные", code: "BNK" } };
 
   const renderWorld = async () => {
     const box = $("worldBox");
@@ -7844,7 +7936,20 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     C: '<circle cx="12" cy="6.8" r="4.4"/><circle cx="6.8" cy="13.6" r="4.4"/><circle cx="17.2" cy="13.6" r="4.4"/><path d="M12 11c0 4.6-1.2 8.6-3 11.2h6c-1.8-2.6-3-6.6-3-11.2z"/>',
   };
   const suitSvg = (x, cls = "") => `<svg class="sv ${cls}" viewBox="0 0 24 24" aria-hidden="true">${SUIT_SVG[x]}</svg>`;
-  const gameArt = (k) => k === "chess" ? `<span class="gg-art chess2"><i class="pc ch w">${pcSvg("k")}</i><i class="pc ch b">${pcSvg("n")}</i></span>`
+  const SEA_LET = "АБВГДЕЖЗИК", SEA_SIZES = [4, 3, 3, 2, 2, 2, 1, 1, 1, 1], SEA_PLACE_MS = 3 * 60 * 1000;
+  const seaMustPlace = (g) => g.kind === "sea" && g.status === "active" && g.state?.phase === "place" && !g.state?.ready?.[me?.id];
+  const SEA_ART = `<span class="gg-art sea2"><svg viewBox="0 0 200 130" aria-hidden="true">
+    <g class="sa-ret"><circle cx="156" cy="44" r="21" fill="none" stroke="#FFC83D" stroke-width="3.5"/><circle cx="156" cy="44" r="4.5" fill="#FFC83D"/><path d="M156 14v13M156 61v13M126 44h13M173 44h13" stroke="#FFC83D" stroke-width="3.5" stroke-linecap="round"/></g>
+    <g class="sa-spl"><circle cx="170" cy="96" r="4" fill="#DCEBFF"/><circle cx="182" cy="90" r="2.6" fill="#DCEBFF"/><circle cx="160" cy="88" r="2.2" fill="#DCEBFF"/></g>
+    <g class="sa-smoke"><circle cx="103" cy="40" r="6" fill="#fff" opacity=".55"/><circle cx="112" cy="30" r="8" fill="#fff" opacity=".4"/><circle cx="124" cy="20" r="10" fill="#fff" opacity=".25"/></g>
+    <g class="sa-ship"><path d="M74 66V36" stroke="#FBF0D9" stroke-width="3" stroke-linecap="round"/><path d="M75.5 37l19 6.5-19 6.5z" fill="#FFC83D"/>
+      <rect x="96" y="50" width="12" height="18" rx="2.5" fill="#E3263A"/><rect x="96" y="50" width="12" height="4" rx="1.5" fill="#071B4D"/>
+      <rect x="60" y="64" width="50" height="22" rx="5" fill="#092F80"/><rect x="66" y="70" width="8" height="7" rx="1.8" fill="#FFDD86"/><rect x="78" y="70" width="8" height="7" rx="1.8" fill="#FFDD86"/><rect x="90" y="70" width="8" height="7" rx="1.8" fill="#FFDD86"/>
+      <path d="M24 86h130l-15 21H42z" fill="#FBF0D9"/><path d="M36 93h112" stroke="#E3263A" stroke-width="5" stroke-linecap="round"/><path d="M42 107h97l2-3H40z" fill="#D9C397"/></g>
+    <path class="sa-wave" d="M0 104q10-7 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0v30H0z" fill="#3FB8FF" opacity=".6"/>
+    <path class="sa-wave b" d="M-20 114q10-6 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0v20H-20z" fill="#fff" opacity=".22"/>
+  </svg></span>`;
+  const gameArt = (k) => k === "sea" ? SEA_ART : k === "chess" ? `<span class="gg-art chess2"><i class="pc ch w">${pcSvg("k")}</i><i class="pc ch b">${pcSvg("n")}</i></span>`
     : k === "checkers" ? `<span class="gg-art checkers"><i></i><i></i><i class="k"></i></span>`
     : k === "poker" ? `<span class="gg-art poker2">${dkCard("AH")}${dkCard("AS")}<span class="gg-chips">${chipSvg("c1")}${chipSvg("c2")}${chipSvg("c3")}</span></span>`
     : `<span class="gg-art durak2">${dkCard("AS")}${dkCard("KH")}${dkCard("QD")}</span>`;
@@ -7855,7 +7960,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const { data } = await q();
     W.games = data || [];
     // a game where somebody sat on his move for 5 minutes is over
-    const late = W.games.filter((g) => g.kind !== "shron" && g.status === "active" && g.turn && Date.now() - new Date(g.updated_at).getTime() > MOVE_MS);
+    const late = W.games.filter((g) => g.kind !== "shron" && g.status === "active" && (g.turn ? Date.now() - new Date(g.updated_at).getTime() > MOVE_MS : g.kind === "sea" && g.state?.phase === "place" && Date.now() - new Date(g.updated_at).getTime() > SEA_PLACE_MS));
     if (late.length) { await Promise.all(late.map((g) => sb.rpc("game_timeout", { g: g.id }))); const { data: d2 } = await q(); W.games = d2 || []; }
   };
   // the move clock under the board
@@ -7884,20 +7989,20 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (!W.gchan) W.gchan = sb.channel("mygames").on("postgres_changes", { event: "*", schema: "public", table: "world_games" }, worldAgain).subscribe();
   };
   const drawOnlineBadge = () => {
-    const n = me ? W.games.filter((g) => gInv(g) || (g.status === "active" && g.turn === me.id)).length : 0;
+    const n = me ? W.games.filter((g) => gInv(g) || (g.status === "active" && (g.turn === me.id || seaMustPlace(g)))).length : 0;
     const b = $("onlineN"); if (!b) return; b.hidden = !n; b.textContent = n;
   };
   const drawWorldGames = () => {
     const box = $("hubOnline"); if (!box) return;
     const mine = me ? W.games.filter((g) => g.a === me.id || g.b === me.id || gPlayers(g).includes(me.id)) : [];
     box.innerHTML = `
-      <div class="w-gtiles">${["chess", "checkers", "durak", "poker"].map((k) => `<div class="w-gtile g-${k}">${gameArt(k)}<span class="gt-code">${GAMES_W[k].code}</span><b class="gt-name">${GAMES_W[k].name}</b>
-        ${gMulti({ kind: k }) ? `<small class="gt-next">${k === "poker" ? "фишки" : "подкидной"} · 2–8 игроков</small><div class="w-gacts"><button type="button" data-gnew="${k}">собрать стол</button></div>` : `<div class="w-gacts"><button type="button" data-gnew="${k}">позвать</button><button type="button" data-glocal="${k}">вдвоём</button></div>`}</div>`).join("")}</div>
+      <div class="w-gtiles">${["sea", "chess", "checkers", "durak", "poker"].map((k) => `<div class="w-gtile g-${k}">${gameArt(k)}${k === "sea" ? `<em class="gt-new">новинка</em>` : ""}<span class="gt-code">${GAMES_W[k].code}</span><b class="gt-name">${GAMES_W[k].name}</b>
+        ${gMulti({ kind: k }) ? `<small class="gt-next">${k === "poker" ? "фишки" : "подкидной"} · 2–8 игроков</small><div class="w-gacts"><button type="button" data-gnew="${k}">собрать стол</button></div>` : `${k === "sea" ? `<small class="gt-next">10×10 · попал — стреляй ещё</small>` : ""}<div class="w-gacts"><button type="button" data-gnew="${k}">позвать</button><button type="button" data-glocal="${k}">${k === "sea" ? "с ботом" : "вдвоём"}</button></div>`}</div>`).join("")}</div>
       ${mine.length ? `<div class="ticket" style="margin-top:12px"><div class="ticket-in"><div class="t-body" style="padding-bottom:6px"><div class="eyebrow">Мои партии</div></div>
-        ${mine.map((g) => { const multi = gMulti(g) || g.kind === "shron", ps = gPlayers(g), opp = gOpp(g), pp = personOf(opp), myTurn = g.status === "active" && g.turn === me.id, inv = gInv(g);
+        ${mine.map((g) => { const multi = gMulti(g) || g.kind === "shron", ps = gPlayers(g), opp = gOpp(g), pp = personOf(opp), myTurn = g.status === "active" && (g.turn === me.id || seaMustPlace(g)), inv = gInv(g);
           const inN = multi ? ps.filter((u) => g.lobby?.[u] === "in").length : 0;
           const st = inv && g.status === "active" ? "зовут за стол · игра уже идёт" : g.status === "invite" ? (inv ? (g.a === me.id ? "зовёт тебя" : `${esc(personOf(g.a).nick)} зовёт за стол`) : multi ? `собираем стол · ${inN} из ${ps.length}` : "ждём, пока примет")
-            : myTurn ? "твой ход" : g.kind === "poker" && g.state?.street === "result" ? "вскрытие" : g.turn ? (ps.length > 2 ? `ходит ${esc(personOf(g.turn).nick)}` : "ход соперника") : "идёт игра";
+            : g.kind === "sea" && g.state?.phase === "place" ? (g.state?.ready?.[me.id] ? "ждём, пока расставит флот" : "расставь флот") : myTurn ? "твой ход" : g.kind === "poker" && g.state?.street === "result" ? "вскрытие" : g.turn ? (ps.length > 2 ? `ходит ${esc(personOf(g.turn).nick)}` : "ход соперника") : "идёт игра";
           const faces = multi && ps.length > 2 ? `<span class="wg-faces">${ps.filter((u) => u !== me.id).slice(0, 3).map((u) => avaP({ ...personOf(u), id: u })).join("")}</span>` : avaP({ ...pp, id: opp });
           return `<button class="w-grow ${inv || myTurn ? "hot" : ""}" type="button" data-gopen="${g.id}">${faces}<span class="wg-t"><b>${gTitle(g)}</b><small>${st}</small></span><em>›</em></button>`; }).join("")}</div></div>` : ""}`;
   };
@@ -7928,7 +8033,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     v.innerHTML = `<div class="bank w-person" role="dialog" aria-modal="true">
       <div class="w-me"><div class="w-me-av">${avaP({ ...pp, id: uid })}<span class="w-lvl">${wLevel(lvlXP(uid)).lvl}</span></div>
         <div class="w-me-t"><b>${esc(pp.nick)}</b><small>уровень дачника ${wLevel(lvlXP(uid)).lvl}</small><small>${pr?.status ? `${esc(pr.emoji || "")} ${esc(pr.status)}` : "без статуса"}</small>${pr?.updated_at ? `<small>на карте с ${new Date(pr.updated_at).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })}</small>` : ""}</div></div>
-      ${uid !== me.id ? `<div class="w-pacts"><button type="button" data-wcall="${uid}">позвать</button><button type="button" data-wplay="chess:${uid}">♚\uFE0E шахматы</button><button type="button" data-wplay="checkers:${uid}">⛀ шашки</button></div>` : ""}
+      ${uid !== me.id ? `<div class="w-pacts"><button type="button" data-wcall="${uid}">позвать</button><button type="button" data-wplay="chess:${uid}">♚\uFE0E шахматы</button><button type="button" data-wplay="checkers:${uid}">⛀ шашки</button><button type="button" data-wplay="sea:${uid}">⚓ морской бой</button></div>` : ""}
       <div class="row-btns" style="justify-content:flex-start">${pr?.visible && pr.lat != null ? `<button class="pill sm" type="button" data-wfly="${uid}">📍 показать на карте</button>` : ""}<button class="pill sm ghost" type="button" data-wprof="${uid}">профиль</button></div>
       <button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`;
     v.addEventListener("click", (e) => {
@@ -7958,13 +8063,13 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const start = async (u) => {
       const { data: id, error } = await sb.rpc("game_invite", { k, opp: u });
       if (error) return toast("Не получилось: " + humanErr(error));
-      sb.functions.invoke("tg", { body: { action: "world_invite", to: u, what: { chess: "сыграть в шахматы", checkers: "сыграть в шашки", durak: "сыграть в дурака" }[k], game: id } }).catch(() => {});
+      sb.functions.invoke("tg", { body: { action: "world_invite", to: u, what: { chess: "сыграть в шахматы", checkers: "сыграть в шашки", durak: "сыграть в дурака", sea: "сразиться в морской бой" }[k], game: id } }).catch(() => {});
       haptic("card"); toast(`Позвал ${personOf(u).nick}. Как примет — начнёте`);
       go("game", id);
     };
     if (uid) return start(uid);
     if (!people.length) await loadPeople();
-    pickPerson({ title: { chess: "С кем в шахматы?", checkers: "С кем в шашки?", durak: "С кем в дурака?" }[k], sub: "бот пришлёт приглашение в Telegram", exclude: [me.id], onPick: start });
+    pickPerson({ title: { chess: "С кем в шахматы?", checkers: "С кем в шашки?", durak: "С кем в дурака?", sea: "С кем в морской бой?" }[k], sub: "бот пришлёт приглашение в Telegram", exclude: [me.id], onPick: start });
   };
   // while I share, my pin follows me: the phone reports moves, we send them when I moved ≥ 15 m or every 30 s
   const geoDist = (a, b) => { const R = 6371e3, t = Math.PI / 180, dl = (b.lat - a.lat) * t, dn = (b.lng - a.lng) * t;
@@ -8142,6 +8247,8 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     G.row = data;
     if (data.kind === "shron" && data.status !== "invite") { const { data: h } = await sb.from("shron_hands").select("cards").eq("game_id", data.id).eq("user_id", me.id).maybeSingle(); G.shHand = h?.cards || {}; }
     if (gMulti(data) && data.status !== "invite") { const { data: h } = await sb.from("durak_hands").select("cards").eq("game_id", data.id).eq("user_id", me.id).maybeSingle(); G.hand = h?.cards || []; }
+    if (data.kind === "sea" && data.status !== "invite" && (G.seaFleetFor !== data.id || !G.seaFleet)) { const { data: f } = await sb.from("sea_fleet").select("ships").eq("game_id", data.id).eq("user_id", me.id).maybeSingle(); if (f?.ships) { G.seaFleet = f.ships; G.seaFleetFor = data.id; } }
+    if (data.kind === "sea" && before && changed) seaDiff(before, data);
     if (changed) { G.sel = null; const ops = before && gMulti(data) ? fxDiff(before, data) : []; drawGame(); fxRun(ops); }
   };
   // ---------- «Схрон»: 4–16 человек, у каждого свои карты на телефоне ----------
@@ -8684,12 +8791,12 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const box = $("gameBox");
     box.innerHTML = `<div class="empty-note"><div class="wait"><span class="pulse"></span>Открываю доску…</div></div>`;
     try { await loadChess(); } catch {}
-    if (String(gameId).startsWith("local:")) { const k = gameId.slice(6); if (!G.local || G.local.kind !== k) G.local = { kind: k, fen: null, board: k === "checkers" ? ckInit() : null, turn: "w", over: null }; G.row = null; }
+    if (String(gameId).startsWith("local:")) { const k = gameId.slice(6); if (!G.local || G.local.kind !== k) G.local = k === "sea" ? (G.seaDraftFor = null, seaLocalNew()) : { kind: k, fen: null, board: k === "checkers" ? ckInit() : null, turn: "w", over: null }; G.row = null; }
     else { G.local = null; G.row = null; await refreshGame(); if (!G.row) { box.innerHTML = `<div class="ticket"><div class="ticket-in"><div class="t-body"><h2 class="h2">Партия не найдена</h2></div></div></div>`; return; }
       if (!W.chan) W.chan = sb.channel("world").on("postgres_changes", { event: "*", schema: "public", table: "world_games" }, worldAgain).subscribe();
       if (!people.length) await loadPeople(); }
     G.sel = null; drawGame();
-    clearInterval(G.poll); G.poll = setInterval(() => { if (S.view !== "game" || !G.row) return clearInterval(G.poll); if (!document.hidden && (gMulti(G.row) || G.row.kind === "shron") && ["invite", "active"].includes(G.row.status)) refreshGame(); }, 3000);
+    clearInterval(G.poll); G.poll = setInterval(() => { if (S.view !== "game" || !G.row) return clearInterval(G.poll); if (!document.hidden && (gMulti(G.row) || G.row.kind === "shron" || G.row.kind === "sea") && ["invite", "active"].includes(G.row.status)) refreshGame(); }, 3000);
   };
   const CH_GLYPH = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" }, CH_LINE = { k: "♔", q: "♕", r: "♖", b: "♗", n: "♘", p: "♙" };
   // ---------- durak ----------
@@ -8976,6 +9083,11 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     out: (ac, t) => { fxTone(ac, t, 523, 0.12, "sine", 0.16); fxTone(ac, t + 0.1, 784, 0.2, "sine", 0.16); },
     win: (ac, t) => [523, 659, 784, 1047].forEach((f, i) => fxTone(ac, t + i * 0.12, f, i === 3 ? 0.5 : 0.18, "triangle", 0.2)),
     lose: (ac, t) => [392, 330, 262, 196].forEach((f, i) => fxTone(ac, t + i * 0.16, f, i === 3 ? 0.55 : 0.2, "triangle", 0.18)),
+    sea_fire: (ac, t) => { fxNoise(ac, t, 0.3, 700, 0.6, 0.26, 2800); fxTone(ac, t, 900, 0.28, "sine", 0.05, 300); },
+    splash: (ac, t) => { fxNoise(ac, t, 0.5, 1400, 0.5, 0.34, 260); fxTone(ac, t, 480, 0.14, "sine", 0.07, 220); },
+    boom: (ac, t) => { fxNoise(ac, t, 0.55, 380, 0.6, 0.6, 80); fxTone(ac, t, 120, 0.42, "sine", 0.5, 38); },
+    sink: (ac, t) => { fxNoise(ac, t, 0.7, 420, 0.5, 0.6, 70); fxTone(ac, t, 130, 0.6, "sine", 0.5, 34); [392, 330, 262].forEach((f, i) => fxTone(ac, t + 0.55 + i * 0.13, f, 0.16, "triangle", 0.12)); },
+    ping: (ac, t) => { fxTone(ac, t, 1320, 0.55, "sine", 0.09, 1180); fxTone(ac, t + 0.42, 1320, 0.4, "sine", 0.04, 1200); },
   };
   const sfx = (name, delay = 0) => { if (!SND.on || document.hidden) return; const ac = sndCtx(); if (!ac || ac.state !== "running") return; try { SFX[name]?.(ac, ac.currentTime + 0.01 + delay); } catch {} };
   const SAY_MS = 2300, FLASH_MS = 1500;
@@ -9089,9 +9201,164 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (!tbl.length && st.att !== me.id) return toast(`Первым ходит ${personOf(st.att).nick}`);
     return dkPlay("attack", c);
   };
+  /* ---------- «Морской бой»: 10×10, флот 4-3-3-2-2-2-1-1-1-1, попал — стреляй ещё ---------- */
+  const seaNear = (a, b) => Math.abs(Math.floor(a / 10) - Math.floor(b / 10)) <= 1 && Math.abs((a % 10) - (b % 10)) <= 1;
+  const seaVert = (s) => s.length > 1 && s[1] - s[0] === 10;
+  const seaShip = (head, len, v) => { const r = Math.floor(head / 10), c = head % 10; if (head < 0 || (v ? r + len > 10 : c + len > 10)) return null; return Array.from({ length: len }, (_, i) => head + i * (v ? 10 : 1)); };
+  const seaShipAt = (cell, len, v) => { let r = Math.floor(cell / 10), c = cell % 10; if (v) r = Math.min(r, 10 - len); else c = Math.min(c, 10 - len); return seaShip(r * 10 + c, len, v); };
+  const seaFits = (ships, cells, skip = -1) => !!cells && ships.every((s, i) => i === skip || s.every((x) => cells.every((y) => !seaNear(x, y))));
+  const seaRandom = () => {
+    for (let t = 0; t < 300; t++) { const out = []; let ok = true;
+      for (const len of SEA_SIZES) { let put = false;
+        for (let k = 0; k < 400 && !put; k++) { const cells = seaShip(Math.floor(Math.random() * 100), len, Math.random() < 0.5); if (seaFits(out, cells)) { out.push(cells); put = true; } }
+        if (!put) { ok = false; break; } }
+      if (ok) return out; }
+    return null;
+  };
+  // the same rules as sea_fire on the server: m — мимо, h — ранил, k — потопил, o — клетка возле потопленного
+  const seaShoot = (fleet, shots, c) => { const sh = { ...shots }, ship = fleet.find((s) => s.includes(c));
+    if (!ship) { sh[c] = "m"; return { sh, res: "m" }; }
+    sh[c] = "h"; if (ship.some((x) => !sh[x])) return { sh, res: "h" };
+    ship.forEach((x) => (sh[x] = "k"));
+    ship.forEach((x) => { for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const r = Math.floor(x / 10) + dr, cc = (x % 10) + dc; if (r >= 0 && r < 10 && cc >= 0 && cc < 10 && !sh[r * 10 + cc]) sh[r * 10 + cc] = "o"; } });
+    return { sh, res: "k", ship };
+  };
+  // the bot: finishes a wounded ship along its line, otherwise shoots a checkerboard
+  const seaBotPick = (sh, sunk) => { const free = (c) => c >= 0 && c < 100 && !sh[c];
+    const hits = Object.keys(sh).filter((k) => sh[k] === "h").map(Number).sort((a, b) => a - b);
+    if (hits.length) { let cand = [];
+      if (hits.length > 1) { const v = hits[1] - hits[0] === 10, lo = hits[0] - (v ? 10 : 1), hi = hits[hits.length - 1] + (v ? 10 : 1), row = Math.floor(hits[0] / 10);
+        if (v || Math.floor(lo / 10) === row) cand.push(lo); if (v || Math.floor(hi / 10) === row) cand.push(hi); }
+      else { const h = hits[0]; cand = [h - 10, h + 10]; if (h % 10) cand.push(h - 1); if (h % 10 < 9) cand.push(h + 1); }
+      cand = cand.filter(free); if (cand.length) return cand[Math.floor(Math.random() * cand.length)]; }
+    const left = SEA_SIZES.slice(); (sunk || []).forEach((s) => { const i = left.indexOf(s.length); if (i >= 0) left.splice(i, 1); });
+    const minL = left.length ? Math.min(...left) : 1; let pool = [];
+    for (let c = 0; c < 100; c++) if (free(c) && (minL < 2 || (Math.floor(c / 10) + (c % 10)) % 2 === 0)) pool.push(c);
+    if (!pool.length) for (let c = 0; c < 100; c++) if (free(c)) pool.push(c);
+    return pool[Math.floor(Math.random() * pool.length)];
+  };
+  const seaLocalNew = () => ({ kind: "sea", phase: "place", ready: {}, ships: { me: null, bot: seaRandom() }, shots: { me: {}, bot: {} }, sunk: { me: [], bot: [] }, turn: null, first: null, last: null, n: 0, over: null });
+  const seaFleetMine = () => (G.local ? G.local.ships.me : G.seaFleetFor === G.row?.id ? G.seaFleet : G.row?.state?.fleets?.[me.id]) || [];
+  const seaPlayFx = (f) => { sfx("sea_fire"); sfx(f.res === "m" ? "splash" : f.res === "h" ? "boom" : "sink", 0.3); if (f.res !== "m") setTimeout(() => haptic(f.res === "k" ? "card" : "tap"), 300); };
+  const seaDiff = (a, b) => { const s0 = a.state || {}, s1 = b.state || {};
+    if (s0.phase === "place" && s1.phase === "fire") { G.seaStart = Date.now(); sfx("ping"); haptic("card"); }
+    if (s1.last && (s1.n || 0) !== (s0.n || 0)) { const f = { mine: s1.last.by === me.id, c: s1.last.c, res: s1.last.res, at: Date.now() }; G.seaFresh = f; seaPlayFx(f);
+      if (!f.mine && f.res === "m" && b.turn === me.id) sfx("turn", 0.7); }
+    if (a.status === "active" && b.status === "done") setTimeout(() => sfx(b.winner === me.id ? "win" : "lose"), 900);
+  };
+  const seaTally = (sunk) => { const k = {}; (sunk || []).forEach((s) => (k[s.length] = (k[s.length] || 0) + 1));
+    return `<span class="sea-tally" aria-hidden="true">${SEA_SIZES.map((n) => { const dead = k[n] > 0 && k[n]--; return `<i class="${dead ? "dead" : ""}">${"<b></b>".repeat(n)}</i>`; }).join("")}</span>`; };
+  const seaBoard = (o) => {
+    const mk = o.marks || {}, fr = o.fresh;
+    const cells = Array.from({ length: 100 }, (_, c) => { const m = mk[c], can = o.target && !m;
+      return `<button type="button" class="sea-c${m ? " m-" + m : ""}${fr && fr.c === c ? " fresh" : ""}${can ? " can" : ""}" data-b="${o.id}" data-sc="${c}"${o.target || o.place ? "" : ` tabindex="-1"`} aria-label="${SEA_LET[c % 10]}${Math.floor(c / 10) + 1}${m === "h" ? ", ранен" : m === "k" ? ", потоплен" : m ? ", мимо" : ""}">${m ? `<i class="mk"></i>` : ""}</button>`; }).join("");
+    const ship = ({ s, cls = "", i = -1 }, k) => { const v = seaVert(s), r = Math.floor(s[0] / 10), c = s[0] % 10;
+      return `<span class="sea-ship len${s.length} ${v ? "v" : "h"} ${cls}${i >= 0 && o.sel === i ? " sel" : ""}" style="left:${c * 10}%;top:${r * 10}%;width:${(v ? 1 : s.length) * 10}%;height:${(v ? s.length : 1) * 10}%;--i:${k}"><i></i></span>`; };
+    return `<div class="sea-frame${o.sm ? " sm" : ""}${o.target ? " tgt" : ""}${o.place ? " place" : ""}"><div class="sea-let" aria-hidden="true">${[...SEA_LET].map((x) => `<span>${x}</span>`).join("")}</div><div class="sea-num" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<span>${i + 1}</span>`).join("")}</div><div class="sea-grid${o.shake ? " shake" + (o.shake === "k" ? " big" : "") : ""}" id="sea-${o.id}"><div class="sea-water"></div>${(o.ships || []).map(ship).join("")}${o.radar ? `<div class="sea-radar"></div>` : ""}<div class="sea-cells">${cells}</div>${o.flash ? `<div class="sea-flash ${o.flash.cls}">${o.flash.text}</div>` : ""}</div></div>`;
+  };
+  const drawSea = () => {
+    const box = $("gameBox"); if (!box || S.view !== "game") return;
+    const L = G.local, r = G.row, key = L ? "local" : r.id, st = L || r.state || {};
+    const phase = L ? L.phase : r.status === "invite" ? "invite" : r.status === "declined" ? "off" : st.phase || "place";
+    const opp = L ? null : gOpp(r), oppP = L ? { nick: "Бот Боцман" } : personOf(opp);
+    const iReady = L ? !!L.ready.me : !!st.ready?.[me.id], oppReady = L ? true : !!st.ready?.[opp];
+    if (phase === "place" && !iReady && (G.seaDraftFor !== key || !G.seaDraft)) { G.seaDraft = seaRandom(); G.seaDraftFor = key; G.seaSel = null; G.seaDropAt = Date.now(); }
+    const done = L ? !!L.over : r.status === "done";
+    const myShots = (L ? L.shots.me : st.shots?.[me.id]) || {}, theirShots = (L ? L.shots.bot : st.shots?.[opp]) || {};
+    const mySunk = (L ? L.sunk.me : st.sunk?.[me.id]) || [], theirSunk = (L ? L.sunk.bot : st.sunk?.[opp]) || [];
+    const myTurn = !done && phase === "fire" && (L ? L.turn === "me" : r.status === "active" && r.turn === me.id), oppTurn = !done && phase === "fire" && !myTurn;
+    const fleet = phase === "place" && !iReady ? G.seaDraft || [] : seaFleetMine();
+    const oppFleet = done ? (L ? L.ships.bot : st.fleets?.[opp]) || [] : [];
+    const won = done && (L ? L.over.win : r.winner === me.id), last = st.last, lastMine = last && (L ? last.by === "me" : last.by === me.id);
+    const fr = G.seaFresh && Date.now() - G.seaFresh.at < 1500 ? G.seaFresh : null, fE = fr?.mine ? fr : null, fM = fr && !fr.mine ? fr : null;
+    const drop = G.seaDropAt && Date.now() - G.seaDropAt < 900;
+    const startFx = G.seaStart && Date.now() - G.seaStart < 2400, firstMe = L ? L.first === "me" : st.first === me.id;
+    const chip = (isMe) => { const act = isMe ? myTurn : oppTurn, left = 10 - (isMe ? theirSunk : mySunk).length;
+      const av = isMe ? avaP(me) : L ? `<span class="ava sea-botav">⚓</span>` : avaP({ ...oppP, id: opp });
+      const sub = phase === "fire" || done ? `${left} ${plural(left, "корабль", "корабля", "кораблей")} на плаву${act ? " · стреляет" : ""}` : phase === "invite" || phase === "off" ? "" : (isMe ? iReady : oppReady) ? "флот готов" : "расставляет флот";
+      return `<div class="g-player sea-pl ${act ? "act" : ""}">${av}<span class="gp-t"><b>${isMe ? "Ты" : esc(oppP.nick)}</b>${sub ? `<small>${sub}</small>` : ""}</span>${phase === "fire" || done ? seaTally(isMe ? theirSunk : mySunk) : ""}</div>`; };
+    let line;
+    if (phase === "invite") line = r.b === me.id ? `<b>${esc(personOf(r.a).nick)}</b> вызывает тебя на морской бой` : `Ждём, пока ${esc(oppP.nick)} примет вызов`;
+    else if (phase === "off") line = "Партия отменена";
+    else if (done) line = L ? (won ? "Флот бота на дне!" : "Бот потопил твой флот") : won ? `+30 XP${r.result === "resign" ? " · соперник сдался" : r.result === "timeout" ? (st.phase === "place" ? " · соперник не расставил флот" : " · у соперника вышло время") : ""}` : `Победил ${esc(oppP.nick)} · тебе +${r.result === "win" ? 10 : 5} XP${r.result === "timeout" ? " · время вышло" : ""}`;
+    else if (phase === "place") line = iReady ? `Флот на позиции. Ждём ${esc(oppP.nick)}…` : G.seaSel != null ? "Нажми клетку — корабль встанет туда. Ещё раз на корабль — повернуть" : "Нажми на корабль, чтобы передвинуть или повернуть его";
+    else if (myTurn) line = lastMine && last.res !== "m" ? (last.res === "k" ? "Потопил! Стреляй ещё" : "Попал! Стреляй ещё") : "Твой залп — выбери клетку";
+    else line = `Стреляет ${esc(oppP.nick)}…`;
+    const flash = (f, mine) => f && f.res !== "m" ? { cls: f.res, text: f.res === "k" ? (mine ? "Потоплен!" : "Твой корабль потоплен") : mine ? "Ранил!" : "Попадание!" } : null;
+    const newSunk = fE?.res === "k" ? mySunk.find((s) => s.includes(fE.c)) : null;
+    const enemy = () => seaBoard({ id: "e", target: myTurn, radar: myTurn || phase === "invite", marks: myShots, fresh: fE, shake: fE && fE.res !== "m" ? fE.res : null,
+      flash: startFx ? { cls: "start", text: `К бою!<small>${firstMe ? "Ты стреляешь первым" : `Первым стреляет ${esc(oppP.nick)}`}</small>` } : flash(fE, true),
+      ships: [...mySunk.map((s) => ({ s, cls: "sunk enemy" + (s === newSunk ? " new" : "") })), ...oppFleet.filter((s) => !mySunk.some((x) => x[0] === s[0])).map((s) => ({ s, cls: "ghost" }))] });
+    const mine = (o) => seaBoard({ id: "m", marks: theirShots, fresh: fM, shake: fM && fM.res !== "m" ? fM.res : null, flash: flash(fM, false), ...o,
+      ships: fleet.map((s, i) => ({ s, i, cls: (s.every((x) => theirShots[x] === "k") ? "sunk" : "") + (drop ? " drop" : "") })) });
+    let body;
+    if (phase === "invite" || phase === "off") body = `${chip(false)}${enemy()}<div class="g-line">${line}</div>`;
+    else if (phase === "place") body = `<div class="sea-step"><b>${iReady ? "Флот готов" : "Расставь флот"}</b><small>${iReady ? "Как только соперник расставит свой — начнётся бой. Кто стреляет первым, решит жребий" : "Один корабль на 4 клетки, два на 3, три на 2 и четыре одиночки. Корабли не касаются даже углами"}</small></div>
+        ${mine({ place: !iReady, sel: G.seaSel, radar: iReady })}<div class="g-line">${line}</div>${L ? "" : `<div class="g-clock" id="seaClock"></div>`}`;
+    else body = `${done ? `<div class="sea-end ${won ? "win" : "lose"}"><span class="se-ic" aria-hidden="true">${won ? "🏆" : "⚓"}</span><b>${won ? "Победа!" : "Флот на дне"}</b><small>${line}</small></div>` : ""}
+        ${chip(false)}${enemy()}${done ? "" : `<div class="g-line ${myTurn ? "mine" : ""}">${line}</div>`}${!L && r.status === "active" ? `<div class="g-clock" id="gClock"></div>` : ""}
+        <div class="sea-mine"><span class="sea-cap">Твои воды</span>${mine({ sm: true })}</div>${chip(true)}`;
+    const acts = phase === "invite" ? (r.b === me.id ? `<button class="pill" type="button" data-gaccept>принять бой</button><button class="pill ghost" type="button" data-gdecline>отказаться</button>` : `<button class="pill sm ghost" type="button" data-gresign>отменить</button>`)
+      : phase === "place" && !iReady ? `<button class="pill ghost" type="button" data-seamix>🎲 перемешать</button><button class="pill" type="button" data-seago>⚓ в бой!</button>`
+      : done || phase === "off" ? (L ? `<button class="pill" type="button" data-grestart>ещё раз</button>` : `<button class="pill" type="button" data-seaagain="${opp}">реванш</button>`)
+      : L ? `<button class="pill sm ghost" type="button" data-grestart>заново</button>` : "";
+    const resign = !L && r.status === "active" ? `<button class="pill sm ghost" type="button" data-gresign>сдаться</button>` : "";
+    box.innerHTML = `<div class="g-wrap g-sea"><div class="g-title"><span class="gt-code">SEA${L ? " · с ботом" : ""}</span><b>Морской бой</b></div>${body}<div class="g-acts">${acts}${resign}<button class="pill sm ghost" type="button" data-gworld>к играм</button></div></div>`;
+    if (!L) { moveClock(); seaPlaceClock(); mountGameChat(); }
+    if (L && L.turn === "bot" && !L.over) seaBotTurn();
+  };
+  const seaPlaceClock = () => { clearInterval(G.seaTick); const el = $("seaClock"), r = G.row; if (!el || !r || r.status !== "active") return;
+    const upd = () => { if (!document.getElementById("seaClock")) return clearInterval(G.seaTick);
+      const left = SEA_PLACE_MS - (Date.now() - new Date(r.updated_at).getTime()), sec = Math.max(0, Math.ceil(left / 1000)), mine = !r.state?.ready?.[me.id];
+      el.className = "g-clock " + (mine ? "mine " : "") + (sec <= 30 ? "low" : "");
+      el.innerHTML = `<i style="width:${Math.max(0, Math.min(100, (left / SEA_PLACE_MS) * 100))}%"></i><span>На расстановку · ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}</span>`;
+      if (left <= 0) { clearInterval(G.seaTick); sb.rpc("game_timeout", { g: r.id }).then(() => refreshGame()); } };
+    upd(); G.seaTick = setInterval(upd, 1000);
+  };
+  const seaTap = (b, c) => {
+    const L = G.local, st = L || G.row?.state || {}, phase = L ? L.phase : G.row?.status === "active" ? st.phase : null;
+    if (b === "e") return phase === "fire" ? seaFire(c) : null;
+    if (b !== "m" || phase !== "place" || (L ? L.ready.me : st.ready?.[me.id]) || !G.seaDraft) return;
+    const D = G.seaDraft, i = D.findIndex((s) => s.includes(c));
+    if (i >= 0) {
+      if (G.seaSel === i && D[i].length > 1) { const n = seaShipAt(D[i][0], D[i].length, !seaVert(D[i]));
+        if (seaFits(D, n, i)) { D[i] = n; haptic("tap"); sfx("flip"); } else toast("Тут не развернуть — мешает край или соседний корабль"); }
+      else { G.seaSel = i; haptic("tap"); }
+      return drawSea();
+    }
+    if (G.seaSel == null) return toast("Сначала нажми на корабль");
+    const s = D[G.seaSel], n = seaShipAt(c, s.length, seaVert(s));
+    if (seaFits(D, n, G.seaSel)) { D[G.seaSel] = n; G.seaSel = null; haptic("tap"); sfx("card"); } else toast("Сюда не встанет: корабли не касаются даже углами");
+    drawSea();
+  };
+  const seaGo = async () => { const D = G.seaDraft; if (!D || G.busy) return;
+    if (G.local) { const L = G.local; L.ships.me = D.map((s) => [...s]); L.ready.me = true; L.phase = "fire"; L.first = Math.random() < 0.5 ? "me" : "bot"; L.turn = L.first; G.seaStart = Date.now(); haptic("card"); sfx("ping"); return drawSea(); }
+    G.busy = true; const { error } = await sb.rpc("sea_place", { g: G.row.id, ships: D }); G.busy = false;
+    if (error) return toast(/bad fleet/.test(error.message) ? "Флот стоит неправильно — нажми «перемешать»" : /already/.test(error.message) ? "Флот уже на позиции" : /not now/.test(error.message) ? "Расстановка уже закончилась" : "Не получилось: " + humanErr(error));
+    haptic("card"); sfx("ping"); G.seaFleet = D.map((s) => [...s]); G.seaFleetFor = G.row.id; refreshGame();
+  };
+  const seaFire = async (c) => {
+    if (G.busy) return; const L = G.local, st = L || G.row.state || {}, shots = (L ? L.shots.me : st.shots?.[me.id]) || {};
+    if (shots[c]) return toast("Сюда уже стреляли");
+    if (L ? L.turn !== "me" || L.over : G.row.turn !== me.id) return;
+    haptic("tap"); document.querySelector(`#sea-e [data-sc="${c}"]`)?.classList.add("aim");
+    if (L) { G.busy = true; setTimeout(() => { G.busy = false; seaLocalShot("me", c); }, 220); return; }
+    G.busy = true; const { error } = await sb.rpc("sea_fire", { g: G.row.id, c }); G.busy = false;
+    if (error) toast(/not your turn/.test(error.message) ? "Сейчас стреляет соперник" : /already/.test(error.message) ? "Сюда уже стреляли" : "Не получилось: " + humanErr(error));
+    refreshGame();
+  };
+  const seaLocalShot = (who, c) => { const L = G.local; if (!L || L.kind !== "sea" || L.over) return; const opp = who === "me" ? "bot" : "me";
+    const { sh, res, ship } = seaShoot(L.ships[opp], L.shots[who], c); L.shots[who] = sh; if (ship) L.sunk[who] = [...L.sunk[who], ship];
+    L.n++; L.last = { by: who, c, res }; const f = { mine: who === "me", c, res, at: Date.now() }; G.seaFresh = f; seaPlayFx(f);
+    if (L.sunk[who].length >= 10) { L.over = { win: who === "me" }; L.turn = null; setTimeout(() => sfx(who === "me" ? "win" : "lose"), 900); }
+    else if (res === "m") { L.turn = opp; if (opp === "me") sfx("turn", 0.7); }
+    drawSea();
+  };
+  const seaBotTurn = () => { clearTimeout(G.seaBotT); G.seaBotT = setTimeout(() => { const L = G.local; if (!L || L.kind !== "sea" || L.turn !== "bot" || L.over || S.view !== "game") return; seaLocalShot("bot", seaBotPick(L.shots.bot, L.sunk.bot)); }, 950 + Math.random() * 650); };
   const drawGame = () => {
     const box = $("gameBox"); if (!box || S.view !== "game") return;
     if (G.row?.kind === "shron") return drawShron();
+    if (gKind() === "sea") return drawSea();
     if (gMulti(G.row)) { if (["invite", "declined"].includes(G.row.status)) drawLobby(); else if (G.row.kind === "durak") drawDurak(); else drawPoker(); mountGameChat(); return dkAfter(); }
     const k = gKind(), st = gState(), flip = !G.local && myColor() === "b";
     let squares = [], status = "", over = null, targets = [], last = st.last || [], took = null;
@@ -9196,6 +9463,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     G.sel = canPick ? i : null; haptic("tap"); drawGame();
   };
   $("gameBox").addEventListener("click", async (e) => {
+    const scb = e.target.closest("[data-sc]"); if (scb) return seaTap(scb.dataset.b, +scb.dataset.sc);
     const sq = e.target.closest("[data-sq]"); if (sq) return tapSquare(+sq.dataset.sq);
     const dc = e.target.closest("[data-dkc]"); if (dc) return dkTapCard(dc.dataset.dkc);
     const dp = e.target.closest("[data-dkpair]"); if (dp && G.sel) return dkPlay("defend", G.sel, +dp.dataset.dkpair);
@@ -9208,6 +9476,9 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (b.hasAttribute("data-lbstart")) { const { error } = await sb.rpc("game_start", { g: G.row.id }); if (error) return toast("Не получилось: " + humanErr(error)); haptic("card"); return refreshGame(); }
     if (b.hasAttribute("data-lbadd")) return lobbyAdd();
     if (b.dataset.gnew2) return openTableSetup(b.dataset.gnew2);
+    if (b.hasAttribute("data-seamix")) { G.seaDraft = seaRandom(); G.seaSel = null; G.seaDropAt = Date.now(); haptic("tap"); sfx("deal"); return drawSea(); }
+    if (b.hasAttribute("data-seago")) return seaGo();
+    if (b.dataset.seaagain) return newGame("sea", b.dataset.seaagain);
     if (b.hasAttribute("data-gworld")) return go("online");
     if (b.hasAttribute("data-grestart")) { G.local = null; return renderGame(); }
     if (b.hasAttribute("data-gaccept") || b.hasAttribute("data-gdecline")) {
@@ -9228,7 +9499,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (bt) bt.textContent = G.pkRaise >= mx ? `Ва-банк · ${mx}` : `${(G.row.state?.cur || 0) > (G.row.state?.bet?.[me.id] || 0) ? "Рейз до" : "Поставить"} ${G.pkRaise}`;
     document.querySelectorAll("[data-pkset]").forEach((x) => x.setAttribute("aria-pressed", +x.dataset.pkset === G.pkRaise));
   });
-  $("orGames").innerHTML = [["Шахматы", `<i class="pc ch w">${pcSvg("k")}</i>`], ["Шашки", `<span class="or-ck"><i></i><i></i></span>`], ["Дурак", `<span class="or-cd">${dkCard("AS")}${dkCard("KH")}</span>`], ["Ривер", `<span class="or-ch">${chipSvg("c1")}${chipSvg("c2")}</span>`]].map(([t, a]) => `<span class="or-g"><span class="or-a">${a}</span><small>${t}</small></span>`).join("");
+  $("orGames").innerHTML = [["Морской бой", `<svg class="or-sea" viewBox="0 0 40 30" aria-hidden="true"><path d="M20 12V4" stroke="#FBF0D9" stroke-width="1.6" stroke-linecap="round"/><path d="M20.6 4.4l5 1.8-5 1.8z" fill="#FFC83D"/><rect x="13" y="11" width="13" height="7" rx="1.8" fill="#092F80"/><path d="M3 18h34l-4 6H7z" fill="#FBF0D9"/><path d="M7 20.6h26" stroke="#E3263A" stroke-width="1.8" stroke-linecap="round"/><path d="M0 27q2.5-2 5 0t5 0t5 0t5 0t5 0t5 0t5 0t5 0" stroke="#7FD3FF" stroke-width="1.6" fill="none"/></svg>`], ["Шахматы", `<i class="pc ch w">${pcSvg("k")}</i>`], ["Шашки", `<span class="or-ck"><i></i><i></i></span>`], ["Дурак", `<span class="or-cd">${dkCard("AS")}${dkCard("KH")}</span>`], ["Ривер", `<span class="or-ch">${chipSvg("c1")}${chipSvg("c2")}</span>`]].map(([t, a]) => `<span class="or-g"><span class="or-a">${a}</span><small>${t}</small></span>`).join("");
   $("goOnline").onclick = () => { haptic("tap"); go("online"); };
   $("goFm").onclick = () => { haptic("tap"); go("fm"); };
   $("hubOnline").addEventListener("click", (e) => {
