@@ -3343,6 +3343,20 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 .lg-rb { display: block; font: 700 10.5px/1.2 var(--f-body); color: #B07A00; }
 
 .g-wrap .g-title .gt-code { flex-wrap: wrap; row-gap: 4px; max-width: calc(100% - 52px); line-height: 1.25; }
+
+.grp .t-body { gap: 12px; max-height: calc(100dvh - 60px); overflow-y: auto; }
+.grp-hd { display: flex; align-items: center; gap: 12px; } .grp-hd .h1 { margin: 2px 0 0; overflow-wrap: anywhere; } .grp-av { flex: none; width: 56px; height: 56px; display: grid; } .grp-av > * { width: 56px !important; height: 56px !important; font-size: 22px; }
+.grp-lv { font: 700 12px/1.2 var(--f-body); color: var(--muted); }
+.grp-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.grp-sum span { display: grid; justify-items: center; gap: 2px; padding: 10px 4px; border-radius: 14px; background: #071B4D; color: #FBF0D9; text-align: center; }
+.grp-sum b { font: 900 19px/1 var(--f-display, var(--f-body)); color: #FFC83D; } .grp-sum small { font: 700 10.5px/1.15 var(--f-body); opacity: .85; }
+.grp-tags { display: flex; flex-wrap: wrap; gap: 6px; } .grp-tags span { padding: 6px 10px; border-radius: 99px; background: #FFF7DD; font: 600 12px/1.2 var(--f-body); color: var(--navy-ink); }
+.grp-list { display: grid; gap: 6px; }
+.grp-g { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--soft, #EEF0F5); }
+.grp-g.none { opacity: .55; } .grp-ic { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: #fff; font-size: 18px; }
+.grp-t { display: grid; gap: 3px; flex: 1; min-width: 0; } .grp-t b { font: 800 14px/1.2 var(--f-body); color: var(--navy-ink); } .grp-t small { font: 600 11.5px/1.25 var(--f-body); color: var(--muted); }
+.grp-r { display: grid; justify-items: end; gap: 2px; flex: none; } .grp-r b { font: 900 16px/1 var(--f-body); color: var(--navy-ink); } .grp-r small { font: 700 11px/1.2 var(--f-body); color: var(--muted); white-space: nowrap; }
+.grp-r small em { font-style: normal; font-size: 15px; vertical-align: -2px; }
 </style>
 </head>
 <body>
@@ -3853,7 +3867,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261111071906"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261111072723"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -8145,8 +8159,35 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const list = [...agg.values()].filter((a) => a.p > 0).sort((a, b) => b.w - a.w || b.w / b.p - a.w / a.p || b.p - a.p);
     const mineI = list.findIndex((a) => a.u === me?.id), top = list.slice(0, 15);
     const row = (a, i) => { const pp = personOf(a.u), pct = Math.round((a.w / a.p) * 100);
-      return `<button class="w-rrow gr-row${a.u === me?.id ? " me" : ""}" type="button" data-gprof="${a.u}"><span class="w-rn">${i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1}</span><span class="w-rav">${avaP({ ...pp, id: a.u })}</span><span class="w-rt"><b>${esc(pp.nick)}${a.u === me?.id ? " · ты" : ""}</b><small>${a.p} ${plural(a.p, "партия", "партии", "партий")} · ${pct}% побед${k === "all" ? ` · ${Object.keys(a.by).map((x) => GR_IC[x] || "").join(" ")}` : ""}</small><i class="gr-bar"><em style="width:${pct}%"></em></i></span><span class="w-rl">${a.w}<small>${plural(a.w, "победа", "победы", "побед")}</small></span></button>`; };
+      return `<button class="w-rrow gr-row${a.u === me?.id ? " me" : ""}" type="button" data-grp="${a.u}"><span class="w-rn">${i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1}</span><span class="w-rav">${avaP({ ...pp, id: a.u })}</span><span class="w-rt"><b>${esc(pp.nick)}${a.u === me?.id ? " · ты" : ""}</b><small>${a.p} ${plural(a.p, "партия", "партии", "партий")} · ${pct}% побед${k === "all" ? ` · ${Object.keys(a.by).map((x) => GR_IC[x] || "").join(" ")}` : ""}</small><i class="gr-bar"><em style="width:${pct}%"></em></i></span><span class="w-rl">${a.w}<small>${plural(a.w, "победа", "победы", "побед")}</small></span></button>`; };
     box.innerHTML = `<div class="ticket gr-card"><div class="ticket-in">${head}${top.length ? top.map(row).join("") + (mineI >= 15 ? `<div class="gr-gap">···</div>${row(list[mineI], mineI)}` : "") : `<div class="empty-note">Тут ещё никто не доиграл партию — будь первым.</div>`}</div></div>`;
+  };
+  const grPlace = (k, u) => { const agg = new Map();
+    (W.grate || []).filter((x) => k === "all" || x.kind === k).forEach((x) => { const a = agg.get(x.user_id) || { u: x.user_id, p: 0, w: 0 }; a.p += x.played; a.w += x.wins; agg.set(x.user_id, a); });
+    const list = [...agg.values()].filter((a) => a.p > 0).sort((a, b) => b.w - a.w || b.w / b.p - a.w / a.p || b.p - a.p);
+    return { i: list.findIndex((a) => a.u === u), n: list.length }; };
+  const grMedal = (i) => (i < 0 ? "—" : i < 3 ? ["🥇", "🥈", "🥉"][i] : `${i + 1}`);
+  const openGrPerson = (u) => {
+    const rows = (W.grate || []).filter((x) => x.user_id === u && x.played > 0), pp = personOf(u);
+    const P = rows.reduce((s, x) => s + x.played, 0), Wn = rows.reduce((s, x) => s + x.wins, 0), pct = P ? Math.round((Wn / P) * 100) : 0;
+    const all = grPlace("all", u), L = wLevel(lvlXP(u));
+    const games = GR_K.filter(([k]) => k !== "all").map(([k, l]) => { const x = rows.find((r) => r.kind === k); return { k, l, p: x?.played || 0, w: x?.wins || 0, pl: grPlace(k, u) }; });
+    const played = games.filter((g) => g.p).sort((a, b) => b.p - a.p), fav = played[0];
+    const best = played.filter((g) => g.p >= 2).sort((a, b) => b.w / b.p - a.w / a.p || b.p - a.p)[0];
+    const card = (g) => { const gp = g.p ? Math.round((g.w / g.p) * 100) : 0;
+      return `<div class="grp-g${g.p ? "" : " none"}" style="--gp:${gp}%"><span class="grp-ic">${GR_IC[g.k] || ""}</span><span class="grp-t"><b>${esc(g.l.replace(/^\S+\s/, ""))}</b>${g.p ? `<small>${g.p} ${plural(g.p, "партия", "партии", "партий")} · ${g.w} ${plural(g.w, "победа", "победы", "побед")} · ${g.p - g.w} ${plural(g.p - g.w, "поражение", "поражения", "поражений")}</small><i class="gr-bar"><em style="width:${gp}%"></em></i>` : `<small>ещё не играл</small>`}</span>${g.p ? `<span class="grp-r"><b>${gp}%</b><small>${g.pl.i < 3 ? `<em>${grMedal(g.pl.i)}</em> место` : `${g.pl.i + 1} место из ${g.pl.n}`}</small></span>` : ""}</div>`; };
+    const v = document.createElement("div"); v.className = "veil";
+    v.innerHTML = `<div class="ticket grp" role="dialog" aria-modal="true" aria-label="Рейтинг ${esc(pp.nick)}"><div class="ticket-in"><div class="t-body">
+      <div class="grp-hd"><span class="grp-av">${avaP({ ...pp, id: u })}</span><span><div class="eyebrow">Рейтинг DACHA · онлайн-игры</div><h2 class="h1">${esc(pp.nick)}${u === me?.id ? " · ты" : ""}</h2><small class="grp-lv">уровень ${L.lvl}</small></span></div>
+      <div class="grp-sum"><span><b>${grMedal(all.i)}</b><small>${all.i >= 0 ? `место из ${all.n}` : "нет места"}</small></span><span><b>${Wn}</b><small>${plural(Wn, "победа", "победы", "побед")}</small></span><span><b>${P}</b><small>${plural(P, "партия", "партии", "партий")}</small></span><span><b>${pct}%</b><small>побед</small></span></div>
+      ${fav || best ? `<div class="grp-tags">${fav ? `<span>❤️ Любимая: <b>${esc(fav.l.replace(/^\S+\s/, ""))}</b></span>` : ""}${best ? `<span>🔥 Сильнее всего: <b>${esc(best.l.replace(/^\S+\s/, ""))}</b></span>` : ""}</div>` : ""}
+      <div class="grp-list">${[...played, ...games.filter((g) => !g.p)].map(card).join("")}</div>
+      <div class="choices"><button class="pill wide sm" type="button" data-grprof>👤 Открыть профиль</button><button class="pill ghost wide sm" type="button" data-no>закрыть</button></div>
+    </div></div></div>`;
+    v.addEventListener("click", (e) => { const b = e.target.closest("button");
+      if (e.target === v || (b && b.hasAttribute("data-no"))) return v.remove();
+      if (b && b.hasAttribute("data-grprof")) { v.remove(); haptic("tap"); go("profile", u); } });
+    document.body.append(v); haptic("tap"); v.querySelector("[data-grprof]").focus();
   };
   const drawWorldHead = () => {
     const box = $("wHead"); if (!box) return;
@@ -9829,6 +9870,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const b = e.target.closest("button"); if (!b) return;
     if (!me) return go("auth");
     if (b.dataset.grk) { W.grk = b.dataset.grk; haptic("tap"); return drawGamesRating(); }
+    if (b.dataset.grp) return openGrPerson(b.dataset.grp);
     if (b.dataset.gprof) return go("profile", b.dataset.gprof);
     if (b.dataset.gnew) return newGame(b.dataset.gnew);
     if (b.dataset.glocal) { haptic("tap"); return go("game", "local:" + b.dataset.glocal); }
