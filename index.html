@@ -3383,6 +3383,19 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 .arl-x { box-shadow: 0 0 0 1.5px color-mix(in srgb, #E3263A 35%, #fff); }
 .arl-p { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px 3px 3px; border-radius: 99px; background: var(--soft, #EEF0F5); }
 .arl-p > :first-child { width: 24px !important; height: 24px !important; font-size: 11px; flex: none; } .arl-p b { font: 800 12.5px/1 var(--f-body); color: var(--navy-ink); }
+
+.ss-arr-h { flex-wrap: wrap; gap: 2px 8px; } .ss-arr-h small { font: 700 11.5px/1.2 var(--f-body); color: var(--muted); }
+.ss-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; max-height: 38vh; overflow-y: auto; padding: 2px; }
+.ssp { display: grid; justify-items: center; gap: 2px; padding: 8px 2px 6px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--hair); color: var(--ink); min-width: 0; }
+.ssp-a { position: relative; width: 40px; height: 40px; border-radius: 50%; padding: 2px; box-sizing: border-box; border: 3px solid #C7CDD9; display: grid; place-items: center; }
+.ssp-a > :first-child { width: 100% !important; height: 100% !important; font-size: 13px; }
+.ssp-a i { position: absolute; right: -6px; top: -5px; min-width: 17px; height: 17px; padding: 0 3px; border-radius: 99px; background: var(--navy-ink); color: #fff; font: 800 10px/17px var(--f-body); font-style: normal; text-align: center; }
+.ssp b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 12px/1.15 var(--f-body); }
+.ssp small { font: 800 10.5px/1 var(--f-body); color: var(--muted); }
+.ssp.c-black { background: #111; box-shadow: none; color: #fff; } .ssp.c-black .ssp-a { border-color: #fff; } .ssp.c-black small { color: #C9CED9; }
+.ssp.c-red { background: #E3263A; box-shadow: none; color: #fff; } .ssp.c-red .ssp-a { border-color: #fff; } .ssp.c-red small { color: #FFD9DD; }
+.ssp.out .ssp-a > :first-child { filter: grayscale(1); opacity: .5; }
+.ss-arr-e b.c-black { color: #111; } .ss-arr-e b.c-red { color: #E3263A; }
 </style>
 </head>
 <body>
@@ -3893,7 +3906,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261111085634"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261111090952"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -10911,7 +10924,10 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     save(); haptic("tap");
   };
   const delArrow = (k) => { S.notes.arrows = arrows().filter((x) => arrKey(x) !== k); save(); };
-  const ARR_L = { black: "вместе", red: "против" };
+  const ARR_L = { black: "чёрная", red: "красная" };
+  // tap on an arrow = delete it, with «вернуть»
+  const zapArrow = (k) => { const L = arrows(), i = L.findIndex((y) => arrKey(y) === k); if (i < 0) return; const [x] = L.splice(i, 1); save(); haptic("tap"); drawTable();
+    toast("Стрелка удалена", { label: "вернуть", run: () => { if (!arrows().some((y) => arrKey(y) === k)) arrows().push(x); save(); drawTable(); } }); };
   const drawArrows = () => {
     const tbl = document.querySelector("#tableBox .tbl"), svg = tbl?.querySelector(".tbl-arr"); if (!svg) return;
     const W = tbl.clientWidth || 360, sz = parseFloat(getComputedStyle(tbl).getPropertyValue("--sz")) || 50;
@@ -10952,8 +10968,8 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const red = L.filter((x) => x.c === "red"), seen = new Set();
     const reds = red.filter((x) => { if (seen.has(x.b + ">" + x.a)) return false; seen.add(arrKey(x)); return true; });
     return `<div class="arl">
-      ${G.length ? `<div class="arl-h"><i class="k"></i><b>Играют вместе</b></div>${G.map((g) => `<div class="arl-g">${g.map(av).join(`<em>+</em>`)}</div>`).join("")}` : ""}
-      ${reds.length ? `<div class="arl-h"><i class="r"></i><b>Против</b></div>${reds.map((x) => { const two = red.some((y) => y.a === x.b && y.b === x.a);
+      ${G.length ? `<div class="arl-h"><i class="k"></i><b>Чёрные стрелки</b></div>${G.map((g) => `<div class="arl-g">${g.map(av).join(`<em>+</em>`)}</div>`).join("")}` : ""}
+      ${reds.length ? `<div class="arl-h"><i class="r"></i><b>Красные стрелки</b></div>${reds.map((x) => { const two = red.some((y) => y.a === x.b && y.b === x.a);
         return `<button class="arl-g arl-x" type="button" data-arr="${esc(arrKey(x))}">${av(pById(x.a))}<em class="vs">${two ? "⇄" : "→"}</em>${av(pById(x.b))}</button>`; }).join("")}` : ""}
     </div>`;
   };
@@ -10977,10 +10993,10 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     </div>
     <div class="arr-bar ${AR.on ? "on" : ""}">
       <button class="arr-tg" type="button" data-armode aria-pressed="${AR.on}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5"/><path d="M9 5h10v10"/></svg><span>${AR.on ? "готово" : nA ? `стрелки · ${nA}` : "стрелки"}</span></button>
-      ${AR.on ? `<div class="arr-cols" role="group" aria-label="Цвет стрелки">${[["black", "вместе"], ["red", "против"]].map(([c, l]) => `<button type="button" class="c-${c}" data-arc="${c}" aria-pressed="${AR.c === c}"><i></i>${l}</button>`).join("")}</div>`
+      ${AR.on ? `<div class="arr-cols" role="group" aria-label="Цвет стрелки">${[["black", "чёрная"], ["red", "красная"]].map(([c, l]) => `<button type="button" class="c-${c}" data-arc="${c}" aria-pressed="${AR.c === c}"><i></i>${l}</button>`).join("")}</div>`
         : nA ? `<button class="arr-clear" type="button" data-arclear>убрать все</button>` : ""}
     </div>
-    ${AR.on ? `<p class="arr-hint">${srcP ? `От <b>${esc(shortName(srcP.name))}</b> — теперь нажми, на кого` : "Нажми, от кого стрелка, потом — на кого. Чёрная — играют вместе, красная — против. Нажми на стрелку — поменять или удалить"}</p>` : ""}
+    ${AR.on ? `<p class="arr-hint">${srcP ? `От <b>${esc(shortName(srcP.name))}</b> — теперь нажми, на кого` : "Нажми, от кого стрелка, потом — на кого. Нажми на стрелку — удалить"}</p>` : ""}
     ${arrList()}`;
     box.classList.toggle("arrowing", AR.on);
     const dh = $("dragHint"); if (dh) dh.style.display = AR.on ? "none" : "";
@@ -10998,8 +11014,8 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const draw = () => {
       v.innerHTML = `<div class="bank arr-sheet" role="dialog" aria-modal="true" aria-label="Стрелка">
         <div class="as-h">${avaP({ nick: A.name, id: A.uid || A.name, tg_photo: A.photo })}<i class="as-to c-${x.c}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5"/><path d="M9 5h10v10"/></svg></i>${avaP({ nick: B.name, id: B.uid || B.name, tg_photo: B.photo })}</div>
-        <p class="as-t"><b>${esc(A.name)}</b> → <b>${esc(B.name)}</b> · ${ARR_L[x.c] || "вместе"}</p>
-        <div class="arr-cols big">${[["black", "вместе"], ["red", "против"]].map(([c, l]) => `<button type="button" class="c-${c}" data-asc="${c}" aria-pressed="${x.c === c}"><i></i>${l}</button>`).join("")}</div>
+        <p class="as-t"><b>${esc(A.name)}</b> → <b>${esc(B.name)}</b> · ${ARR_L[x.c] || "чёрная"}</p>
+        <div class="arr-cols big">${[["black", "чёрная"], ["red", "красная"]].map(([c, l]) => `<button type="button" class="c-${c}" data-asc="${c}" aria-pressed="${x.c === c}"><i></i>${l}</button>`).join("")}</div>
         <div class="ss-acts"><button class="pill sm ghost" type="button" data-aflip>⇄ развернуть</button><button class="pill sm red" type="button" data-adel>удалить</button></div>
         <button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`;
     };
@@ -11017,7 +11033,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (e.target.closest("[data-armode]")) { AR.on = !AR.on; AR.src = null; haptic("tap"); return drawTable(); }
     const c = e.target.closest("[data-arc]"); if (c) { AR.c = c.dataset.arc; return drawTable(); }
     if (e.target.closest("[data-arclear]")) return choose({ eyebrow: "Заметки", title: "Убрать все стрелки?", text: "Цвета и записи у игроков останутся.", options: [{ label: "убрать", cls: "red", run: () => { S.notes.arrows = []; save(); drawTable(); } }] });
-    const g = e.target.closest("[data-arr]"); if (g) return openArrow(g.dataset.arr);
+    const g = e.target.closest("[data-arr]"); if (g) return zapArrow(g.dataset.arr);
   });
   const openSeat = (p) => {
     const v = document.createElement("div"); v.className = "veil bank-veil";
@@ -11026,10 +11042,11 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
         <div class="ss-h">${avaP({ nick: p.name, id: p.uid || p.name, tg_photo: p.photo })}<span><b>${esc(p.name)}${p.self ? " · ты" : ""}</b><small>место ${esc(p.seat)}${p.out ? " · выбыл" : ""}</small></span></div>
         <div class="ss-colors">${TRUST.map(([c, l, sub]) => `<button type="button" class="c-${c}" data-sc="${c}" aria-pressed="${(p.c || "gray") === c}"><i></i><b>${l}</b><small>${sub}</small></button>`).join("")}</div>
         <textarea class="field ss-note" placeholder="Что говорил, за кого голосовал…">${esc(p.note || "")}</textarea>
-        ${(() => { const L = arrows().filter((x) => x.a === p.id || x.b === p.id);
-          return `<div class="ss-arr"><div class="ss-arr-h"><b>Стрелки</b><button type="button" data-sarrow>+ от ${esc(shortName(p.name))}</button></div>
-            ${L.length ? L.map((x) => { const o = pById(x.a === p.id ? x.b : x.a); return `<div class="ss-ar c-${x.c}"><i></i><span>${x.a === p.id ? "→" : "←"} ${esc(o?.name || "?")} · ${ARR_L[x.c] || "вместе"}</span><button type="button" data-sdel="${esc(arrKey(x))}" aria-label="Удалить стрелку">×</button></div>`; }).join("")
-              : `<small class="ss-arr-e">Чёрная стрелка — играют вместе, красная — против</small>`}</div>`; })()}
+        ${(() => { const others = (S.notes.players || []).filter((o) => o.id !== p.id), stOf = (o) => arrows().find((x) => x.a === p.id && x.b === o.id)?.c || "gray";
+          const inc = arrows().filter((x) => x.b === p.id && pById(x.a));
+          return `<div class="ss-arr"><div class="ss-arr-h"><b>С кем играет ${esc(shortName(p.name))}</b><small>нажимай: серый → чёрная → красная</small></div>
+            <div class="ss-pick">${others.map((o) => { const c = stOf(o); return `<button type="button" class="ssp c-${c}${o.out ? " out" : ""}" data-sp="${esc(o.id)}" aria-label="${esc(o.name)}: ${c === "gray" ? "серый" : ARR_L[c]}"><span class="ssp-a">${avaP({ nick: o.name, id: o.uid || o.name, tg_photo: o.photo })}<i>${esc(o.seat)}</i></span><b>${esc(shortName(o.name))}</b><small>${c === "gray" ? "серый" : ARR_L[c]}</small></button>`; }).join("")}</div>
+            ${inc.length ? `<small class="ss-arr-e">Стрелки к нему: ${inc.map((x) => `<b class="c-${x.c}">${esc(shortName(pById(x.a).name))}</b>`).join(", ")}</small>` : ""}</div>`; })()}
         <div class="ss-acts"><button class="pill" type="button" data-close>готово</button><button class="pill sm ${p.out ? "ghost" : "red"}" type="button" data-sout>${p.out ? "вернуть в игру" : "выбыл"}</button></div>
         <button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`;
     };
@@ -11039,7 +11056,10 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       if (e.target === v || e.target.closest("[data-close]")) { v.remove(); renderNotes(false); return; }
       const c = e.target.closest("[data-sc]");
       if (c) { p.c = c.dataset.sc; save(); haptic("tap"); draw(); drawTable(); return; }
-      if (e.target.closest("[data-sarrow]")) { v.remove(); AR.on = true; AR.src = p.id; drawTable(); return; }
+      const spk = e.target.closest("[data-sp]");
+      if (spk) { const o = spk.dataset.sp, L = arrows(), x = L.find((y) => y.a === p.id && y.b === o), nx = { gray: "black", black: "red", red: "gray" }[x?.c || "gray"];
+        if (nx === "gray") S.notes.arrows = L.filter((y) => y !== x); else if (x) x.c = nx; else L.push({ a: p.id, b: o, c: nx });
+        save(); haptic("tap"); draw(); drawTable(); return; }
       const sd = e.target.closest("[data-sdel]"); if (sd) { delArrow(sd.dataset.sdel); draw(); drawTable(); return; }
       if (e.target.closest("[data-sout]")) { p.out = !p.out; p.outAt = p.out ? Date.now() : 0; save(); if (p.out) toast(`${p.name} выбыл`); v.remove(); renderNotes(false); }
     });
