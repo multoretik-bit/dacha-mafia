@@ -3370,6 +3370,19 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 .grp-side.s-city .gr-bar em { background: var(--red); } .grp-side.s-mafia .gr-bar em { background: var(--ink); } .grp-side.s-solo .gr-bar em { background: var(--blue); } .grp-side.s-sport .gr-bar em { background: var(--gc); }
 .grp-roles { border-radius: 14px; background: var(--soft, #EEF0F5); } .grp-roles .role { padding: 10px 12px; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; } .grp-roles .r-ic, .grp-roles .r-ic img { width: 40px; height: 40px; }
 .grp-rt { display: grid; gap: 3px; min-width: 0; } .grp-rt small { font: 600 11.5px/1.25 var(--f-body); color: var(--muted); } .grp-roles .rs-num { font: 900 16px/1 var(--f-body); color: var(--navy-ink); text-align: right; }
+
+.tbl-arr .arr-line { stroke-width: 1.25; } .tbl-arr .c-red .arr-line { stroke-dasharray: 3.2 2; }
+.tbl-arr .arr-halo { stroke-width: 3.4; }
+.tbl-arr .arr-hit { stroke-width: 8; }
+.arr-cols .c-red i { background: repeating-linear-gradient(90deg, #E3263A 0 5px, transparent 5px 8px) !important; } .ss-ar.c-red i { background: repeating-linear-gradient(90deg, #E3263A 0 5px, transparent 5px 8px); }
+.arl { display: grid; gap: 6px; max-width: 440px; margin: 12px auto 0; }
+.arl-h { display: flex; align-items: center; gap: 8px; margin-top: 4px; font: 800 12px/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.arl-h i { width: 18px; height: 4px; border-radius: 2px; background: #111; } .arl-h i.r { background: repeating-linear-gradient(90deg, #E3263A 0 5px, transparent 5px 8px); }
+.arl-g { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; padding: 8px 10px; border-radius: 14px; background: var(--card, #fff); box-shadow: 0 0 0 1px var(--hair), 0 4px 10px -8px rgba(15,23,42,.35); text-align: left; width: 100%; }
+.arl-g em { font: 900 13px/1 var(--f-body); font-style: normal; color: var(--muted); } .arl-g em.vs { color: #E3263A; font-size: 16px; }
+.arl-x { box-shadow: 0 0 0 1.5px color-mix(in srgb, #E3263A 35%, #fff); }
+.arl-p { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px 3px 3px; border-radius: 99px; background: var(--soft, #EEF0F5); }
+.arl-p > :first-child { width: 24px !important; height: 24px !important; font-size: 11px; flex: none; } .arl-p b { font: 800 12.5px/1 var(--f-body); color: var(--navy-ink); }
 </style>
 </head>
 <body>
@@ -3880,7 +3893,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261111073600"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261111085634"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -10898,6 +10911,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     save(); haptic("tap");
   };
   const delArrow = (k) => { S.notes.arrows = arrows().filter((x) => arrKey(x) !== k); save(); };
+  const ARR_L = { black: "вместе", red: "против" };
   const drawArrows = () => {
     const tbl = document.querySelector("#tableBox .tbl"), svg = tbl?.querySelector(".tbl-arr"); if (!svg) return;
     const W = tbl.clientWidth || 360, sz = parseFloat(getComputedStyle(tbl).getPropertyValue("--sz")) || 50;
@@ -10905,24 +10919,43 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       const ring = el.querySelector(".seat-ring"); const r = ring.getBoundingClientRect(), t = tbl.getBoundingClientRect();
       pos.set(el.dataset.pid, [((r.left + r.width / 2 - t.left) / t.width) * 100, ((r.top + r.height / 2 - t.top) / t.height) * 100]);
     });
-    const rad = ((sz / 2 + 5) / W) * 100;
-    svg.innerHTML = arrows().map((x) => {
+    const rad = ((sz / 2 + 4) / W) * 100, L0 = arrows(), done = new Set(), f = (v) => v.toFixed(2);
+    const unit = (x, y) => { const l = Math.hypot(x, y) || 1; return [x / l, y / l]; };
+    const head = (tip, t) => { const h = 4.6, w = 2.7, b = [tip[0] - t[0] * h, tip[1] - t[1] * h]; return { b, pts: `${f(tip[0])},${f(tip[1])} ${f(b[0] - t[1] * w)},${f(b[1] + t[0] * w)} ${f(b[0] + t[1] * w)},${f(b[1] - t[0] * w)}` }; };
+    svg.innerHTML = L0.map((x) => {
+      if (done.has(arrKey(x))) return "";
       const A = pos.get(x.a), B = pos.get(x.b); if (!A || !B) return "";
-      const dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
-      const bend = Math.min(10, L * 0.14), cx = (A[0] + B[0]) / 2 - uy * bend, cy = (A[1] + B[1]) / 2 + ux * bend;
-      // start/end on the rim of the avatars, along the curve
-      const sd = Math.hypot(cx - A[0], cy - A[1]) || 1, ed = Math.hypot(B[0] - cx, B[1] - cy) || 1;
-      const s0 = [A[0] + ((cx - A[0]) / sd) * rad, A[1] + ((cy - A[1]) / sd) * rad];
-      const tx = (B[0] - cx) / ed, ty = (B[1] - cy) / ed, e0 = [B[0] - tx * rad, B[1] - ty * rad];
-      const h = 4.2, w = 2.4, base = [e0[0] - tx * h, e0[1] - ty * h];
-      const d = `M${s0[0].toFixed(2)} ${s0[1].toFixed(2)} Q${cx.toFixed(2)} ${cy.toFixed(2)} ${base[0].toFixed(2)} ${base[1].toFixed(2)}`;
-      const head = `${e0[0].toFixed(2)},${e0[1].toFixed(2)} ${(base[0] - ty * w).toFixed(2)},${(base[1] + tx * w).toFixed(2)} ${(base[0] + ty * w).toFixed(2)},${(base[1] - tx * w).toFixed(2)}`;
-      const col = x.c === "red" ? "#E3263A" : "#111";
+      const rev = L0.find((y) => y.a === x.b && y.b === x.a), both = rev && rev.c === x.c; if (both) done.add(arrKey(rev));
+      // the line bends into the table: neighbours get a clear loop instead of a stub hidden under the avatars
+      const L = Math.hypot(B[0] - A[0], B[1] - A[1]), k = Math.max(0.2, Math.min(0.6, 0.66 - (0.46 * L) / 82));
+      const [nx, ny] = unit(-(B[1] - A[1]), B[0] - A[0]), o = rev && !both ? 2.2 : 0;
+      const P1 = [A[0] + (50 - A[0]) * k + nx * o, A[1] + (50 - A[1]) * k + ny * o], P2 = [B[0] + (50 - B[0]) * k + nx * o, B[1] + (50 - B[1]) * k + ny * o];
+      const ua = unit(P1[0] - A[0], P1[1] - A[1]), ub = unit(P2[0] - B[0], P2[1] - B[1]);
+      const s0 = [A[0] + ua[0] * rad, A[1] + ua[1] * rad], e0 = [B[0] + ub[0] * rad, B[1] + ub[1] * rad];
+      const hb = head(e0, [-ub[0], -ub[1]]), ha = both ? head(s0, [-ua[0], -ua[1]]) : null, st = ha ? ha.b : s0;
+      const d = `M${f(st[0])} ${f(st[1])} C${f(P1[0])} ${f(P1[1])} ${f(P2[0])} ${f(P2[1])} ${f(hb.b[0])} ${f(hb.b[1])}`;
+      const col = x.c === "red" ? "#E3263A" : "#111", heads = [hb, ha].filter(Boolean);
       return `<g class="arr c-${x.c}" data-arr="${esc(arrKey(x))}">
-        <path d="${d}" class="arr-halo"/><polygon points="${head}" class="arr-halo"/>
-        <path d="${d}" stroke="${col}" class="arr-line"/><polygon points="${head}" fill="${col}"/>
+        <path d="${d}" class="arr-halo"/>${heads.map((q) => `<polygon points="${q.pts}" class="arr-halo"/>`).join("")}
+        <path d="${d}" stroke="${col}" class="arr-line"/>${heads.map((q) => `<polygon points="${q.pts}" fill="${col}"/>`).join("")}
         <path d="${d}" class="arr-hit"/></g>`;
     }).join("");
+  };
+  // under the table, in words: who plays together (groups) and who is against whom
+  const arrList = () => {
+    const ps = S.notes.players || [], L = arrows().filter((x) => pById(x.a) && pById(x.b)); if (!L.length) return "";
+    const av = (q) => `<span class="arl-p">${avaP({ nick: q.name, id: q.uid || q.name, tg_photo: q.photo })}<b>${esc(shortName(q.name))}</b></span>`;
+    const blk = L.filter((x) => x.c !== "red"), par = new Map(), up = (u) => { while (par.get(u) !== u) u = par.get(u); return u; };
+    blk.forEach((x) => { [x.a, x.b].forEach((u) => { if (!par.has(u)) par.set(u, u); }); par.set(up(x.a), up(x.b)); });
+    const groups = new Map(); [...par.keys()].forEach((u) => { const r = up(u); groups.set(r, [...(groups.get(r) || []), u]); });
+    const G = [...groups.values()].map((g) => ps.filter((q) => g.includes(q.id)));
+    const red = L.filter((x) => x.c === "red"), seen = new Set();
+    const reds = red.filter((x) => { if (seen.has(x.b + ">" + x.a)) return false; seen.add(arrKey(x)); return true; });
+    return `<div class="arl">
+      ${G.length ? `<div class="arl-h"><i class="k"></i><b>Играют вместе</b></div>${G.map((g) => `<div class="arl-g">${g.map(av).join(`<em>+</em>`)}</div>`).join("")}` : ""}
+      ${reds.length ? `<div class="arl-h"><i class="r"></i><b>Против</b></div>${reds.map((x) => { const two = red.some((y) => y.a === x.b && y.b === x.a);
+        return `<button class="arl-g arl-x" type="button" data-arr="${esc(arrKey(x))}">${av(pById(x.a))}<em class="vs">${two ? "⇄" : "→"}</em>${av(pById(x.b))}</button>`; }).join("")}` : ""}
+    </div>`;
   };
   addEventListener("resize", () => { if (S?.view === "notes") drawArrows(); });
   const drawTable = () => {
@@ -10944,10 +10977,11 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     </div>
     <div class="arr-bar ${AR.on ? "on" : ""}">
       <button class="arr-tg" type="button" data-armode aria-pressed="${AR.on}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5"/><path d="M9 5h10v10"/></svg><span>${AR.on ? "готово" : nA ? `стрелки · ${nA}` : "стрелки"}</span></button>
-      ${AR.on ? `<div class="arr-cols" role="group" aria-label="Цвет стрелки">${[["black", "чёрная"], ["red", "красная"]].map(([c, l]) => `<button type="button" class="c-${c}" data-arc="${c}" aria-pressed="${AR.c === c}"><i></i>${l}</button>`).join("")}</div>`
+      ${AR.on ? `<div class="arr-cols" role="group" aria-label="Цвет стрелки">${[["black", "вместе"], ["red", "против"]].map(([c, l]) => `<button type="button" class="c-${c}" data-arc="${c}" aria-pressed="${AR.c === c}"><i></i>${l}</button>`).join("")}</div>`
         : nA ? `<button class="arr-clear" type="button" data-arclear>убрать все</button>` : ""}
     </div>
-    ${AR.on ? `<p class="arr-hint">${srcP ? `От <b>${esc(shortName(srcP.name))}</b> — теперь нажми, на кого` : "Нажми, от кого стрелка, потом — на кого. Нажми на стрелку — цвет или удалить"}</p>` : ""}`;
+    ${AR.on ? `<p class="arr-hint">${srcP ? `От <b>${esc(shortName(srcP.name))}</b> — теперь нажми, на кого` : "Нажми, от кого стрелка, потом — на кого. Чёрная — играют вместе, красная — против. Нажми на стрелку — поменять или удалить"}</p>` : ""}
+    ${arrList()}`;
     box.classList.toggle("arrowing", AR.on);
     const dh = $("dragHint"); if (dh) dh.style.display = AR.on ? "none" : "";
     requestAnimationFrame(drawArrows);
@@ -10964,8 +10998,8 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const draw = () => {
       v.innerHTML = `<div class="bank arr-sheet" role="dialog" aria-modal="true" aria-label="Стрелка">
         <div class="as-h">${avaP({ nick: A.name, id: A.uid || A.name, tg_photo: A.photo })}<i class="as-to c-${x.c}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5"/><path d="M9 5h10v10"/></svg></i>${avaP({ nick: B.name, id: B.uid || B.name, tg_photo: B.photo })}</div>
-        <p class="as-t"><b>${esc(A.name)}</b> → <b>${esc(B.name)}</b></p>
-        <div class="arr-cols big">${[["black", "чёрная"], ["red", "красная"]].map(([c, l]) => `<button type="button" class="c-${c}" data-asc="${c}" aria-pressed="${x.c === c}"><i></i>${l}</button>`).join("")}</div>
+        <p class="as-t"><b>${esc(A.name)}</b> → <b>${esc(B.name)}</b> · ${ARR_L[x.c] || "вместе"}</p>
+        <div class="arr-cols big">${[["black", "вместе"], ["red", "против"]].map(([c, l]) => `<button type="button" class="c-${c}" data-asc="${c}" aria-pressed="${x.c === c}"><i></i>${l}</button>`).join("")}</div>
         <div class="ss-acts"><button class="pill sm ghost" type="button" data-aflip>⇄ развернуть</button><button class="pill sm red" type="button" data-adel>удалить</button></div>
         <button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`;
     };
@@ -10994,8 +11028,8 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
         <textarea class="field ss-note" placeholder="Что говорил, за кого голосовал…">${esc(p.note || "")}</textarea>
         ${(() => { const L = arrows().filter((x) => x.a === p.id || x.b === p.id);
           return `<div class="ss-arr"><div class="ss-arr-h"><b>Стрелки</b><button type="button" data-sarrow>+ от ${esc(shortName(p.name))}</button></div>
-            ${L.length ? L.map((x) => { const o = pById(x.a === p.id ? x.b : x.a); return `<div class="ss-ar c-${x.c}"><i></i><span>${x.a === p.id ? "→" : "←"} ${esc(o?.name || "?")}</span><button type="button" data-sdel="${esc(arrKey(x))}" aria-label="Удалить стрелку">×</button></div>`; }).join("")
-              : `<small class="ss-arr-e">Покажи, с кем он играет: стрелка от него к другому</small>`}</div>`; })()}
+            ${L.length ? L.map((x) => { const o = pById(x.a === p.id ? x.b : x.a); return `<div class="ss-ar c-${x.c}"><i></i><span>${x.a === p.id ? "→" : "←"} ${esc(o?.name || "?")} · ${ARR_L[x.c] || "вместе"}</span><button type="button" data-sdel="${esc(arrKey(x))}" aria-label="Удалить стрелку">×</button></div>`; }).join("")
+              : `<small class="ss-arr-e">Чёрная стрелка — играют вместе, красная — против</small>`}</div>`; })()}
         <div class="ss-acts"><button class="pill" type="button" data-close>готово</button><button class="pill sm ${p.out ? "ghost" : "red"}" type="button" data-sout>${p.out ? "вернуть в игру" : "выбыл"}</button></div>
         <button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`;
     };
