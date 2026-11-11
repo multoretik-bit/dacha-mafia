@@ -3906,7 +3906,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261111090952"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261111104439"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -10088,13 +10088,15 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   /* =================== the bell: invitations, games, messages · and the chat =================== */
   let chatPeer = null;
   const DM = { threads: [], chan: null, msgs: [] };
-  const loadThreads = async () => { if (!sb || !me) return; const { data } = await sb.from("dm_messages").select("id, from_id, game_id, body, created_at").eq("to_id", me.id).is("read_at", null).not("game_id", "is", null).order("created_at", { ascending: false }).limit(60);
+  // notifications live 12 hours, then leave the bell and the list
+  const NF_TTL = 12 * 3600e3, nfFresh = (at) => !!at && Date.now() - new Date(at).getTime() < NF_TTL;
+  const loadThreads = async () => { if (!sb || !me) return; const { data } = await sb.from("dm_messages").select("id, from_id, game_id, body, created_at").eq("to_id", me.id).is("read_at", null).not("game_id", "is", null).gte("created_at", new Date(Date.now() - NF_TTL).toISOString()).order("created_at", { ascending: false }).limit(60);
     const by = new Map(); (data || []).forEach((m) => { const t = by.get(m.game_id) || { game: m.game_id, peer: m.from_id, last_body: m.body, last_at: m.created_at, unread: 0 }; t.unread++; by.set(m.game_id, t); }); DM.threads = [...by.values()]; };
   const bellCount = () => {
     if (!me) return 0;
-    const inv = INV.list.filter((x) => x.to_id === me.id && x.status === "pending").length + INV.list.filter((x) => x.from_id === me.id && x.status !== "pending" && x.answered_at && !INV.seen?.has(x.id + x.status)).length;
-    const games = W.games.filter((g) => gInv(g) || (g.status === "active" && g.turn === me.id)).length;
-    return inv + games + DM.threads.reduce((t, x) => t + (+x.unread || 0), 0);
+    const inv = INV.list.filter((x) => x.to_id === me.id && x.status === "pending" && nfFresh(x.created_at)).length + INV.list.filter((x) => x.from_id === me.id && x.status !== "pending" && nfFresh(x.answered_at) && !INV.seen?.has(x.id + x.status)).length;
+    const games = W.games.filter((g) => (gInv(g) || (g.status === "active" && g.turn === me.id)) && nfFresh(g.updated_at)).length;
+    return inv + games + DM.threads.filter((x) => nfFresh(x.last_at)).reduce((t, x) => t + (+x.unread || 0), 0);
   };
   const drawBell = () => { const b = $("bellN"); if (!b) return; const n = bellCount(); b.hidden = !n; b.textContent = n > 9 ? "9+" : n; $("goInbox")?.classList.toggle("ring", n > 0); };
   const refreshBell = async () => { if (!me) return; await Promise.all([loadThreads(), loadInvites(), loadMyGames()]); drawBell(); drawOnlineBadge(); };
@@ -10235,13 +10237,13 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   };
   const drawInbox = () => {
     const box = $("inboxBox"); if (!box) return;
-    const inc = INV.list.filter((x) => x.to_id === me.id && (x.status === "pending" || x.status === "talk"));
-    const ans = INV.list.filter((x) => x.from_id === me.id && x.status !== "pending" && x.answered_at && Date.now() - new Date(x.answered_at).getTime() < 24 * 3600e3);
-    const games = W.games.filter((g) => gInv(g) || (g.status === "active" && g.turn === me.id));
+    const inc = INV.list.filter((x) => x.to_id === me.id && (x.status === "pending" || x.status === "talk") && nfFresh(x.created_at));
+    const ans = INV.list.filter((x) => x.from_id === me.id && x.status !== "pending" && nfFresh(x.answered_at));
+    const games = W.games.filter((g) => (gInv(g) || (g.status === "active" && g.turn === me.id)) && nfFresh(g.updated_at));
     const news = [
       ...inc.map((x) => ({ at: x.created_at, html: `<button class="nf-row hot" type="button" data-nfinv="${x.id}">${avaP({ ...personOf(x.from_id), id: x.from_id })}<span><b>${esc(personOf(x.from_id).nick)} зовёт тебя</b><small>${esc(invWhat(x.what))}</small></span><em>ответить</em></button>` })),
       ...ans.map((x) => ({ at: x.answered_at, html: `<button class="nf-row" type="button" data-nfinv="${x.id}">${avaP({ ...personOf(x.to_id), id: x.to_id })}<span><b>${esc(personOf(x.to_id).nick)} ${x.status === "accepted" ? "придёт ✅" : x.status === "declined" ? "не сможет" : "ответил 💬"}</b><small>${esc(invWhat(x.what))}${x.reply ? ` · «${esc(x.reply)}»` : ""}</small></span><i>${timeAgo(x.answered_at)}</i></button>` })),
-      ...DM.threads.map((t) => ({ at: t.last_at, html: `<button class="nf-row hot" type="button" data-nfgame="${t.game}">${avaP({ ...personOf(t.peer), id: t.peer })}<span><b>${esc(personOf(t.peer).nick)} написал в игре</b><small>${esc(t.last_body)}</small></span><i>${timeAgo(t.last_at)}<b class="nf-n">${t.unread}</b></i></button>` })),
+      ...DM.threads.filter((t) => nfFresh(t.last_at)).map((t) => ({ at: t.last_at, html: `<button class="nf-row hot" type="button" data-nfgame="${t.game}">${avaP({ ...personOf(t.peer), id: t.peer })}<span><b>${esc(personOf(t.peer).nick)} написал в игре</b><small>${esc(t.last_body)}</small></span><i>${timeAgo(t.last_at)}<b class="nf-n">${t.unread}</b></i></button>` })),
       ...games.map((g) => { const opp = gOpp(g); return { at: g.updated_at, html: `<button class="nf-row hot" type="button" data-nfgame="${g.id}">${avaP({ ...personOf(opp), id: opp })}<span><b>${GAMES_W[g.kind].name} · ${esc(personOf(opp).nick)}</b><small>${g.status === "invite" ? "зовёт тебя сыграть" : "твой ход"}</small></span><em>${g.status === "invite" ? "играть" : "ходить"}</em></button>` }; }),
     ].sort((a, b) => String(b.at).localeCompare(String(a.at)));
     box.innerHTML = `<div class="sec-title" style="margin:2px 2px 10px">Уведомления</div>
