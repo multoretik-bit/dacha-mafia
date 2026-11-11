@@ -3357,6 +3357,19 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 .grp-t { display: grid; gap: 3px; flex: 1; min-width: 0; } .grp-t b { font: 800 14px/1.2 var(--f-body); color: var(--navy-ink); } .grp-t small { font: 600 11.5px/1.25 var(--f-body); color: var(--muted); }
 .grp-r { display: grid; justify-items: end; gap: 2px; flex: none; } .grp-r b { font: 900 16px/1 var(--f-body); color: var(--navy-ink); } .grp-r small { font: 700 11px/1.2 var(--f-body); color: var(--muted); white-space: nowrap; }
 .grp-r small em { font-style: normal; font-size: 15px; vertical-align: -2px; }
+
+.grp .t-body { max-height: calc(100dvh - 92px); overflow: hidden; padding-bottom: 14px; gap: 10px; }
+.grp-who { min-width: 0; } .grp-tabs { flex: none; margin: 0 -18px; padding: 2px 18px 4px; }
+.grp-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 10px; } .grp-scroll > * { flex: none; }
+.grp-foot { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.grp-empty { padding: 18px 4px; text-align: center; }
+.grp-ctx { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; padding: 9px 12px; border-radius: 14px; background: #FFF7DD; color: var(--navy-ink); font: 600 12.5px/1.25 var(--f-body); } .grp-ctx b { font-weight: 800; }
+.grp-sides { display: grid; gap: 6px; }
+.grp-side { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--soft, #EEF0F5); } .grp-side > b { font: 800 14px/1.2 var(--f-body); color: var(--navy-ink); }
+.grp-side .gr-bar { grid-column: 1; grid-row: 2; } .grp-side > span { grid-column: 2; grid-row: 1 / 3; display: grid; justify-items: end; gap: 2px; font: 900 16px/1 var(--f-body); color: var(--navy-ink); } .grp-side > span small { font: 700 11px/1.2 var(--f-body); color: var(--muted); }
+.grp-side.s-city .gr-bar em { background: var(--red); } .grp-side.s-mafia .gr-bar em { background: var(--ink); } .grp-side.s-solo .gr-bar em { background: var(--blue); } .grp-side.s-sport .gr-bar em { background: var(--gc); }
+.grp-roles { border-radius: 14px; background: var(--soft, #EEF0F5); } .grp-roles .role { padding: 10px 12px; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; } .grp-roles .r-ic, .grp-roles .r-ic img { width: 40px; height: 40px; }
+.grp-rt { display: grid; gap: 3px; min-width: 0; } .grp-rt small { font: 600 11.5px/1.25 var(--f-body); color: var(--muted); } .grp-roles .rs-num { font: 900 16px/1 var(--f-body); color: var(--navy-ink); text-align: right; }
 </style>
 </head>
 <body>
@@ -3649,7 +3662,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       <div class="t-body" style="padding-bottom:10px">
         <div class="mb-head"><div class="eyebrow">Мафия · рейтинг</div><button class="month-btn" type="button" id="goMonth" aria-label="Рейтинг месяца">🏆 <span id="goMonthName">месяц</span></button></div>
         <h1 class="h1">Рейтинг мафии</h1>
-        <p class="lead">По победам в завершённых играх. Нажми на дачника, чтобы открыть профиль.</p>
+        <p class="lead">По победам в завершённых играх. Нажми на дачника, чтобы открыть его личный рейтинг.</p>
         <div class="tw" id="teamWins" hidden></div>
       </div>
       <div id="peopleList"></div>
@@ -3867,7 +3880,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261111072723"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261111073600"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -4651,7 +4664,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const MONTH_FIRST = "2026-10";                        // rating counts from 24.10.2026
   const nightMonth = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok" }).format(new Date(Date.now() - 6 * 3600e3)).slice(0, 7);
   const shiftMonth = (ym, k) => { const [y, m] = ym.split("-").map(Number), d = new Date(Date.UTC(y, m - 1 + k, 1)); return d.toISOString().slice(0, 7); };
-  let boardMonth = null;
+  let boardMonth = null, monthLast = [];
   const drawMonth = async () => {
     if (!sb || !me) return go("auth");
     const cur = nightMonth();
@@ -4663,7 +4676,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const { data, error } = await sb.rpc("month_board", { m: ym + "-01" });
     if (boardMonth !== ym || S.view !== "month") return;
     if (error) { $("monthList").innerHTML = `<div class="empty-note">Не получилось загрузить: ${esc(humanErr(error))}</div>`; return; }
-    const list = (data || []).filter((p) => p.games > 0);
+    const list = (data || []).filter((p) => p.games > 0); monthLast = list;
     const games = Math.max(0, ...(data || []).map((p) => +p.games)), hosts = (data || []).filter((p) => p.hosted > 0);
     const nGames = hosts.reduce((t, p) => t + +p.hosted, 0) || games;
     $("mbLead").textContent = ym === cur ? "Игры и победы только за этот месяц. Игра после полуночи считается в тот вечер, когда играли." : "Итог месяца: игры и победы только за него.";
@@ -4679,7 +4692,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   $("goMonthName").textContent = MONTHS[+nightMonth().slice(5, 7) - 1].toLowerCase();
   $("mbPrev").onclick = () => { boardMonth = shiftMonth(boardMonth || nightMonth(), -1); drawMonth(); };
   $("mbNext").onclick = () => { boardMonth = shiftMonth(boardMonth || nightMonth(), 1); drawMonth(); };
-  $("monthList").onclick = (e) => { const b = e.target.closest("[data-id]"); if (b) go("profile", b.dataset.id); };
+  $("monthList").onclick = (e) => { const b = e.target.closest("[data-id]"); if (!b) return; const c = prCtxOf(MONTHS[+boardMonth.slice(5, 7) - 1], monthLast, b.dataset.id); openPersonRating(b.dataset.id, "mafia", c && { ...c, k: "mafia" }); };
   const renderPeople = async () => {
     $("peopleList").innerHTML = `<div class="empty-note"><div class="wait"><span class="pulse"></span>Загружаю дачников…</div></div>`;
     if (!sb || !me) return;
@@ -4693,7 +4706,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
         <span class="rs-num">${p.wins}<small>${plural(p.wins, "победа", "победы", "побед")}</small></span></button>`).join("");
     $("peopleStub").textContent = `${list.length} ${plural(list.length, "игрок", "игрока", "игроков")}`;
   };
-  $("peopleList").onclick = (e) => { const b = e.target.closest("[data-id]"); if (b) go("profile", b.dataset.id); };
+  $("peopleList").onclick = (e) => { const b = e.target.closest("[data-id]"); if (b) openPersonRating(b.dataset.id, "mafia"); };
 
   /* ---------- host: mode switch ---------- */
   const renderModeSeg = () => document.querySelectorAll("[data-modeseg]").forEach((el) => {
@@ -6242,17 +6255,17 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (S.view !== "ratings") return;
     const maf = [...people].filter((p) => p.games > 0).sort((a, b) => b.wins - a.wins || b.games - a.games || a.nick.localeCompare(b.nick));
     const card = (k, list, more) => { const M = meta(k);
-      const rows = list.slice(0, 7).map((p, i) => `<button class="rt-row ${p.id === me.id ? "me" : ""}" type="button" data-id="${p.id}"><span class="rt-n">${i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1}</span>${avaP(p)}<span class="rt-nm">${esc(p.nick)}${p.id === me.id ? " · ты" : ""}<small>${+p.games} ${plural(+p.games, "игра", "игры", "игр")}</small></span><b>${+p.wins}</b></button>`).join("");
+      const rows = list.slice(0, 7).map((p, i) => `<button class="rt-row ${p.id === me.id ? "me" : ""}" type="button" data-id="${p.id}" data-k="${k}"><span class="rt-n">${i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1}</span>${avaP(p)}<span class="rt-nm">${esc(p.nick)}${p.id === me.id ? " · ты" : ""}<small>${+p.games} ${plural(+p.games, "игра", "игры", "игр")}</small></span><b>${+p.wins}</b></button>`).join("");
       const mineIdx = list.findIndex((p) => p.id === me.id);
       return `<div class="rt-card" style="--gc:${M.color}"><div class="rt-h"><span class="rt-ic">${M.emoji}</span><b>${M.name}</b><small>${list.length} ${plural(list.length, "игрок", "игрока", "игроков")}${mineIdx >= 0 ? ` · ты #${mineIdx + 1}` : ""}</small></div>
         ${rows || `<p class="bio-meta" style="margin:6px 14px 12px">Пока нет сыгранных игр.</p>`}
         <button class="rt-more" type="button" data-more="${more}">весь рейтинг ›</button></div>`; };
-    box.innerHTML = `<div class="sec-title" style="margin:0 2px 2px">Рейтинги дачников</div><p class="bio-meta" style="margin:0 2px 8px">По победам. Нажми на дачника — откроется профиль.</p>
+    box.innerHTML = `<div class="sec-title" style="margin:0 2px 2px">Рейтинги дачников</div><p class="bio-meta" style="margin:0 2px 8px">По победам. Нажми на дачника — откроется его личный рейтинг.</p>
       ${card("mafia", maf, "people")}${card("volley", v, "volley")}${card("foot", f, "foot")}${card("bunker", bk, "bunker")}`;
   };
   $("ratBody").addEventListener("click", (e) => {
     const m = e.target.closest("[data-more]"); if (m) return m.dataset.more === "people" ? go("people") : go("sportrate", m.dataset.more);
-    const b = e.target.closest("[data-id]"); if (b) go("profile", b.dataset.id);
+    const b = e.target.closest("[data-id]"); if (b) openPersonRating(b.dataset.id, b.dataset.k || "mafia");
   });
 
   /* ---------- crew: social list of everybody ---------- */
@@ -6882,7 +6895,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   $("spScope").onclick = (e) => { const b = e.target.closest("[data-scope]"); if (!b) return; sp.scope = b.dataset.scope; drawSportBoard(); };
   $("spPrev").onclick = () => { sp.month = shiftMonth(sp.month || spMonthNow(), -1); drawSportBoard(); };
   $("spFwd").onclick = () => { sp.month = shiftMonth(sp.month || spMonthNow(), 1); drawSportBoard(); };
-  $("spBoard").onclick = (e) => { const b = e.target.closest("[data-id]"); if (b) go("profile", b.dataset.id); };
+  $("spBoard").onclick = (e) => { const b = e.target.closest("[data-id]"); if (!b) return; const c = sp.scope === "month" && sp.month ? prCtxOf(MONTHS[+sp.month.slice(5, 7) - 1], sp.board[sportId + ":" + sp.month], b.dataset.id) : null; openPersonRating(b.dataset.id, sportId, c && { ...c, k: sportId }); };
   const spAction = async (fn, okMsg) => {
     const { error } = await fn();
     if (error) { toast("Не получилось: " + humanErr(error)); return false; }
@@ -8167,27 +8180,81 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const list = [...agg.values()].filter((a) => a.p > 0).sort((a, b) => b.w - a.w || b.w / b.p - a.w / a.p || b.p - a.p);
     return { i: list.findIndex((a) => a.u === u), n: list.length }; };
   const grMedal = (i) => (i < 0 ? "—" : i < 3 ? ["🥇", "🥈", "🥉"][i] : `${i + 1}`);
-  const openGrPerson = (u) => {
-    const rows = (W.grate || []).filter((x) => x.user_id === u && x.played > 0), pp = personOf(u);
-    const P = rows.reduce((s, x) => s + x.played, 0), Wn = rows.reduce((s, x) => s + x.wins, 0), pct = P ? Math.round((Wn / P) * 100) : 0;
-    const all = grPlace("all", u), L = wLevel(lvlXP(u));
+  /* ---------- a person's own rating: opens from any rating list ---------- */
+  const PR_NAME = (l) => l.replace(/^\S+\s/, "");
+  const prPct = (w, g) => (g ? Math.round((w / g) * 100) : 0);
+  const prCells = (a) => `<div class="grp-sum" style="grid-template-columns:repeat(${a.length},minmax(0,1fr))">${a.map(([v, l]) => `<span><b>${v}</b><small>${l}</small></span>`).join("")}</div>`;
+  const prG = (n) => plural(n, "игра", "игры", "игр"), prW = (n) => plural(n, "победа", "победы", "побед");
+  const prCtxHTML = (c) => (c ? `<div class="grp-ctx"><b>🏆 ${esc(c.label)}</b><span>${c.place} место · ${c.games} ${prG(c.games)} · ${c.wins} ${prW(c.wins)} · ${prPct(c.wins, c.games)}%</span></div>` : "");
+  const prCtxOf = (label, list, id) => { const i = (list || []).findIndex((p) => p.id === id); return i < 0 ? null : { label, place: i + 1, games: +list[i].games, wins: +list[i].wins }; };
+  const prMafia = (D, ctx) => {
+    const g = +D.row.games || 0, w = +D.row.wins || 0, hosted = +D.row.hosted || 0;
+    if (!g) return `<div class="empty-note grp-empty">В мафию пока не играл${hosted ? ` — только вёл: ${hosted} ${prG(hosted)}` : ""}.</div>`;
+    const ranked = [...people].filter((p) => p.games > 0).sort((a, b) => b.wins - a.wins || b.games - a.games || a.nick.localeCompare(b.nick)), i = ranked.findIndex((p) => p.id === D.id);
+    const rs = D.roles.map((r) => ({ ...r, games: +r.games, wins: +r.wins })).sort((a, b) => b.games - a.games);
+    const sides = Object.keys(TEAM).map((t) => { const x = rs.filter((r) => r.team === t); return { t, g: x.reduce((n, r) => n + r.games, 0), w: x.reduce((n, r) => n + r.wins, 0) }; }).filter((x) => x.g);
+    const fav = rs[0], best = rs.filter((r) => r.games >= 2).sort((a, b) => b.wins / b.games - a.wins / a.games || b.games - a.games)[0];
+    const role = (r) => { const art = ART[r.role_id], known = [...BASE, CIVIL].some((x) => x.id === r.role_id), p = prPct(r.wins, r.games);
+      return `<div class="role team-${esc(r.team)}"><div class="r-ic">${art ? `<img src="${art}" alt="">` : icon(known ? r.role_id : "custom")}</div><div class="grp-rt"><div class="r-name">${esc(r.role_name)}</div><small>${r.games} ${prG(r.games)} · ${r.wins} ${prW(r.wins)}</small><i class="gr-bar"><em style="width:${p}%"></em></i></div><div class="rs-num">${p}%<small>побед</small></div></div>`; };
+    return `${prCells([[grMedal(i), i >= 0 ? `место из ${ranked.length}` : "нет места"], [w, prW(w)], [g, prG(g)], [prPct(w, g) + "%", "побед"]])}${prCtxHTML(ctx)}
+      <div class="grp-tags">${fav ? `<span>🎭 Чаще всего: <b>${esc(fav.role_name)}</b></span>` : ""}${best ? `<span>🔥 Сильнее всего: <b>${esc(best.role_name)}</b></span>` : ""}${hosted ? `<span>🎙 Вёл: <b>${hosted} ${prG(hosted)}</b></span>` : ""}</div>
+      ${sides.length ? `<div class="pg-sub">За какую сторону</div><div class="grp-sides">${sides.map((x) => { const p = prPct(x.w, x.g); return `<div class="grp-side s-${esc(x.t)}"><b>${esc(TEAM[x.t].label)}</b><i class="gr-bar"><em style="width:${p}%"></em></i><span>${p}%<small>${x.w} из ${x.g}</small></span></div>`; }).join("")}</div>` : ""}
+      ${rs.length ? `<div class="pg-sub">За кого играл</div><div class="roles grp-roles">${rs.map(role).join("")}</div>` : ""}`;
+  };
+  const prSport = (D, k, ctx) => {
+    const x = D.sports.find((y) => y.sport === k), M = meta(k);
+    if (!x || !+x.games) return `<div class="empty-note grp-empty">${M.name}: пока ни одной игры.</div>`;
+    const g = +x.games, w = +x.wins, lo = +x.losses || 0, dr = +x.draws || 0, pl = +x.place || 0;
+    return `${prCells([[pl ? grMedal(pl - 1) : "—", pl ? "место" : "нет места"], [w, prW(w)], [g, prG(g)], [prPct(w, g) + "%", "побед"]])}${prCtxHTML(ctx)}
+      <div class="grp-side s-sport" style="--gc:${M.color}"><b>Победы</b><i class="gr-bar"><em style="width:${prPct(w, g)}%"></em></i><span>${prPct(w, g)}%<small>${w} из ${g}</small></span></div>
+      <div class="grp-tags"><span>✅ Побед: <b>${w}</b></span><span>❌ Поражений: <b>${lo}</b></span>${dr ? `<span>🤝 Ничьих: <b>${dr}</b></span>` : ""}</div>`;
+  };
+  const prOnline = (u) => {
+    const rows = (W.grate || []).filter((x) => x.user_id === u && x.played > 0);
+    if (!rows.length) return `<div class="empty-note grp-empty">В онлайн-игры пока не играл.</div>`;
+    const P = rows.reduce((n, x) => n + x.played, 0), Wn = rows.reduce((n, x) => n + x.wins, 0), all = grPlace("all", u);
     const games = GR_K.filter(([k]) => k !== "all").map(([k, l]) => { const x = rows.find((r) => r.kind === k); return { k, l, p: x?.played || 0, w: x?.wins || 0, pl: grPlace(k, u) }; });
-    const played = games.filter((g) => g.p).sort((a, b) => b.p - a.p), fav = played[0];
-    const best = played.filter((g) => g.p >= 2).sort((a, b) => b.w / b.p - a.w / a.p || b.p - a.p)[0];
-    const card = (g) => { const gp = g.p ? Math.round((g.w / g.p) * 100) : 0;
-      return `<div class="grp-g${g.p ? "" : " none"}" style="--gp:${gp}%"><span class="grp-ic">${GR_IC[g.k] || ""}</span><span class="grp-t"><b>${esc(g.l.replace(/^\S+\s/, ""))}</b>${g.p ? `<small>${g.p} ${plural(g.p, "партия", "партии", "партий")} · ${g.w} ${plural(g.w, "победа", "победы", "побед")} · ${g.p - g.w} ${plural(g.p - g.w, "поражение", "поражения", "поражений")}</small><i class="gr-bar"><em style="width:${gp}%"></em></i>` : `<small>ещё не играл</small>`}</span>${g.p ? `<span class="grp-r"><b>${gp}%</b><small>${g.pl.i < 3 ? `<em>${grMedal(g.pl.i)}</em> место` : `${g.pl.i + 1} место из ${g.pl.n}`}</small></span>` : ""}</div>`; };
-    const v = document.createElement("div"); v.className = "veil";
-    v.innerHTML = `<div class="ticket grp" role="dialog" aria-modal="true" aria-label="Рейтинг ${esc(pp.nick)}"><div class="ticket-in"><div class="t-body">
-      <div class="grp-hd"><span class="grp-av">${avaP({ ...pp, id: u })}</span><span><div class="eyebrow">Рейтинг DACHA · онлайн-игры</div><h2 class="h1">${esc(pp.nick)}${u === me?.id ? " · ты" : ""}</h2><small class="grp-lv">уровень ${L.lvl}</small></span></div>
-      <div class="grp-sum"><span><b>${grMedal(all.i)}</b><small>${all.i >= 0 ? `место из ${all.n}` : "нет места"}</small></span><span><b>${Wn}</b><small>${plural(Wn, "победа", "победы", "побед")}</small></span><span><b>${P}</b><small>${plural(P, "партия", "партии", "партий")}</small></span><span><b>${pct}%</b><small>побед</small></span></div>
-      ${fav || best ? `<div class="grp-tags">${fav ? `<span>❤️ Любимая: <b>${esc(fav.l.replace(/^\S+\s/, ""))}</b></span>` : ""}${best ? `<span>🔥 Сильнее всего: <b>${esc(best.l.replace(/^\S+\s/, ""))}</b></span>` : ""}</div>` : ""}
-      <div class="grp-list">${[...played, ...games.filter((g) => !g.p)].map(card).join("")}</div>
-      <div class="choices"><button class="pill wide sm" type="button" data-grprof>👤 Открыть профиль</button><button class="pill ghost wide sm" type="button" data-no>закрыть</button></div>
+    const played = games.filter((g) => g.p).sort((a, b) => b.p - a.p), fav = played[0], best = played.filter((g) => g.p >= 2).sort((a, b) => b.w / b.p - a.w / a.p || b.p - a.p)[0];
+    const card = (g) => { const gp = prPct(g.w, g.p);
+      return `<div class="grp-g${g.p ? "" : " none"}"><span class="grp-ic">${GR_IC[g.k] || ""}</span><span class="grp-t"><b>${esc(PR_NAME(g.l))}</b>${g.p ? `<small>${g.p} ${plural(g.p, "партия", "партии", "партий")} · ${g.w} ${prW(g.w)} · ${g.p - g.w} ${plural(g.p - g.w, "поражение", "поражения", "поражений")}</small><i class="gr-bar"><em style="width:${gp}%"></em></i>` : `<small>ещё не играл</small>`}</span>${g.p ? `<span class="grp-r"><b>${gp}%</b><small>${g.pl.i < 3 ? `<em>${grMedal(g.pl.i)}</em> место` : `${g.pl.i + 1} место из ${g.pl.n}`}</small></span>` : ""}</div>`; };
+    return `${prCells([[grMedal(all.i), all.i >= 0 ? `место из ${all.n}` : "нет места"], [Wn, prW(Wn)], [P, plural(P, "партия", "партии", "партий")], [prPct(Wn, P) + "%", "побед"]])}
+      ${fav || best ? `<div class="grp-tags">${fav ? `<span>❤️ Любимая: <b>${esc(PR_NAME(fav.l))}</b></span>` : ""}${best ? `<span>🔥 Сильнее всего: <b>${esc(PR_NAME(best.l))}</b></span>` : ""}</div>` : ""}
+      <div class="grp-list">${[...played, ...games.filter((g) => !g.p)].map(card).join("")}</div>`;
+  };
+  const openPersonRating = async (id, kind = "mafia", ctx = null) => {
+    if (!sb || !me) return go("auth");
+    if (lockedIds.has(id)) return go("profile", id);
+    document.querySelector(".veil.grp-v")?.remove();
+    const pp = people.find((p) => p.id === id) || personOf(id); let tab = kind, D = null;
+    const v = document.createElement("div"); v.className = "veil grp-v";
+    v.innerHTML = `<div class="ticket grp" role="dialog" aria-modal="true" aria-label="Личный рейтинг: ${esc(pp.nick)}"><div class="ticket-in"><div class="t-body">
+      <div class="grp-hd"><span class="grp-av">${avaP({ ...pp, id })}</span><span class="grp-who"><div class="eyebrow">Личный рейтинг</div><h2 class="h1">${esc(pp.nick)}${id === me.id ? " · ты" : ""}</h2><small class="grp-lv" data-lv></small></span></div>
+      <div class="gr-tabs grp-tabs" role="tablist" aria-label="Рейтинг" data-tabs hidden></div>
+      <div class="grp-scroll" data-body><div class="wait"><span class="pulse"></span>Считаю…</div></div>
+      <div class="grp-foot"><button class="pill wide sm" type="button" data-grprof>👤 Открыть профиль</button><button class="pill ghost sm" type="button" data-no>закрыть</button></div>
     </div></div></div>`;
+    const body = v.querySelector("[data-body]"), tabsEl = v.querySelector("[data-tabs]");
+    const has = (k) => k === "mafia" ? +D.row.games > 0 || +D.row.hosted > 0 : k === "online" ? (W.grate || []).some((x) => x.user_id === id && x.played > 0) : D.sports.some((y) => y.sport === k && +y.games);
+    const paint = () => {
+      const tabs = ["mafia", ...Object.values(SPORTS).map((x) => x.id), "online"].filter((k) => k === tab || has(k));
+      tabsEl.hidden = tabs.length < 2;
+      tabsEl.innerHTML = tabs.map((k) => { const l = k === "online" ? "🎲 Онлайн-игры" : `${meta(k).emoji} ${meta(k).name}`; return `<button type="button" role="tab" data-prt="${k}" aria-selected="${k === tab}">${l}</button>`; }).join("");
+      body.innerHTML = tab === "mafia" ? prMafia(D, ctx && ctx.k === "mafia" ? ctx : null) : tab === "online" ? prOnline(id) : prSport(D, tab, ctx && ctx.k === tab ? ctx : null);
+      body.scrollTop = 0; tabsEl.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest", inline: "center" });
+    };
     v.addEventListener("click", (e) => { const b = e.target.closest("button");
       if (e.target === v || (b && b.hasAttribute("data-no"))) return v.remove();
-      if (b && b.hasAttribute("data-grprof")) { v.remove(); haptic("tap"); go("profile", u); } });
-    document.body.append(v); haptic("tap"); v.querySelector("[data-grprof]").focus();
+      if (b && b.hasAttribute("data-grprof")) { v.remove(); haptic("tap"); return go("profile", id); }
+      if (b && b.dataset.prt && D) { tab = b.dataset.prt; haptic("tap"); paint(); } });
+    document.body.append(v); haptic("tap");
+    try {
+      const [st, ss, xp] = await Promise.all([sb.rpc("player_stats", { p: id }), sb.rpc("sport_stats", { p: id }), sb.rpc("dacha_xp", { u: id }), loadPeople(), sp.loaded ? null : loadSports().catch(() => {}), W.grate ? null : sb.rpc("games_rating").then((r) => { if (!r.error) W.grate = r.data || []; })]);
+      if (st.error) throw st.error; if (ss.error) throw ss.error;
+      if (!v.isConnected) return;
+      D = { id, row: people.find((p) => p.id === id) || { games: 0, wins: 0, hosted: 0 }, roles: st.data || [], sports: ss.data || [] };
+      if (!xp.error) v.querySelector("[data-lv]").textContent = `уровень ${wLevel(xp.data).lvl}`;
+      paint();
+    } catch (x) { if (v.isConnected) body.innerHTML = `<div class="empty-note grp-empty">Не получилось загрузить: ${esc(humanErr(x))}</div>`; }
   };
   const drawWorldHead = () => {
     const box = $("wHead"); if (!box) return;
@@ -9870,7 +9937,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const b = e.target.closest("button"); if (!b) return;
     if (!me) return go("auth");
     if (b.dataset.grk) { W.grk = b.dataset.grk; haptic("tap"); return drawGamesRating(); }
-    if (b.dataset.grp) return openGrPerson(b.dataset.grp);
+    if (b.dataset.grp) return openPersonRating(b.dataset.grp, "online");
     if (b.dataset.gprof) return go("profile", b.dataset.gprof);
     if (b.dataset.gnew) return newGame(b.dataset.gnew);
     if (b.dataset.glocal) { haptic("tap"); return go("game", "local:" + b.dataset.glocal); }
