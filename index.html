@@ -3968,7 +3968,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261111130300"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261111180253"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -8672,7 +8672,8 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (G.local || !gameId) return;
     const { data } = await sb.from("world_games").select("*").eq("id", gameId).maybeSingle();
     if (!data) return; const changed = !G.row || data.ver !== G.row.ver || data.status !== G.row.status;
-    const before = G.row && G.row.id === data.id ? G.row : null;
+    const before = G.row && G.row.id === data.id ? G.row : null, prevHand = G.hand;
+    clearTimeout(G.dkHoldT);
     G.row = data;
     if (data.kind === "shron" && data.status !== "invite") { const { data: h } = await sb.from("shron_hands").select("cards").eq("game_id", data.id).eq("user_id", me.id).maybeSingle(); G.shHand = h?.cards || {}; }
     if (gMulti(data) && data.kind !== "magnat" && data.status !== "invite") { const { data: h } = await sb.from("durak_hands").select("cards").eq("game_id", data.id).eq("user_id", me.id).maybeSingle(); G.hand = h?.cards || []; }
@@ -8680,7 +8681,22 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (data.kind === "sea" && before && changed) seaDiff(before, data);
     if (data.kind === "magnat" && before && changed) mgDiff(before, data);
     if (before && before.status === "invite" && data.status === "active") sfx("start");
+    const fr = changed && before && data.kind === "durak" ? dkFreeze(before, data) : null;
+    if (fr) {
+      // the defender covered the last card and nobody can throw: let everyone SEE the beaten pair, then «Бито»
+      const realHand = G.hand; G.sel = null; G.row = fr; G.hand = prevHand; G.dkFx = { cover: fr.k }; drawGame();
+      fxRun([() => { fxSay(fr.state.la.u, `бьёт ${fxCard(fr.state.la.c)}`, "ok"); sfx("beat"); }]);
+      G.dkHoldT = setTimeout(() => { if (G.row !== fr) return; G.row = data; G.hand = realHand; const ops = fxDiff(fr, data); drawGame(); fxRun(ops); }, 1600);
+      return;
+    }
     if (changed) { G.sel = null; const ops = before && gMulti(data) && data.kind !== "magnat" ? fxDiff(before, data) : []; drawGame(); fxRun(ops); }
+  };
+  const dkFreeze = (p, n) => {
+    const a = p.state || {}, b = n.state || {}, la = b.la, at = a.table || [];
+    if (!la || la.a !== "defend" || !la.c || la.i === a.la?.i || !at.length || (b.table || []).length || !((+b.out || 0) > (+a.out || 0))) return null;
+    const tr = b.trump || a.trump || "6S", k = at.findIndex((x) => !x[1] && dkBeats(la.c, x[0], tr));
+    if (k < 0) return null;
+    return { ...p, k, turn: null, state: { ...a, la, table: at.map((x, i) => (i === k ? [x[0], la.c] : x)) } };
   };
   // ---------- «Схрон»: 4–16 человек, у каждого свои карты на телефоне ----------
   const SH = { hosts: new Set(), D: null, A: null, idx: {}, rooms: {}, loading: null, seen: {}, tickAt: 0, clock: null, busy: false, q: [], showing: false, vote: null, doneShown: {}, turnKey: "" };
