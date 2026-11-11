@@ -3337,6 +3337,12 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 .mg-tside2 { display: grid; gap: 8px; } .mg-tside2 > b { font: 800 14px/1.2 var(--f-body); color: var(--navy-ink); }
 .mg-money { display: flex; align-items: center; gap: 8px; font: 700 13px/1 var(--f-body); color: var(--muted); } .mg-money .field { max-width: 130px; min-height: 42px; }
 @media (prefers-reduced-motion: reduce) { .mga-house, .mga-dice, .mga-coin, .mg-c.pend, .mg-dice.roll .mg-die, .mg-dice.shake .mg-die, .mg-card, .mg-pawn.hop, .mg-trade.hot { animation: none !important; } .mg-pawn { transition: none; } }
+
+.ts-opts { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .ts-opts button b { font-size: 13px; }
+.pk-rebuy { background: linear-gradient(150deg, #FFC83D, #F2A31A) !important; color: #071B4D !important; box-shadow: 0 8px 18px -8px rgba(242,163,26,.8); }
+.lg-rb { display: block; font: 700 10.5px/1.2 var(--f-body); color: #B07A00; }
+
+.g-wrap .g-title .gt-code { flex-wrap: wrap; row-gap: 4px; max-width: calc(100% - 52px); line-height: 1.25; }
 </style>
 </head>
 <body>
@@ -3847,7 +3853,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261110102731"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261111071906"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -8079,6 +8085,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     W.games = data || [];
     // a game where somebody sat on his move for 5 minutes is over
     const late = W.games.filter((g) => g.kind !== "shron" && g.status === "active" && (g.turn ? Date.now() - new Date(g.updated_at).getTime() > MOVE_MS : g.kind === "sea" && g.state?.phase === "place" && Date.now() - new Date(g.updated_at).getTime() > SEA_PLACE_MS));
+    W.games.filter((g) => g.kind === "poker" && g.status === "active" && g.state?.street === "wait" && Date.now() - new Date(g.updated_at).getTime() > 61000).forEach((g) => sb.rpc("poker_next", { g: g.id }).then(() => {}));
     if (late.length) { await Promise.all(late.map((g) => sb.rpc("game_timeout", { g: g.id }))); const { data: d2 } = await q(); W.games = d2 || []; }
   };
   // the move clock under the board
@@ -8974,12 +8981,13 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const openTableSetup = async (k, pre) => {
     if (!me) return go("auth");
     if (!people.length) await loadPeople();
-    const sel = new Set(pre ? [pre] : []); let stack = 500, mins = 0; const maxF = k === "magnat" ? 5 : 7;
+    const sel = new Set(pre ? [pre] : []); let stack = 500, mins = 0, grow = true, rebuy = true; const maxF = k === "magnat" ? 5 : 7;
     const list = people.filter((p) => p.id !== me.id && !lockedIds.has(p.id)).sort((a, b) => a.nick.localeCompare(b.nick));
     const v = document.createElement("div"); v.className = "veil bank-veil";
     const head = () => `<div class="ts-head"><span class="ts-art">${gameArt(k)}</span><div><div class="eyebrow">${k === "magnat" ? "Дачный магнат · участки, домики, сделки" : k === "poker" ? "Ривер · 2 карты в руке, 5 на столе" : "Дурак · подкидной · 52 карты"}</div>
         <h2 class="h2">Кого зовём за стол?</h2><small>до ${maxF} друзей · ${sel.size ? `выбрано ${sel.size}` : "выбери хотя бы одного"}</small></div></div>
-      ${k === "poker" ? `<div class="ts-stack" role="group" aria-label="Стек">${PK_STACKS.map((s) => `<button type="button" data-tstack="${s}" aria-pressed="${s === stack}">${chipSvg()}<b>${s}</b><small>блайнды ${s / 100}/${s / 50}</small></button>`).join("")}</div>` : ""}
+      ${k === "poker" ? `<div class="ts-stack" role="group" aria-label="Стек">${PK_STACKS.map((s) => `<button type="button" data-tstack="${s}" aria-pressed="${s === stack}">${chipSvg()}<b>${s}</b><small>блайнды ${s / 100}/${s / 50}</small></button>`).join("")}</div>
+        <div class="ts-stack ts-opts" role="group" aria-label="Правила стола"><button type="button" data-topt="grow" aria-pressed="${grow}"><b>📈 ${grow ? "Блайнды растут" : "Блайнды не растут"}</b><small>${grow ? "вдвое каждые 10 раздач" : "всю игру одинаковые"}</small></button><button type="button" data-topt="rebuy" aria-pressed="${rebuy}"><b>💸 ${rebuy ? "Докупка есть" : "Без докупки"}</b><small>${rebuy ? "вылетел — можно докупиться" : "вылетел — выбыл"}</small></button></div>` : ""}
       ${k === "magnat" ? `<div class="ts-stack" role="group" aria-label="Сколько играем">${[[0, "до конца", "пока не останется один"], [30, "30 минут", "потом побеждает богатейший"], [45, "45 минут", "потом побеждает богатейший"], [60, "час", "потом побеждает богатейший"]].map(([m, t, d]) => `<button type="button" data-tmins="${m}" aria-pressed="${m === mins}"><b>${t}</b><small>${d}</small></button>`).join("")}</div>` : ""}`;
     v.innerHTML = `<div class="bank pick-sheet ts-sheet" role="dialog" aria-modal="true" aria-label="Собрать стол">
         <div class="ts-top">${head()}</div>
@@ -8993,12 +9001,13 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       if (e.target === v || e.target.closest("[data-close]")) return v.remove();
       const sb0 = e.target.closest("[data-tstack]"); if (sb0) { stack = +sb0.dataset.tstack; haptic("tap"); return sync(); }
       const mb0 = e.target.closest("[data-tmins]"); if (mb0) { mins = +mb0.dataset.tmins; haptic("tap"); return sync(); }
+      const ob0 = e.target.closest("[data-topt]"); if (ob0) { if (ob0.dataset.topt === "grow") grow = !grow; else rebuy = !rebuy; haptic("tap"); return sync(); }
       const r0 = e.target.closest("[data-tpick]");
       if (r0) { const id = r0.dataset.tpick; if (sel.has(id)) sel.delete(id); else { if (sel.size >= maxF) return toast(k === "magnat" ? "В магната играют до 6 человек" : "За столом максимум 8 человек"); sel.add(id); }
         r0.setAttribute("aria-pressed", sel.has(id)); haptic("tap"); return sync(); }
       if (e.target.closest("[data-tgo]") && sel.size) {
         const ids = [...sel];
-        const { data: id, error } = await sb.rpc("game_create", { k, opps: ids, o: { stack, mins } });
+        const { data: id, error } = await sb.rpc("game_create", { k, opps: ids, o: { stack, mins, grow, rebuy } });
         if (error) return toast(/too many/.test(error.message) ? "Слишком много приглашений — подожди немного" : "Не получилось: " + humanErr(error));
         const what = k === "magnat" ? "сыграть в Дачного магната" : k === "poker" ? "сыграть в Ривер" : ids.length > 1 ? "сыграть в дурака компанией" : "сыграть в дурака";
         ids.forEach((to) => sb.functions.invoke("tg", { body: { action: "world_invite", to, what, game: id } }).catch(() => {}));
@@ -9018,7 +9027,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       <div class="g-title"><span class="gt-code">${GAMES_W[r.kind].code} · ${r.kind === "poker" ? "стол на компанию" : r.kind === "magnat" ? "2–6 дачников" : "подкидной"}</span><b>${GAMES_W[r.kind].name}</b></div>
       <div class="lob-felt felt2"><span class="lob-art">${gameArt(r.kind)}</span>
         <div class="lob-info"><b>${dead ? "Стол не собрался" : `За столом ${inN} из ${ps.length}`}</b>
-          <small>${r.kind === "magnat" ? `У всех по 1500 · участки, домики и сделки · ${+r.opts?.mins ? `игра на ${r.opts.mins} минут, побеждает самый богатый` : "до последнего, кто не обанкротится"}` : r.kind === "poker" ? `Стек ${stack} фишек у каждого · блайнды ${stack / 100}/${stack / 50}, растут каждые 10 раздач` : "52 карты · по 6 в руку · подкидывают все · последний с картами — дурак"}</small></div></div>
+          <small>${r.kind === "magnat" ? `У всех по 1500 · участки, домики и сделки · ${+r.opts?.mins ? `игра на ${r.opts.mins} минут, побеждает самый богатый` : "до последнего, кто не обанкротится"}` : r.kind === "poker" ? `Стек ${stack} фишек у каждого · блайнды ${stack / 100}/${stack / 50}${r.opts?.grow === false ? " всю игру" : ", растут каждые 10 раздач"} · ${r.opts?.rebuy === false ? "без докупки" : "вылетел — можно докупиться"}` : "52 карты · по 6 в руку · подкидывают все · последний с картами — дурак"}</small></div></div>
       <div class="lob-list">${ps.map((u) => { const p = personOf(u), s = lb[u] || "invited";
         return `<div class="lob-row ${s}">${avaP({ ...p, id: u })}<span class="nm"><b>${esc(p.nick)}${u === me.id ? " · ты" : ""}</b><small>${u === r.a ? "собрал стол · " : ""}${tag[s][0]}</small></span><i>${tag[s][1]}</i></div>`; }).join("")}</div>
       <p class="lob-note">${dead ? "Никто не сел — можно собрать новый стол." : host ? (inN >= 2 ? "Можно начинать, остальные подтянутся в следующий раз. Или подожди всех — игра начнётся сама." : r.kind === "poker" ? "Как только сядет хотя бы один — сразу начнём, остальные подсядут позже." : "Ждём, пока кто-нибудь сядет за стол.") : mine === "invited" ? `${esc(personOf(r.a).nick)} зовёт тебя за стол.` : "Ты за столом. Начнём, когда все ответят или хозяин нажмёт «начать»."}</p>
@@ -9108,8 +9117,10 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const pkName = (s) => { const c = Math.floor(s / 759375); return c === 8 ? (s % 759375 === 14 ? "Роял-флеш" : "Стрит-флеш") : ["Старшая карта", "Пара", "Две пары", "Сет", "Стрит", "Флеш", "Фулл-хаус", "Каре"][c]; };
   const pkMyHand = (hand, board) => { if (hand.length < 2) return ""; if (board.length < 3) return hand[0][0] === hand[1][0] ? "Пара" : "Старшая карта"; return pkName(pkBest([...hand, ...board])); };
   const drawPoker = () => {
-    const box = $("gameBox"), r = G.row, st = r.state || {}, lb = r.lobby || {}, ps = gPlayers(r).filter((u) => lb[u] !== "declined"), act = r.status === "active", res = st.street === "result" || !act;
-    const iWait = lb[me.id] === "invited", iNext = act && lb[me.id] === "in" && !(st.seats || []).includes(me.id) && !(st.out || []).includes(me.id);
+    const box = $("gameBox"), r = G.row, st = r.state || {}, lb = r.lobby || {}, ps = gPlayers(r).filter((u) => lb[u] !== "declined"), act = r.status === "active", res = st.street === "result" || st.street === "wait" || !act;
+    const iWait = lb[me.id] === "invited", iNext = act && lb[me.id] === "in" && !(st.seats || []).includes(me.id) && !(st.out || []).includes(me.id) && (+(st.chips || {})[me.id] || 0) > 0;
+    const stack0 = +st.stack || +r.opts?.stack || 500, broke = act && lb[me.id] !== "invited" && (st.chips || {})[me.id] != null && !(+(st.chips || {})[me.id]) && !((st.live || []).includes(me.id) && !res);
+    const canRebuy = act && r.opts?.rebuy !== false && (broke || (st.out || []).includes(me.id));
     const live = st.live || [], allin = st.allin || [], out = st.out || [], bet = st.bet || {}, chips = st.chips || {}, last = st.last || null;
     const shown = res && last ? last.shown || {} : {}, board = (res && last ? last.board : st.board) || [];
     const pot = (+st.pot || 0) + Object.values(bet).reduce((a, b) => a + +b, 0);
@@ -9126,7 +9137,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       return `<div data-u="${u}" class="pk-seat ${act && !res && r.turn === u ? "act" : ""} ${act && !res && !live.includes(u) && !isOut ? "fold" : ""} ${isOut ? "out" : ""} ${wait ? "wait" : ""} ${w ? "win" : ""} ${sh ? "shown" : ""}" style="left:${x}%;top:${y}%">
           <span class="ps-av">${avaP({ ...p, id: u })}${st.dealer === u && act ? `<i class="pk-d">D</i>` : ""}${blindTag(u)}</span>
           <span class="ps-cards">${sh ? sh.map((c) => dkCard(c, "pk-sm")).join("") : inH ? dkBack("pk-sm") + dkBack("pk-sm") : ""}</span>
-          <span class="ps-name"><b>${esc(p.nick)}</b><small>${wait ? "зовём…" : next ? "со след. раздачи" : isOut ? "выбыл" : allin.includes(u) && act && !res ? "ва-банк" : chipSvg("xs") + (+chips[u] || 0)}</small></span>
+          <span class="ps-name"><b>${esc(p.nick)}</b><small>${wait ? "зовём…" : next ? "со след. раздачи" : isOut ? "выбыл" : act && chips[u] != null && !(+chips[u]) && !inH ? "без фишек" : allin.includes(u) && act && !res ? "ва-банк" : chipSvg("xs") + (+chips[u] || 0)}</small></span>
           ${w ? `<span class="ps-won">${netTxt(netOf(w))}${w.name ? ` · ${esc(w.name)}` : ""}</span>` : ""}
         </div>${+bet[u] && act && !res ? `<span class="pk-bet" style="left:${bx}%;top:${by}%">${chipSvg()}<b>${bet[u]}</b></span>` : ""}`;
     };
@@ -9134,10 +9145,12 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       return seat(u, 50 + 40 * Math.cos(t), 47 - 40 * Math.sin(t), 50 + 27 * Math.cos(t), 56 - 25 * Math.sin(t)); }).join("");
     let line;
     if (r.status === "done") line = r.winner === me.id ? "Все фишки твои — победа! +30 XP" : `Стол выиграл <b>${esc(personOf(r.winner).nick)}</b> · +10 XP`;
+    else if (st.street === "wait") line = `Фишки остались у одного. ${canRebuy ? "Докупись — и игра продолжится." : "Ждём, докупится ли кто-нибудь."} <small class="pk-nx">через минуту стол закроется</small>`;
     else if (res) line = wins.length ? wins.map((w) => `<b>${esc(personOf(w.u).nick)}</b> забирает банк ${w.amt}${netOf(w) ? ` (${netTxt(netOf(w))} чистыми)` : ""}${w.name ? ` · ${esc(w.name)}` : ""}`).join(" · ") + `<small class="pk-nx">следующая раздача через пару секунд…</small>` : "Раздача окончена";
     else if (iWait) line = `<b>${esc(personOf(r.a).nick)}</b> зовёт тебя за стол — игра уже идёт, сядешь со следующей раздачи со стеком ${st.stack || r.opts?.stack || 500}`;
     else if (iNext) line = "Ты за столом — карты придут со следующей раздачи";
-    else if (out.includes(me.id)) line = "Ты выбыл — можно досмотреть стол";
+    else if (out.includes(me.id)) line = canRebuy ? "Ты вышел из-за стола — можно вернуться с новым стеком" : "Ты выбыл — можно досмотреть стол";
+    else if (broke) line = canRebuy ? "Фишки кончились — докупись, и сядешь со следующей раздачи" : "Фишки кончились — за этим столом без докупки";
     else if (myTurn) line = need ? `Твой ход · чтобы остаться, нужно ${Math.min(need, myChips)}` : "Твой ход · можно чек";
     else if (!live.includes(me.id)) line = `Ты сбросил · ходит <b>${esc(personOf(r.turn).nick)}</b>`;
     else line = `Ходит <b>${esc(personOf(r.turn).nick)}</b>`;
@@ -9145,12 +9158,12 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const rv = Math.max(minTo, Math.min(maxTo, G.pkRaise ?? minTo));
     const potTo = (f) => Math.max(minTo, Math.min(maxTo, cur + Math.round((pot + need) * f)));
     box.innerHTML = `<div class="g-wrap g-poker">
-      <div class="g-title"><span class="gt-code">RVR · ${act ? `раздача №${st.hand || 1} · блайнды ${st.sb}/${st.bb}` : "стол закрыт"}</span><b>Ривер</b></div>
+      <div class="g-title"><span class="gt-code">RVR · ${act ? `раздача №${st.hand || 1} · блайнды ${st.sb}/${st.bb}${r.opts?.grow === false ? " · без роста" : ""}` : "стол закрыт"}</span><b>Ривер</b></div>
       <div class="pk-table felt2">
         <span class="pk-logo">DACHA</span>
         ${seatsHTML}
         <div class="pk-center">
-          <span class="pk-street">${act ? ({ pre: "префлоп", flop: "флоп", turn: "тёрн", river: "ривер", result: "вскрытие" })[st.street] || "" : ""}</span>
+          <span class="pk-street">${act ? ({ pre: "префлоп", flop: "флоп", turn: "тёрн", river: "ривер", result: "вскрытие", wait: "ждём докупки" })[st.street] || "" : ""}</span>
           <div class="pk-board">${[0, 1, 2, 3, 4].map((i) => (board[i] ? dkCard(board[i], `${wins.length && res ? "lit" : ""} ${G.pkFresh?.has(i) ? "fresh" : ""}`) : `<span class="pk-slot"></span>`)).join("")}</div>
           <span class="pk-pot">${chipSvg()}<b>${res ? (wins.reduce((a, w) => a + w.amt, 0) || pot) : pot}</b><small>банк</small></span>
         </div>
@@ -9172,13 +9185,14 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
           <div class="pr-presets">${[["мин", minTo], ["½ банка", potTo(0.5)], ["банк", potTo(1)], ["ва-банк", maxTo]].map(([l, x]) => `<button type="button" data-pkset="${x}" aria-pressed="${x === rv}">${l}<small>${x}</small></button>`).join("")}</div>
           <input type="range" min="${minTo}" max="${maxTo}" step="1" value="${rv}" data-pkrange aria-label="Сколько ставить">
           <button class="pill wide pk-go" type="button" data-pk="raise">${rv >= maxTo ? `Ва-банк · ${maxTo}` : `${need ? "Рейз до" : "Поставить"} ${rv}`}</button></div>` : ""}` : ""}
-      <div class="g-acts">${act && iWait ? `<button class="pill" type="button" data-gaccept>сесть за стол</button><button class="pill ghost" type="button" data-gdecline>не могу</button>` : ""}
-        ${act && r.a === me.id && ps.length < 8 ? `<button class="pill sm ghost" type="button" data-lbadd>позвать ещё</button>` : ""}
+      <div class="g-acts">${canRebuy ? `<button class="pill pk-rebuy" type="button" data-pkrebuy>💸 ${out.includes(me.id) ? "Вернуться за стол" : "Докупиться"} · ${stack0}</button>` : ""}${act && iWait ? `<button class="pill" type="button" data-gaccept>сесть за стол</button><button class="pill ghost" type="button" data-gdecline>не могу</button>` : ""}
+        ${act && (r.a === me.id || lb[me.id] === "in") && ps.length < 8 ? `<button class="pill sm ghost" type="button" data-lbadd>позвать ещё</button>` : ""}
         ${act && !iWait ? `<button class="pill sm ghost" type="button" data-gresign>выйти из-за стола</button>` : ""}<button class="pill sm ghost" type="button" data-gworld>к играм</button></div>
       ${pkLedger(r, st, ps, res)}
     </div>`;
     clearTimeout(G.pkNext);
     if (act && st.street === "result") G.pkNext = setTimeout(async () => { if (G.row?.id !== r.id) return; await sb.rpc("poker_next", { g: r.id }); refreshGame(); }, 5200);
+    else if (act && st.street === "wait") G.pkNext = setTimeout(async () => { if (G.row?.id !== r.id) return; await sb.rpc("poker_next", { g: r.id }); refreshGame(); }, Math.max(3000, 61000 - (Date.now() - new Date(r.updated_at).getTime())));
   };
   const pkPlay = async (act, amt = null) => {
     if (G.busy) return; G.busy = true;
@@ -9285,10 +9299,10 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     }
     if (n.kind === "poker" && !started) {
       if (la) {
-        const t = { fold: "Сброс", check: "Чек", call: `Колл ${la.x}`, raise: `Рейз до ${la.to}`, allin: `Ва-банк ${la.to}`, leave: "Выбыл" }[la.a];
-        T(() => { fxSay(la.u, t, la.a === "fold" || la.a === "leave" ? "bad" : la.a === "allin" || la.a === "raise" ? "hot" : "");
+        const t = { fold: "Сброс", check: "Чек", call: `Колл ${la.x}`, raise: `Рейз до ${la.to}`, allin: `Ва-банк ${la.to}`, leave: "Выбыл", rebuy: `Докупка +${la.x}` }[la.a];
+        T(() => { fxSay(la.u, t, la.a === "fold" || la.a === "leave" ? "bad" : la.a === "allin" || la.a === "raise" || la.a === "rebuy" ? "hot" : "");
           if (la.a === "fold" || la.a === "leave") sfx("fold"); else if (la.a === "check") sfx("check"); else { sfx("chip"); if (la.a === "allin") sfx("chip", 0.16); }
-          if (la.x > 0) fxFly(fxSeat(la.u), document.querySelector("#gameBox .pk-pot"), la.a === "allin" ? 6 : 3); });
+          if (la.x > 0 && la.a !== "rebuy") fxFly(fxSeat(la.u), document.querySelector("#gameBox .pk-pot"), la.a === "allin" ? 6 : 3); });
       }
       const na = a.street === "result" ? 0 : (a.board || []).length, nowB = b.street === "result" ? (b.last?.board || []) : (b.board || []);
       const newHand = b.hand !== a.hand;
@@ -9319,13 +9333,13 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   // chips, exactly: what everybody has, what is in the pot, and how it changed since the start
   const pkLedger = (r, st, ps, res) => {
     const chips = st.chips || {}, contrib = st.contrib || {}, stack0 = +st.stack || +r.opts?.stack || 500, ids = ps.filter((u) => chips[u] != null);
-    const inPot = (u) => (res ? 0 : +contrib[u] || 0), total = (u) => (+chips[u] || 0) + inPot(u);
-    const all = ids.reduce((s, u) => s + total(u), 0), exp = ids.length * stack0;
+    const inPot = (u) => (res ? 0 : +contrib[u] || 0), total = (u) => (+chips[u] || 0) + inPot(u), buyOf = (u) => +(st.buy || {})[u] || stack0;
+    const all = ids.reduce((s, u) => s + total(u), 0), exp = ids.reduce((s, u) => s + buyOf(u), 0), rebought = ids.some((u) => buyOf(u) > stack0);
     const sign = (x) => (x > 0 ? `+${x}` : x < 0 ? `−${-x}` : "0");
     return `<div class="pk-ledger"><div class="lg-h"><b>Фишки за столом</b><span>стек</span><span>в банке</span><span>с начала</span></div>
-      ${ids.map((u) => { const p = personOf(u), d = total(u) - stack0;
-        return `<div class="lg-row ${r.turn === u ? "act" : ""} ${(st.out || []).includes(u) ? "out" : ""}">${avaP({ ...p, id: u })}<b class="nm">${esc(p.nick)}${u === me.id ? " · ты" : ""}</b><span>${+chips[u] || 0}</span><span>${inPot(u) || "—"}</span><em class="${d > 0 ? "up" : d < 0 ? "down" : ""}">${sign(d)}</em></div>`; }).join("")}
-      <div class="lg-f"><span>Всего <b>${all}</b>${all === exp ? ` = ${ids.length} × ${stack0}` : ""}</span>${!res && st.sb ? `<small>Блайнды ${st.sb} и ${st.bb} ставятся в начале каждой раздачи — эти фишки лежат в банке и вернутся победителю.</small>` : ""}</div></div>`;
+      ${ids.map((u) => { const p = personOf(u), d = total(u) - buyOf(u), rb = Math.round(buyOf(u) / stack0) - 1;
+        return `<div class="lg-row ${r.turn === u ? "act" : ""} ${(st.out || []).includes(u) ? "out" : ""}">${avaP({ ...p, id: u })}<b class="nm">${esc(p.nick)}${u === me.id ? " · ты" : ""}${rb > 0 ? `<small class="lg-rb">докупал ×${rb}</small>` : ""}</b><span>${+chips[u] || 0}</span><span>${inPot(u) || "—"}</span><em class="${d > 0 ? "up" : d < 0 ? "down" : ""}">${sign(d)}</em></div>`; }).join("")}
+      <div class="lg-f"><span>Всего <b>${all}</b>${all === exp ? (rebought ? ` = всё, что куплено за столом` : ` = ${ids.length} × ${stack0}`) : ""}</span>${!res && st.sb ? `<small>Блайнды ${st.sb} и ${st.bb} ставятся в начале каждой раздачи — эти фишки лежат в банке и вернутся победителю.</small>` : ""}</div></div>`;
   };
   const dkAfter = () => { moveClock(); fxAfterDraw(); };
   const dkPlay = async (act, card = null, i = null) => {
@@ -9777,6 +9791,9 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (b.dataset.pkset) { G.pkRaise = +b.dataset.pkset; haptic("tap"); return drawPoker(); }
     if (b.hasAttribute("data-lbstart")) { const { error } = await sb.rpc("game_start", { g: G.row.id }); if (error) return toast("Не получилось: " + humanErr(error)); haptic("card"); return refreshGame(); }
     if (b.hasAttribute("data-lbadd")) return lobbyAdd();
+    if (b.hasAttribute("data-pkrebuy")) { b.disabled = true; const { error } = await sb.rpc("poker_rebuy", { g: G.row.id }); b.disabled = false;
+      if (error) return toast(/in hand/.test(error.message) ? "Дождись конца раздачи" : /no rebuy/.test(error.message) ? "За этим столом без докупки" : /still has/.test(error.message) ? "У тебя ещё есть фишки" : "Не получилось: " + humanErr(error));
+      haptic("card"); sfx("chip"); sfx("chip", 0.15); return refreshGame(); }
     if (b.dataset.gnew2) return openTableSetup(b.dataset.gnew2);
     if (b.hasAttribute("data-seamix")) { G.seaDraft = seaRandom(); G.seaSel = null; G.seaDropAt = Date.now(); haptic("tap"); sfx("deal"); return drawSea(); }
     if (b.hasAttribute("data-seago")) return seaGo();
