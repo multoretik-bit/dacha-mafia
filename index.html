@@ -3972,7 +3972,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261111181311"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261111182417"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -8491,6 +8491,34 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (to) return ask(to);
     pickPerson({ title: "Кого позвать?", exclude: [me.id], onPick: ask });
   };
+  // ---------- реванш: любая партия на двоих — та же игра, тот же соперник, те же правила ----------
+  const RM_WHAT = { chess: "на реванш в шахматах", checkers: "на реванш в шашках", sea: "на реванш в морском бое", durak: "на реванш в дураке", poker: "на реванш в Ривере", magnat: "на реванш в Дачном магнате" };
+  const rmOk = (r) => !!r && !G.local && r.status === "done" && gPlayers(r).length === 2 && gPlayers(r).includes(me.id);
+  const rmOpp = (r) => gPlayers(r).find((u) => u !== me.id);
+  // the opponent may have already called me: then the button just opens that table
+  const rmFind = async (r) => {
+    const { data } = await sb.from("world_games").select("id, a, status, players").eq("kind", r.kind).in("status", ["invite", "active"])
+      .contains("players", [me.id, rmOpp(r)]).gte("created_at", r.updated_at).order("created_at", { ascending: false }).limit(3);
+    return (data || []).find((g) => (g.players || []).length === 2) || null;
+  };
+  const rmCheck = async (r) => {
+    if (!rmOk(r) || G.rm?.for === r.id) return; G.rm = { for: r.id, g: null };
+    const g = await rmFind(r); if (G.rm?.for !== r.id) return; G.rm.g = g;
+    if (g && G.row?.id === r.id) drawGame();
+  };
+  const rmBtn = (r) => { if (!rmOk(r)) return ""; const g = G.rm?.for === r.id ? G.rm.g : null;
+    return `<button class="pill" type="button" data-grm>${g ? (g.a === me.id ? "↻ к реваншу" : `↻ ${esc(personOf(g.a).nick)} зовёт на реванш`) : "↻ реванш"}</button>`; };
+  const rematch = async () => {
+    const r = G.row; if (!rmOk(r) || G.rmBusy) return; G.rmBusy = true;
+    try {
+      const ex = await rmFind(r); if (ex) return go("game", ex.id);
+      const opp = rmOpp(r);
+      const { data: id, error } = gMulti(r) ? await sb.rpc("game_create", { k: r.kind, opps: [opp], o: r.opts || {} }) : await sb.rpc("game_invite", { k: r.kind, opp });
+      if (error) return toast(/too many/.test(error.message) ? "Слишком много приглашений за час — попробуй позже" : "Не получилось: " + humanErr(error));
+      sb.functions.invoke("tg", { body: { action: "world_invite", to: opp, what: RM_WHAT[r.kind] || "на реванш", game: id } }).catch(() => {});
+      haptic("card"); toast(`Позвал ${personOf(opp).nick} на реванш`); go("game", id);
+    } finally { G.rmBusy = false; }
+  };
   const newGame = async (k, uid) => {
     if (k === "durak" || k === "poker" || k === "magnat") return openTableSetup(k, uid);
     const start = async (u) => {
@@ -8694,6 +8722,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       return;
     }
     if (changed) { G.sel = null; const ops = before && gMulti(data) && data.kind !== "magnat" ? fxDiff(before, data) : []; drawGame(); fxRun(ops); }
+    if (rmOk(data)) rmCheck(data);
   };
   const dkFreeze = (p, n) => {
     const a = p.state || {}, b = n.state || {}, la = b.la, at = a.table || [];
@@ -9420,7 +9449,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       <div class="dk-hand">${dkHandRows(hand.map((c) => dkCard(c, `${playable(c) ? "ok" : act && !iOut ? "dim" : ""} ${G.sel === c ? "sel" : ""} ${c[1] === tr[1] ? "is-tr" : ""}`, `data-dkc="${c}" role="button" tabindex="0"`)), Math.min(440, (box.clientWidth || 360)) - 8)}</div>
       <div class="g-acts">${act && iDef && open ? `<button class="pill red" type="button" data-dkact="take">беру</button>` : ""}
         ${act && !iDef && !iOut && tbl.length && !open && !passed.includes(me.id) ? `<button class="pill" type="button" data-dkact="pass">${iAtt ? "бито" : "пас — не подкидываю"}</button>` : ""}
-        ${act ? `<button class="pill sm ghost" type="button" data-gresign>сдаться</button>` : ""}<button class="pill sm ghost" type="button" data-gworld>к играм</button></div>
+        ${act ? `<button class="pill sm ghost" type="button" data-gresign>сдаться</button>` : rmBtn(r)}<button class="pill sm ghost" type="button" data-gworld>к играм</button></div>
     </div>`;
   };
 
@@ -9515,7 +9544,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
           <button class="pill wide pk-go" type="button" data-pk="raise">${rv >= maxTo ? `Ва-банк · ${maxTo}` : `${need ? "Рейз до" : "Поставить"} ${rv}`}</button></div>` : ""}` : ""}
       <div class="g-acts">${canRebuy ? `<button class="pill pk-rebuy" type="button" data-pkrebuy>${goBack ? `↩ Вернуться со своими · ${myCh}` : `💸 ${rbMax != null ? `Додеп ${rbUsed + 1} из ${rbMax}` : iOut ? "Вернуться за стол" : "Докупиться"} · ${stack0}`}</button>` : noRb ? `<span class="pk-norb">Додепы закончились — ${rbMax} из ${rbMax}</span>` : ""}${act && iWait ? `<button class="pill" type="button" data-gaccept>сесть за стол</button><button class="pill ghost" type="button" data-gdecline>не могу</button>` : ""}
         ${act && gCanAdd(r) && (ps.length < 8 || gNoShow(r).length) ? `<button class="pill sm ghost" type="button" data-lbadd>${gNoShow(r).length ? "позвать / заменить" : "позвать ещё"}</button>` : ""}
-        ${act && !iWait ? `<button class="pill sm ghost" type="button" data-gresign>выйти из-за стола</button>` : ""}<button class="pill sm ghost" type="button" data-gworld>к играм</button></div>
+        ${act && !iWait ? `<button class="pill sm ghost" type="button" data-gresign>выйти из-за стола</button>` : rmBtn(r)}<button class="pill sm ghost" type="button" data-gworld>к играм</button></div>
       ${pkLedger(r, st, ps, res)}
     </div>`;
     clearTimeout(G.pkNext);
@@ -9789,7 +9818,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
         <div class="sea-mine"><span class="sea-cap">Твои воды</span>${mine({ sm: true })}</div>${chip(true)}`;
     const acts = phase === "invite" ? (r.b === me.id ? `<button class="pill" type="button" data-gaccept>принять бой</button><button class="pill ghost" type="button" data-gdecline>отказаться</button>` : `<button class="pill sm ghost" type="button" data-gresign>отменить</button>`)
       : phase === "place" && !iReady ? `<button class="pill ghost" type="button" data-seamix>🎲 перемешать</button><button class="pill" type="button" data-seago>⚓ в бой!</button>`
-      : done || phase === "off" ? (L ? `<button class="pill" type="button" data-grestart>ещё раз</button>` : `<button class="pill" type="button" data-seaagain="${opp}">реванш</button>`)
+      : done || phase === "off" ? (L ? `<button class="pill" type="button" data-grestart>ещё раз</button>` : (rmBtn(r) || `<button class="pill" type="button" data-seaagain="${opp}">реванш</button>`))
       : L ? `<button class="pill sm ghost" type="button" data-grestart>заново</button>` : "";
     const resign = !L && r.status === "active" ? `<button class="pill sm ghost" type="button" data-gresign>сдаться</button>` : "";
     box.innerHTML = `<div class="g-wrap g-sea"><div class="g-title"><span class="gt-code">SEA${L ? " · с ботом" : ""}</span><b>Морской бой</b></div>${body}<div class="g-acts">${acts}${resign}<button class="pill sm ghost" type="button" data-gworld>к играм</button></div></div>`;
@@ -9954,7 +9983,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       ${mine.length ? `<div class="mg-mine"><span class="eyebrow">Мои участки</span><div class="mg-chips">${mine.map((i) => `<button type="button" class="mg-chip" data-mgc="${i}" style="--gc:${MG_B[i].g != null ? MG_GC[MG_B[i].g] : "#A3ABBD"}"><i></i>${MG_B[i].e} ${esc(MG_B[i].n)}${mgLv(st, i) ? ` <em>${mgLv(st, i) === 5 ? "вилла" : "🏠×" + mgLv(st, i)}</em>` : ""}</button>`).join("")}</div></div>` : ""}
       <details class="mg-log"><summary>Что было за столом</summary>${(st.log || []).slice().reverse().map((e) => `<p>${mgLine(e)}</p>`).join("")}</details>
       <details class="mg-rules"><summary>Как играть</summary><ol><li>Бросай кубики и иди по кругу. Через старт — +200.</li><li>Свободный участок можно купить. Встал на чужой — платишь ренту хозяину.</li><li>Собрал все участки одного цвета — рента вдвое, и можно строить домики, а после четырёх — виллу. Строить ровно, по одному на участок цвета.</li><li>Транспорт: чем больше у хозяина, тем дороже проезд — 25, 50, 100, 200.</li><li>Дубль — бросаешь ещё раз, три дубля подряд — на визаран.</li><li>Не хватает денег — домики и участки сами уходят банку за полцены. Совсем нечем платить — банкрот.</li><li>Минута без хода — сервер ходит за тебя, три раза подряд — выбываешь.</li></ol></details>
-      <div class="g-acts">${done ? `<button class="pill" type="button" data-gnew2="magnat">новая партия</button>` : `<button class="pill sm ghost" type="button" data-gresign>сдаться</button>`}<button class="pill sm ghost" type="button" data-gworld>к играм</button></div></div>`;
+      <div class="g-acts">${done ? rmBtn(r) || `<button class="pill" type="button" data-gnew2="magnat">новая партия</button>` : `<button class="pill sm ghost" type="button" data-gresign>сдаться</button>`}<button class="pill sm ghost" type="button" data-gworld>к играм</button></div></div>`;
     mgPawns(r, st);
     if (G.mgCardAt && Date.now() - G.mgCardAt < 3400) { clearTimeout(G.mgCardT); G.mgCardT = setTimeout(() => document.querySelector("#gameBox .mg-card")?.remove(), 3400 - (Date.now() - G.mgCardAt)); }
   };
@@ -10046,7 +10075,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       ${row?.status === "active" ? `<div class="g-clock" id="gClock"></div>` : ""}
       <div class="g-acts">${row?.status === "invite" && row.b === me.id ? `<button class="pill" type="button" data-gaccept>принять</button><button class="pill ghost" type="button" data-gdecline>отказаться</button>`
         : row && ["active", "invite"].includes(row.status) ? `<button class="pill sm ghost" type="button" data-gresign>${row.status === "invite" ? "отменить" : "сдаться"}</button>`
-        : G.local ? `<button class="pill sm ghost" type="button" data-grestart>заново</button>` : ""}<button class="pill sm ghost" type="button" data-gworld>к играм</button></div>
+        : G.local ? `<button class="pill sm ghost" type="button" data-grestart>заново</button>` : rmBtn(row)}<button class="pill sm ghost" type="button" data-gworld>к играм</button></div>
     </div>`;
     if (over && !done && !G.busy) finishGame(over);
     animateMove(st.last, k); moveClock(); mountGameChat(); fxAfterDraw();
@@ -10128,6 +10157,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (b.hasAttribute("data-seamix")) { G.seaDraft = seaRandom(); G.seaSel = null; G.seaDropAt = Date.now(); haptic("tap"); sfx("deal"); return drawSea(); }
     if (b.hasAttribute("data-seago")) return seaGo();
     if (b.dataset.seaagain) return newGame("sea", b.dataset.seaagain);
+    if (b.hasAttribute("data-grm")) return rematch();
     if (b.dataset.mg) return mgPlay(b.dataset.mg);
     if (b.hasAttribute("data-mgbuild")) return mgBuildSheet();
     if (b.hasAttribute("data-mgtrade")) return mgTradeSheet();
