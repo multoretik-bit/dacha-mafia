@@ -3446,6 +3446,18 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 .rkm { font-style: normal; font-weight: 900; color: #071B4D; padding: 1px 5px; border-radius: 6px; background: #EEF0F5; } .rkm.t1 { background: #FFE27A; } .rkm.t2 { background: #DCE1EA; } .rkm.t3 { background: #F6C9A0; }
 .grp-tabs button[aria-selected="true"] .pr-ic { color: #FFC83D; }
 .grp-sum { display: none; }
+
+.srow-acts { display: flex; gap: 6px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
+.srow-acts .sub-btn { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--hair); }
+.sub-sheet .h1 { margin: 4px 0 6px; }
+.sub-q { width: 100%; box-sizing: border-box; margin: 4px 0 12px; padding: 11px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: #fff; font: 700 15px/1.2 var(--f-body); color: var(--ink); }
+.sub-grid { max-height: 44vh; overflow-y: auto; padding: 2px; }
+.sub-empty { grid-column: 1 / -1; margin: 6px 0; color: var(--muted); font: 700 13px/1.3 var(--f-body); }
+.sub-guest { display: flex; gap: 8px; margin: 14px 0 6px; }
+.sub-guest input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; font: 700 14px/1.2 var(--f-body); color: var(--ink); }
+
+.lob-sw { flex: none; padding: 7px 11px; border-radius: 99px; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--hair); font: 800 12px/1 var(--f-body); }
+.pk-seat.wait.swap { cursor: pointer; } .pk-seat.wait.swap .ps-name small { color: #FFC83D; }
 </style>
 </head>
 <body>
@@ -3956,7 +3968,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261111113623"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261111130300"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -5129,10 +5141,11 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       const status = s.user_id
         ? `<span class="tag ${s.seen_at ? "ok" : ""}">${s.seen_at ? "посмотрел" : "ждёт"}</span>`
         : `<button class="tag btn" data-guest="${s.id}">${s.seen_at ? "ещё раз" : "показать"}</button>`;
+      const sub = s.seen_at ? "" : `<button class="tag btn sub-btn" type="button" data-subst="${s.id}">заменить</button>`;
       return `<div class="srow"><span class="seat">${pad(s.seat)}</span>
         <div style="min-width:0"><div class="nm ${isPremium({ id: s.user_id }) ? "prem-name" : ""}">${esc(seatName(s))}</div>
         <div class="sub">${s.user_id ? (s.profiles?.tg_username ? esc("@" + s.profiles.tg_username) + " · " : "") : "гость · "}${live.showRoles ? `<span class="dot team-${r.team}" style="width:9px;height:9px;border-radius:50%;display:inline-block"></span>${esc(r.name)}` : "роль скрыта"}</div></div>
-        ${status}</div>`;
+        <span class="srow-acts">${status}${sub}</span></div>`;
     }).join("");
     const maf = ss.filter((s) => s.team === "mafia").length;
     $("liveStub").textContent = `${ss.length} мест · ${maf} ${plural(maf, "мафия", "мафии", "мафии")}`;
@@ -5372,7 +5385,51 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     }
   });
   $("liveRolesBtn").onclick = () => { live.showRoles = !live.showRoles; drawLive(); };
+  // someone did not come in: another person takes the same seat with the same card
+  const openSubst = (s) => {
+    const taken = new Set(live.seats.map((x) => x.user_id).filter(Boolean));
+    const t = todayEvent(), signed = new Set((t?.signups || []).map((x) => x.user_id));
+    const pool = people.filter((p) => !taken.has(p.id)).sort((a, b) => signed.has(b.id) - signed.has(a.id) || a.nick.localeCompare(b.nick));
+    let q = "", busy = false;
+    const v = document.createElement("div"); v.className = "veil full";
+    v.innerHTML = `<div class="ticket seat-sheet sub-sheet" role="dialog" aria-modal="true" aria-label="Замена игрока"><div class="ticket-in"><div class="t-body">
+      <div class="eyebrow">Замена · место ${pad(s.seat)}</div>
+      <h2 class="h1">Кто сядет вместо ${esc(seatName(s))}?</h2>
+      <p class="lead">Карта на месте останется та же. Новому игроку она придёт в «Дачу», у ${esc(seatName(s))} пропадёт.</p>
+      <input class="sub-q" type="search" placeholder="Найти дачника" autocomplete="off" aria-label="Найти дачника">
+      <div class="seat-grid sub-grid"></div>
+      <form class="sub-guest"><input type="text" maxlength="40" placeholder="или имя гостя" aria-label="Имя гостя"><button class="pill sm" type="submit">посадить гостя</button></form>
+      <div class="row-btns" style="justify-content:flex-start"><button class="linkish" type="button" data-no>отмена</button></div>
+    </div></div></div>`;
+    const grid = v.querySelector(".sub-grid");
+    const draw = () => {
+      const L = pool.filter((p) => !q || p.nick.toLowerCase().includes(q));
+      grid.innerHTML = L.length ? L.map((p) => `<button class="pick" type="button" data-to="${p.id}">${avaP(p)}<span class="nm">${esc(p.nick)}${p.id === me.id ? " (ты)" : ""}${signed.has(p.id) ? `<small class="signed">записан</small>` : tgLine(p) ? `<small>${esc(tgLine(p))}</small>` : ""}</span></button>`).join("")
+        : `<p class="sub-empty">${pool.length ? "Никого не нашёл" : "Все дачники уже за столом — посади гостя"}</p>`;
+    };
+    const go2 = async (to) => {
+      if (busy) return; busy = true; v.querySelectorAll("button").forEach((b) => (b.disabled = true));
+      const was = seatName(s), patch = { user_id: to.u || null, guest_name: to.u ? null : to.g, seen_at: null };
+      const { error } = await sb.from("seats").update(patch).eq("id", s.id);
+      if (error) { busy = false; v.querySelectorAll("button").forEach((b) => (b.disabled = false)); return toast("Не получилось: " + humanErr(error)); }
+      const p = to.u ? people.find((x) => x.id === to.u) : null;
+      Object.assign(s, patch, { profiles: p ? { nick: p.nick, tg_username: p.tg_username || null } : null });
+      if (S.notes.gameId === s.game_id) { const n = S.notes.players.find((x) => x.seat === s.seat); if (n) Object.assign(n, { name: p ? p.nick : to.g, uid: to.u || null, photo: p?.tg_photo || "", handle: p ? (p.tg_username ? "@" + p.tg_username : "") : "гость", self: to.u === me.id }); save(); }
+      v.remove(); haptic("card"); drawLive();
+      toast(`Место ${pad(s.seat)}: ${seatName(s)} вместо ${was}`);
+    };
+    v.addEventListener("input", (e) => { if (e.target.classList.contains("sub-q")) { q = e.target.value.trim().toLowerCase(); draw(); } });
+    v.addEventListener("submit", (e) => { e.preventDefault(); const i = v.querySelector(".sub-guest input"), g = i.value.trim(); if (!g) return i.focus(); go2({ g }); });
+    v.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) { if (e.target === v) v.remove(); return; }
+      if (b.dataset.to) go2({ u: b.dataset.to });
+      else if (b.hasAttribute("data-no")) v.remove();
+    });
+    draw(); document.body.append(v);
+  };
   $("liveSeats").onclick = (e) => {
+    const sb2 = e.target.closest("[data-subst]");
+    if (sb2) { const s = live.seats.find((x) => x.id === +sb2.dataset.subst); if (s && !s.seen_at) openSubst(s); return; }
     const b = e.target.closest("[data-guest]"); if (!b) return;
     const s = live.seats.find((x) => x.id === +b.dataset.guest); if (!s) return;
     showGuestCard(s);
@@ -5505,7 +5562,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const s = data?.[0] || null;
     const changed = (s?.id || null) !== (my.seat?.id || null);
     if (changed) {
-      my.open = false; my.family = []; my.hostNick = "";
+      my.open = false; my.family = []; my.hostNick = ""; my.ok = null;
       if (my.gameChan) { sb.removeChannel(my.gameChan); my.gameChan = null; }
     }
     my.seat = s;
@@ -5565,6 +5622,15 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (e.target.closest("button") || !my.seat) return;
     if (Date.now() < lockUntil) return;
     lockUntil = Date.now() + 450;
+    if (!my.open && !my.seat.seen_at && !my.ok) {
+      const id = my.seat.id;
+      sb.from("seats").select("id").eq("id", id).eq("user_id", me.id).maybeSingle().then(({ data, error }) => {
+        if (my.seat?.id !== id) return;
+        if (!error && !data) { my.seat = null; toast("Твоё место отдали другому игроку"); loadMyCard(); refreshCardUI(); return; }
+        my.ok = id; lockUntil = 0; $("cStage").click();
+      });
+      return;
+    }
     my.open = !my.open;
     if (my.open) {
       haptic("tap");
@@ -5969,10 +6035,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   $("goPolls").onclick = openPolls;
 
   let mineChan = null;
-  const subscribeMine = () => {
-    if (mineChan) sb.removeChannel(mineChan);
-    mineChan = sb.channel("mine-" + me.id)
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "seats", filter: `user_id=eq.${me.id}` }, async () => {
+  const mySeatIn = async () => {
         const changed = await loadMyCard();
         if (!changed || !my.seat) return;
         syncNotesGame();
@@ -5980,7 +6043,12 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
         haptic("card");
         if (["hub", "crew", "sport", "home", "card", "profile", "people", "player", "events"].includes(S.view)) go("card");
         else toast("Пришла твоя карта", { label: "открыть", run: () => go("card") });
-      })
+      };
+  const subscribeMine = () => {
+    if (mineChan) sb.removeChannel(mineChan);
+    mineChan = sb.channel("mine-" + me.id)
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "seats", filter: `user_id=eq.${me.id}` }, async () => mySeatIn())
+      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "seats", filter: `user_id=eq.${me.id}` }, (p) => { if (p.new.id !== my.seat?.id) mySeatIn(); })
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "promos" }, (p) => onPromo(p.new))
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "tomato_throws", filter: `to_id=eq.${me.id}` }, () => setTimeout(checkTomatoes, 300))
       .subscribe();
@@ -9248,21 +9316,32 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
         <div class="lob-info"><b>${dead ? "Стол не собрался" : `За столом ${inN} из ${ps.length}`}</b>
           <small>${r.kind === "magnat" ? `У всех по 1500 · участки, домики и сделки · ${+r.opts?.mins ? `игра на ${r.opts.mins} минут, побеждает самый богатый` : "до последнего, кто не обанкротится"}` : r.kind === "poker" ? `Стек ${stack} фишек у каждого · блайнды ${stack / 100}/${stack / 50}${r.opts?.grow === false ? " всю игру" : ", растут каждые 10 раздач"} · ${r.opts?.rebuy === false ? "без докупки" : "вылетел — можно докупиться"}` : "52 карты · по 6 в руку · подкидывают все · последний с картами — дурак"}</small></div></div>
       <div class="lob-list">${ps.map((u) => { const p = personOf(u), s = lb[u] || "invited";
-        return `<div class="lob-row ${s}">${avaP({ ...p, id: u })}<span class="nm"><b>${esc(p.nick)}${u === me.id ? " · ты" : ""}</b><small>${u === r.a ? "собрал стол · " : ""}${tag[s][0]}</small></span><i>${tag[s][1]}</i></div>`; }).join("")}</div>
+        return `<div class="lob-row ${s}">${avaP({ ...p, id: u })}<span class="nm"><b>${esc(p.nick)}${u === me.id ? " · ты" : ""}</b><small>${u === r.a ? "собрал стол · " : ""}${tag[s][0]}</small></span>${host && !dead && s !== "in" && u !== r.a ? `<button class="lob-sw" type="button" data-lbsw="${u}">заменить</button>` : `<i>${tag[s][1]}</i>`}</div>`; }).join("")}</div>
       <p class="lob-note">${dead ? "Никто не сел — можно собрать новый стол." : host ? (inN >= 2 ? "Можно начинать, остальные подтянутся в следующий раз. Или подожди всех — игра начнётся сама." : r.kind === "poker" ? "Как только сядет хотя бы один — сразу начнём, остальные подсядут позже." : "Ждём, пока кто-нибудь сядет за стол.") : mine === "invited" ? `${esc(personOf(r.a).nick)} зовёт тебя за стол.` : "Ты за столом. Начнём, когда все ответят или хозяин нажмёт «начать»."}</p>
       <div class="g-acts">${dead ? `<button class="pill" type="button" data-gnew2="${r.kind}">собрать новый стол</button>`
-        : host ? `<button class="pill" type="button" data-lbstart ${inN >= 2 ? "" : "disabled"}>начать · ${inN} ${plural(inN, "игрок", "игрока", "игроков")}</button>${ps.length < (r.kind === "magnat" ? 6 : 8) ? `<button class="pill ghost" type="button" data-lbadd>позвать ещё</button>` : ""}`
+        : host ? `<button class="pill" type="button" data-lbstart ${inN >= 2 ? "" : "disabled"}>начать · ${inN} ${plural(inN, "игрок", "игрока", "игроков")}</button>${ps.length < gMaxP(r) || gNoShow(r).length ? `<button class="pill ghost" type="button" data-lbadd>${gNoShow(r).length ? "позвать / заменить" : "позвать ещё"}</button>` : ""}`
         : mine === "invited" ? `<button class="pill" type="button" data-gaccept>сесть за стол</button><button class="pill ghost" type="button" data-gdecline>не могу</button>` : ""}
         ${!dead ? `<button class="pill sm ghost" type="button" data-gresign>${host ? "отменить стол" : mine === "in" ? "выйти" : "закрыть"}</button>` : ""}<button class="pill sm ghost" type="button" data-gworld>к играм</button></div>
     </div>`;
   };
+  // who was invited but never sat down: the host may call someone else instead
+  const gMaxP = (r) => (r.kind === "magnat" ? 6 : 8);
+  const gNoShow = (r) => { const lb = r.lobby || {}; return Object.keys(lb).length ? gPlayers(r).filter((u) => u !== r.a && u !== me.id && (lb[u] === "invited" || lb[u] === "declined")) : []; };
+  const gCanAdd = (r) => r.a === me.id || (r.kind === "poker" && r.lobby?.[me.id] === "in");
   const lobbyAdd = () => {
+    const r = G.row, ns = gNoShow(r), room = gPlayers(r).length < gMaxP(r);
+    if (!ns.length) return lobbyPick(null);
+    choose({ eyebrow: `за столом максимум ${gMaxP(r)}`, title: "Кого позвать?", text: "Кто не сел за стол — можно позвать другого вместо него.",
+      options: [...ns.map((u) => ({ label: `вместо ${personOf(u).nick} · ${r.lobby[u] === "declined" ? "не сможет" : "не сел"}`, run: () => lobbyPick(u) })),
+        ...(room ? [{ label: "позвать ещё одного", cls: "ghost", run: () => lobbyPick(null) }] : [])] });
+  };
+  const lobbyPick = (out) => {
     const r = G.row;
-    pickPerson({ title: "Кого ещё позвать?", sub: "за столом максимум 8", exclude: [...gPlayers(r)], onPick: async (u) => {
-      const { error } = await sb.rpc("game_add", { g: r.id, opps: [u] });
-      if (error) return toast(/too many/.test(error.message) ? "За столом максимум 8 человек" : "Не получилось: " + humanErr(error));
+    pickPerson({ title: out ? `Кто вместо ${personOf(out).nick}?` : "Кого ещё позвать?", sub: out ? "сядет на его место" : `за столом максимум ${gMaxP(r)}`, exclude: gPlayers(r).filter((u) => u !== out), onPick: async (u) => {
+      const { error } = out ? await sb.rpc("game_swap", { g: r.id, out_: out, in_: u }) : await sb.rpc("game_add", { g: r.id, opps: [u] });
+      if (error) return toast(/too many/.test(error.message) ? `За столом максимум ${gMaxP(r)} человек` : /already seated/.test(error.message) ? `${personOf(out).nick} уже сел за стол` : "Не получилось: " + humanErr(error));
       sb.functions.invoke("tg", { body: { action: "world_invite", to: u, what: r.kind === "magnat" ? "сыграть в Дачного магната" : r.kind === "poker" ? "сыграть в Ривер" : "сыграть в дурака компанией", game: r.id } }).catch(() => {});
-      haptic("card"); toast(`Позвал ${personOf(u).nick}`); refreshGame();
+      haptic("card"); toast(out ? `Позвал ${personOf(u).nick} вместо ${personOf(out).nick}` : `Позвал ${personOf(u).nick}`); refreshGame();
     } });
   };
 
@@ -9353,10 +9432,10 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const seat = (u, x, y, bx, by) => {
       const p = personOf(u), inH = live.includes(u) && act && !res, isOut = out.includes(u), w = wins.find((q) => q.u === u), sh = shown[u];
       const wait = lb[u] === "invited", next = act && lb[u] === "in" && !(st.seats || []).includes(u) && !isOut;
-      return `<div data-u="${u}" class="pk-seat ${act && !res && r.turn === u ? "act" : ""} ${act && !res && !live.includes(u) && !isOut ? "fold" : ""} ${isOut ? "out" : ""} ${wait ? "wait" : ""} ${w ? "win" : ""} ${sh ? "shown" : ""}" style="left:${x}%;top:${y}%">
+      return `<div data-u="${u}" class="pk-seat ${act && !res && r.turn === u ? "act" : ""} ${act && !res && !live.includes(u) && !isOut ? "fold" : ""} ${isOut ? "out" : ""} ${wait ? "wait" + (act && gCanAdd(r) ? " swap" : "") : ""} ${w ? "win" : ""} ${sh ? "shown" : ""}" style="left:${x}%;top:${y}%">
           <span class="ps-av">${avaP({ ...p, id: u })}${st.dealer === u && act ? `<i class="pk-d">D</i>` : ""}${blindTag(u)}</span>
           <span class="ps-cards">${sh ? sh.map((c) => dkCard(c, "pk-sm")).join("") : inH ? dkBack("pk-sm") + dkBack("pk-sm") : ""}</span>
-          <span class="ps-name"><b>${esc(p.nick)}</b><small>${wait ? "зовём…" : next ? "со след. раздачи" : isOut ? "выбыл" : act && chips[u] != null && !(+chips[u]) && !inH ? "без фишек" : allin.includes(u) && act && !res ? "ва-банк" : chipSvg("xs") + (+chips[u] || 0)}</small></span>
+          <span class="ps-name"><b>${esc(p.nick)}</b><small>${wait ? (act && gCanAdd(r) ? "⇄ заменить" : "зовём…") : next ? "со след. раздачи" : isOut ? "выбыл" : act && chips[u] != null && !(+chips[u]) && !inH ? "без фишек" : allin.includes(u) && act && !res ? "ва-банк" : chipSvg("xs") + (+chips[u] || 0)}</small></span>
           ${w ? `<span class="ps-won">${netTxt(netOf(w))}${w.name ? ` · ${esc(w.name)}` : ""}</span>` : ""}
         </div>${+bet[u] && act && !res ? `<span class="pk-bet" style="left:${bx}%;top:${by}%">${chipSvg()}<b>${bet[u]}</b></span>` : ""}`;
     };
@@ -9405,7 +9484,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
           <input type="range" min="${minTo}" max="${maxTo}" step="1" value="${rv}" data-pkrange aria-label="Сколько ставить">
           <button class="pill wide pk-go" type="button" data-pk="raise">${rv >= maxTo ? `Ва-банк · ${maxTo}` : `${need ? "Рейз до" : "Поставить"} ${rv}`}</button></div>` : ""}` : ""}
       <div class="g-acts">${canRebuy ? `<button class="pill pk-rebuy" type="button" data-pkrebuy>💸 ${out.includes(me.id) ? "Вернуться за стол" : "Докупиться"} · ${stack0}</button>` : ""}${act && iWait ? `<button class="pill" type="button" data-gaccept>сесть за стол</button><button class="pill ghost" type="button" data-gdecline>не могу</button>` : ""}
-        ${act && (r.a === me.id || lb[me.id] === "in") && ps.length < 8 ? `<button class="pill sm ghost" type="button" data-lbadd>позвать ещё</button>` : ""}
+        ${act && gCanAdd(r) && (ps.length < 8 || gNoShow(r).length) ? `<button class="pill sm ghost" type="button" data-lbadd>${gNoShow(r).length ? "позвать / заменить" : "позвать ещё"}</button>` : ""}
         ${act && !iWait ? `<button class="pill sm ghost" type="button" data-gresign>выйти из-за стола</button>` : ""}<button class="pill sm ghost" type="button" data-gworld>к играм</button></div>
       ${pkLedger(r, st, ps, res)}
     </div>`;
@@ -10003,6 +10082,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const dc = e.target.closest("[data-dkc]"); if (dc) return dkTapCard(dc.dataset.dkc);
     const dp = e.target.closest("[data-dkpair]"); if (dp && G.sel) return dkPlay("defend", G.sel, +dp.dataset.dkpair);
     const da = e.target.closest("[data-dkact]"); if (da) return dkPlay(da.dataset.dkact);
+    const pw = e.target.closest(".pk-seat.swap[data-u]"); if (pw && G.row?.kind === "poker") return lobbyPick(pw.dataset.u);
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.pk) { if (b.dataset.pk !== "raise") return pkPlay(b.dataset.pk); const v0 = +(document.querySelector("[data-pkrange]")?.value || 0); return pkPlay(v0 >= +(document.querySelector("[data-pkrange]")?.max || 0) ? "allin" : "raise", v0); }
     if (b.hasAttribute("data-gsnd")) { SND.on = !SND.on; try { localStorage.setItem("gameSnd", SND.on ? "1" : "0"); } catch {} b.remove(); fxAfterDraw(); if (SND.on) { sndCtx(); sfx("turn"); } return toast(SND.on ? "Звук включён" : "Звук выключен"); }
@@ -10010,6 +10090,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (b.dataset.pkset) { G.pkRaise = +b.dataset.pkset; haptic("tap"); return drawPoker(); }
     if (b.hasAttribute("data-lbstart")) { const { error } = await sb.rpc("game_start", { g: G.row.id }); if (error) return toast("Не получилось: " + humanErr(error)); haptic("card"); return refreshGame(); }
     if (b.hasAttribute("data-lbadd")) return lobbyAdd();
+    if (b.dataset.lbsw) return lobbyPick(b.dataset.lbsw);
     if (b.hasAttribute("data-pkrebuy")) { b.disabled = true; const { error } = await sb.rpc("poker_rebuy", { g: G.row.id }); b.disabled = false;
       if (error) return toast(/in hand/.test(error.message) ? "Дождись конца раздачи" : /no rebuy/.test(error.message) ? "За этим столом без докупки" : /still has/.test(error.message) ? "У тебя ещё есть фишки" : "Не получилось: " + humanErr(error));
       haptic("card"); sfx("chip"); sfx("chip", 0.15); return refreshGame(); }
@@ -10885,7 +10966,13 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const syncNotesGame = async () => {
     const gid = notesGameId();
     if (!gid || !sb || !me || rosterLoading === gid) return false;
-    if (S.notes.gameId === gid && S.notes.players.length) return false;
+    if (S.notes.gameId === gid && S.notes.players.length) {
+      if (Date.now() - (syncNotesGame.at || 0) > 20e3) { syncNotesGame.at = Date.now();
+        sb.rpc("game_roster", { g: gid }).then(({ data }) => { if (!data?.length || S.notes.gameId !== gid) return; let ch = 0;
+          data.forEach((x) => { const n = S.notes.players.find((y) => y.seat === x.seat); if (n && (n.uid || null) !== (x.user_id || null)) { Object.assign(n, { name: x.name, uid: x.user_id, photo: x.tg_photo || "", handle: x.user_id ? (x.tg_username ? "@" + x.tg_username : "") : "гость", self: x.user_id === me.id }); ch++; } });
+          if (ch) { save(); if (S.view === "notes") renderNotes(false); } }); }
+      return false;
+    }
     rosterLoading = gid;
     const { data, error } = await sb.rpc("game_roster", { g: gid });
     rosterLoading = null;
