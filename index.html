@@ -3462,6 +3462,147 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 .ts-mode button b { font-size: 14px; } .ts-opts[hidden] { display: none !important; }
 .pk-norb { align-self: center; padding: 9px 14px; border-radius: 99px; background: rgba(7,27,77,.08); color: var(--muted); font: 800 12.5px/1.2 var(--f-body); }
 .lg-rb.lg-left { width: fit-content; color: #1E40AF; }
+
+/* ========== UI2 — «жёлтое небо, белый лист» ========== */
+html.ui2 { --u-sun: #FFC533; --u-blue: #0A3BFF; --u-ink: #0B1B4D; --u-mist: #EEF2FB; --u-coral: #FF4D5E; --bg: #F3F5FA; --sh: 0 1px 0 rgba(11,27,77,.04), 0 14px 30px -20px rgba(11,27,77,.32); }
+html.ui2 body { background: var(--bg) !important; }
+html.ui2 body::before { background: var(--u-sun) !important; }
+html.ui2 .ground { position: absolute; inset: 0 0 auto; height: 132px; border-radius: 0 0 34px 34px; transition: height .4s cubic-bezier(.2,.8,.2,1);
+  background: repeating-conic-gradient(from 45deg, rgba(255,255,255,.17) 0 25%, transparent 0 50%) 0 0 / 30px 30px, linear-gradient(180deg, #FFD15C, var(--u-sun)) !important; }
+html.ui2[data-v="hub"] .ground { height: 292px; }
+html.ui2[data-v="profile"] .ground { height: 200px; }
+html.ui2[data-v="game"] .ground, html.ui2[data-v="chat"] .ground, html.ui2[data-v="shron"] .ground { height: 92px; }
+html.ui2 body.pdark .ground { background: #0A0D16 !important; }
+
+/* top bar: yellow like the sky, a plain round «back», the title on the left */
+html.ui2 .topbar { background: color-mix(in srgb, var(--u-sun) 88%, transparent) !important; border-radius: 0 0 22px 22px; }
+html.ui2 body.pdark .topbar { background: linear-gradient(#0A0D16, rgba(10,13,22,.85)) !important; }
+html.ui2 .back-btn { width: 42px !important; height: 42px; padding: 0; justify-content: center; border-radius: 50%; background: #fff; box-shadow: 0 8px 16px -10px rgba(11,27,77,.6); transition: transform .12s; }
+html.ui2 .back-btn:active { transform: scale(.9); }
+html.ui2 .back-btn img { display: none; }
+html.ui2 .back-btn .back-ic { font: 600 28px/1 var(--f-code); color: var(--u-ink); transform: translate(-1px, -2px); }
+html.ui2 .top-title { text-align: left; padding-left: 6px; font: 800 18px/1 var(--f-display); letter-spacing: -.01em; color: var(--u-ink); }
+html.ui2.u2-tabs #meBtn { display: none; }
+html.ui2[data-v="crew"] .back-btn, html.ui2[data-v="online"] .back-btn, html.ui2[data-v="inbox"] .back-btn { display: none; }
+html.ui2[data-v="crew"] .top-title, html.ui2[data-v="online"] .top-title, html.ui2[data-v="inbox"] .top-title { font-size: 24px; padding: 8px 0 8px 2px; }
+
+/* cards: no stubs, no codes, quiet labels */
+html.ui2 .ticket, html.ui2 .ticket-in { border-radius: 26px; }
+html.ui2 .prof-card .stub, html.ui2 .game-tile .gt-code { display: none !important; }
+html.ui2 .eyebrow { letter-spacing: 0; text-transform: none; font: 800 13px/1.25 var(--f-body); }
+html.ui2 .sec-title { font: 800 19px/1.1 var(--f-display); letter-spacing: -.01em; color: var(--u-ink); }
+html.ui2 .game-tile { border-radius: 26px; }
+html.ui2 .app > section.u2-in { animation: u2in .3s cubic-bezier(.2,.8,.2,1); }
+@keyframes u2in { from { opacity: 0; transform: translateY(12px); } }
+
+/* home */
+html.ui2 .hub-hero, html.ui2 .crew-combo, html.ui2.u2-tabs #hubMe { display: none !important; }
+html.ui2 .hub-top { display: flex !important; align-items: center; padding-top: 2px; }
+.u2-logo { height: 62px; width: auto; margin: -2px 0 -6px -6px; filter: drop-shadow(0 8px 12px rgba(9,47,128,.28)); user-select: none; -webkit-user-drag: none; }
+html.ui2 #goFm { order: 5; } html.ui2 #hubPrem, html.ui2 #vHub [data-ad-slot], html.ui2 #vHub .row-btns { order: 6; }
+html.ui2 .week-h .eyebrow, html.ui2 #crewEb { display: none; }
+html.ui2 #vOnline > .sec-title, html.ui2 #inboxBox > .sec-title:first-child { display: none; }
+.u2-stories { display: flex; gap: 10px; overflow-x: auto; margin: 2px -16px 0; padding: 4px 16px 10px; scrollbar-width: none; }
+.u2-stories::-webkit-scrollbar { display: none; }
+.u2-st { position: relative; flex: none; width: 68px; display: grid; justify-items: center; gap: 7px; animation: u2pop .5s cubic-bezier(.2,1.35,.4,1) backwards; animation-delay: calc(var(--i) * 32ms + 80ms); }
+.u2-stories.played .u2-st { animation: none; }
+@keyframes u2pop { from { opacity: 0; transform: translateY(14px) scale(.7); } }
+.u2-ring { box-sizing: border-box; width: 64px; height: 64px; padding: 3px; border-radius: 50%; display: grid; background: #fff; box-shadow: 0 10px 18px -12px rgba(11,27,77,.7); transition: transform .15s; }
+.u2-st:active .u2-ring { transform: scale(.92); }
+.u2-st.play .u2-ring { background: conic-gradient(from 200deg, #0A3BFF, #7FA0FF, #0A3BFF); }
+.u2-st.bd .u2-ring { background: conic-gradient(from 200deg, #FF4D5E, #FFB400, #FF4D5E); }
+.u2-ring > .ava, .u2-ring > .prem { width: 100% !important; height: 100% !important; font-size: 24px; border-radius: 50%; }
+.u2-ring > .ava, .u2-ring > .prem > .ava { box-shadow: 0 0 0 2.5px #fff !important; animation: none !important; width: 100%; height: 100%; }
+.u2-ring .cash { display: none; }
+.u2-st i { position: absolute; top: 42px; right: -1px; width: 25px; height: 25px; border-radius: 50%; display: grid; place-items: center; background: #fff; font-style: normal; font-size: 13px; box-shadow: 0 3px 8px -2px rgba(11,27,77,.45); }
+.u2-st small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 11.5px/1 var(--f-body); color: var(--u-ink); }
+.u2-st.all .u2-ring { place-items: center; background: var(--u-ink); color: #fff; font: 800 15px/1 var(--f-display); }
+
+/* bottom tabs */
+.u2-tab { position: fixed; z-index: 45; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); box-sizing: border-box; width: min(calc(100% - 28px), 430px); height: 66px; padding: 7px;
+  display: grid; grid-template-columns: repeat(5, 1fr); border-radius: 26px; background: rgba(11,27,77,.95); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 20px 40px -18px rgba(11,27,77,.85), inset 0 0 0 1px rgba(255,255,255,.08); transition: transform .32s cubic-bezier(.2,.8,.2,1), opacity .2s; }
+.u2-tab[hidden] { display: grid; transform: translate(-50%, 150%); opacity: 0; pointer-events: none; }
+.u2-ind { position: absolute; top: 7px; bottom: 7px; left: 7px; width: calc((100% - 14px) / 5); border-radius: 20px; background: var(--u-sun, #FFC533); transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .42s cubic-bezier(.3,1.3,.4,1), opacity .2s; }
+.u2-tab.none .u2-ind { opacity: 0; }
+.u2-tab button { position: relative; z-index: 1; display: grid; justify-items: center; align-content: center; gap: 4px; border-radius: 20px; color: #A9B8E6; font: 800 10.5px/1 var(--f-body); transition: color .2s; }
+.u2-tab button svg { width: 24px; height: 24px; transition: transform .3s cubic-bezier(.3,1.5,.4,1); }
+.u2-tab button:active svg, .u2-tab button:active .u2-meava { transform: scale(.82); }
+.u2-tab button[aria-current="page"] { color: #0B1B4D; }
+.u2-tab button small { font: inherit; }
+.u2-meava { width: 26px; height: 26px; display: block; transition: transform .3s cubic-bezier(.3,1.5,.4,1); }
+.u2-meava .ava, .u2-meava .prem { width: 26px !important; height: 26px !important; font-size: 12px; box-shadow: 0 0 0 1.5px currentColor !important; animation: none !important; }
+.u2-meava .prem .ava { width: 100% !important; height: 100% !important; } .u2-meava .cash, .u2-meava .prem-ic { display: none; }
+.u2-tab em { position: absolute; top: 5px; left: 55%; min-width: 17px; height: 17px; padding: 0 4px; box-sizing: border-box; border-radius: 9px; background: #FF4D5E; color: #fff; font: 800 10.5px/17px var(--f-body); font-style: normal; box-shadow: 0 0 0 2px #0B1B4D; }
+html.ui2.u2-tabs .app { padding-bottom: 108px; }
+html.ui2.u2-tabs .gc-fab { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+html.ui2.u2-tabs .fm-mini { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+html.ui2.u2-tabs .toast { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+html.ui2.u2-tabs.fm-mini-on .app, html.ui2.u2-tabs body.fm-mini-on .app { padding-bottom: 170px; }
+
+/* profile */
+html.ui2 .prof-card, html.ui2 .prof-card > .ticket-in { border-radius: 30px; }
+html.ui2 .prof-card .prof-cover { height: 128px; }
+html.ui2 .prof-card .prof-head { margin-top: -56px; padding: 0 18px 8px; }
+html.ui2 .prof-card .ava.lg, html.ui2 .prof-card .ph-top .prem { width: 108px; height: 108px; font-size: 46px; }
+html.ui2 .prof-card .ph-name .h1 { font-size: 24px; letter-spacing: -.02em; }
+html.ui2 .prof-card .ph-acts { display: none; } html.ui2 .prof-card.u2-edit .ph-acts { display: flex; animation: u2in .25s; }
+html.ui2 #profStats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 6px 18px 0; padding: 13px 0; border-radius: 18px; background: var(--u-mist); text-align: center; box-shadow: none; gap: 0; }
+html.ui2 #profStats > div { display: grid; gap: 4px; padding: 0 4px; background: none; box-shadow: none; border-radius: 0; }
+html.ui2 #profStats > div + div { border-left: 1px solid rgba(11,27,77,.09); }
+html.ui2 #profStats b { font: 800 19px/1 var(--f-display); color: var(--u-ink); }
+html.ui2 #profStats small { font: 700 11.5px/1.2 var(--f-body); color: var(--muted); }
+html.ui2 .prof-card.is-locked #profStats, html.ui2 .prof-card.is-locked .u2-acts, html.ui2 #profStats:empty { display: none; }
+.u2-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 18px 16px; } .u2-acts:empty { display: none; }
+.u2-btn { min-height: 46px; border-radius: 16px; background: var(--u-blue, #0A3BFF); color: #fff; font: 800 14.5px/1 var(--f-body); box-shadow: 0 12px 22px -14px rgba(10,59,255,.95); transition: transform .12s; }
+.u2-btn.ghost { background: var(--u-mist, #EEF2FB); color: var(--u-ink, #0B1B4D); box-shadow: none; }
+.u2-btn:active { transform: scale(.96); }
+html.ui2 #vProfile.th-dark #profStats { background: rgba(255,255,255,.07); } html.ui2 #vProfile.th-dark #profStats b { color: #fff; } html.ui2 #vProfile.th-dark #profStats > div + div { border-color: rgba(255,255,255,.1); }
+html.ui2 #vProfile.th-dark .u2-btn.ghost { background: rgba(255,255,255,.1); color: #fff; }
+html.ui2 #profBtns [data-p="people"] { display: none; }
+.u2-more { width: 100%; border-radius: 24px; background: #fff; box-shadow: var(--sh); overflow: hidden; }
+.u2-more > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; padding: 17px 18px; font: 800 15.5px/1 var(--f-body); color: var(--u-ink, #0B1B4D); cursor: pointer; }
+.u2-more > summary::-webkit-details-marker { display: none; }
+.u2-more > summary::after { content: "›"; font: 600 24px/1 var(--f-code); color: #9AA3B8; transition: transform .22s; }
+.u2-more[open] > summary::after { transform: rotate(90deg); }
+.u2-more-in { display: grid; gap: 12px; padding: 0 10px 12px; justify-items: center; }
+.u2-more-in > .ticket { box-shadow: 0 0 0 1px var(--hair); }
+
+/* people */
+html.ui2 .crew-row { padding: 10px 16px; transition: background .15s; } html.ui2 .crew-row:active { background: var(--u-mist); }
+html.ui2 .crew-badges .cb:not(.lvl):not(.host):not(.bd) { display: none; }
+
+/* chats */
+.u2-chatbox { display: grid; gap: 12px; margin-bottom: 18px; }
+.u2-sech { display: flex; align-items: center; justify-content: space-between; margin: 2px 2px -2px; }
+.u2-sech h3 { margin: 0; font: 800 19px/1.1 var(--f-display); letter-spacing: -.01em; color: var(--u-ink, #0B1B4D); }
+.u2-sech button { min-height: 36px; padding: 0 14px; border-radius: 99px; background: var(--u-blue, #0A3BFF); color: #fff; font: 800 13px/1 var(--f-body); }
+.u2-chats { display: grid; border-radius: 24px; background: #fff; box-shadow: var(--sh); overflow: hidden; }
+.u2-chat { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 11px 16px; text-align: left; transition: background .15s; }
+.u2-chat:active { background: var(--u-mist, #EEF2FB); }
+.u2-chat + .u2-chat { border-top: 1px solid var(--hair); }
+.u2-chat > .ava, .u2-chat > .prem { width: 52px; height: 52px; font-size: 22px; }
+.u2-chat span { min-width: 0; display: grid; gap: 3px; }
+.u2-chat b { font: 800 15.5px/1.2 var(--f-body); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.u2-chat small { font: 600 13px/1.3 var(--f-body); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.u2-chat.unread small { color: var(--u-ink, #0B1B4D); font-weight: 800; }
+.u2-chat time { display: grid; justify-items: end; gap: 5px; font: 700 11.5px/1 var(--f-body); color: #9AA3B8; }
+.u2-chat time em { min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: var(--u-blue, #0A3BFF); color: #fff; font: 800 11px/20px var(--f-body); font-style: normal; text-align: center; }
+.u2-chat-empty { padding: 18px; color: var(--muted); font: 700 14px/1.4 var(--f-body); }
+@media (prefers-reduced-motion: reduce) { html.ui2 .app > section.u2-in, .u2-st, html.ui2 .prof-card.u2-edit .ph-acts { animation: none; } .u2-ind, .u2-tab, html.ui2 .ground { transition: none; } }
+
+/* UI2 polish */
+html.ui2 .ground { background: linear-gradient(180deg, #FFD15C, var(--u-sun)) !important; }
+html.ui2[data-v="hub"] .ground { background: repeating-conic-gradient(from 45deg, rgba(255,255,255,.17) 0 25%, transparent 0 50%) 0 0 / 30px 30px, linear-gradient(180deg, #FFD15C, var(--u-sun)) !important; }
+html.ui2 body.pdark .ground { background: #0A0D16 !important; }
+html.ui2 .topbar { margin-inline: -16px; padding: 8px 16px; border-radius: 0; background: color-mix(in srgb, #FFD15C 93%, transparent) !important; }
+html.ui2 body.pdark .topbar { background: linear-gradient(#0A0D16, rgba(10,13,22,.85)) !important; }
+.u2-meava .prem { border-radius: 50%; box-shadow: none !important; } .u2-meava .ava { border-radius: 50%; overflow: hidden; }
+html.ui2 #profStats { border-top: 0; } html.ui2 #profStats small { text-transform: none; letter-spacing: 0; } html.ui2 #profStats > div + div { border-left-style: solid; }
+html.ui2 #crewListBox .h1 { display: none; }
+.u2-new { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 0 16px; box-sizing: border-box; border-radius: 20px; background: #fff; box-shadow: var(--sh); color: var(--u-blue, #0A3BFF); font: 800 15px/1 var(--f-body); text-align: left; transition: transform .12s; }
+.u2-new:active { transform: scale(.98); }
+.u2-new span { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--u-blue, #0A3BFF); color: #fff; font: 600 22px/1 var(--f-body); }
 </style>
 </head>
 <body>
@@ -3972,7 +4113,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261111182417"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261112091108"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -4113,6 +4254,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const { data: lk } = await sb.from("profiles").select("id").eq("locked", true);
     lockedIds.clear(); (lk || []).forEach((r) => lockedIds.add(r.id));
     canGrant = !!g;
+    try { ui2Set(canGrant); } catch {}
   };
   const CASH = '<i class="cash">💵</i><i class="cash">💸</i><i class="cash">💵</i><i class="cash">💰</i>';
   const premIcons = new Map(), lockedIds = new Set();
@@ -4340,6 +4482,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     if (typeof checkBlock === "function") try { checkBlock(); } catch {}
     try { if (inTG && tg?.BackButton) view === "hub" ? tg.BackButton.hide() : tg.BackButton.show(); } catch {}
     renderTabs(view);
+    try { ui2Nav(view); } catch {}
     if (id !== "vLive") stopLive();
     ({
       vFmP: renderFmP, vFm: renderFm, vShron: renderShron, vInbox: () => renderInbox(), vChat: () => renderChat(), vOnline: () => drawHubOnline(), vGame: () => renderGame(), vWorld: () => renderWorld(), vRat: renderRat, vCev: renderCev, vReq: renderReq, vPremium: renderPremium, vPay: renderPay, vHub: renderHub, vCrew: renderCrew, vSport: () => renderSport(),
@@ -4418,6 +4561,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     renderHostAccess();
     $("meBtn").innerHTML = me ? avaP(me) : icon("user");
     $("hubMe").innerHTML = me ? avaP(me) : icon("user");
+    try { ui2Me(); } catch {}
     $("meBtn").setAttribute("aria-label", me ? `Профиль: ${me.nick}` : "Войти");
   };
 
@@ -4507,6 +4651,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const id = profileId;
     $("profHead").innerHTML = `<div class="wait"><span class="pulse"></span>Загружаю профиль…</div>`;
     $("profStats").innerHTML = ""; $("profRoles").innerHTML = ""; $("profBtns").innerHTML = "";
+    { const a0 = document.getElementById("ui2Acts"); if (a0) a0.innerHTML = ""; }
     if (!sb || !me) return;
     const [{ data: stats }, , { data: sstats }, { data: extra }] = await Promise.all([
       sb.rpc("player_stats", { p: id }), loadPeople(), sb.rpc("sport_stats", { p: id }),
@@ -4571,6 +4716,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     // win rate only from 5 games: fewer games say nothing
     const rate = row.games ? Math.round((row.wins / row.games) * 100) : 0;
     $("profStats").innerHTML = `<div><b>${row.games}</b><small>${plural(row.games, "игра", "игры", "игр")}</small></div><div><b>${row.wins}</b><small>${plural(row.wins, "победа", "победы", "побед")}</small></div>${row.games >= 5 ? `<div><b>${rate}%</b><small>побед</small></div>` : `<div><b>—</b><small>% побед с 5 игр</small></div>`}`;
+    try { ui2Profile(id, isMe, row, 1); } catch {}
     $("profRoles").innerHTML = (stats || []).length
       ? stats.map((s) => {
           const art = ART[s.role_id];
@@ -4664,6 +4810,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
       </div></div>` : ""}
       ${canGrant && !isMe ? `<button class="pill sm red" type="button" data-lock>🔒 заблокировать профиль</button>` : ""}
       <button class="pill ghost sm" data-p="people">все дачники</button>${isMe && !inTG ? `<button class="pill dark sm" data-p="out">выйти</button>` : ""}`;
+    try { ui2Profile(id, isMe, row, 2); } catch {}
     $("profBtns").onchange = async (e) => {
       if (e.target.id !== "myQrFile" || !e.target.files[0]) return;
       const f = e.target.files[0];
@@ -6245,12 +6392,141 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   };
 
   /* ---------- hub ---------- */
+  /* ========== UI2 — новый дизайн «жёлтое небо, белый лист». Пока только у владельца (can_grant_premium). ========== */
+  try { if (localStorage.getItem("dachaUi2c") === "1" && localStorage.getItem("dachaUi2") !== "0") document.documentElement.classList.add("ui2"); } catch {}
+  function ui2On() { return document.documentElement.classList.contains("ui2"); }
+  function ui2St() { return (window.__ui2 = window.__ui2 || {}); }
+  function ui2Set(can) {
+    let off = false; try { off = localStorage.getItem("dachaUi2") === "0"; localStorage.setItem("dachaUi2c", can ? "1" : "0"); } catch {}
+    const on = !!can && !off;
+    document.documentElement.classList.toggle("ui2", on);
+    let t = document.getElementById("ui2Toggle");
+    if (can && !t) {
+      t = document.createElement("button"); t.id = "ui2Toggle"; t.type = "button"; t.className = "pill dark sm";
+      document.querySelector("#vHub .row-btns")?.append(t);
+      t.onclick = () => { try { localStorage.setItem("dachaUi2", ui2On() ? "0" : "1"); } catch {} location.reload(); };
+    }
+    if (t) { t.hidden = !can; t.textContent = on ? "старый дизайн" : "новый дизайн ✦"; }
+  }
+  const U2_TABS = [
+    ["hub", "Дом", '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-5.5h4V20h5V9.5"/>'],
+    ["crew", "Дачники", '<circle cx="9" cy="8" r="3.6"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.6"/><path d="M17 14.2a5 5 0 0 1 4.5 5"/>'],
+    ["online", "Игры", '<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="15.5" cy="11.4" r=".9" fill="currentColor"/><circle cx="18" cy="13.6" r=".9" fill="currentColor"/>'],
+    ["inbox", "Чаты", '<path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/>'],
+    ["profile", "Я", ""],
+  ];
+  const U2_SHOW = ["hub", "crew", "online", "inbox", "ratings", "profile", "fm", "sport", "sportlist", "sportrate", "cevent", "premium", "people", "month", "deck", "events", "requests"];
+  function ui2Nav(view) {
+    const R = document.documentElement, U = ui2St(); R.dataset.v = view;
+    let bar = document.getElementById("ui2Tab");
+    if (!ui2On()) { if (bar) bar.hidden = true; R.classList.remove("u2-tabs"); return; }
+    if (!bar) {
+      bar = document.createElement("nav"); bar.id = "ui2Tab"; bar.className = "u2-tab"; bar.setAttribute("aria-label", "Разделы");
+      bar.innerHTML = `<span class="u2-ind" aria-hidden="true"></span>` + U2_TABS.map(([v, l, d], i) => `<button type="button" data-t="${i}" aria-label="${l}">${d ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>` : `<span class="u2-meava" id="ui2MeAva"></span>`}<small>${l}</small>${v === "inbox" ? `<em id="ui2Bell" hidden></em>` : ""}</button>`).join("");
+      document.body.append(bar);
+      bar.onclick = (e) => { const b = e.target.closest("[data-t]"); if (!b) return; const v = U2_TABS[+b.dataset.t][0]; haptic("tap");
+        if (v === "profile") return go("profile", me?.id); go(v); };
+      ui2Me();
+    }
+    const show = !!me && U2_SHOW.includes(view);
+    bar.hidden = !show; R.classList.toggle("u2-tabs", show);
+    const tab = view === "hub" ? 0 : view === "crew" ? 1 : view === "online" || view === "ratings" ? 2 : view === "inbox" ? 3 : view === "profile" && profileId === me?.id ? 4 : -1;
+    bar.classList.toggle("none", tab < 0); if (tab >= 0) bar.style.setProperty("--i", tab);
+    bar.querySelectorAll("[data-t]").forEach((b, i) => (i === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
+    const T = { inbox: "чаты", crew: "дачники", online: "игры" }; if (T[view] && $("topTitle")) $("topTitle").textContent = T[view];
+    const key = view + ":" + (view === "profile" ? profileId : "");
+    if (U.v !== key) { U.v = key; const sec = [...document.querySelectorAll(".app > section")].find((x) => !x.hidden);
+      if (sec) { sec.classList.remove("u2-in"); void sec.offsetWidth; sec.classList.add("u2-in"); } }
+  }
+  function ui2Me() { const el = document.getElementById("ui2MeAva"); if (el) el.innerHTML = me ? avaP(me) : ""; }
+  function ui2Badge(n) { const b = document.getElementById("ui2Bell"); if (!b) return; b.hidden = !n; b.textContent = n > 9 ? "9+" : n; }
+  function ui2Home() {
+    if (!ui2On()) return; const top = document.querySelector("#vHub .hub-top"); if (!top || top.querySelector(".u2-logo")) return;
+    top.insertAdjacentHTML("afterbegin", `<img class="u2-logo" src="logo-dacha-hub.webp?v=2" alt="DACHA" draggable="false">`);
+  }
+  // the row of faces on the home page: who plays today, whose birthday is near, then everyone
+  function ui2Stories() {
+    if (!ui2On() || !me) return; const top = document.querySelector("#vHub .hub-top"); if (!top) return;
+    let box = document.getElementById("ui2Stories");
+    if (!box) {
+      box = document.createElement("div"); box.id = "ui2Stories"; box.className = "u2-stories"; top.after(box);
+      box.onclick = (e) => { const b = e.target.closest("[data-id]"); if (!b) return; haptic("tap"); b.dataset.id === "all" ? go("crew") : go("profile", b.dataset.id); };
+    }
+    if (!people.length) return;
+    const today = bkkToday(), play = new Map();
+    try { weekItems(today).forEach((x) => { const list = x.kind === "community" ? ceGoing(x.e, x.day) : x.e.signups || [], em = x.kind === "community" ? x.e.emoji : meta(x.kind).emoji;
+      list.forEach((g) => { if (!play.has(g.user_id)) play.set(g.user_id, em); }); }); } catch {}
+    const bd = (id) => { const b = bdays.get(id); return b ? bdayIn(b) : 99; };
+    const rank = (q) => (q.id === me.id ? 0 : play.has(q.id) ? 1 : bd(q.id) <= 3 ? 2 : 3);
+    const all = people.some((q) => q.id === me.id) ? people : [{ ...me }, ...people];
+    const list = all.filter((q) => q.id === me.id || !lockedIds.has(q.id)).sort((a, b) => rank(a) - rank(b) || !!b.tg_photo - !!a.tg_photo || (+b.games || 0) - (+a.games || 0)).slice(0, 22);
+    const html = list.map((q, i) => { const pl = play.get(q.id), b0 = bd(q.id) <= 3;
+      return `<button class="u2-st ${pl ? "play" : b0 ? "bd" : ""}" type="button" data-id="${q.id}" style="--i:${i}" aria-label="${esc(q.nick)}${pl ? ", играет сегодня" : ""}"><span class="u2-ring">${avaP(q)}</span>${pl ? `<i>${esc(pl)}</i>` : b0 ? `<i>🎂</i>` : ""}<small>${q.id === me.id ? "ты" : esc(q.nick)}</small></button>`; }).join("")
+      + `<button class="u2-st all" type="button" data-id="all" style="--i:${list.length}"><span class="u2-ring">${people.length}</span><small>все</small></button>`;
+    const U = ui2St(); if (U.stHtml === html) return; U.stHtml = html;
+    if (U.stShown) box.classList.add("played"); U.stShown = true;
+    box.innerHTML = html;
+  }
+  function ui2Profile(id, isMe, row, ph) {
+    if (!ui2On()) return; const card = document.querySelector("#vProfile .prof-card"), U = ui2St(); if (!card) return;
+    if (ph === 1) {
+      const st = $("profStats"), bio = $("profBio"); st.hidden = false; if (st.previousElementSibling !== bio) bio.after(st);
+      let acts = document.getElementById("ui2Acts");
+      if (!acts) {
+        acts = document.createElement("div"); acts.id = "ui2Acts"; acts.className = "u2-acts"; st.after(acts);
+        acts.onclick = (e) => { const b = e.target.closest("[data-a]"); if (!b) return; haptic("tap"); const a = b.dataset.a, pid = acts.dataset.id;
+          if (a === "chat") return go("chat", pid);
+          if (a === "call") return worldInvite(pid);
+          if (a === "rate") return go("ratings");
+          if (a === "edit") { const on = card.classList.toggle("u2-edit"); b.textContent = on ? "Готово" : "Изменить профиль"; } };
+      }
+      acts.dataset.id = id; card.classList.remove("u2-edit");
+      acts.innerHTML = isMe ? `<button class="u2-btn" type="button" data-a="edit">Изменить профиль</button><button class="u2-btn ghost" type="button" data-a="rate">Рейтинги</button>`
+        : `<button class="u2-btn" type="button" data-a="chat">Написать</button><button class="u2-btn ghost" type="button" data-a="call">Позвать</button>`;
+      return;
+    }
+    // everything about settings and admin goes behind one fold
+    const pb = $("profBtns"), items = [...pb.children].filter((el) => el.classList.contains("ticket") || el.hasAttribute("data-lock"));
+    if (!items.length) return;
+    const d = document.createElement("details"); d.className = "u2-more"; d.open = U.moreOpen === id;
+    d.innerHTML = `<summary>${isMe ? "Настройки профиля" : "Управление дачником"}</summary><div class="u2-more-in"></div>`;
+    items[0].before(d); d.lastElementChild.append(...items);
+    d.addEventListener("toggle", () => { U.moreOpen = d.open ? id : null; });
+  }
+  // «Чаты»: every conversation, newest first; notifications stay below
+  function ui2Inbox() {
+    if (!ui2On() || !me || !sb) return; const box = $("inboxBox"), U = ui2St(); if (!box) return;
+    const paint = () => {
+      let el = document.getElementById("ui2Chats");
+      if (!el) {
+        el = document.createElement("div"); el.id = "ui2Chats"; el.className = "u2-chatbox"; box.prepend(el);
+        el.onclick = (e) => { if (e.target.closest("[data-newchat]")) { haptic("tap"); return pickPerson({ title: "Кому написать?", exclude: [me.id], onPick: (u) => go("chat", u) }); }
+          const b = e.target.closest("[data-peer]"); if (b) { haptic("tap"); go("chat", b.dataset.peer); } };
+      }
+      const list = U.chats || [];
+      el.innerHTML = `<button class="u2-new" type="button" data-newchat><span aria-hidden="true">+</span>Написать дачнику</button>` + (U.chats == null ? `<div class="u2-chats"><div class="u2-chat-empty">Загружаю чаты…</div></div>`
+        : list.length ? `<div class="u2-chats">${list.map((c) => { const pp = personOf(c.peer);
+            return `<button class="u2-chat ${c.unread ? "unread" : ""}" type="button" data-peer="${c.peer}">${avaP({ ...pp, id: c.peer })}<span><b>${esc(pp.nick)}</b><small>${c.mine ? "Ты: " : ""}${esc(c.body)}</small></span><time>${timeAgo(c.at)}${c.unread ? `<em>${c.unread > 9 ? "9+" : c.unread}</em>` : ""}</time></button>`; }).join("")}</div>`
+          : `<div class="u2-chats"><div class="u2-chat-empty">Пока ни одного чата. Напиши кому-нибудь из дачников.</div></div>`);
+    };
+    paint();
+    if (U.chatsAt && Date.now() - U.chatsAt < 5000) return; U.chatsAt = Date.now();
+    sb.from("dm_messages").select("from_id, to_id, body, created_at, read_at").or(`from_id.eq.${me.id},to_id.eq.${me.id}`).order("created_at", { ascending: false }).limit(400).then(({ data }) => {
+      const by = new Map();
+      (data || []).forEach((m) => { const peer = m.from_id === me.id ? m.to_id : m.from_id; let c = by.get(peer);
+        if (!c) by.set(peer, (c = { peer, body: m.body, at: m.created_at, mine: m.from_id === me.id, unread: 0 }));
+        if (m.to_id === me.id && !m.read_at) c.unread++; });
+      U.chats = [...by.values()]; if (S.view === "inbox") paint();
+    }, () => { U.chats = U.chats || []; if (S.view === "inbox") paint(); });
+  }
+
   const renderHub = () => {
     $("goAnnounce").hidden = !isAnyHost();
     refreshReqCount();
     $("goPolls").hidden = true;
     drawGameOn();
     $("hubHello").innerHTML = me ? "" : loginPrompt();
+    try { ui2Home(); } catch {}
     setTimeout(autoHere, 2500);
     drawCrewBtn(); drawWeek(); drawHubGames(); drawBalPill(); drawHubOnline(); startInvites().then(() => { drawHubInvites(); startDM(); refreshBell(); });
     $("hubPrem").hidden = !me || isPremium(me);
@@ -6267,6 +6543,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     drawHubBdays();
   };
   const drawCrewBtn = () => {
+    try { ui2Stories(); } catch {}
     const withPhoto = people.filter((p) => p.tg_photo).sort((a, b) => b.games - a.games);
     $("crewFaces").innerHTML = withPhoto.length ? withPhoto.slice(0, 2).map((p) => avaP(p)).join("") : `<span class="ic">${icon("user")}</span>`;
     $("crewN").innerHTML = people.length ? `<b>${people.length}</b><small>${plural(people.length, "дачник", "дачника", "дачников")}</small>` : "дачники";
@@ -6389,6 +6666,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
   const bdayText = (b) => `${b.d} ${MON_FULL[b.m - 1]}`;
   const bdaySoon = (b) => { const n = bdayIn(b); return n === 0 ? "сегодня 🎉" : n === 1 ? "завтра" : `${b.d} ${MON[b.m - 1]}`; };
   const drawHubBdays = () => {
+    try { ui2Stories(); } catch {}
     const box = $("hubBdays"); if (!box) return;
     const list = [...bdays.entries()].map(([id, b]) => ({ id, b, n: bdayIn(b) })).filter((x) => x.n <= 7 && people.some((p) => p.id === x.id)).sort((a, b) => a.n - b.n);
     box.hidden = !list.length;
@@ -10325,7 +10603,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     const games = W.games.filter((g) => (gInv(g) || (g.status === "active" && g.turn === me.id)) && nfFresh(g.updated_at)).length;
     return inv + games + DM.threads.filter((x) => nfFresh(x.last_at)).reduce((t, x) => t + (+x.unread || 0), 0);
   };
-  const drawBell = () => { const b = $("bellN"); if (!b) return; const n = bellCount(); b.hidden = !n; b.textContent = n > 9 ? "9+" : n; $("goInbox")?.classList.toggle("ring", n > 0); };
+  const drawBell = () => { const b = $("bellN"); if (!b) return; const n = bellCount(); b.hidden = !n; b.textContent = n > 9 ? "9+" : n; $("goInbox")?.classList.toggle("ring", n > 0); try { ui2Badge(n); } catch {} };
   const refreshBell = async () => { if (!me) return; await Promise.all([loadThreads(), loadInvites(), loadMyGames()]); drawBell(); drawOnlineBadge(); };
   const timeAgo = (t) => { const d = (Date.now() - new Date(t).getTime()) / 60000; if (d < 1) return "сейчас"; if (d < 60) return Math.floor(d) + " мин"; if (d < 1440) return Math.floor(d / 60) + " ч";
     return new Date(t).toLocaleDateString("ru-RU", { day: "numeric", month: "short" }); };
@@ -10476,6 +10754,7 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
     box.innerHTML = `<div class="sec-title" style="margin:2px 2px 10px">Уведомления</div>
       ${news.length ? `<div class="nf-card">${news.map((x) => x.html).join("")}</div>` : `<div class="nf-empty">Новых уведомлений нет 🎉</div>`}
 `;
+    try { ui2Inbox(); } catch {}
   };
   const renderChat = async () => {
     const box = $("chatBox"); if (!me) return go("auth"); if (!chatPeer) return go("inbox");
