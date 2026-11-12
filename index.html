@@ -3886,20 +3886,20 @@ html.ui2 .w-gtile > .w-gacts { margin-top: 12px; max-width: 100%; }
 html.ui2 .w-gtile > .w-gacts button { background: #fff; color: #0B1B4D; min-height: 46px; box-shadow: 0 10px 18px -12px rgba(0,0,0,.6); }
 html.ui2 .w-gtile > .w-gacts button + button { background: rgba(255,255,255,.2); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: inset 0 0 0 1.500px rgba(255,255,255,.55); }
 html.ui2 .w-gtile > .gt-new { background: #FFC533; color: #0B1B4D; box-shadow: 0 6px 12px -8px rgba(0,0,0,.6); }
-html.ui2 .w-gtile.g-sea { --gc: #0A3BFF; --art: url("tiles/sea.webp?v=1"); }
-html.ui2 .w-gtile.g-chess { --gc: #12205E; --art: url("tiles/chess.webp?v=1"); }
-html.ui2 .w-gtile.g-checkers { --gc: #D8384A; --art: url("tiles/checkers.webp?v=1"); }
-html.ui2 .w-gtile.g-durak { --gc: #1E46D8; --art: url("tiles/durak.webp?v=1"); }
-html.ui2 .w-gtile.g-poker { --gc: #128050; --art: url("tiles/poker.webp?v=1"); }
-html.ui2 .w-gtile.g-magnat { --gc: #F27A1A; --art: url("tiles/magnat.webp?v=1"); }
+html.ui2 .w-gtile.g-sea { --gc: #0A3BFF; --art: url("tiles/sea.svg?v=3"); }
+html.ui2 .w-gtile.g-chess { --gc: #12205E; --art: url("tiles/chess.svg?v=3"); }
+html.ui2 .w-gtile.g-checkers { --gc: #D8384A; --art: url("tiles/checkers.svg?v=3"); }
+html.ui2 .w-gtile.g-durak { --gc: #1E46D8; --art: url("tiles/durak.svg?v=3"); }
+html.ui2 .w-gtile.g-poker { --gc: #128050; --art: url("tiles/poker.svg?v=3"); }
+html.ui2 .w-gtile.g-magnat { --gc: #F27A1A; --art: url("tiles/magnat.svg?v=3"); }
 html.ui2 .w-gtiles > .w-gtile { animation: u2in .35s cubic-bezier(.2,.8,.2,1) backwards; } html.ui2 .w-gtiles > .w-gtile:nth-child(2) { animation-delay: .04s; } html.ui2 .w-gtiles > .w-gtile:nth-child(3) { animation-delay: .08s; } html.ui2 .w-gtiles > .w-gtile:nth-child(4) { animation-delay: .12s; }
 @media (prefers-reduced-motion: reduce) { html.ui2 .w-gtiles > .w-gtile { animation: none; } }
 
 /* UI2 «Игры»: the same rhythm as the home page — a wide block, then pairs */
 html.ui2 .w-gtiles { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 12px !important; }
 html.ui2 .w-gtile.g-sea, html.ui2 .w-gtile.g-magnat { grid-column: span 2 !important; min-height: 212px !important; }
-html.ui2 .w-gtile:not(.g-sea):not(.g-magnat) { min-height: 232px !important; padding: 14px !important; background-position: 82% center !important;
-  background-image: linear-gradient(0deg, rgba(4,12,60,.9) 0%, rgba(4,12,60,.55) 38%, rgba(4,12,60,0) 68%), var(--art, none) !important; }
+html.ui2 .w-gtile:not(.g-sea):not(.g-magnat) { min-height: 232px !important; padding: 14px !important; background-position: right center !important;
+  background-image: linear-gradient(0deg, rgba(4,12,60,.92) 0%, rgba(4,12,60,.7) 34%, rgba(4,12,60,0) 58%), var(--art, none) !important; }
 html.ui2 .w-gtile:not(.g-sea):not(.g-magnat) > .gt-name { font-size: 19px; }
 html.ui2 .w-gtile:not(.g-sea):not(.g-magnat) > .gt-next { max-width: 100%; font-size: 12px; }
 html.ui2 .w-gtile:not(.g-sea):not(.g-magnat) > .w-gacts { gap: 6px; margin-top: 10px; }
@@ -4435,7 +4435,7 @@ html.ui2 .w-gtile.g-sea > .w-gacts, html.ui2 .w-gtile.g-magnat > .w-gacts { max-
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261112101726"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261112102204"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
