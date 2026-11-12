@@ -1,0 +1,46 @@
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:600 14px/1.3 system-ui,sans-serif;color:#0B1B4D;background:#fff}
+.h{position:relative;overflow:hidden;height:96px;background:linear-gradient(170deg,#FFD65C,#FFB21F)}
+.h svg{position:absolute;right:-18px;top:-22px;width:150px;height:150px}
+.h b{position:absolute;left:16px;top:14px;font-weight:800;font-size:13px;color:#0B1B4D}
+.s{position:relative;margin-top:-18px;border-radius:18px 18px 0 0;background:#fff;padding:0 16px max(14px,env(safe-area-inset-bottom))}
+.in{animation:u .45s cubic-bezier(.2,.9,.3,1)}
+@keyframes u{from{transform:translateY(18px)}}
+@keyframes k{from{transform:scale(.3)}}
+.av{position:relative;top:-30px;margin-bottom:-30px;width:64px;height:64px;border-radius:50%;border:4px solid #fff;display:grid;place-items:center;font:800 26px/1 system-ui,sans-serif;color:#fff}
+.t{margin-top:8px;font-weight:800;font-size:21px;line-height:1.15}
+.t span{color:#0A3BFF}
+.d{margin-top:4px;font-weight:600;font-size:13px;color:#6B7392}
+.y{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+button{height:46px;border:0;border-radius:14px;font:800 15px/1 system-ui,sans-serif;color:#fff;background:#0A3BFF;transition:transform .12s}
+button:active{transform:scale(.96)}
+button:disabled{background:#B9C3E6}
+.n{color:#0B1B4D;background:#EEF2FB}
+.ok{display:flex;align-items:center;gap:9px;margin-top:14px;font-weight:800;font-size:16px}
+.ok i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;animation:k .4s cubic-bezier(.2,1.5,.4,1)}
+.ok svg{width:16px;height:16px}
+.g{margin-top:14px;padding:11px 13px;border-radius:14px;font-weight:700;font-size:13px;color:#0B1B4D;background:#EEF2FB}
+.m{margin-top:10px;font-weight:700;font-size:13px;color:#E3263A}
+</style>
+<div id="c"></div>
+<script>
+var W=window.TelegramWidget,s={},busy=0,first=1,
+C=['#0A3BFF','#E3263A','#F27A1A','#14903F','#8A3FD6','#0B1B4D'];
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function mark(c,d){return'<i style="background:'+c+'"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg></i>'}
+function draw(){
+var f=s.f||'Дачник',dis=busy?' disabled':'',
+h='<div class="h"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.500M12 18.500V21M3 12h2.500M18.500 12H21M5.600 5.600l1.800 1.800M16.600 16.600l1.800 1.800M5.600 18.400l1.800-1.800M16.600 7.400l1.800-1.800"/></svg><b>Приглашение на дачу</b></div><div class="s'+(first?' in':'')+'"><div class="av" style="background:'+C[f.charCodeAt(0)%6]+'">'+esc(Array.from(f)[0])+'</div><div class="t">'+esc(f)+' зовёт тебя <span>'+esc(s.w)+'</span></div>'+(s.u?'<div class="d">@'+esc(s.u)+'</div>':'');
+if(s.st=='accepted')h+='<div class="ok">'+mark('#14903F','M5 12.500l4.500 4.500L19 7.500')+'Ты идёшь — '+esc(f)+' уже знает</div>';
+else if(s.st=='declined')h+='<div class="ok">'+mark('#8C94AE','M7 7l10 10M17 7L7 17')+'Ты отказался</div>';
+else if(s.g)h+='<div class="g">Партия уже ждёт. Жми кнопку под карточкой — откроется сразу на игре.</div>';
+else if(s.q)h+='<div class="y"><button onclick="ask(\'ok\')"'+dis+'>Иду</button><button class="n" onclick="ask(\'no\')"'+dis+'>Не могу</button></div>';
+if(s.m)h+='<div class="m">'+esc(s.m)+'</div>';
+document.getElementById('c').innerHTML=h+'</div>';first=0}
+function load(x){try{var o=JSON.parse(x);if(o&&o.f)s=o}catch(e){}draw()}
+function ask(op){if(busy||!s.q)return;busy=1;s.m='';draw();try{W.HapticFeedback.impactOccurred('light')}catch(e){}
+W.request(s.q+':'+op).then(function(a){busy=0;if(a&&a.result)load(a.result);else draw()},function(e){busy=0;s.m=e&&e.code=='RATE_LIMITED'?'Не так быстро':'Не получилось — ответь в приложении';draw()})}
+W.onEvent('chatDataChanged',function(){if(!busy)load(W.chatData)});
+load(W.chatData);
+</script>

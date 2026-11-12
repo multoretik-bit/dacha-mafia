@@ -4,6 +4,7 @@
 // POST {action:"poll", question, options, test} / {action:"poll_close", poll_id} -> @tivishka only
 // POST ?hook=1 (Telegram webhook)  -> answers /start with a "Дача" button, takes poll answers (callback_query pv:<poll>:<i>)
 import { createClient } from "npm:@supabase/supabase-js@2.117.0";
+import { W_CARD, W_EVENT, W_INVITE } from "./widgets.ts";
 
 const BOT = Deno.env.get("TELEGRAM_BOT_TOKEN")!;
 const PEPPER = Deno.env.get("TG_AUTH_PEPPER")!;
@@ -32,6 +33,123 @@ const hex = (b: Uint8Array) => [...b].map((x) => x.toString(16).padStart(2, "0")
 const admin = createClient(SB_URL, SERVICE, { auth: { persistSession: false, autoRefreshToken: false } });
 const tgApi = (method: string, body: unknown) =>
   fetch(`https://api.telegram.org/bot${BOT}/${method}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then((r) => r.json());
+
+// ---------- widgets (Bot API 10.4): an interactive card right inside a private message ----------
+// The HTML is a fixed template (widgets/*.html), everything that changes lives in chat_data (JSON, up to 1024 bytes).
+// A tap comes back as a widget_query update; the answer is the new state. Widgets work in private chats only,
+// so the group keeps getting plain posts. If Telegram refuses a widget, the old message is sent instead.
+const utf8len = (t: string) => enc.encode(t).length;
+const cut = (t: unknown, n: number) => { const a = Array.from(String(t ?? "")); return a.length > n ? a.slice(0, n - 1).join("").trimEnd() + "…" : a.join(""); };
+const wState = (st: Record<string, unknown>) => { let j = JSON.stringify(st); if (utf8len(j) > 1000) j = JSON.stringify({ ...st, w: [], m: cut(st.m || "", 60) }); return j; };
+const sendWidget = (chat: number, html: string, state: Record<string, unknown>, caption: string, markup?: unknown) =>
+  tgApi("sendWidget", { chat_id: chat, html, chat_data: wState(state), allow_queries: true, caption: cut(caption, 1024) || undefined, reply_markup: markup });
+// the widget did not go through for a reason that is not "this person blocked the bot" -> fall back to a plain message
+const widgetRefused = (r: any) => !r?.ok && r?.error_code !== 403 && r?.error_code !== 429;
+const W_KIND: Record<string, string> = { mafia: "m", volley: "v", foot: "f", bunker: "b" };
+const W_GAME: Record<string, string> = { m: "mafia", v: "volley", f: "foot", b: "bunker" };
+const W_TITLE: Record<string, string> = { mafia: "Мафия", volley: "Волейбол", foot: "Футбол", bunker: "Бункерные" };
+const hhmm = (t: unknown) => String(t || "").slice(0, 5);
+const baht = (n: unknown) => (+(n as number) > 0 ? `${n} ฿` : "бесплатно");
+
+// what the card of a date shows to everybody: title, day, time, place, price — or why it is closed
+async function eventBase(g: string, e: string, day0 = "") {
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok" }).format(new Date());
+  if (g === "community") {
+    const { data: ev } = await admin.from("cevents").select("*").eq("id", e).maybeSingle();
+    if (!ev) return null;
+    const day = day0 && day0 >= today ? day0 : nextDay(ev);
+    let place = ev.place || "";
+    if (ev.place_id) { const { data: pl } = await admin.from("places").select("name").eq("id", ev.place_id).maybeSingle(); place = pl?.name || place; }
+    return { g, id: e, day, st: { q: `c:${e}:${day}`, k: "c", t: cut(ev.title, 48), d: ruDay(day), h: hhmm(ev.start_time), p: cut(place, 44), c: baht(ev.price), np: 1,
+      ...(ev.status !== "approved" ? { x: "Этот ивент уже недоступен" } : day < today ? { x: "Этот ивент уже прошёл" } : {}) } };
+  }
+  const { data: ev } = g === "mafia"
+    ? await admin.from("events").select("id,day,gather_time,start_time,price,status,place_id").eq("id", e).maybeSingle()
+    : await admin.from("sport_events").select("id,day,start_time,price,status,place,place_id,sport").eq("id", e).maybeSingle();
+  if (!ev || (g !== "mafia" && ev.sport !== g)) return null;
+  let place = ev.place || "";
+  if (ev.place_id) { const { data: pl } = await admin.from("places").select("name").eq("id", ev.place_id).maybeSingle(); place = pl?.name || place; }
+  const gather = g === "mafia" && ev.gather_time && hhmm(ev.gather_time) !== hhmm(ev.start_time) ? `сбор ${hhmm(ev.gather_time)}` : "";
+  const off = g === "mafia" ? ev.status !== "open" : ev.status === "removed" || ev.status === "cancelled";
+  return { g, id: e, day: ev.day as string, st: { q: `e:${W_KIND[g]}:${e}`, k: W_KIND[g], t: W_TITLE[g], d: ruDay(ev.day), h: hhmm(ev.start_time), p: cut([place, gather].filter(Boolean).join(" · "), 44), c: baht(ev.price),
+    ...(off ? { x: "Эта игра отменена" } : ev.day < today ? { x: "Эта игра уже прошла" } : {}) } };
+}
+// who goes: in the order they signed up
+async function eventGoing(b: { g: string; id: string; day: string }) {
+  const q = b.g === "community"
+    ? admin.from("csignups").select("user_id,created_at,profiles(nick)").eq("event_id", b.id).eq("day", b.day)
+    : admin.from(b.g === "mafia" ? "signups" : "sport_signups").select("user_id,plus,created_at,profiles(nick)").eq("event_id", b.id).eq("role", "player");
+  const { data } = await q.order("created_at");
+  return (data || []) as any[];
+}
+// the state of the card for one person
+function eventState(b: { st: Record<string, unknown> }, going: any[], uid: string | null, msg = "") {
+  const mine = uid ? going.find((r) => r.user_id === uid) : null;
+  const first = [...(mine ? [mine] : []), ...going.filter((r) => r !== mine)].slice(0, 4).map((r) => cut(r.profiles?.nick || "Дачник", 14));
+  return { ...b.st, n: going.reduce((a, r) => a + 1 + (+r.plus || 0), 0), w: first, me: mine ? 1 : 0, pl: +mine?.plus || 0, ...(msg ? { m: msg } : {}) };
+}
+
+// a tap inside a widget
+async function widgetQuery(q: any) {
+  const answer = (data?: unknown) => tgApi("answerWidgetQuery", { widget_query_id: q.id, ...(data === undefined ? {} : { data: typeof data === "string" ? data : wState(data as Record<string, unknown>) }) });
+  const save = (st: Record<string, unknown>) => (q.chat?.id && q.message_id ? tgApi("editMessageWidgetData", { chat_id: q.chat.id, message_id: q.message_id, chat_data: wState(st) }) : null);
+  const d = String(q.data || "").split(":"), kind = d[0];
+  const { data: prof } = await admin.from("profiles").select("id,nick").eq("tg_id", q.from?.id).maybeSingle();
+
+  if (kind === "e" || kind === "c") {   // a date: e:<m|v|f|b>:<event>:<op>  or  c:<cevent>:<day>:<op>;  op = j (I go), u (I can't), 0..3 (friends with me), r (refresh)
+    const g = kind === "c" ? "community" : W_GAME[d[1]], id = kind === "c" ? d[1] : d[2], op = d[3] || "r";
+    const base = g && /^[0-9a-f-]{36}$/i.test(id || "") ? await eventBase(g, id, kind === "c" ? d[2] : "") : null;
+    if (!base) return answer();
+    let msg = "";
+    if (!prof) msg = "Сначала открой приложение кнопкой «Дача» — и жми ещё раз";
+    else if (base.st.x) msg = "";
+    else if (kind === "c") {
+      if (op === "j") { const { error } = await admin.from("csignups").upsert({ event_id: id, day: base.day, user_id: prof.id }, { onConflict: "event_id,day,user_id", ignoreDuplicates: true }); if (error) msg = /blocked/.test(error.message) ? "Долг 1000 ฿ и больше — сначала пополни баланс в приложении" : "Не получилось записать, попробуй в приложении"; }
+      else if (op === "u") await admin.from("csignups").delete().eq("event_id", id).eq("day", base.day).eq("user_id", prof.id);
+    } else {
+      const table = g === "mafia" ? "signups" : "sport_signups";
+      if (op === "j") {
+        const { data: ex } = await admin.from(table).select("user_id").eq("event_id", id).eq("user_id", prof.id).maybeSingle();
+        if (!ex) { const { error } = await admin.from(table).insert({ event_id: id, user_id: prof.id, role: "player" }); if (error) msg = /blocked/.test(error.message) ? "Долг 1000 ฿ и больше — сначала пополни баланс в приложении" : "Не получилось записать, попробуй в приложении"; }
+      } else if (op === "u") await admin.from(table).delete().eq("event_id", id).eq("user_id", prof.id).eq("role", "player");
+      else if (/^[0-3]$/.test(op)) await admin.from(table).update({ plus: +op }).eq("event_id", id).eq("user_id", prof.id).eq("role", "player");
+    }
+    const st = eventState(base, await eventGoing(base), prof?.id || null, msg);
+    await answer(st);
+    if (op !== "r" || base.st.x) await save(st);
+    return;
+  }
+
+  if (kind === "k") {   // the mafia card: k:<game> -> the role goes only into the answer, never into the message itself
+    if (d[1] === "demo") return answer({ r: "Комиссар", t: "city", d: "Это пример. В настоящей игре здесь будет твоя роль — её видишь только ты." });
+    if (!prof) return answer({ m: "Сначала открой приложение кнопкой «Дача»" });
+    const { data: seat } = await admin.from("seats").select("id,seat,role_name,team,role_desc,seen_at,games!inner(status,mafia_sees_family)").eq("game_id", d[1] || "").eq("user_id", prof.id).maybeSingle();
+    if (!seat) return answer({ m: "Этой карты уже нет" });
+    if ((seat as any).games?.status !== "live") return answer({ m: "Игра уже закончилась" });
+    let fam = "";
+    if (seat.team === "mafia" && (seat as any).games?.mafia_sees_family) {
+      const { data: f } = await admin.from("seats").select("seat").eq("game_id", d[1]).eq("team", "mafia").neq("id", seat.id).order("seat");
+      if (f?.length) fam = ` Твоя семья: ${f.length > 1 ? "места" : "место"} ${f.map((x: any) => x.seat).join(", ")}.`;
+    }
+    if (!seat.seen_at) await admin.from("seats").update({ seen_at: new Date().toISOString() }).eq("id", seat.id);
+    return answer({ r: cut(seat.role_name, 30), t: seat.team, d: cut(seat.role_desc || "", 170) + fam });
+  }
+
+  if (kind === "i") {   // an invitation: i:<invite>:<ok|no>
+    if (d[1] === "demo") return answer({ q: "i:demo", f: "Дача", w: "попробовать новые карточки", st: d[2] === "ok" ? "accepted" : "declined" });
+    const { data: inv } = await admin.from("world_invites").select("*").eq("id", d[1] || "").maybeSingle();
+    if (!prof || !inv || inv.to_id !== prof.id) return answer();
+    const status = d[2] === "ok" ? "accepted" : "declined";
+    const { data: upd } = await admin.from("world_invites").update({ status, answered_at: new Date().toISOString() }).eq("id", inv.id).select("*").maybeSingle();
+    const { data: from } = await admin.from("profiles").select("nick,tg_username").eq("id", inv.from_id).maybeSingle();
+    const st = { q: `i:${inv.id}`, f: cut(from?.nick || "Дачник", 24), u: from?.tg_username || "", w: cut(inv.what, 60), st: status };
+    await answer(st);
+    await save(st);
+    if (upd) await inviteNotifyFrom(upd);
+    return;
+  }
+  return answer();
+}
 
 type TgUser = { id: number; first_name?: string; last_name?: string; username?: string; photo_url?: string };
 
@@ -113,7 +231,9 @@ async function notify(req: Request, gameId: string) {
   await Promise.all((seats || []).map(async (s: any) => {
     const chat = s.profiles?.tg_id;
     if (!chat || s.user_id === user.id) return;
-    const r = await tgApi("sendMessage", {
+    const kb = { inline_keyboard: [[{ text: "Открыть в приложении", web_app: { url: APP + "?v=card" } }]] };
+    let r: any = await sendWidget(chat, W_CARD, { q: `k:${g.id}`, s: s.seat, h: cut(host?.nick || "ведущий", 24) }, `Тебе пришла карта. Место ${s.seat}, ведущий: ${host?.nick || "ведущий"}.`, kb);
+    if (widgetRefused(r)) r = await tgApi("sendMessage", {
       chat_id: chat,
       text: `🃏 Тебе пришла карта. Место ${s.seat}, ведущий: ${host?.nick || "ведущий"}.\nОткрой, когда никто не смотрит.`,
       reply_markup: { inline_keyboard: [[{ text: "Открыть карту", web_app: { url: APP + "?v=card" } }]] },
@@ -154,12 +274,20 @@ async function broadcast(req: Request, body: any) {
   const markup = body.button ? { inline_keyboard: [...(joinBtn ? [joinBtn] : []), [{ text: joinBtn ? "Открыть в приложении" : btn[0], web_app: { url: APP + btn[1] } }]] } : undefined;
   const groupMarkup = body.button ? { inline_keyboard: [...(joinBtn ? [joinBtn] : []), [game === "fm" ? { text: "🎧 Слушать альбом", url: "https://t.me/dacha_play_game?startapp=fm" } : { text: "Открыть DACHA", url: "https://t.me/dacha_play_game" }]] } : undefined;
   let chats: number[];
+  const uidOf = new Map<number, string>([[me!.tg_id, user.id]]);
   if (body.test) chats = [me!.tg_id];
   else {
     const { data } = await admin.from("profiles").select("id,tg_id").not("tg_id", "is", null).or(`notify_all.eq.true,notify_kinds.cs.{${game}}`);
     const { data: bl } = await admin.rpc("blocked_ids"); const blocked = new Set((bl || []).map((x: any) => typeof x === "string" ? x : x.blocked_ids));
     chats = (data || []).filter((r: any) => !blocked.has(r.id)).map((r: any) => r.tg_id).filter((id: number) => !(id >= 990000000 && id <= 990000099));
+    (data || []).forEach((r: any) => uidOf.set(r.tg_id, r.id));
   }
+  // the date as a card: day, place, price, who goes — and "Я буду" right inside the message
+  const wBase0 = eventId && body.button && game !== "fm" ? await eventBase(game, eventId) : null;
+  const wBase = wBase0 && !(wBase0.st as any).x ? wBase0 : null;   // no card for a date that is closed or gone
+  const wGoing = wBase ? await eventGoing(wBase) : [];
+  const wMarkup = { inline_keyboard: [[{ text: "Открыть в приложении", web_app: { url: APP + btn[1] } }]] };
+  const wShort = wBase ? `${wBase.st.t} · ${wBase.st.d}${wBase.st.h ? ", " + wBase.st.h : ""}` : "";
   let sent = 0;
   const failed: Record<string, number> = {};
   let fileId: string | null = null;
@@ -173,12 +301,19 @@ async function broadcast(req: Request, body: any) {
       if (fileId || !res?.ok) return;
       fileId = video ? res.result?.video?.file_id || res.result?.document?.file_id || null : res.result?.photo?.at(-1)?.file_id || null;
     };
+    // with a card: the words (and the photo or video) stay an ordinary message that any Telegram version shows, the card of the date follows it
+    const mk = wBase ? wMarkup : markup;
     if (media && text.length <= 1024) {
-      r = await media({ caption: text || undefined, reply_markup: markup });
+      r = await media({ caption: text || undefined, reply_markup: mk });
       keep(r);
     } else {
       if (media) keep(await media({}));
-      r = await tgApi("sendMessage", { chat_id: chat, text, reply_markup: markup, link_preview_options: { is_disabled: false } });
+      r = text ? await tgApi("sendMessage", { chat_id: chat, text, reply_markup: mk, link_preview_options: { is_disabled: false } }) : { ok: true };
+    }
+    if (wBase && r.ok) {
+      let wr: any = await sendWidget(chat, W_EVENT, eventState(wBase, wGoing, uidOf.get(chat) || null), wShort);
+      if (widgetRefused(wr)) wr = await tgApi("sendMessage", { chat_id: chat, text: wShort, reply_markup: { inline_keyboard: [joinBtn] } });
+      if (!text && !media) r = wr;
     }
     if (r.ok) sent++;
     else {
@@ -355,7 +490,12 @@ async function worldInvite(req: Request, body: any) {
   }
   const { data: pr } = await admin.from("world_presence").select("lat, lng, visible").eq("user_id", user.id).maybeSingle();
   const where = pr?.visible && pr.lat != null ? `\n📍 Где он сейчас: https://maps.google.com/?q=${pr.lat.toFixed(5)},${pr.lng.toFixed(5)}` : "";
-  const r: any = await tgApi("sendMessage", { chat_id: to.tg_id, text: `🌍 DACHA WORLD\n${me?.nick || "Дачник"}${me?.tg_username ? " (@" + me.tg_username + ")" : ""} зовёт тебя ${what}${gameUrl ? " ♟" : "!"}${gameUrl ? "" : where}`,
+  const wKb = { inline_keyboard: [
+    [{ text: gameUrl ? "Принять и играть" : invId ? "Договориться в приложении" : "Открыть DACHA", web_app: { url: gameUrl || (invId ? APP + "?v=invite&i=" + invId : APP) } }],
+    ...(me?.tg_username ? [[{ text: "Написать в Telegram", url: "https://t.me/" + me.tg_username }]] : [])] };
+  let r: any = await sendWidget(to.tg_id, W_INVITE, { ...(invId ? { q: `i:${invId}` } : {}), f: cut(me?.nick || "Дачник", 24), u: me?.tg_username || "", w: cut(what, 60), ...(gameUrl ? { g: 1 } : {}) },
+    `${me?.nick || "Дачник"} зовёт тебя ${what}${gameUrl ? "" : where}`, wKb);
+  if (widgetRefused(r)) r = await tgApi("sendMessage", { chat_id: to.tg_id, text: `🌍 DACHA WORLD\n${me?.nick || "Дачник"}${me?.tg_username ? " (@" + me.tg_username + ")" : ""} зовёт тебя ${what}${gameUrl ? " ♟" : "!"}${gameUrl ? "" : where}`,
     reply_markup: { inline_keyboard: [
       ...(invId ? [[{ text: "✅ Иду", callback_data: `wi:ok:${invId}` }, { text: "❌ Не могу", callback_data: `wi:no:${invId}` }]] : []),
       [{ text: gameUrl ? "Принять и играть" : invId ? "💬 Договориться в приложении" : "Открыть DACHA", web_app: { url: gameUrl || (invId ? APP + "?v=invite&i=" + invId : APP) } }],
@@ -584,10 +724,16 @@ async function decideCevent(id: string, ok: boolean) {
     const day = nextDay(ev);
     const { data: people } = await admin.from("profiles").select("id,tg_id").not("tg_id", "is", null).or("notify_all.eq.true,notify_kinds.cs.{community}");
     const { data: bl } = await admin.rpc("blocked_ids"); const blocked = new Set((bl || []).map((x: any) => typeof x === "string" ? x : x.blocked_ids));
+    const wBase = await eventBase("community", id, day), wGoing = wBase ? await eventGoing(wBase) : [];
     for (const r of people || []) {
       if (blocked.has(r.id)) continue;
       if (r.tg_id >= 990000000 && r.tg_id <= 990000099) continue;
-      const res: any = await tgApi("sendMessage", { chat_id: r.tg_id, text, reply_markup: { inline_keyboard: [[{ text: "✋ Я буду", callback_data: `cj:${id}:${day}` }], [{ text: "Открыть в приложении", web_app: { url: APP + "?v=cevent&e=" + id } }]] } });
+      // the words stay an ordinary message, the card with "Я буду" follows; no card -> the old button under the text
+      const res: any = await tgApi("sendMessage", { chat_id: r.tg_id, text, reply_markup: { inline_keyboard: [...(wBase ? [] : [[{ text: "✋ Я буду", callback_data: `cj:${id}:${day}` }]]), [{ text: "Открыть в приложении", web_app: { url: APP + "?v=cevent&e=" + id } }]] } });
+      if (wBase && res.ok) {
+        const wr: any = await sendWidget(r.tg_id, W_EVENT, eventState(wBase, wGoing, r.id), `${wBase.st.t} · ${wBase.st.d}`);
+        if (widgetRefused(wr)) await tgApi("sendMessage", { chat_id: r.tg_id, text: `${wBase.st.t} · ${wBase.st.d}`, reply_markup: { inline_keyboard: [[{ text: "✋ Я буду", callback_data: `cj:${id}:${day}` }]] } });
+      }
       if (res.ok) sent++;
       await new Promise((r2) => setTimeout(r2, 45));
     }
@@ -703,6 +849,8 @@ async function pollVote(cq: any) {
 async function hook(req: Request) {
   if (req.headers.get("X-Telegram-Bot-Api-Secret-Token") !== HOOK_SECRET) return new Response("forbidden", { status: 401 });
   const upd = await req.json().catch(() => ({}));
+  if (upd.widget_query) { try { await widgetQuery(upd.widget_query); } catch (x) { console.error("widget_query", x); try { await tgApi("answerWidgetQuery", { widget_query_id: upd.widget_query.id }); } catch { /* nothing to do */ } } return new Response("ok"); }
+  if (upd.shared_widget_query) { await tgApi("answerWidgetQuery", { widget_query_id: upd.shared_widget_query.id }); return new Response("ok"); }
   if (upd.callback_query?.data?.startsWith("pv:")) { await pollVote(upd.callback_query); return new Response("ok"); }
   if (upd.my_chat_member) {
     const m = upd.my_chat_member, ch = m.chat || {}, st = m.new_chat_member?.status;
