@@ -3976,6 +3976,16 @@ html.ui2 .u2p-n[hidden] { display: none; }
 html.ui2 .u2p-n b { font: 800 40px/.9 var(--f-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 html.ui2 .u2p-n span { display: grid; gap: 3px; font: 800 17px/1 var(--f-display); }
 html.ui2 .u2p-n small { font: 700 12px/1 var(--f-body); color: var(--u-mute, #6B7392); }
+
+/* Дачный магнат: own icons */
+.mg-ic { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -.22em; stroke: var(--ol, #071B4D); flex: none; overflow: visible; }
+.mg-e { display: grid; place-items: center; } .mg-e .mg-ic { width: 1.2em; height: 1.2em; }
+.md-e .mg-ic { width: 34px; height: 34px; }
+.me-ic .mg-ic { width: 1.3em; height: 1.3em; }
+.mg-card span .mg-ic { width: 30px; height: 30px; }
+.mg-c.k, .mg-deed.tr .md-top, .mg-deed.sp .md-top, .mg-chip[aria-pressed="true"], .pill:not(.ghost) > .mg-ic, .mg-roll { --ol: #fff; }
+.mg-c.k .mg-ic { stroke-width: 1.4; }
+.pill > .mg-ic { margin-right: 4px; }
 </style>
 </head>
 <body>
@@ -4486,7 +4496,7 @@ html.ui2 .u2p-n small { font: 700 12px/1 var(--f-body); color: var(--u-mute, #6B
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261112150910"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261112154614"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -10849,11 +10859,47 @@ html.ui2 .u2p-n small { font: 700 12px/1 var(--f-body); color: var(--u-mute, #6B
   };
   const seaBotTurn = () => { clearTimeout(G.seaBotT); G.seaBotT = setTimeout(() => { const L = G.local; if (!L || L.kind !== "sea" || L.turn !== "bot" || L.over || S.view !== "game") return; seaLocalShot("bot", seaBotPick(L.shots.bot, L.sunk.bot)); }, 950 + Math.random() * 650); };
   /* ---------- «Дачный магнат»: участки Пхукета на 2–6 дачников, всё решает сервер ---------- */
-  const MG_B = [["go", "Старт", "🏁"], ["p", "Ночной рынок", "🌙", 0, 60, 50], ["p", "Рынок Банзаан", "🛍️", 0, 60, 50], ["card", "Дачный чат", "💬"], ["tr", "Тук-тук", "🛺", null, 200], ["p", "Смузи-бар", "🥤", 1, 100, 50], ["p", "Кафе на Кароне", "☕", 1, 120, 50],
-    ["jail", "Визаран", "🛂"], ["p", "Ката-Ной", "🏝️", 2, 140, 100], ["tax", "Штраф за шлем", "⛑️", null, null, null, 100], ["p", "Ката-Бич", "🏄", 2, 160, 100], ["tr", "Байк-прокат", "🛵", null, 200], ["p", "Олд-Таун", "🏮", 3, 180, 100], ["p", "Пхукет-Таун", "🏙️", 3, 200, 100],
-    ["rest", "Пляж", "🏖️"], ["p", "Сурин", "🌴", 4, 220, 150], ["card", "Дачный чат", "💬"], ["p", "Камала", "🐚", 4, 240, 150], ["tr", "Лонгтейл", "🚤", null, 200], ["p", "Раваи", "🦐", 5, 260, 150], ["p", "Найхарн", "🌅", 5, 280, 150],
-    ["gojail", "На визаран", "👮"], ["p", "ALI BBQ", "🍖", 6, 300, 200], ["p", "Банг-Тао", "⛳", 6, 320, 200], ["tr", "Сонгтэо", "🚐", null, 200], ["tax", "Счёт за свет", "💡", null, null, null, 150], ["p", "Патонг", "🎉", 7, 350, 200], ["p", "Дача", "🏡", 7, 400, 200]]
-    .map(([t, n, e, g = null, p = null, h = null, x = null]) => ({ t, n, e, g, p, h, x }));
+  // own icons of the board: 24-grid, flat fills, one outline colour (--ol: navy on light, white on dark)
+  const MG_IC = {
+    go: '<path d="M6 21V4"/><path fill="#FFC83D" d="M6 4.500c3-1.600 5 1.600 8 0s4-.500 4-.500v8s-1-1-4 .500-5-1.600-8 0z"/>',
+    moon: '<path fill="#FFC83D" d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/><path fill="#fff" stroke-width="1" d="M16.500 3.500l.900 1.900 1.900.900-1.900.900-.900 1.900-.900-1.900-1.900-.900 1.900-.900z"/>',
+    bag: '<path fill="#F06AA8" d="M5 8.500h14l-1 12H6z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/>',
+    chat: '<path fill="#0A3BFF" d="M3.500 5h17v11H12l-4.500 4v-4h-4z"/><path stroke="#fff" stroke-width="2.200" d="M8.300 10.500h.010M12 10.500h.010M15.700 10.500h.010"/>',
+    tuk: '<path fill="#FFC83D" d="M3 16.500V12l2.500-6.500h8.500l2.500 5H21v6z"/><path fill="#7FD3FF" d="M6.800 7.800h6l1.400 3.200H5.600z"/><circle cx="7.500" cy="17.500" r="2.300" fill="#2B3350"/><circle cx="17" cy="17.500" r="2.300" fill="#2B3350"/>',
+    cup: '<path fill="#F06AA8" d="M6.500 8.500h11l-1.500 12.500h-8z"/><path fill="#fff" d="M5.500 5.500h13v3h-13z"/><path d="M12.500 5.500 14 2.500h2.500"/>',
+    coffee: '<path fill="#FFF6E0" d="M4 9.500h12.500v5.500a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16.500 11h1.300a2.400 2.400 0 0 1 0 4.800h-1.600"/><path fill="#B7793F" d="M4 9.500h12.500v2.500H4z"/><path d="M8 3c-1 1.300 1 2 0 3.300M12.300 3c-1 1.300 1 2 0 3.300"/>',
+    visa: '<rect x="5" y="3" width="14" height="18" rx="2.200" fill="#0A3BFF"/><circle cx="12" cy="10" r="3.300" fill="#FFC83D"/><path stroke="#FFC83D" d="M9 17h6"/>',
+    island: '<path fill="#FFC83D" d="M3 20c2-4.500 16-4.500 18 0z"/><path stroke="#B7793F" stroke-width="2.200" d="M12.200 16.500c0-3.500-.500-6-1.600-8.300"/><path fill="#16A34A" d="M10.600 8.200c-3-2-6-.700-7.100 2 2.600-.900 4.600-.500 7.100-2zM10.600 8.200c-.600-3.600 1.900-5.600 5-5.200-2 1.300-3.600 2.600-5 5.200zM10.600 8.200c3.200-1.500 6.700-.400 8.200 2.700-2.900-1.600-5.100-1.700-8.200-2.700z"/>',
+    helmet: '<path fill="#E3263A" d="M4 15.500a8 8 0 0 1 16 0v1H4z"/><path fill="#fff" d="M10.500 7.700h3v4h-3z"/><path d="M2.500 16.500h19"/>',
+    surf: '<g transform="rotate(32 12 12)"><path fill="#FF8A1F" d="M12 1.500c3.200 3.800 3.800 13 0 21-3.800-8-3.200-17.200 0-21z"/><path stroke="#fff" stroke-width="1.800" d="M9.900 8.500h4.200M9.700 12.500h4.600"/></g>',
+    bike: '<path fill="#E3263A" d="M4 14.500h4.500l2-3.500h3l1.500-4h2.300l1.700 5.800c-2 .500-3.500 2.200-4 4.700H8.500c-.500-2-2.200-3-4.500-3z"/><path d="M14.300 7h3.200"/><circle cx="6" cy="18" r="2.300" fill="#2B3350"/><circle cx="18" cy="18" r="2.300" fill="#2B3350"/>',
+    lantern: '<path fill="#E3263A" d="M8 6.500h8c2.200 2.600 2.200 8.400 0 11H8c-2.200-2.600-2.200-8.400 0-11z"/><path fill="#FFC83D" d="M9 4.300h6v2.200H9zM9 17.500h6v2.200H9z"/><path d="M12 2v2.300M12 19.700V22"/>',
+    town: '<path fill="#7FD3FF" d="M4 21V9.500h6V21z"/><path fill="#FFC83D" d="M10 21V4h6v17z"/><path fill="#F06AA8" d="M16 21v-8.500h4.300V21z"/><path d="M2.500 21h19"/>',
+    beach: '<path fill="#FFC83D" d="M3 12.500a9 9 0 0 1 18 0z"/><path fill="#E3263A" d="M9 12.500c0-4.300 1.200-7.400 3-9 1.800 1.600 3 4.700 3 9z"/><path d="M12 12.500V22"/>',
+    palm: '<path stroke="#B7793F" stroke-width="2.400" d="M13 21.500c0-5-.500-8.500-2-12"/><path fill="#16A34A" d="M11 9.500c-3.500-2.300-7-.800-8.200 2.300 3-1 5.300-.600 8.200-2.300zM11 9.500c-.700-4.200 2.200-6.500 5.800-6-2.300 1.500-4.200 3-5.800 6zM11 9.500c3.700-1.700 7.800-.500 9.500 3.100-3.400-1.800-5.900-2-9.500-3.100z"/>',
+    shell: '<path fill="#F06AA8" d="M12 20.500c-5 0-8.500-3.600-8.500-8.200 0-4.300 3.700-7.800 8.500-7.800s8.500 3.500 8.500 7.800c0 4.600-3.500 8.200-8.500 8.200z"/><path d="M12 20.500V4.500M12 20.500 6 6.800M12 20.500l6-13.700M12 20.500 3.800 13M12 20.500l8.200-7.500"/>',
+    boat: '<path fill="#B7793F" d="M2.500 14h19l-3 5.500h-13z"/><path fill="#fff" d="M11 3.500V12h7.500z"/><path d="M11 2.500V14"/>',
+    fish: '<path fill="#FF8A1F" d="M3 12c3-4.600 9-5.600 13-2l4.500-3v10L16 14c-4 3.600-10 2.600-13-2z"/><path stroke-width="2.200" d="M7.500 11.300h.010"/>',
+    sunset: '<path fill="#FF8A1F" d="M5.500 15a6.500 6.500 0 0 1 13 0z"/><path d="M2.500 15h19M12 3.500V6M4.800 7.300l1.700 1.700M19.200 7.300 17.500 9"/><path stroke="#0A3BFF" d="M5.500 18.300h13M8.500 21.300h7"/>',
+    cop: '<path fill="#0A3BFF" d="M4 11c0-4 3.500-6.500 8-6.500s8 2.500 8 6.500l-2 2.700H6z"/><path fill="#2B3350" d="M5 13.700h14l1.500 3c-5 2-12 2-17 0z"/><circle cx="12" cy="9" r="1.900" fill="#FFC83D"/>',
+    bbq: '<path fill="#E3263A" d="M4.500 10h15a7.500 7.500 0 0 1-15 0z"/><path d="M9 17l-1.800 4.500M15 17l1.800 4.500M3 10h18"/><path stroke="#FF8A1F" d="M8.500 2.500c-1 1.300 1 2.200 0 3.800M12.300 2.500c-1 1.300 1 2.200 0 3.800M16 2.500c-1 1.300 1 2.200 0 3.800"/>',
+    golf: '<path fill="#16A34A" d="M3 21c1.500-3.200 16.500-3.200 18 0z"/><path d="M9 20V3"/><path fill="#E3263A" d="M9 3.500l9 3.500-9 3.500z"/>',
+    bus: '<path fill="#E3263A" d="M2.500 17V8a2 2 0 0 1 2-2h11l6 5.500V17z"/><path fill="#7FD3FF" d="M5 8.500h4.200v3H5zM11.200 8.500h4l3.200 3h-7.200z"/><circle cx="7" cy="17.500" r="2.300" fill="#2B3350"/><circle cx="17" cy="17.500" r="2.300" fill="#2B3350"/>',
+    bulb: '<path fill="#FFC83D" d="M12 2.500a6.500 6.500 0 0 0-4 11.700V17h8v-2.800a6.500 6.500 0 0 0-4-11.700z"/><path d="M9.500 20.500h5M10.500 17v-3.500M13.500 17v-3.500"/>',
+    party: '<path fill="#F06AA8" d="M3.500 5.500h17L12 14.500z"/><path d="M12 14.500V21M8 21h8"/><circle cx="16.800" cy="4.500" r="2.200" fill="#FFC83D"/>',
+    dacha: '<path fill="#fff" d="M5 11v9.500h14V11"/><path fill="#E3263A" d="M2.500 12 12 3.500l9.500 8.500z"/><path fill="#0A3BFF" d="M10 20.500V15h4v5.500z"/>',
+    dice: '<rect x="4" y="4" width="16" height="16" rx="3.500" fill="#fff"/><path stroke="#071B4D" stroke-width="2.400" d="M8.500 8.500h.010M15.500 8.500h.010M12 12h.010M8.500 15.500h.010M15.500 15.500h.010"/>',
+    home: '<path fill="#16A34A" d="M5 11.500V20h14v-8.500"/><path fill="#16A34A" d="M3 12 12 4l9 8z"/>',
+    ticket: '<path fill="#FFC83D" d="M3 7h18v3.500a1.800 1.800 0 0 0 0 3.500V17H3v-3a1.800 1.800 0 0 0 0-3.500z"/><path d="M14.500 7.500v9" stroke-dasharray="1.500 2.200"/>',
+    deal: '<path fill="#FFC83D" d="M3 6h7.500v6H3z"/><path fill="#7FD3FF" d="M13.500 12H21v6h-7.500z"/><path d="M13.500 7h5v2.500M17 8l1.500 1.800L20 8M10.500 17h-5v-2.500M7 16l-1.500-1.800L4 16"/>',
+    win: '<path fill="#FFC83D" d="M7 3.500h10v5.500a5 5 0 0 1-10 0z"/><path d="M7 5.500H4c0 3 1.200 4.500 3.300 4.800M17 5.500h3c0 3-1.200 4.500-3.300 4.800M12 14v3.500"/><path fill="#FFC83D" d="M8 17.500h8l1 3H7z"/>',
+  };
+  const mgIc = (k) => `<svg class="mg-ic" viewBox="0 0 24 24" fill="none" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MG_IC[k] || MG_IC.dice}</svg>`;
+  const MG_B = [["go", "Старт", "go"], ["p", "Ночной рынок", "moon", 0, 60, 50], ["p", "Рынок Банзаан", "bag", 0, 60, 50], ["card", "Дачный чат", "chat"], ["tr", "Тук-тук", "tuk", null, 200], ["p", "Смузи-бар", "cup", 1, 100, 50], ["p", "Кафе на Кароне", "coffee", 1, 120, 50],
+    ["jail", "Визаран", "visa"], ["p", "Ката-Ной", "island", 2, 140, 100], ["tax", "Штраф за шлем", "helmet", null, null, null, 100], ["p", "Ката-Бич", "surf", 2, 160, 100], ["tr", "Байк-прокат", "bike", null, 200], ["p", "Олд-Таун", "lantern", 3, 180, 100], ["p", "Пхукет-Таун", "town", 3, 200, 100],
+    ["rest", "Пляж", "beach"], ["p", "Сурин", "palm", 4, 220, 150], ["card", "Дачный чат", "chat"], ["p", "Камала", "shell", 4, 240, 150], ["tr", "Лонгтейл", "boat", null, 200], ["p", "Раваи", "fish", 5, 260, 150], ["p", "Найхарн", "sunset", 5, 280, 150],
+    ["gojail", "На визаран", "cop"], ["p", "ALI BBQ", "bbq", 6, 300, 200], ["p", "Банг-Тао", "golf", 6, 320, 200], ["tr", "Сонгтэо", "bus", null, 200], ["tax", "Счёт за свет", "bulb", null, null, null, 150], ["p", "Патонг", "party", 7, 350, 200], ["p", "Дача", "dacha", 7, 400, 200]]
+    .map(([t, n, e, g = null, p = null, h = null, x = null]) => ({ t, n, e: mgIc(e), g, p, h, x }));
   const MG_GC = ["#9A6232", "#38B6F0", "#F06AA8", "#FF8A1F", "#E3263A", "#F2B705", "#1E9E55", "#0033FF"];
   const MG_GN = ["Рынки", "Кафе", "Ката", "Город", "Запад", "Юг", "Банг-Тао", "Патонг и Дача"];
   const MG_PC = ["#E3263A", "#0033FF", "#1E9E55", "#FF8A1F", "#8E44EC", "#0F0F11"];
@@ -10917,7 +10963,7 @@ html.ui2 .u2p-n small { font: 700 12px/1 var(--f-body); color: var(--u-mute, #6B
       <div class="mg-dice${rolling ? " roll" : ""}${d[0] && d[0] === d[1] ? " dbl" : ""}">${d.length ? mgDie(d[0]) + mgDie(d[1]) : mgDie(5) + mgDie(2)}</div>
       ${r.status === "active" && turnP ? `<div class="mg-now" style="--pc:${mgCol(turnP)}">${avaP({ ...personOf(turnP), id: turnP })}<b>${turnP === me.id ? "Твой ход" : `Ходит ${mgName(turnP)}`}</b></div>` : ""}
       <div class="mg-last">${last.map((e) => `<p>${mgLine(e)}</p>`).join("")}</div>
-      ${card ? `<div class="mg-card"><span>💬</span><b>Дачный чат</b><p>${mgWho(card.u)} ${esc(card.x)}</p></div>` : ""}</div>`;
+      ${card ? `<div class="mg-card"><span>${mgIc("chat")}</span><b>Дачный чат</b><p>${mgWho(card.u)} ${esc(card.x)}</p></div>` : ""}</div>`;
     return `<div class="mg-board" id="mgBoard">${cells}${mid}<div class="mg-tok" id="mgTok">${ps.filter((u) => !mgOut(st, u)).map((u) => `<span class="mg-pawn${u === me.id ? " mine" : ""}${u === turnP ? " turn" : ""}" data-pw="${u}" style="--pc:${mgCol(u)}">${ava(personOf(u).nick, u, "", personOf(u).tg_photo)}</span>`).join("")}</div></div>`;
   };
   // pawns walk cell by cell from where we last drew them
@@ -10936,25 +10982,25 @@ html.ui2 .u2p-n small { font: 700 12px/1 var(--f-body); color: var(--u-mute, #6B
     const left = st.end_at ? Math.max(0, Math.round((new Date(st.end_at).getTime() - Date.now()) / 60000)) : null;
     let act = "";
     if (done) { const order = [...ps].sort((a, b) => (mgOut(st, a) - mgOut(st, b)) || mgWorth(st, b) - mgWorth(st, a));
-      act = `<div class="mg-end"><span class="me-ic" aria-hidden="true">🏆</span><b>${r.winner === me.id ? "Ты — дачный магнат!" : `${mgName(r.winner)} — дачный магнат`}</b><small>${r.winner === me.id ? "+40 XP" : "тебе +10 XP"}</small>
+      act = `<div class="mg-end"><span class="me-ic" aria-hidden="true">${mgIc("win")}</span><b>${r.winner === me.id ? "Ты — дачный магнат!" : `${mgName(r.winner)} — дачный магнат`}</b><small>${r.winner === me.id ? "+40 XP" : "тебе +10 XP"}</small>
         <div class="me-list">${order.map((u, i) => `<span><em>${i + 1}</em>${mgWho(u)}${mgOut(st, u) ? `<small>банкрот</small>` : mgM(mgWorth(st, u))}</span>`).join("")}</div></div>`; }
-    else if (my && ph === "roll") act = `<div class="mg-act">${jail ? `<p class="mg-hint">🛂 Ты на визаране: выбрось дубль, заплати 50 или продли визу</p>` : ""}<button class="pill mg-roll" type="button" data-mg="roll">🎲 ${jail ? "Бросить на дубль" : (st.dbl || 0) > 0 ? "Дубль! Бросай ещё" : "Бросить кубики"}</button>
+    else if (my && ph === "roll") act = `<div class="mg-act">${jail ? `<p class="mg-hint">${mgIc("visa")} Ты на визаране: выбрось дубль, заплати 50 или продли визу</p>` : ""}<button class="pill mg-roll" type="button" data-mg="roll">${mgIc("dice")} ${jail ? "Бросить на дубль" : (st.dbl || 0) > 0 ? "Дубль! Бросай ещё" : "Бросить кубики"}</button>
       ${jail ? `<div class="mg-row"><button class="pill ghost" type="button" data-mg="jailpay" ${cash < 50 ? "disabled" : ""}>заплатить 50</button>${+st.free?.[me.id] ? `<button class="pill ghost" type="button" data-mg="jailcard">продлить визу</button>` : ""}</div>` : ""}</div>`;
     else if (my && ph === "buy") { const c = MG_B[st.pend]; act = `<div class="mg-act buy">${mgDeed(+st.pend, st)}<div class="mg-row"><button class="pill" type="button" data-mg="buy" ${cash < c.p ? "disabled" : ""}>Купить за ${c.p}</button><button class="pill ghost" type="button" data-mg="skip">Не брать</button></div>${cash < c.p ? `<p class="mg-hint">Не хватает ${c.p - cash}. Можно продать домики или участки банку</p>` : ""}</div>`; }
     else if (my && ph === "act") act = `<div class="mg-act"><button class="pill mg-roll" type="button" data-mg="end">Передать ход</button><p class="mg-hint">Пока ход твой — строй домики и предлагай сделки</p></div>`;
     else if (r.status === "active") act = `<div class="mg-act wait"><span class="pulse"></span>${mgWho(r.turn)} ${ph === "buy" ? "думает, покупать ли" : "ходит"}…</div>`;
-    const tools = my && ["roll", "act"].includes(ph) ? `<div class="mg-row tools"><button class="pill sm ghost" type="button" data-mgbuild>🏠 строить и продавать</button><button class="pill sm ghost" type="button" data-mgtrade ${tr ? "disabled" : ""}>🤝 сделка</button></div>` : "";
+    const tools = my && ["roll", "act"].includes(ph) ? `<div class="mg-row tools"><button class="pill sm ghost" type="button" data-mgbuild>${mgIc("home")} строить и продавать</button><button class="pill sm ghost" type="button" data-mgtrade ${tr ? "disabled" : ""}>${mgIc("deal")} сделка</button></div>` : "";
     const trade = tr && !done ? (() => { const box2 = (side, u) => `<div class="mg-tside"><small>${side}</small>${(tr[side === "отдаёт" ? "give" : "get"].c || []).map((i) => `<span class="mg-chip" style="--gc:${MG_B[i].g != null ? MG_GC[MG_B[i].g] : "#A3ABBD"}"><i></i>${MG_B[i].e} ${esc(MG_B[i].n)}</span>`).join("")}${+tr[side === "отдаёт" ? "give" : "get"].m ? mgM(+tr[side === "отдаёт" ? "give" : "get"].m) : ""}</div>`;
-      return `<div class="mg-trade${tr.to === me.id ? " hot" : ""}"><b>🤝 ${mgWho(tr.from)} предлагает сделку ${mgWho(tr.to)}</b><div class="mg-tgrid">${box2("отдаёт")}${box2("просит")}</div>
+      return `<div class="mg-trade${tr.to === me.id ? " hot" : ""}"><b>${mgIc("deal")} ${mgWho(tr.from)} предлагает сделку ${mgWho(tr.to)}</b><div class="mg-tgrid">${box2("отдаёт")}${box2("просит")}</div>
         ${tr.to === me.id ? `<div class="mg-row"><button class="pill" type="button" data-mgta="1">согласиться</button><button class="pill ghost" type="button" data-mgta="0">отказаться</button></div>` : tr.from === me.id ? `<div class="mg-row"><span class="mg-hint">ждём ответа…</span><button class="pill sm ghost" type="button" data-mgta="0">отменить</button></div>` : ""}</div>`; })() : "";
     const ppl = `<div class="mg-ppl">${ps.map((u) => { const o = mgOut(st, u), n = mgMine(st, u).length;
-      return `<div class="mg-pl${u === r.turn ? " turn" : ""}${o ? " out" : ""}" style="--pc:${mgCol(u)}"><span class="mg-pav">${avaP({ ...personOf(u), id: u })}</span><span class="nm"><b>${mgName(u)}${u === me.id ? " · ты" : ""}</b><small>${o ? "банкрот" : `${n} ${plural(n, "участок", "участка", "участков")} · капитал ${mgWorth(st, u)}`}${st.jail && u in st.jail ? " · 🛂 визаран" : ""}${+st.free?.[u] ? " · 🎫" : ""}</small></span>${o ? "" : mgM(+st.cash?.[u] || 0)}</div>`; }).join("")}</div>`;
+      return `<div class="mg-pl${u === r.turn ? " turn" : ""}${o ? " out" : ""}" style="--pc:${mgCol(u)}"><span class="mg-pav">${avaP({ ...personOf(u), id: u })}</span><span class="nm"><b>${mgName(u)}${u === me.id ? " · ты" : ""}</b><small>${o ? "банкрот" : `${n} ${plural(n, "участок", "участка", "участков")} · капитал ${mgWorth(st, u)}`}${st.jail && u in st.jail ? ` · ${mgIc("visa")} визаран` : ""}${+st.free?.[u] ? ` · ${mgIc("ticket")}` : ""}</small></span>${o ? "" : mgM(+st.cash?.[u] || 0)}</div>`; }).join("")}</div>`;
     const mine = mgMine(st, me.id);
     box.innerHTML = `<div class="g-wrap g-magnat"><div class="g-title"><span class="gt-code">MGN · ${ps.length} ${plural(ps.length, "игрок", "игрока", "игроков")}${left != null && !done ? ` · ещё ${left} мин` : ""}</span><b>Дачный магнат</b></div>
       ${mgBoard(r, st)}
       ${r.status === "active" ? `<div class="g-clock" id="gClock"></div>` : ""}
       ${act}${tools}${trade}${ppl}
-      ${mine.length ? `<div class="mg-mine"><span class="eyebrow">Мои участки</span><div class="mg-chips">${mine.map((i) => `<button type="button" class="mg-chip" data-mgc="${i}" style="--gc:${MG_B[i].g != null ? MG_GC[MG_B[i].g] : "#A3ABBD"}"><i></i>${MG_B[i].e} ${esc(MG_B[i].n)}${mgLv(st, i) ? ` <em>${mgLv(st, i) === 5 ? "вилла" : "🏠×" + mgLv(st, i)}</em>` : ""}</button>`).join("")}</div></div>` : ""}
+      ${mine.length ? `<div class="mg-mine"><span class="eyebrow">Мои участки</span><div class="mg-chips">${mine.map((i) => `<button type="button" class="mg-chip" data-mgc="${i}" style="--gc:${MG_B[i].g != null ? MG_GC[MG_B[i].g] : "#A3ABBD"}"><i></i>${MG_B[i].e} ${esc(MG_B[i].n)}${mgLv(st, i) ? ` <em>${mgLv(st, i) === 5 ? "вилла" : mgIc("home") + "×" + mgLv(st, i)}</em>` : ""}</button>`).join("")}</div></div>` : ""}
       <details class="mg-log"><summary>Что было за столом</summary>${(st.log || []).slice().reverse().map((e) => `<p>${mgLine(e)}</p>`).join("")}</details>
       <details class="mg-rules"><summary>Как играть</summary><ol><li>Бросай кубики и иди по кругу. Через старт — +200.</li><li>Свободный участок можно купить. Встал на чужой — платишь ренту хозяину.</li><li>Собрал все участки одного цвета — рента вдвое, и можно строить домики, а после четырёх — виллу. Строить ровно, по одному на участок цвета.</li><li>Транспорт: чем больше у хозяина, тем дороже проезд — 25, 50, 100, 200.</li><li>Дубль — бросаешь ещё раз, три дубля подряд — на визаран.</li><li>Не хватает денег — домики и участки сами уходят банку за полцены. Совсем нечем платить — банкрот.</li><li>Минута без хода — сервер ходит за тебя, три раза подряд — выбываешь.</li></ol></details>
       <div class="g-acts">${done ? rmBtn(r) || `<button class="pill" type="button" data-gnew2="magnat">новая партия</button>` : `<button class="pill sm ghost" type="button" data-gresign>сдаться</button>`}<button class="pill sm ghost" type="button" data-gworld>к играм</button></div></div>`;
@@ -10977,7 +11023,7 @@ html.ui2 .u2p-n small { font: 700 12px/1 var(--f-body); color: var(--u-mute, #6B
     const sh = mgSheet(() => { const st = G.row.state || {}, mine = mgMine(st, me.id), groups = [...new Set(mine.map((i) => MG_B[i].g))];
       return `<div class="eyebrow">Дачный магнат · у тебя ${mgM(+st.cash?.[me.id] || 0)}</div><h2 class="h2">Домики и участки</h2><p class="mg-hint">Домики строятся, когда собран весь цвет. Продажа банку — за полцены.</p>
         ${groups.map((g) => `<div class="mg-bg"><span class="mg-bgh" style="--gc:${g != null ? MG_GC[g] : "#A3ABBD"}">${g != null ? `${MG_GN[g]}${mgFull(st, me.id, g) ? " · весь цвет ✓" : ` · не хватает ${MG_B.filter((c, k) => c.g === g && st.own?.[k] !== me.id).map((c) => esc(c.n)).join(", ")}`}` : "Транспорт"}</span>
-          ${mine.filter((i) => MG_B[i].g === g).map((i) => `<div class="mg-brow"><span>${MG_B[i].e} <b>${esc(MG_B[i].n)}</b><small>${mgLv(st, i) === 5 ? "вилла" : mgLv(st, i) ? "🏠×" + mgLv(st, i) : "без домиков"}</small></span>${mgCellBtns(st, i)}</div>`).join("")}</div>`).join("")}`; });
+          ${mine.filter((i) => MG_B[i].g === g).map((i) => `<div class="mg-brow"><span>${MG_B[i].e} <b>${esc(MG_B[i].n)}</b><small>${mgLv(st, i) === 5 ? "вилла" : mgLv(st, i) ? mgIc("home") + "×" + mgLv(st, i) : "без домиков"}</small></span>${mgCellBtns(st, i)}</div>`).join("")}</div>`).join("")}`; });
     mgDoInSheet(sh); };
   const mgTradeSheet = () => {
     const r = G.row, st = r.state || {}, others = gPlayers(r).filter((u) => u !== me.id && !mgOut(st, u)); if (!others.length) return;
