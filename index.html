@@ -3610,6 +3610,11 @@ html.ui2 #crewListBox .h1 { display: none; }
 /* bell: a small neat counter, rings twice and calms down */
 .bell-n { right: -1px; top: -1px; min-width: 16px; height: 16px; padding: 0 4px; font: 800 10px/16px var(--f-body); font-style: normal; box-shadow: 0 0 0 2px #fff; }
 .bell-btn.ring svg { animation-iteration-count: 2; }
+
+/* UI2: premium avatars fill their slot (the frame and the badge sit on the photo, not beside it) */
+.u2-chat > .prem > .ava { width: 100%; height: 100%; font-size: 22px; }
+.u2-chat > .prem .prem-ic, .u2-ring > .prem .prem-ic { right: -2px; bottom: -2px; }
+.u2-chat { padding-left: 18px; }
 </style>
 </head>
 <body>
@@ -4120,7 +4125,7 @@ html.ui2 #crewListBox .h1 { display: none; }
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261112091741"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261112091957"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
