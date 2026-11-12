@@ -1,41 +1,57 @@
 <style>
 *{box-sizing:border-box;margin:0}
-body{font:600 14px/1.35 system-ui,sans-serif;color:#fff;background:#12080C}
-.c{padding:16px 16px max(16px,env(safe-area-inset-bottom));background:radial-gradient(circle at 50% 0,#4A0F1C,#12080C 70%)}
-.e{font-weight:800;font-size:17px}
-.u{margin-top:2px;font-weight:600;font-size:13px;color:#C9A9B0}
-.k{position:relative;display:block;width:100%;height:auto;margin:14px auto 0;max-width:232px;aspect-ratio:5/7;padding:0;border:0;border-radius:20px;background:none;color:#fff;font:inherit;text-align:center;transition:transform .16s ease-in}
+body{font:700 14px/1.35 system-ui,sans-serif;color:#0B1B4D;background:#F3F5FA}
+.c{padding:14px 16px max(14px,env(safe-area-inset-bottom));text-align:center}
+.pr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;text-align:left}
+.pr b{font:800 28px/1 monospace}
+.pr small{font:800 11px/1 system-ui,sans-serif;margin-left:6px}
+.pr span{font-weight:800;font-size:12px}
+.k{position:relative;display:block;width:100%;max-width:214px;height:auto;aspect-ratio:800/1172;margin:12px auto 0;padding:0;border:0;border-radius:20px;background:none;color:#fff;font:inherit;transition:transform .16s ease-in;box-shadow:0 18px 30px -18px rgba(7,27,77,.7)}
 .k.f{transform:scaleX(0)}
-.k:active{transform:scale(.97)}
-.a,.o{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px}
-.a{border:3px solid #F3D9A0;background-color:#A81229;background-image:repeating-linear-gradient(45deg,#B3152B 0,#B3152B 14px,#9C1024 14px,#9C1024 28px)}
-.a i{width:92px;height:92px;border-radius:50%;border:3px solid #F3D9A0;background:#12080C;display:grid;place-items:center}
-.a svg{width:54px;height:54px}
-.a b{margin-top:16px;font-weight:800;font-size:15px;color:#F3D9A0}
-.o{border:3px solid #F3D9A0;background:linear-gradient(165deg,var(--r),var(--q))}
-.o em{font-style:normal;font-weight:800;font-size:12px;padding:6px 12px;border-radius:99px;color:#12080C;background:#F3D9A0}
-.o h2{margin-top:14px;font-weight:800;font-size:29px;line-height:1.05}
-.o p{margin-top:12px;font-weight:600;font-size:13px;color:#F4E6E8}
-.o small{position:absolute;left:0;bottom:14px;width:100%;font-weight:700;font-size:11px;color:#F3D9A0}
-.n{margin-top:14px;font-weight:700;font-size:13px;color:#C9A9B0;text-align:center}
-.n.r{color:#FF8D9B}
-@keyframes p{50%{transform:scale(1.06)}}
-.a i{animation:p 2.4s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.a i{animation:none}}
+.a,.o{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:20px;overflow:hidden;background:#FDFBF2}
+.g>svg,.ai>svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.a{padding:5px}
+.ai{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;border-radius:15px;border:3px solid #071B4D;overflow:hidden;background:radial-gradient(circle at 30% 20%,#2C5BFF,#1E4BFF 45%,#0029CC)}
+.ai>.lg{position:relative;width:80%;height:auto}
+.st{position:relative;margin-top:12px;font:800 13px/1 monospace;letter-spacing:.14em;color:#BFD0FF}
+.st b{display:block;margin-top:4px;font-size:54px;letter-spacing:0;color:#fff}
+.o{display:flex;flex-direction:column;padding:5px}
+.g{position:relative;flex:1;border-radius:15px 15px 4px 4px;border:2.500px solid #111;overflow:hidden;background:var(--l)}
+.g>.b{top:auto;bottom:-2px;height:auto}
+.b .j{fill:#17171C}.b .s{fill:#EBC3A2}.b .h{fill:#FDFBF2}.b .t{fill:var(--d)}.b .x{fill:#0E0E12}.b .r{fill:#2A1B14}
+.b .ol *{fill:#fff;stroke:#fff;stroke-width:13;stroke-linejoin:round}
+.pt{display:flex;align-items:stretch;height:46px;margin-top:4px;border:2.500px solid #111;border-radius:4px 4px 15px 15px;overflow:hidden;color:#111}
+.cd{flex:none;width:60px;padding-left:6px;overflow:hidden;display:flex;align-items:center}
+.cd b{display:block;font:900 30px/1 sans-serif;white-space:nowrap;transform-origin:0 50%;transform:scaleX(.7)}
+.nm{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;padding:0 3px;font:italic 900 15px/1 sans-serif;color:var(--n);text-align:center}
+.nm.m{font-size:12px}.nm.l{font-size:10px}
+.tb{position:relative;flex:none;width:19px;background:#111;overflow:hidden}
+.tb b{position:absolute;left:50%;top:50%;font:800 7px/1 sans-serif;color:#fff;white-space:nowrap;transform:translate(-50%,-50%) rotate(90deg)}
+.ds{margin:12px auto 0;max-width:290px;font-size:13.500px}
+.n{margin:12px auto 0;max-width:270px;font:italic 800 14px/1.3 system-ui,sans-serif}
+.n.r{color:#C4162C}
 </style>
-<div class="c"><div class="e" id="e"></div><div class="u" id="u"></div><button class="k" id="k" onclick="tap()"></button><div class="n" id="n"></div></div>
+<div class="c"><div class="pr"><div><b id="e"></b><small>место</small></div><span id="u"></span></div><button class="k" id="k" onclick="tap()"></button><div class="ds" id="ds"></div><div class="n" id="n"></div></div>
 <script>
 var W=window.TelegramWidget,s={},role=null,busy=0,note='',
-T={city:['#D7263D','#8E1024','Мирный город'],mafia:['#2B3048','#0B0D17','Мафия'],solo:['#8A3FD6','#4B1C8C','Сам за себя']};
+P={maf:['#C1060E','#7D0104','#710103','MAFIA'],don:['#CE0703','#A90300','#6B0102','MAFIA'],kom:['#069F38','#017120','#03450D','POLICE'],pat:['#03C5C8','#026A70','#03595D','PATROL'],kur:['#E96A0D','#A43301','#A53302','LOVER'],doc:['#0443E9','#02238D','#022490','DOCTOR'],pri:['#CBCBC8','#555','#454544','PRIEST'],man:['#681982','#460D56','#490C59','MANIAC'],mir:['#FDC702','#DDA701','#593903','CIVILIAN']},
+F={mafia:['maf','MAFIA'],solo:['man','SOLO'],city:['mir','CITY']},
+R,B='<path class="j" d="M4 250c4-46 36-60 72-70l24 8 24-8c36 10 68 24 72 70z"/><path class="s" d="M83 132h34v54l-17 10-17-10z"/><path class="h" d="M76 180l24 44 24-44-7-8H83z"/><path class="t" d="M94 190h12l3 10-9 40-9-40z"/><ellipse class="s" cx="100" cy="100" rx="39" ry="47"/>';
+R='<path class="r" d="M60 104c-4-40 14-54 40-54s44 14 40 54c-8-16-20-26-40-26s-32 10-40 26z"/>';
+var H='<path class="x" d="M60 78c0-40 12-58 28-60l12 5 12-5c16 2 28 20 28 60z"/><path class="t" d="M60 60c26 8 54 8 80 0v18H60z"/><ellipse class="x" cx="100" cy="80" rx="76" ry="12"/>';
 function $(i){return document.getElementById(i)}
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function pad(n){return(n<10?'0':'')+(n|0)}
+function chk(c){for(var d='',y=0;y<=364;y+=28)for(var x=0;x<=252;x+=28)d+='M'+x+' '+(y-14)+'l14 14-14 14-14-14z';return'<svg viewBox="0 0 240 350" preserveAspectRatio="xMidYMid slice"><path fill="'+c+'" d="'+d+'"/></svg>'}
 function draw(){
-$('e').textContent='Твоя карта'+(s.s?' · место '+s.s:'');
-$('u').textContent=s.h?'Ведущий: '+s.h:'';
-var k=$('k');
-if(role){var t=T[role.t]||T.city;k.innerHTML='<span class="o" style="--r:'+t[0]+';--q:'+t[1]+'"><em>'+t[2]+'</em><h2>'+esc(role.r)+'</h2>'+(role.d?'<p>'+esc(role.d)+'</p>':'')+'<small>нажми, чтобы спрятать</small></span>'}
-else k.innerHTML='<span class="a"><i><svg viewBox="0 0 24 24" fill="none" stroke="#F3D9A0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5c0 1.4 4 2.5 9 2.5s9-1.100 9-2.500c0-.900-1.700-1.700-4.200-2.100L15.500 6.500c-.300-1.200-1.300-1.700-2.300-1.200L12 5.900l-1.200-.600c-1-.500-2 0-2.300 1.200L7.200 14.400C4.700 14.800 3 15.600 3 16.500zM7.500 13c3 .800 6 .800 9 0"/></svg></i><b>'+(busy?'Открываю…':'Нажми, чтобы открыть')+'</b></span>';
-var n=$('n');n.className='n'+(note?' r':'');n.textContent=note||(role?'':'Открой, когда никто не смотрит')}
+$('e').innerHTML=pad(s.s);
+$('u').innerHTML=s.h?'Ведущий: '+esc(s.h):'';
+var k=$('k'),nm,p,f,hat;
+if(role){f=F[role.t]||F.city;p=P[role.i]||P[f[0]];hat=role.t=='mafia';nm=String(role.r||'').toUpperCase();
+k.innerHTML='<span class="o" style="--l:'+p[0]+';--d:'+p[1]+';--n:'+p[2]+'"><span class="g">'+chk(p[1])+'<svg class="b" viewBox="0 0 200 250"><g class="ol">'+B+(hat?H:R)+'</g>'+B+(hat?H:R)+'</svg></span><span class="pt"><span class="cd"><b>'+esc(role.c||'')+'</b></span><span class="nm'+(nm.length>11?' l':nm.length>6?' m':'')+'">'+esc(nm)+'</span><span class="tb"><b>'+(P[role.i]?p[3]:f[1])+'</b></span></span></span>'}
+else k.innerHTML='<span class="a"><span class="ai">'+chk('rgba(255,255,255,.07)')+'<svg class="lg" viewBox="0 0 200 150"><circle cx="100" cy="72" r="66" fill="#6E97FF" stroke="#0A2A9E" stroke-width="5"/><path d="M52 44c22-14 44-6 50 8s26 10 34 26-10 34-30 30-22-24-40-26-26-24-14-38z" fill="#A9C2FF"/><g font-family="sans-serif" font-style="italic" font-weight="900" font-size="50" text-anchor="middle"><text x="100" y="92" fill="#0A2A9E" stroke="#0A2A9E" stroke-width="12" stroke-linejoin="round">dacha</text><text x="100" y="92" fill="#fff">dacha</text></g><rect x="112" y="104" width="84" height="42" rx="7" fill="#FDFBF2" stroke="#111" stroke-width="3"/><path d="M176 104h13a7 7 0 0 1 7 7v28a7 7 0 0 1-7 7h-13z" fill="#111"/><text x="144" y="137" font-family="sans-serif" font-weight="900" font-size="30" text-anchor="middle" fill="#111">MAF</text></svg><span class="st">МЕСТО<b>'+pad(s.s)+'</b></span></span></span>';
+$('ds').innerHTML=role?esc(role.d||''):'';
+var n=$('n');n.className='n'+(note?' r':'');n.innerHTML=esc(note||(busy?'Открываю…':role?'Нажми, чтобы закрыть. Открыть снова можно в любой момент':'Твоя карта пришла. Убедись, что никто не смотрит, и нажми'))}
 function flip(){var k=$('k');k.classList.add('f');setTimeout(function(){draw();k.classList.remove('f')},170)}
 function tap(){if(busy)return;note='';
 if(role){role=null;return flip()}

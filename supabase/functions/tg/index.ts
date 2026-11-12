@@ -4,7 +4,7 @@
 // POST {action:"poll", question, options, test} / {action:"poll_close", poll_id} -> @tivishka only
 // POST ?hook=1 (Telegram webhook)  -> answers /start with a "Дача" button, takes poll answers (callback_query pv:<poll>:<i>)
 import { createClient } from "npm:@supabase/supabase-js@2.117.0";
-import { W_CARD, W_EVENT, W_INVITE } from "./widgets.ts";
+import { W_CARD, W_EVENT, W_INVITE, W_MAFIA } from "./widgets.ts";
 
 const BOT = Deno.env.get("TELEGRAM_BOT_TOKEN")!;
 const PEPPER = Deno.env.get("TG_AUTH_PEPPER")!;
@@ -121,9 +121,9 @@ async function widgetQuery(q: any) {
   }
 
   if (kind === "k") {   // the mafia card: k:<game> -> the role goes only into the answer, never into the message itself
-    if (d[1] === "demo") return answer({ r: "Комиссар", t: "city", d: "Это пример. В настоящей игре здесь будет твоя роль — её видишь только ты." });
+    if (d[1] === "demo") return answer({ r: "Комиссар", t: "city", i: "kom", c: "COM", d: "Это пример. В настоящей игре здесь будет твоя роль — её видишь только ты." });
     if (!prof) return answer({ m: "Сначала открой приложение кнопкой «Дача»" });
-    const { data: seat } = await admin.from("seats").select("id,seat,role_name,team,role_desc,seen_at,games!inner(status,mafia_sees_family)").eq("game_id", d[1] || "").eq("user_id", prof.id).maybeSingle();
+    const { data: seat } = await admin.from("seats").select("id,seat,role_id,role_name,role_code,team,role_desc,seen_at,games!inner(status,mafia_sees_family)").eq("game_id", d[1] || "").eq("user_id", prof.id).maybeSingle();
     if (!seat) return answer({ m: "Этой карты уже нет" });
     if ((seat as any).games?.status !== "live") return answer({ m: "Игра уже закончилась" });
     let fam = "";
@@ -132,7 +132,7 @@ async function widgetQuery(q: any) {
       if (f?.length) fam = ` Твоя семья: ${f.length > 1 ? "места" : "место"} ${f.map((x: any) => x.seat).join(", ")}.`;
     }
     if (!seat.seen_at) await admin.from("seats").update({ seen_at: new Date().toISOString() }).eq("id", seat.id);
-    return answer({ r: cut(seat.role_name, 30), t: seat.team, d: cut(seat.role_desc || "", 170) + fam });
+    return answer({ r: cut(seat.role_name, 30), t: seat.team, i: seat.role_id, c: cut(seat.role_code || "", 4), d: cut(seat.role_desc || "", 170) + fam });
   }
 
   if (kind === "i") {   // an invitation: i:<invite>:<ok|no>
@@ -311,7 +311,7 @@ async function broadcast(req: Request, body: any) {
       r = text ? await tgApi("sendMessage", { chat_id: chat, text, reply_markup: mk, link_preview_options: { is_disabled: false } }) : { ok: true };
     }
     if (wBase && r.ok) {
-      let wr: any = await sendWidget(chat, W_EVENT, eventState(wBase, wGoing, uidOf.get(chat) || null), wShort);
+      let wr: any = await sendWidget(chat, game === "mafia" ? W_MAFIA : W_EVENT, eventState(wBase, wGoing, uidOf.get(chat) || null), wShort);
       if (widgetRefused(wr)) wr = await tgApi("sendMessage", { chat_id: chat, text: wShort, reply_markup: { inline_keyboard: [joinBtn] } });
       if (!text && !media) r = wr;
     }
