@@ -3463,6 +3463,9 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 .pk-norb { align-self: center; padding: 9px 14px; border-radius: 99px; background: rgba(7,27,77,.08); color: var(--muted); font: 800 12.5px/1.2 var(--f-body); }
 .lg-rb.lg-left { width: fit-content; color: #1E40AF; }
 
+.dk-cheat { margin: -4px 0 10px; padding: 9px 12px; border-radius: 14px; background: #FFF4D6; color: #6B4A00; font: 700 12.5px/1.35 var(--f-body); }
+.dk-cheat b { color: #B42318; }
+
 /* ========== UI2 — «жёлтое небо, белый лист» ========== */
 html.ui2 { --u-sun: #FFC533; --u-blue: #0A3BFF; --u-ink: #0B1B4D; --u-mist: #EEF2FB; --u-coral: #FF4D5E; --bg: #F3F5FA; --sh: 0 1px 0 rgba(11,27,77,.04), 0 14px 30px -20px rgba(11,27,77,.32); }
 html.ui2 body { background: var(--bg) !important; }
@@ -4113,7 +4116,7 @@ html.ui2 #crewListBox .h1 { display: none; }
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261112091108"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261112091154"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -9600,11 +9603,12 @@ html.ui2 #crewListBox .h1 { display: none; }
   const openTableSetup = async (k, pre) => {
     if (!me) return go("auth");
     if (!people.length) await loadPeople();
-    const sel = new Set(pre ? [pre] : []); let stack = 500, mins = 0, grow = true, rebuy = true, mode = "cash"; const maxF = k === "magnat" ? 5 : 7;
+    const sel = new Set(pre ? [pre] : []); let stack = 500, mins = 0, grow = true, rebuy = true, mode = "cash", cheat = false; const maxF = k === "magnat" ? 5 : 7;
     const list = people.filter((p) => p.id !== me.id && !lockedIds.has(p.id)).sort((a, b) => a.nick.localeCompare(b.nick));
     const v = document.createElement("div"); v.className = "veil bank-veil";
     const head = () => `<div class="ts-head"><span class="ts-art">${gameArt(k)}</span><div><div class="eyebrow">${k === "magnat" ? "Дачный магнат · участки, домики, сделки" : k === "poker" ? "Ривер · 2 карты в руке, 5 на столе" : "Дурак · подкидной · 52 карты"}</div>
         <h2 class="h2">Кого зовём за стол?</h2><small>до ${maxF} друзей · ${sel.size ? `выбрано ${sel.size}` : "выбери хотя бы одного"}</small></div></div>
+      ${k === "durak" ? `<div class="ts-stack ts-mode" role="group" aria-label="Режим">${[[false, "🃏 Честно", "по правилам"], [true, "🕵️ Мухлёж", "бей чем хочешь"]].map(([c, t, d]) => `<button type="button" data-tcheat="${c ? 1 : 0}" aria-pressed="${c === cheat}"><b>${t}</b><small>${d}</small></button>`).join("")}</div>` : ""}
       ${k === "poker" ? `<div class="ts-stack ts-mode" role="group" aria-label="Режим">${PK_MODES.map(([m, t, d]) => `<button type="button" data-tmode="${m}" aria-pressed="${m === mode}"><b>${t}</b><small>${d}</small></button>`).join("")}</div>
         <div class="ts-stack" role="group" aria-label="Стек">${PK_STACKS.map((s) => `<button type="button" data-tstack="${s}" aria-pressed="${s === stack}">${chipSvg()}<b>${s}</b><small>блайнды ${s / 100}/${s / 50}</small></button>`).join("")}</div>
         <div class="ts-stack ts-opts" role="group" aria-label="Правила стола" ${mode === "own" ? "" : "hidden"}><button type="button" data-topt="grow" aria-pressed="${grow}"><b>📈 ${grow ? "Блайнды растут" : "Блайнды не растут"}</b><small>${grow ? "вдвое каждые 10 раздач" : "всю игру одинаковые"}</small></button><button type="button" data-topt="rebuy" aria-pressed="${rebuy}"><b>💸 ${rebuy ? "Докупка есть" : "Без докупки"}</b><small>${rebuy ? "вылетел — можно докупиться" : "вылетел — выбыл"}</small></button></div>` : ""}
@@ -9622,15 +9626,16 @@ html.ui2 #crewListBox .h1 { display: none; }
       const sb0 = e.target.closest("[data-tstack]"); if (sb0) { stack = +sb0.dataset.tstack; haptic("tap"); return sync(); }
       const mb0 = e.target.closest("[data-tmins]"); if (mb0) { mins = +mb0.dataset.tmins; haptic("tap"); return sync(); }
       const md0 = e.target.closest("[data-tmode]"); if (md0) { mode = md0.dataset.tmode; haptic("tap"); return sync(); }
+      const ch0 = e.target.closest("[data-tcheat]"); if (ch0) { cheat = ch0.dataset.tcheat === "1"; haptic("tap"); return sync(); }
       const ob0 = e.target.closest("[data-topt]"); if (ob0) { if (ob0.dataset.topt === "grow") grow = !grow; else rebuy = !rebuy; haptic("tap"); return sync(); }
       const r0 = e.target.closest("[data-tpick]");
       if (r0) { const id = r0.dataset.tpick; if (sel.has(id)) sel.delete(id); else { if (sel.size >= maxF) return toast(k === "magnat" ? "В магната играют до 6 человек" : "За столом максимум 8 человек"); sel.add(id); }
         r0.setAttribute("aria-pressed", sel.has(id)); haptic("tap"); return sync(); }
       if (e.target.closest("[data-tgo]") && sel.size) {
         const ids = [...sel];
-        const { data: id, error } = await sb.rpc("game_create", { k, opps: ids, o: k === "poker" && mode !== "own" ? { stack, mode, grow: mode === "tour", rebuy: true } : { stack, mins, grow, rebuy } });
+        const { data: id, error } = await sb.rpc("game_create", { k, opps: ids, o: k === "durak" ? { cheat } : k === "poker" && mode !== "own" ? { stack, mode, grow: mode === "tour", rebuy: true } : { stack, mins, grow, rebuy } });
         if (error) return toast(/too many/.test(error.message) ? "Слишком много приглашений — подожди немного" : "Не получилось: " + humanErr(error));
-        const what = k === "magnat" ? "сыграть в Дачного магната" : k === "poker" ? "сыграть в Ривер" : ids.length > 1 ? "сыграть в дурака компанией" : "сыграть в дурака";
+        const what = k === "magnat" ? "сыграть в Дачного магната" : k === "poker" ? "сыграть в Ривер" : `сыграть в дурака${ids.length > 1 ? " компанией" : ""}${cheat ? " с мухлежом 🕵️" : ""}`;
         ids.forEach((to) => sb.functions.invoke("tg", { body: { action: "world_invite", to, what, game: id } }).catch(() => {}));
         haptic("card"); v.remove(); toast(ids.length > 1 ? `Позвал ${ids.length} человек — как сядут, начнёте` : `Позвал ${personOf(ids[0]).nick} — как примет, начнёте`);
         go("game", id);
@@ -9648,7 +9653,7 @@ html.ui2 #crewListBox .h1 { display: none; }
       <div class="g-title"><span class="gt-code">${GAMES_W[r.kind].code} · ${r.kind === "poker" ? "стол на компанию" : r.kind === "magnat" ? "2–6 дачников" : "подкидной"}</span><b>${GAMES_W[r.kind].name}</b></div>
       <div class="lob-felt felt2"><span class="lob-art">${gameArt(r.kind)}</span>
         <div class="lob-info"><b>${dead ? "Стол не собрался" : `За столом ${inN} из ${ps.length}`}</b>
-          <small>${r.kind === "magnat" ? `У всех по 1500 · участки, домики и сделки · ${+r.opts?.mins ? `игра на ${r.opts.mins} минут, побеждает самый богатый` : "до последнего, кто не обанкротится"}` : r.kind === "poker" ? pkRules(r) : "52 карты · по 6 в руку · подкидывают все · последний с картами — дурак"}</small></div></div>
+          <small>${r.kind === "magnat" ? `У всех по 1500 · участки, домики и сделки · ${+r.opts?.mins ? `игра на ${r.opts.mins} минут, побеждает самый богатый` : "до последнего, кто не обанкротится"}` : r.kind === "poker" ? pkRules(r) : r.opts?.cheat ? "С мухлежом: бей и подкидывай чем хочешь · увидел мухлёж — жми на пару · поймали — берёшь" : "52 карты · по 6 в руку · подкидывают все · последний с картами — дурак"}</small></div></div>
       <div class="lob-list">${ps.map((u) => { const p = personOf(u), s = lb[u] || "invited";
         return `<div class="lob-row ${s}">${avaP({ ...p, id: u })}<span class="nm"><b>${esc(p.nick)}${u === me.id ? " · ты" : ""}</b><small>${u === r.a ? "собрал стол · " : ""}${tag[s][0]}</small></span>${host && !dead && s !== "in" && u !== r.a ? `<button class="lob-sw" type="button" data-lbsw="${u}">заменить</button>` : `<i>${tag[s][1]}</i>`}</div>`; }).join("")}</div>
       <p class="lob-note">${dead ? "Никто не сел — можно собрать новый стол." : host ? (inN >= 2 ? "Можно начинать, остальные подтянутся в следующий раз. Или подожди всех — игра начнётся сама." : r.kind === "poker" ? "Как только сядет хотя бы один — сразу начнём, остальные подсядут позже." : "Ждём, пока кто-нибудь сядет за стол.") : mine === "invited" ? `${esc(personOf(r.a).nick)} зовёт тебя за стол.` : "Ты за столом. Начнём, когда все ответят или хозяин нажмёт «начать»."}</p>
@@ -9690,9 +9695,9 @@ html.ui2 #crewListBox .h1 { display: none; }
     const iDef = st.def === me.id, iAtt = st.att === me.id, iOut = done.includes(me.id), myTurn = act && r.turn === me.id;
     const hand = [...(G.hand || [])].sort((x, y) => (x[1] === tr[1]) - (y[1] === tr[1]) || x[1].localeCompare(y[1]) || dkRank(x) - dkRank(y));
     const ranksOn = new Set(tbl.flat().filter(Boolean).map((c) => c[0])), lim = st.limit ?? 6, defN = st.hands?.[st.def] ?? 0;
-    const roomToThrow = act && !iDef && !iOut && tbl.length > 0 && tbl.length < lim && open + 1 <= defN;
-    const canThrowAny = roomToThrow && hand.some((c) => ranksOn.has(c[0]));
-    const playable = (c) => !act || iOut ? false : iDef ? tbl.some((x) => !x[1] && dkBeats(c, x[0], tr)) : !tbl.length ? iAtt : roomToThrow && ranksOn.has(c[0]);
+    const roomToThrow = act && !iDef && !iOut && tbl.length > 0 && tbl.length < lim && open + 1 <= defN, cheat = !!r.opts?.cheat;
+    const canThrowAny = roomToThrow && (cheat ? hand.length > 0 : hand.some((c) => ranksOn.has(c[0])));
+    const playable = (c) => !act || iOut ? false : iDef ? (cheat ? open > 0 : tbl.some((x) => !x[1] && dkBeats(c, x[0], tr))) : !tbl.length ? iAtt : roomToThrow && (cheat || ranksOn.has(c[0]));
     const nm = (u) => esc(personOf(u).nick), loser = st.loser;
     const role = (u) => done.includes(u) ? "вышел ✓" : !act ? "" : u === st.def ? "отбивается" : u === st.att ? "ходит" : passed.includes(u) ? "пас" : "";
     let line;
@@ -9702,10 +9707,11 @@ html.ui2 #crewListBox .h1 { display: none; }
     else if (iDef) line = open ? "Отбивайся или бери" : "Всё отбито — ждём, подкинут ли ещё";
     else if (!tbl.length) line = iAtt ? "Твой ход — ходи любой картой" : `Ходит <b>${nm(st.att)}</b> под <b>${nm(st.def)}</b>`;
     else if (open) line = canThrowAny ? `<b>${nm(st.def)}</b> отбивается · можешь подкинуть` : `<b>${nm(st.def)}</b> отбивается`;
-    else line = canThrowAny && !passed.includes(me.id) ? "Всё отбито — подкинь или «бито»" : "Ждём остальных";
+    else line = cheat && iAtt && !passed.includes(me.id) ? "Всё отбито — присмотрись к парам и жми «бито»" : canThrowAny && !passed.includes(me.id) ? "Всё отбито — подкинь или «бито»" : "Ждём остальных";
     const opps = seatOrder(ps);
     box.innerHTML = `<div class="g-wrap g-durak g-multi">
-      <div class="g-title"><span class="gt-code">CRD · подкидной${ps.length > 2 ? ` · ${ps.length} игроков` : ""}</span><b>Дурак</b></div>
+      <div class="g-title"><span class="gt-code">CRD · подкидной${ps.length > 2 ? ` · ${ps.length} игроков` : ""}${cheat ? " · с мухлежом" : ""}</span><b>Дурак</b></div>
+      ${cheat && act ? `<div class="dk-cheat">🕵️ Бей и подкидывай чем хочешь. Заметил мухлёж — нажми на пару. Поймали — берёшь${(st.miss || []).includes(me.id) ? " · <b>ты уже ошибся в этом коне</b>" : ""}</div>` : ""}
       <div class="dk-opps n${Math.min(opps.length, 7)}">${opps.map((u) => { const n = st.hands?.[u] ?? 0, p = personOf(u);
         return `<div data-u="${u}" class="dk-opp ${act && r.turn === u ? "act" : ""} ${done.includes(u) ? "out" : ""} ${loser === u ? "lose" : ""}">
           <span class="do-av">${avaP({ ...p, id: u })}${u === st.att && act ? `<i class="do-tag att">⚔</i>` : u === st.def && act ? `<i class="do-tag def">🛡</i>` : ""}</span>
@@ -9727,6 +9733,7 @@ html.ui2 #crewListBox .h1 { display: none; }
       <div class="dk-hand">${dkHandRows(hand.map((c) => dkCard(c, `${playable(c) ? "ok" : act && !iOut ? "dim" : ""} ${G.sel === c ? "sel" : ""} ${c[1] === tr[1] ? "is-tr" : ""}`, `data-dkc="${c}" role="button" tabindex="0"`)), Math.min(440, (box.clientWidth || 360)) - 8)}</div>
       <div class="g-acts">${act && iDef && open ? `<button class="pill red" type="button" data-dkact="take">беру</button>` : ""}
         ${act && !iDef && !iOut && tbl.length && !open && !passed.includes(me.id) ? `<button class="pill" type="button" data-dkact="pass">${iAtt ? "бито" : "пас — не подкидываю"}</button>` : ""}
+        ${act && cheat && !iOut && tbl.length && !(st.miss || []).includes(me.id) ? `<button class="pill ghost" type="button" data-dkcatch>🕵️ поймал</button>` : ""}
         ${act ? `<button class="pill sm ghost" type="button" data-gresign>сдаться</button>` : rmBtn(r)}<button class="pill sm ghost" type="button" data-gworld>к играм</button></div>
     </div>`;
   };
@@ -9920,10 +9927,11 @@ html.ui2 #crewListBox .h1 { display: none; }
       G.dkFx = {}; if (bt.length > at.length) G.dkFx.pair = bt.length - 1;
       bt.forEach((x, i) => { if (x[1] && at[i] && !at[i][1]) G.dkFx.cover = i; });
       if (la) {
-        const t = { attack: at.length ? `подкидывает ${fxCard(la.c)}` : `ходит ${fxCard(la.c)}`, defend: `бьёт ${fxCard(la.c)}`, take: "беру!", pass: "пас" }[la.a];
+        const t = { attack: at.length ? `подкидывает ${fxCard(la.c)}` : `ходит ${fxCard(la.c)}`, defend: `бьёт ${fxCard(la.c)}`, take: "беру!", pass: "пас", catch: la.ok ? "поймал! 🕵️" : "зря заподозрил 🤨" }[la.a];
+        if (la.a === "catch" && la.ok) T(() => { fxFlash(`${nick(la.who)} мухлевал — ${la.k === "def" ? "берёт карты" : "карта вернулась"}`, "bad"); sfx("take"); });
         T(() => { fxSay(la.u, t, la.a === "take" ? "bad" : la.a === "defend" ? "ok" : ""); if (la.a === "attack") sfx("card"); else if (la.a === "defend") sfx("beat"); else if (la.a === "pass") sfx("pass"); });
       }
-      if (at.length && !bt.length) {
+      if (at.length && !bt.length && !(la?.a === "catch" && la.ok)) {
         const bito = (+b.out || 0) > (+a.out || 0);
         T(() => { fxFlash(bito ? "Бито!" : `${nick(a.def)} берёт карты`, bito ? "ok" : "bad"); sfx(bito ? "bito" : "take"); if ((+b.hands?.[me.id] || 0) > (+a.hands?.[me.id] || 0) && (+b.deck || 0) < (+a.deck || 0)) sfx("deal", 0.4); });
       }
@@ -9981,15 +9989,28 @@ html.ui2 #crewListBox .h1 { display: none; }
     if (G.busy) return; G.busy = true;
     const { error } = await sb.rpc("durak_play", { g: G.row.id, act, card, i });
     G.busy = false; G.sel = null;
-    if (error) { toast({ "rank not on table": "Подкинуть можно только карту того же достоинства", "table full": "Больше подкинуть нельзя", "does not beat": "Эта карта не бьёт", "not your turn": "Сейчас не твой ход", "you are out": "Ты уже вышел из игры" }[error.message.match(/rank not on table|table full|does not beat|not your turn|you are out/)?.[0]] || "Не получилось: " + humanErr(error)); }
+    if (error) { toast({ "rank not on table": "Подкинуть можно только карту того же достоинства", "table full": "Больше подкинуть нельзя", "does not beat": "Эта карта не бьёт", "not your turn": "Сейчас не твой ход", "you are out": "Ты уже вышел из игры", "one miss per round": "Ты уже ошибся в этом коне — лови в следующем", "bad pair": "Этой пары уже нет" }[error.message.match(/rank not on table|table full|does not beat|not your turn|you are out|one miss per round|bad pair/)?.[0]] || "Не получилось: " + humanErr(error)); }
     haptic("tap"); await refreshGame(); if (error) drawGame();
+  };
+  // «С мухлежом»: tap a pair you think is crooked
+  const dkCatch = (i) => {
+    const r = G.row, st = r?.state || {}, tbl = st.table || [];
+    if (!r?.opts?.cheat || r.status !== "active" || (st.done || []).includes(me.id)) return;
+    if ((st.miss || []).includes(me.id)) return toast("Ты уже ошибся в этом коне — лови в следующем");
+    if (!tbl.length) return toast("На столе пусто");
+    const go2 = (k) => dkPlay("catch", null, k);
+    if (i != null) return choose({ eyebrow: "С мухлежом", title: "Поймал на мухлеже?", text: "Мухлевали тут — мухлёжник берёт карты (или его карта вернётся ему). Ошибёшься — до конца кона ловить больше нельзя.",
+      options: [{ label: "🕵️ Поймал!", run: () => go2(i) }] });
+    choose({ eyebrow: "С мухлежом", title: "Где мухлевали?", text: "Выбери пару. Ошибёшься — до конца кона ловить больше нельзя.",
+      options: tbl.map((x, k) => ({ label: `${fxCard(x[0])}${x[1] ? ` ← ${fxCard(x[1])}` : " · не побита"}`, run: () => go2(k) })) });
   };
   const dkTapCard = (c) => {
     const r = G.row, st = r.state || {}, tbl = st.table || [], tr = st.trump;
     if (r.status !== "active" || (st.done || []).includes(me.id)) return;
     if (st.def === me.id) {
       if (!tbl.some((x) => !x[1])) return toast("Сейчас нечего отбивать");
-      const targets = tbl.map((x, i) => (!x[1] && dkBeats(c, x[0], tr) ? i : -1)).filter((i) => i >= 0);
+      let targets = tbl.map((x, i) => (!x[1] && dkBeats(c, x[0], tr) ? i : -1)).filter((i) => i >= 0);
+      if (!targets.length && r.opts?.cheat) targets = tbl.map((x, i) => (!x[1] ? i : -1)).filter((i) => i >= 0);
       if (!targets.length) return toast("Эта карта ничего не бьёт");
       if (targets.length === 1) return dkPlay("defend", c, targets[0]);
       G.sel = c; haptic("tap"); drawDurak(); return toast("Нажми, какую карту на столе бьёшь");
@@ -10418,6 +10439,8 @@ html.ui2 #crewListBox .h1 { display: none; }
     const sq = e.target.closest("[data-sq]"); if (sq) return tapSquare(+sq.dataset.sq);
     const dc = e.target.closest("[data-dkc]"); if (dc) return dkTapCard(dc.dataset.dkc);
     const dp = e.target.closest("[data-dkpair]"); if (dp && G.sel) return dkPlay("defend", G.sel, +dp.dataset.dkpair);
+    if (dp && G.row?.opts?.cheat) return dkCatch(+dp.dataset.dkpair);
+    if (e.target.closest("[data-dkcatch]")) return dkCatch(null);
     const da = e.target.closest("[data-dkact]"); if (da) return dkPlay(da.dataset.dkact);
     const pw = e.target.closest(".pk-seat.swap[data-u]"); if (pw && G.row?.kind === "poker") return lobbyPick(pw.dataset.u);
     const b = e.target.closest("button"); if (!b) return;
