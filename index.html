@@ -3615,6 +3615,55 @@ html.ui2 #crewListBox .h1 { display: none; }
 .u2-chat > .prem > .ava { width: 100%; height: 100%; font-size: 22px; }
 .u2-chat > .prem .prem-ic, .u2-ring > .prem .prem-ic { right: -2px; bottom: -2px; }
 .u2-chat { padding-left: 18px; }
+
+/* ========== UI2 · games: every game has its own sky ========== */
+html.ui2 { --sky1: #FFD15C; --sky2: var(--u-sun); --sky-ink: var(--u-ink); }
+html.ui2 body::before { background: var(--sky1) !important; }
+html.ui2 .ground { background: linear-gradient(180deg, var(--sky1), var(--sky2)) !important; }
+html.ui2[data-v="hub"] .ground { background: repeating-conic-gradient(from 45deg, rgba(255,255,255,.17) 0 25%, transparent 0 50%) 0 0 / 30px 30px, linear-gradient(180deg, #FFD15C, var(--u-sun)) !important; }
+html.ui2 body.pdark .ground { background: #0A0D16 !important; }
+html.ui2 .topbar { background: color-mix(in srgb, var(--sky1) 94%, transparent) !important; }
+html.ui2 body.pdark .topbar { background: linear-gradient(#0A0D16, rgba(10,13,22,.85)) !important; }
+html.ui2 .top-title { color: var(--sky-ink); }
+html.ui2[data-v="game"][data-g="chess"] { --sky1: #22368A; --sky2: #0E1B4F; --sky-ink: #fff; }
+html.ui2[data-v="game"][data-g="checkers"] { --sky1: #E2384C; --sky2: #B3172B; --sky-ink: #fff; }
+html.ui2[data-v="game"][data-g="sea"] { --sky1: #1E7BE0; --sky2: #0C55B4; --sky-ink: #fff; }
+html.ui2[data-v="game"][data-g="durak"] { --sky1: #2A58E6; --sky2: #1537A6; --sky-ink: #fff; }
+html.ui2[data-v="game"][data-g="poker"] { --sky1: #1FA36A; --sky2: #10734A; --sky-ink: #fff; }
+html.ui2[data-v="game"][data-g="magnat"] { --sky1: #FF9A3D; --sky2: #F2701C; --sky-ink: #fff; }
+html.ui2[data-v="shron"], html.ui2[data-v="game"][data-g="shron"] { --sky1: #2A3040; --sky2: #141821; --sky-ink: #FFC83D; }
+html.ui2[data-v="home"], html.ui2[data-v="player"], html.ui2[data-v="card"], html.ui2[data-v="notes"], html.ui2[data-v="host"], html.ui2[data-v="events"], html.ui2[data-v="deck"], html.ui2[data-v="pick"], html.ui2[data-v="count"], html.ui2[data-v="roles"], html.ui2[data-v="live"], html.ui2[data-v="done"], html.ui2[data-v="people"], html.ui2[data-v="month"] { --sky1: #4A1238; --sky2: #1E0B26; --sky-ink: #fff; }
+html.ui2[data-s="volley"] { --sky1: #FFA63D; --sky2: #F27A1A; --sky-ink: #fff; }
+html.ui2[data-s="foot"] { --sky1: #35C06E; --sky2: #14903F; --sky-ink: #fff; }
+html.ui2[data-v="fm"] { --sky1: #3A2A9C; --sky2: #1B145F; --sky-ink: #fff; }
+html.ui2[data-v="premium"] { --sky1: #2A2A33; --sky2: #131317; --sky-ink: #CDB78A; }
+html.ui2[data-v="game"] .ground { height: 124px; }
+/* the game's name lives in the top bar; under it — one quiet line and the sound button */
+html.ui2 .g-wrap .g-title b { display: none; }
+html.ui2 .g-wrap .g-title { min-height: 40px; align-content: center; padding-right: 50px; }
+html.ui2 .g-wrap .g-title .gt-code { display: block !important; padding: 0; background: none; color: rgba(255,255,255,.88); font: 800 13.5px/1.25 var(--f-body); letter-spacing: 0; text-transform: none; }
+html.ui2 .g-wrap .g-title .gt-code::before { content: none; }
+html.ui2 .g-wrap .g-title .gt-code:empty { display: none !important; }
+html.ui2[data-g="shron"] .g-wrap .g-title .gt-code { color: #FFC83D; }
+/* tables and boards: a clean white rim instead of wood and gold */
+html.ui2 .dk-felt, html.ui2 .pk-table, html.ui2 .lob-felt { box-shadow: 0 0 0 4px #fff, 0 24px 38px -22px rgba(11,27,77,.8) !important; border: 0 !important; }
+html.ui2 .pk-table, html.ui2[data-g="poker"] .lob-felt { background: repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 14px, transparent 14px 28px), repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 14px, transparent 14px 28px), radial-gradient(120% 100% at 50% 0%, #2BB57A 0%, #13804F 55%, #0B5236 100%) !important; }
+html.ui2 .g-board { box-shadow: 0 0 0 4px #fff, 0 22px 36px -18px rgba(7,27,77,.75) !important; }
+html.ui2 .sea-grid { box-shadow: 0 0 0 4px #fff, 0 20px 32px -18px rgba(7,27,77,.8); }
+html.ui2 .dk-opp { border-radius: 22px; }
+html.ui2 .g-line { font-size: 16px; }
+html.ui2 .g-clock { height: 28px; }
+html.ui2 .g-acts { gap: 10px; }
+html.ui2 .g-acts .pill:not(.sm) { min-height: 50px; border-radius: 18px; }
+html.ui2 .g-acts .pill.sm.ghost { background: #fff; color: var(--u-ink); box-shadow: 0 0 0 1px var(--hair), 0 6px 14px -10px rgba(11,27,77,.4); }
+html.ui2 .pk-me { border-radius: 26px; }
+
+/* UI2 games polish: no seam under the top bar, the sub-line never wraps */
+html.ui2 .ground { background: linear-gradient(180deg, var(--sky1) 0 66px, var(--sky2)) !important; }
+html.ui2[data-v="hub"] .ground { background: repeating-conic-gradient(from 45deg, rgba(255,255,255,.17) 0 25%, transparent 0 50%) 0 0 / 30px 30px, linear-gradient(180deg, #FFD15C, var(--u-sun)) !important; }
+html.ui2 body.pdark .ground { background: #0A0D16 !important; }
+html.ui2[data-v="game"] .ground { height: 142px; }
+html.ui2 .g-wrap .g-title .gt-code { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 </style>
 </head>
 <body>
@@ -4125,7 +4174,7 @@ html.ui2 #crewListBox .h1 { display: none; }
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261112091957"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261112092418"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -6430,6 +6479,8 @@ html.ui2 #crewListBox .h1 { display: none; }
   const U2_SHOW = ["hub", "crew", "online", "inbox", "ratings", "profile", "fm", "sport", "sportlist", "sportrate", "cevent", "premium", "people", "month", "deck", "events", "requests"];
   function ui2Nav(view) {
     const R = document.documentElement, U = ui2St(); R.dataset.v = view;
+    if (["sport", "sportlist", "sportrate", "sportorg"].includes(view)) R.dataset.s = sportId || ""; else delete R.dataset.s;
+    if (view === "game") { try { ui2Game(); } catch {} }
     let bar = document.getElementById("ui2Tab");
     if (!ui2On()) { if (bar) bar.hidden = true; R.classList.remove("u2-tabs"); return; }
     if (!bar) {
@@ -6449,6 +6500,15 @@ html.ui2 #crewListBox .h1 { display: none; }
     const key = view + ":" + (view === "profile" ? profileId : "");
     if (U.v !== key) { U.v = key; const sec = [...document.querySelectorAll(".app > section")].find((x) => !x.hidden);
       if (sec) { sec.classList.remove("u2-in"); void sec.offsetWidth; sec.classList.add("u2-in"); } }
+  }
+  // every game has its own sky: the kind of the open game colours the top of the screen
+  function ui2Game() {
+    const R = document.documentElement, k = (G.local && G.local.kind) || (G.row && G.row.kind) || "";
+    if (k) R.dataset.g = k; else delete R.dataset.g;
+    if (!ui2On() || S.view !== "game") return;
+    const nm = GAMES_W[k]?.name; if (nm && $("topTitle")) $("topTitle").textContent = nm;
+    const c = document.querySelector("#gameBox .g-title .gt-code");
+    if (c && !c.dataset.u2) { c.dataset.u2 = "1"; c.textContent = c.textContent.replace(/^\s*[A-Z]{3}(\s*·\s*)?/, ""); }
   }
   function ui2Me() { const el = document.getElementById("ui2MeAva"); if (el) el.innerHTML = me ? avaP(me) : ""; }
   function ui2Badge(n) { const b = document.getElementById("ui2Bell"); if (!b) return; b.hidden = !n; b.textContent = n > 9 ? "9+" : n; }
@@ -9981,6 +10041,7 @@ html.ui2 #crewListBox .h1 { display: none; }
     const t = document.querySelector("#gameBox .g-title");
     if (t && !t.querySelector(".g-snd")) t.insertAdjacentHTML("beforeend", `<button class="g-snd ${SND.on ? "" : "off"}" type="button" data-gsnd aria-label="${SND.on ? "Выключить звук" : "Включить звук"}" aria-pressed="${SND.on}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/>${SND.on ? `<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>` : `<path d="m22 9-6 6"/><path d="m16 9 6 6"/>`}</svg></button>`);
     fxPaint();
+    try { ui2Game(); } catch {}
   };
   // chips, exactly: what everybody has, what is in the pot, and how it changed since the start
   const pkLedger = (r, st, ps, res) => {
