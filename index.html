@@ -3906,6 +3906,25 @@ html.ui2 .w-gtile:not(.g-sea):not(.g-magnat) > .w-gacts { gap: 6px; margin-top: 
 html.ui2 .w-gtile:not(.g-sea):not(.g-magnat) > .w-gacts button { min-height: 42px; padding: 0 6px; font-size: 13px; border-radius: 13px; }
 html.ui2 .w-gtile > .w-gacts button + button { background: rgba(11,27,77,.62); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5); }
 html.ui2 .w-gtile.g-sea > .w-gacts, html.ui2 .w-gtile.g-magnat > .w-gacts { max-width: 64%; }
+
+/* ========== UI2 · «Дачники»: я на карте ========== */
+.u2w { display: grid; gap: 14px; padding: 14px; border-radius: 24px; background: #fff; box-shadow: var(--sh); }
+.u2w-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.u2w-av { position: relative; display: block; width: 52px; height: 52px; } .u2w-av > .ava, .u2w-av > .prem { width: 52px !important; height: 52px !important; font-size: 22px; } .u2w-av > .prem > .ava { width: 100% !important; height: 100% !important; }
+.u2w-pin { position: absolute; right: -5px; bottom: -5px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #9AA3B8; color: #fff; box-shadow: 0 0 0 2.500px #fff; transition: background .25s; }
+.u2w-pin.on { background: #16A34A; } .u2w-pin svg { width: 14px; height: 14px; stroke-width: 2.400; }
+.u2w-t { min-width: 0; display: grid; gap: 3px; } .u2w-t b { font: 800 16px/1.2 var(--f-body); color: var(--u-ink, #0B1B4D); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .u2w-t small { font: 700 12.500px/1.2 var(--f-body); color: var(--muted); }
+.u2w-sw { position: relative; width: 54px; height: 32px; border-radius: 99px; background: #D5DBE8; transition: background .25s; } .u2w-sw.on { background: #16A34A; }
+.u2w-sw i { position: absolute; left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(11,27,77,.3); transition: transform .28s cubic-bezier(.3,1.3,.4,1); } .u2w-sw.on i { transform: translateX(22px); }
+.u2w-sts { display: flex; gap: 8px; overflow-x: auto; margin: 0 -14px; padding: 2px 14px; scrollbar-width: none; } .u2w-sts::-webkit-scrollbar { display: none; }
+.u2w-sts button { flex: none; width: 62px; display: grid; justify-items: center; gap: 6px; color: var(--muted); font: 700 10.500px/1.1 var(--f-body); transition: transform .12s; } .u2w-sts button:active { transform: scale(.93); }
+.u2w-sts button svg { box-sizing: border-box; width: 48px; height: 48px; padding: 12px; border-radius: 50%; background: var(--u-mist, #EEF2FB); color: var(--u-ink, #0B1B4D); transition: background .2s, color .2s; }
+.u2w-sts button[aria-pressed="true"] { color: var(--u-blue, #0A3BFF); font-weight: 800; } .u2w-sts button[aria-pressed="true"] svg { background: var(--u-blue, #0A3BFF); color: #fff; box-shadow: 0 10px 16px -10px rgba(10,59,255,.9); }
+.u2w-sts small { font: inherit; white-space: nowrap; }
+.u2w-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.u2w-geo { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 12px; border-radius: 99px; background: var(--u-mist, #EEF2FB); color: var(--u-ink, #0B1B4D); font: 800 12.500px/1 var(--f-body); } .u2w-geo svg { width: 16px; height: 16px; }
+.u2w-geo.bad { background: #FFECEE; color: #C0162A; }
+.u2w-call { min-height: 38px; padding: 0 16px; border-radius: 99px; background: var(--u-blue, #0A3BFF); color: #fff; font: 800 13px/1 var(--f-body); white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -4416,7 +4435,7 @@ html.ui2 .w-gtile.g-sea > .w-gacts, html.ui2 .w-gtile.g-magnat > .w-gacts { max-
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261112101511"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261112101726"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -6768,6 +6787,29 @@ html.ui2 .w-gtile.g-sea > .w-gacts, html.ui2 .w-gtile.g-magnat > .w-gacts { max-
     poker: '<circle cx="24" cy="24" r="11.500" fill="#FFC533"/><circle cx="24" cy="24" r="10" fill="none" stroke="#fff" stroke-width="3.400" stroke-dasharray="4 3.850"/><circle cx="24" cy="24" r="4.800" fill="#0B1B4D"/>',
   };
   function u2Emb(k, cls = "") { return `<svg class="u2-emb ${cls}" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#0B1B4D"/><circle cx="24" cy="24" r="21" fill="#fff"/><circle cx="24" cy="24" r="18.500" fill="#0A3BFF"/>${U2_EMB[k] || ""}</svg>`; }
+  // «Дачники»: me on the map — a pin on the avatar says whether I am visible; what I am doing — our own signs
+  const U2_WST = {
+    "на пляже": '<path d="M12 4a8.500 8.500 0 0 0-8.500 7h17A8.500 8.500 0 0 0 12 4z"/><path d="M12 4v16.500M8 20.500h8"/>',
+    "отдыхаю": '<path d="M5 6h14l-7 7.500z"/><path d="M12 13.500V20M8.500 20h7M15.500 3.500 13.500 8"/>',
+    "работаю": '<rect x="5" y="5.500" width="14" height="9.500" rx="1.600"/><path d="M3 18.500h18"/>',
+    "в зале": '<path d="M7.500 8.500v7M4.500 10.500v3M16.500 8.500v7M19.500 10.500v3M7.500 12h9"/>',
+    "ем": '<path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M9.500 20.500h5M8.500 4v5M12 3v6M17.500 4.500l-3 5"/>',
+    "в пути": '<circle cx="6.500" cy="17" r="2.600"/><circle cx="18" cy="17" r="2.600"/><path d="M9.200 17H15l-2-8h-2.500M15 17l1.800-6H19"/>',
+    "тусуюсь": '<path d="M4 20 8.500 9l6.500 6.500z"/><path d="M14 3.500v2M19.500 9.500h1.500M17.500 5.500 16 7M12.500 8c1-1 1-2.300 0-3.300M20 14.500c-1.300-.500-2.500-.200-3.300.800"/>',
+    "сплю": '<path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/>',
+  };
+  function ui2WorldHead(box, pr) {
+    const on = !!W.sharing, ic = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const pin = '<path d="M12 21s-6.500-5.600-6.500-10.500a6.500 6.500 0 0 1 13 0C18.500 15.400 12 21 12 21z"/><circle cx="12" cy="10.500" r="2.300"/>';
+    box.innerHTML = `<div class="u2w">
+      <div class="u2w-row"><span class="u2w-av">${avaP(me)}<i class="u2w-pin ${on ? "on" : ""}" title="${on ? "Тебя видно на карте" : "Тебя нет на карте"}">${ic(pin + (on ? "" : '<path d="M4 4l16 16"/>'))}</i></span>
+        <span class="u2w-t"><b>${esc(me.nick)}</b><small>${on ? (pr?.status ? esc(pr.status) : "на карте") : "скрыт с карты"}</small></span>
+        <button class="u2w-sw ${on ? "on" : ""}" type="button" data-wshare role="switch" aria-checked="${on}" aria-label="Показывать меня на карте"><i></i></button></div>
+      <div class="u2w-sts" role="group" aria-label="Чем занят">${W_STATUS.map(([e2, l]) => `<button type="button" data-wst="${e2}|${l}" aria-pressed="${pr?.status === l}">${ic(U2_WST[l] || pin)}<small>${l}</small></button>`).join("")}</div>
+      <div class="u2w-foot">${on ? (W.geoDenied ? `<button class="u2w-geo bad" type="button" data-wgeoset>${ic(pin + '<path d="M4 4l16 16"/>')}Включить геопозицию</button>` : `<button class="u2w-geo" type="button" data-wlive>${ic('<path d="M5 12a7 7 0 0 1 7-7M5 12a7 7 0 0 0 7 7M19 12a7 7 0 0 0-7-7M19 12a7 7 0 0 1-7 7"/><circle cx="12" cy="12" r="2"/>')}Обновлять всегда</button>`) : "<span></span>"}
+        <button class="u2w-call" type="button" data-winvite>Позвать дачника</button></div>
+    </div>`;
+  }
   function ui2Games() {
     if (!ui2On()) return;
     document.querySelectorAll("#hubOnline .w-gtile").forEach((t) => { if (t.querySelector(".u2-emb")) return; const k = [...t.classList].find((c) => c.startsWith("g-"))?.slice(2); if (k) t.insertAdjacentHTML("afterbegin", u2Emb(k)); });
@@ -9255,6 +9297,7 @@ html.ui2 .w-gtile.g-sea > .w-gacts, html.ui2 .w-gtile.g-magnat > .w-gacts { max-
     const box = $("wHead"); if (!box) return;
     const pr = myPres(); W.sharing = !!(pr?.visible && pr?.lat != null); if (W.sharing) startGeoWatch();
     const L2 = wLevel(lvlXP(me.id));
+    if (ui2On()) { try { return ui2WorldHead(box, pr); } catch {} }
     box.innerHTML = `<div class="w-head2">
       <div class="wh-row"><span class="wh-av">${avaP(me)}<b class="w-lv">${L2.lvl}</b></span>
         <span class="wh-t"><b>${L2.lvl} уровень дачника</b><i><em style="width:${L2.pct}%"></em></i><small>${L2.xp} XP · до ${L2.lvl + 1}-го ${L2.left}</small></span>
