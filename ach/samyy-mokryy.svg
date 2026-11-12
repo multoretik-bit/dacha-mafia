@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1A8"/><stop offset=".45" stop-color="#F2C230"/><stop offset="1" stop-color="#9A6A00"/></linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22315E"/><stop offset=".55" stop-color="#1F5FA8"/><stop offset="1" stop-color="#2FA7D9"/></linearGradient>
+    <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F7FF"/><stop offset="1" stop-color="#B9C6E4"/></linearGradient>
+    <linearGradient id="drop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F6FF"/><stop offset="1" stop-color="#6CC4F7"/></linearGradient>
+    <radialGradient id="ball" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4EAF6"/></radialGradient>
+    <clipPath id="inner"><circle cx="60" cy="60" r="43"/></clipPath>
+    <clipPath id="bc"><circle cx="60" cy="64" r="19"/></clipPath>
+  </defs>
+  <circle cx="60" cy="60" r="57" fill="url(#rim)"/>
+  <circle cx="60" cy="60" r="57" fill="none" stroke="#6B4300" stroke-width="2"/>
+  <circle cx="60" cy="60" r="50" fill="none" stroke="#FFF8D6" stroke-opacity=".8" stroke-width="1.2" stroke-dasharray="1.6 3.2"/>
+  <circle cx="60" cy="60" r="44" fill="url(#face)" stroke="#6B4300" stroke-width="2"/>
+  <g clip-path="url(#inner)">
+    <!-- the downpour -->
+    <g stroke="#BFE6FF" stroke-opacity=".75" stroke-width="1.8" stroke-linecap="round">
+      <path d="M24 44l-4 11M33 50l-4 11M27 66l-4 11M38 76l-3 9M96 44l-4 11M88 52l-4 11M98 64l-4 11M86 76l-3 9M47 86l-3 8M76 88l-3 8"/>
+    </g>
+    <!-- puddle with rings -->
+    <ellipse cx="60" cy="97" rx="40" ry="9" fill="#7FD3FF" fill-opacity=".55"/>
+    <ellipse cx="60" cy="92" rx="22" ry="4" fill="none" stroke="#E6F6FF" stroke-opacity=".9" stroke-width="1.4"/>
+    <ellipse cx="60" cy="92" rx="31" ry="6" fill="none" stroke="#E6F6FF" stroke-opacity=".55" stroke-width="1.2"/>
+    <!-- storm cloud -->
+    <path d="M34 40c-7 0-11-5-9-10s8-7 12-4c2-7 10-11 17-8 4-5 13-5 17 1 8-2 15 3 14 10 6 1 8 7 4 10-2 2-6 2-9 1z" fill="url(#cloud)" stroke="#22315E" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M40 31c2-4 6-6 10-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <!-- the ball of DACHA: white, yellow and blue panels -->
+  <circle cx="60" cy="64" r="19" fill="url(#ball)"/>
+  <g clip-path="url(#bc)">
+    <path d="M60 64C58 54 62 47 72 43c8 4 11 12 8 22-7-3-13-3-20-1z" fill="#FFC83D"/>
+    <path d="M60 64c7 6 9 14 5 22-10 0-18-6-21-14 5 0 11-3 16-8z" fill="#1E4BFF"/>
+    <path d="M60 64c-8-2-14-8-15-17 6-6 14-7 22-5-5 4-8 12-7 22z" fill="#fff"/>
+    <g fill="none" stroke="#071B4D" stroke-width="1.5" stroke-linecap="round">
+      <path d="M60 64C58 54 62 47 72 43M60 64c7-2 13-2 20 1M60 64c7 6 9 14 5 22M60 64c-5 5-11 8-16 8M60 64c-8-2-14-8-15-17"/>
+      <path d="M66 52c4 1 8 4 10 8M52 76c3 3 7 5 11 5M49 53c3 4 7 6 11 6"/>
+    </g>
+  </g>
+  <circle cx="60" cy="64" r="19" fill="none" stroke="#071B4D" stroke-width="2.2"/>
+  <path d="M49 55a14 14 0 0 1 9-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- drops flying off the ball -->
+  <g fill="url(#drop)" stroke="#0B3A7A" stroke-width="1.2" stroke-linejoin="round">
+    <path d="M33 60c2.600 3.800 3.800 6 3.800 7.800a3.800 3.800 0 0 1-7.600 0c0-1.800 1.200-4 3.800-7.800z"/>
+    <path d="M88 58c2.200 3.200 3.200 5 3.200 6.600a3.200 3.200 0 0 1-6.400 0c0-1.600 1-3.400 3.200-6.600z"/>
+    <path d="M60 34c2 3 3 4.800 3 6.200a3 3 0 0 1-6 0c0-1.400 1-3.200 3-6.200z"/>
+  </g>
+  <!-- ribbon -->
+  <path d="M19 84h82l-5 7 5 7H19l5-7z" fill="#1E4BFF" stroke="#071B4D" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="60" y="94.300" text-anchor="middle" textLength="62" lengthAdjust="spacingAndGlyphs" font-family="Arial, sans-serif" font-weight="700" font-size="8" fill="#fff">САМЫЙ МОКРЫЙ</text>
+  <!-- highlight -->
+  <path d="M27 42a36 36 0 0 1 30-23" fill="none" stroke="#FFFBE0" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+</svg>
