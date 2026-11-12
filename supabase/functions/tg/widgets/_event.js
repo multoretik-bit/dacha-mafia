@@ -1,9 +1,9 @@
-var W=window.TelegramWidget,s={},busy=0,first=1,sure=0,
-C=['#0A3BFF','#E3263A','#F27A1A','#14903F','#8A3FD6','#0B1B4D'];
+var W=window.TelegramWidget,s={},busy=0,first=1,sure=0;
+function ppl(n){var a=n%10,b=n%100;return a>1&&a<5&&(b<12||b>14)?'человека':'человек'}
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
 function draw(){
-var n=s.n|0,w=s.w||[],dis=busy?' disabled':'',ev=s.k=='c',
-h='<div class="r"><div class="pl"><svg viewBox="0 0 24 24"><path fill="#E3263A" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.600" fill="#fff"/></svg><span>'+esc(s.p||'место уточняется')+'</span></div><b>'+esc(s.c)+'</b></div><div class="w">'+w.map(function(x,i){return'<i style="background:'+C[(x.charCodeAt(0)+i)%6]+'">'+esc(Array.from(x)[0])+'</i>'}).join('')+'<span'+(w.length?'':' class="z"')+'>'+(n?(n>w.length&&w.length?'+'+(n-w.length)+' · ':'')+'идут '+n:'пока никто не записался')+'</span></div>';
+var n=s.n|0,dis=busy?' disabled':'',ev=s.k=='c',
+h='<div class="r"><div class="pl"><svg viewBox="0 0 24 24"><path fill="#E3263A" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.600" fill="#fff"/></svg><span>'+esc(s.p||'место уточняется')+'</span></div><b>'+esc(s.c)+'</b></div><div class="w">'+(!n?'Пока никто не записался':s.me?(n>1?'Идёшь ты и ещё '+(n-1):'Пока идёшь только ты'):'Уже '+(n%10==1&&n%100!=11?'идёт ':'идут ')+n+' '+ppl(n))+'</div>';
 if(s.x)h+='<div class="q">'+esc(s.x)+'</div>';
 else if(!s.me)h+='<button class="go" onclick="ask(\'j\')"'+dis+'>'+(busy?'Записываю…':ev?'Я буду':'Я играю')+'</button>';
 else if(sure)h+='<div class="q">Отменить запись?</div><div class="y"><button class="gr" onclick="back()">Остаюсь</button><button class="rd" onclick="ask(\'u\')"'+dis+'>Отменить</button></div>';
