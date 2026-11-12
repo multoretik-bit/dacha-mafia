@@ -3930,6 +3930,32 @@ html.ui2 .w-gtile.g-sea > .w-gacts, html.ui2 .w-gtile.g-magnat > .w-gacts { max-
 html.is-blocked .u2-tab { display: none !important; }
 
 html.ui2[data-v="player"] .ground, html.ui2[data-v="card"] .ground, html.ui2[data-v="notes"] .ground { height: 84px; }
+
+/* UI2 faces row: one gliding track, soft edges */
+.u2-stories { display: block; overflow-x: auto; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%); }
+.u2-track { display: flex; gap: 10px; width: max-content; will-change: transform; backface-visibility: hidden; }
+.u2-track [aria-hidden="true"] { animation: none; }
+
+/* ========== UI2 · «Позвать» и нарисованные кораблики ========== */
+.u2-inv-games { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.u2-inv-games button { position: relative; aspect-ratio: 1 / .92; border-radius: 18px; overflow: hidden; display: grid; align-content: end; padding: 9px; text-align: left; color: #fff; background-color: #0A2BB8; background-size: cover; background-position: right center; transition: transform .12s; }
+.u2-inv-games button:active { transform: scale(.95); } .u2-inv-games b { font: 800 12.500px/1.1 var(--f-display); letter-spacing: -.01em; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+.u2-inv-meet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.u2-inv-meet button { display: grid; justify-items: center; gap: 7px; padding: 12px 4px 10px; border-radius: 18px; background: #F5F7FC; color: var(--u-ink, #0B1B4D); font: 700 11.500px/1.15 var(--f-body); transition: transform .12s, background .15s; }
+.u2-inv-meet button:active { transform: scale(.95); background: #E6EBF7; }
+.u2-inv-meet svg { box-sizing: border-box; width: 44px; height: 44px; padding: 11px; border-radius: 50%; background: #fff; color: var(--u-blue, #0A3BFF); box-shadow: 0 6px 12px -8px rgba(11,27,77,.5); }
+.u2-inv-meet small { font: inherit; text-align: center; }
+.u2-inv .u2r-mav.big > b { display: none; }
+html.ui2 .sea-ship { padding: .6%; }
+html.ui2 .sea-ship i, html.ui2 .sea-ship.v i { border-radius: 0 !important; box-shadow: none !important; background: var(--ship) center / 100% 100% no-repeat !important; filter: drop-shadow(0 5px 5px rgba(4,16,74,.5)); }
+html.ui2 .sea-ship i::before, html.ui2 .sea-ship i::after { display: none !important; }
+html.ui2 .sea-ship.sel i { filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 10px rgba(255,255,255,.8)); }
+html.ui2 .sea-ship.sunk i { filter: grayscale(1) brightness(.5) contrast(1.1); opacity: .95; }
+html.ui2 .sea-ship.ghost i { filter: none; opacity: .32; }
+html.ui2 .sea-ship.len1.h i { --ship: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M16,16 H48 C74,20 92,38 95,50 C92,62 74,80 48,84 H16 C9,84 6,78 6,70 V30 C6,22 9,16 16,16 Z' fill='none' stroke='%230B1B4D' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M16,16 H48 C74,20 92,38 95,50 C92,62 74,80 48,84 H16 C9,84 6,78 6,70 V30 C6,22 9,16 16,16 Z' fill='%23FFC533' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M22,27 H44 C62,30 76,42 79,50 C76,58 62,70 44,73 H22 C18,73 16,70 16,66 V34 C16,30 18,27 22,27 Z' fill='%23FFE08A'/%3E%3Crect x='28' y='36' width='26' height='28' rx='8' fill='%230A3BFF' stroke='%23fff' stroke-width='3.5'/%3E%3Crect x='0' y='42' width='12' height='16' rx='4' fill='%230B1B4D'/%3E%3C/svg%3E"); } html.ui2 .sea-ship.len1.v i { --ship: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cg transform='rotate(90) translate(0 -100)'%3E%3Cpath d='M16,16 H48 C74,20 92,38 95,50 C92,62 74,80 48,84 H16 C9,84 6,78 6,70 V30 C6,22 9,16 16,16 Z' fill='none' stroke='%230B1B4D' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M16,16 H48 C74,20 92,38 95,50 C92,62 74,80 48,84 H16 C9,84 6,78 6,70 V30 C6,22 9,16 16,16 Z' fill='%23FFC533' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M22,27 H44 C62,30 76,42 79,50 C76,58 62,70 44,73 H22 C18,73 16,70 16,66 V34 C16,30 18,27 22,27 Z' fill='%23FFE08A'/%3E%3Crect x='28' y='36' width='26' height='28' rx='8' fill='%230A3BFF' stroke='%23fff' stroke-width='3.5'/%3E%3Crect x='0' y='42' width='12' height='16' rx='4' fill='%230B1B4D'/%3E%3C/g%3E%3C/svg%3E"); }
+html.ui2 .sea-ship.len2.h i { --ship: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M16,16 H148 C174,20 192,38 195,50 C192,62 174,80 148,84 H16 C9,84 6,78 6,70 V30 C6,22 9,16 16,16 Z' fill='none' stroke='%230B1B4D' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M16,16 H148 C174,20 192,38 195,50 C192,62 174,80 148,84 H16 C9,84 6,78 6,70 V30 C6,22 9,16 16,16 Z' fill='%23FFC533' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M22,27 H144 C162,30 176,42 179,50 C176,58 162,70 144,73 H22 C18,73 16,70 16,66 V34 C16,30 18,27 22,27 Z' fill='%23FFE08A'/%3E%3Crect x='46' y='31' width='58' height='38' rx='9' fill='%230A3BFF' stroke='%23fff' stroke-width='3.5'/%3E%3Crect x='89' y='37' width='8' height='26' rx='4' fill='%23BFD4FF'/%3E%3Ccircle cx='128' cy='50' r='9' fill='%23fff' stroke='%23E3263A' stroke-width='5'/%3E%3Crect x='0' y='40' width='11' height='20' rx='4' fill='%230B1B4D'/%3E%3C/svg%3E"); } html.ui2 .sea-ship.len2.v i { --ship: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200' preserveAspectRatio='none'%3E%3Cg transform='rotate(90) translate(0 -100)'%3E%3Cpath d='M16,16 H148 C174,20 192,38 195,50 C192,62 174,80 148,84 H16 C9,84 6,78 6,70 V30 C6,22 9,16 16,16 Z' fill='none' stroke='%230B1B4D' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M16,16 H148 C174,20 192,38 195,50 C192,62 174,80 148,84 H16 C9,84 6,78 6,70 V30 C6,22 9,16 16,16 Z' fill='%23FFC533' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M22,27 H144 C162,30 176,42 179,50 C176,58 162,70 144,73 H22 C18,73 16,70 16,66 V34 C16,30 18,27 22,27 Z' fill='%23FFE08A'/%3E%3Crect x='46' y='31' width='58' height='38' rx='9' fill='%230A3BFF' stroke='%23fff' stroke-width='3.5'/%3E%3Crect x='89' y='37' width='8' height='26' rx='4' fill='%23BFD4FF'/%3E%3Ccircle cx='128' cy='50' r='9' fill='%23fff' stroke='%23E3263A' stroke-width='5'/%3E%3Crect x='0' y='40' width='11' height='20' rx='4' fill='%230B1B4D'/%3E%3C/g%3E%3C/svg%3E"); }
+html.ui2 .sea-ship.len3.h i { --ship: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath d='M16,16 H248 C274,20 292,38 295,50 C292,62 274,80 248,84 H16 C9,84 6,78 6,70 V30 C6,22 9,16 16,16 Z' fill='none' stroke='%230B1B4D' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M16,16 H248 C274,20 292,38 295,50 C292,62 274,80 248,84 H16 C9,84 6,78 6,70 V30 C6,22 9,16 16,16 Z' fill='%23FFC533' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M22,27 H244 C262,30 276,42 279,50 C276,58 262,70 244,73 H22 C18,73 16,70 16,66 V34 C16,30 18,27 22,27 Z' fill='%23FFE08A'/%3E%3Crect x='42' y='31' width='74' height='38' rx='9' fill='%230A3BFF' stroke='%23fff' stroke-width='3.5'/%3E%3Crect x='101' y='37' width='8' height='26' rx='4' fill='%23BFD4FF'/%3E%3Ccircle cx='146' cy='50' r='9' fill='%23fff' stroke='%23E3263A' stroke-width='5'/%3E%3Crect x='176' y='31' width='44' height='38' rx='9' fill='%230A3BFF' stroke='%23fff' stroke-width='3.5'/%3E%3Crect x='205' y='37' width='8' height='26' rx='4' fill='%23BFD4FF'/%3E%3Cpath d='M30,40V60' stroke='%230B1B4D' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E"); } html.ui2 .sea-ship.len3.v i { --ship: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 300' preserveAspectRatio='none'%3E%3Cg transform='rotate(90) translate(0 -100)'%3E%3Cpath d='M16,16 H248 C274,20 292,38 295,50 C292,62 274,80 248,84 H16 C9,84 6,78 6,70 V30 C6,22 9,16 16,16 Z' fill='none' stroke='%230B1B4D' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M16,16 H248 C274,20 292,38 295,50 C292,62 274,80 248,84 H16 C9,84 6,78 6,70 V30 C6,22 9,16 16,16 Z' fill='%23FFC533' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M22,27 H244 C262,30 276,42 279,50 C276,58 262,70 244,73 H22 C18,73 16,70 16,66 V34 C16,30 18,27 22,27 Z' fill='%23FFE08A'/%3E%3Crect x='42' y='31' width='74' height='38' rx='9' fill='%230A3BFF' stroke='%23fff' stroke-width='3.5'/%3E%3Crect x='101' y='37' width='8' height='26' rx='4' fill='%23BFD4FF'/%3E%3Ccircle cx='146' cy='50' r='9' fill='%23fff' stroke='%23E3263A' stroke-width='5'/%3E%3Crect x='176' y='31' width='44' height='38' rx='9' fill='%230A3BFF' stroke='%23fff' stroke-width='3.5'/%3E%3Crect x='205' y='37' width='8' height='26' rx='4' fill='%23BFD4FF'/%3E%3Cpath d='M30,40V60' stroke='%230B1B4D' stroke-width='5' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E"); }
+html.ui2 .sea-ship.len4.h i { --ship: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath d='M16,16 H348 C374,20 392,38 395,50 C392,62 374,80 348,84 H16 C9,84 6,78 6,70 V30 C6,22 9,16 16,16 Z' fill='none' stroke='%230B1B4D' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M16,16 H348 C374,20 392,38 395,50 C392,62 374,80 348,84 H16 C9,84 6,78 6,70 V30 C6,22 9,16 16,16 Z' fill='%23FFC533' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M22,27 H344 C362,30 376,42 379,50 C376,58 362,70 344,73 H22 C18,73 16,70 16,66 V34 C16,30 18,27 22,27 Z' fill='%23FFE08A'/%3E%3Crect x='40' y='31' width='84' height='38' rx='9' fill='%230A3BFF' stroke='%23fff' stroke-width='3.5'/%3E%3Crect x='109' y='37' width='8' height='26' rx='4' fill='%23BFD4FF'/%3E%3Ccircle cx='166' cy='50' r='17' fill='%23fff' stroke='%230A3BFF' stroke-width='5'/%3E%3Ccircle cx='166' cy='50' r='6' fill='%23E3263A'/%3E%3Crect x='206' y='31' width='70' height='38' rx='9' fill='%230A3BFF' stroke='%23fff' stroke-width='3.5'/%3E%3Crect x='261' y='37' width='8' height='26' rx='4' fill='%23BFD4FF'/%3E%3Ccircle cx='308' cy='50' r='9' fill='%23fff' stroke='%23E3263A' stroke-width='5'/%3E%3Cpath d='M28,38V62' stroke='%230B1B4D' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E"); } html.ui2 .sea-ship.len4.v i { --ship: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 400' preserveAspectRatio='none'%3E%3Cg transform='rotate(90) translate(0 -100)'%3E%3Cpath d='M16,16 H348 C374,20 392,38 395,50 C392,62 374,80 348,84 H16 C9,84 6,78 6,70 V30 C6,22 9,16 16,16 Z' fill='none' stroke='%230B1B4D' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M16,16 H348 C374,20 392,38 395,50 C392,62 374,80 348,84 H16 C9,84 6,78 6,70 V30 C6,22 9,16 16,16 Z' fill='%23FFC533' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M22,27 H344 C362,30 376,42 379,50 C376,58 362,70 344,73 H22 C18,73 16,70 16,66 V34 C16,30 18,27 22,27 Z' fill='%23FFE08A'/%3E%3Crect x='40' y='31' width='84' height='38' rx='9' fill='%230A3BFF' stroke='%23fff' stroke-width='3.5'/%3E%3Crect x='109' y='37' width='8' height='26' rx='4' fill='%23BFD4FF'/%3E%3Ccircle cx='166' cy='50' r='17' fill='%23fff' stroke='%230A3BFF' stroke-width='5'/%3E%3Ccircle cx='166' cy='50' r='6' fill='%23E3263A'/%3E%3Crect x='206' y='31' width='70' height='38' rx='9' fill='%230A3BFF' stroke='%23fff' stroke-width='3.5'/%3E%3Crect x='261' y='37' width='8' height='26' rx='4' fill='%23BFD4FF'/%3E%3Ccircle cx='308' cy='50' r='9' fill='%23fff' stroke='%23E3263A' stroke-width='5'/%3E%3Cpath d='M28,38V62' stroke='%230B1B4D' stroke-width='5' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E"); }
 </style>
 </head>
 <body>
@@ -4440,7 +4466,7 @@ html.ui2[data-v="player"] .ground, html.ui2[data-v="card"] .ground, html.ui2[dat
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261112111712"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261112112814"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -6815,6 +6841,26 @@ html.ui2[data-v="player"] .ground, html.ui2[data-v="card"] .ground, html.ui2[dat
         <button class="u2w-call" type="button" data-winvite>Позвать дачника</button></div>
     </div>`;
   }
+  function ui2Invite(uid, send) {
+    const pp = personOf(uid), v = document.createElement("div"); v.className = "veil u2-lv-veil";
+    const ic = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const MEET = { "на пляж": U2_WST["на пляже"], "поесть": U2_WST["ем"], "в зал": U2_WST["в зале"], "на мафию": PR_IC.mafia,
+      "на кофе": '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.500a2.500 2.500 0 0 1 0 5H16M8 3v2.500M12 3v2.500"/>',
+      "просто встретиться": '<circle cx="8.500" cy="8" r="3"/><circle cx="16.500" cy="9" r="2.500"/><path d="M3 19a5.500 5.500 0 0 1 11 0M14.500 14.200A4.500 4.500 0 0 1 21 18.500"/>' };
+    v.innerHTML = `<div class="u2-lv u2-inv" role="dialog" aria-modal="true" aria-label="Позвать ${esc(pp.nick)}">
+      <div class="u2-lv-top"><span class="u2r-mav big">${avaP({ ...pp, id: uid })}</span><div><b>Позвать ${esc(pp.nick)}</b><small>он сразу получит приглашение</small></div></div>
+      <h3>Сыграть онлайн</h3>
+      <div class="u2-inv-games">${["sea", "chess", "checkers", "durak", "poker", "magnat"].map((k) => `<button type="button" data-ig="${k}" style="background-image:linear-gradient(0deg, rgba(4,12,60,.88) 0%, rgba(4,12,60,.25) 55%, rgba(4,12,60,0) 75%), url(tiles/${k}.svg?v=3)"><b>${GAMES_W[k].name}</b></button>`).join("")}</div>
+      <h3>Встретиться</h3>
+      <div class="u2-inv-meet">${W_INVITE.map(([e2, l]) => `<button type="button" data-im="${e2}|${l}">${ic(MEET[l] || MEET["просто встретиться"])}<small>${l}</small></button>`).join("")}</div>
+      <button class="u2-btn ghost" type="button" data-close>Отмена</button></div>`;
+    v.addEventListener("click", (e) => {
+      if (e.target === v || e.target.closest("[data-close]")) return v.remove();
+      const g = e.target.closest("[data-ig]"); if (g) { haptic("tap"); v.remove(); return newGame(g.dataset.ig, uid); }
+      const m = e.target.closest("[data-im]"); if (m) { haptic("tap"); v.remove(); const [e2, l] = m.dataset.im.split("|"); return send(uid, e2, l); }
+    });
+    document.body.append(v);
+  }
   function ui2Games() {
     if (!ui2On()) return;
     document.querySelectorAll("#hubOnline .w-gtile").forEach((t) => { if (t.querySelector(".u2-emb")) return; const k = [...t.classList].find((c) => c.startsWith("g-"))?.slice(2); if (k) t.insertAdjacentHTML("afterbegin", u2Emb(k)); });
@@ -6833,16 +6879,20 @@ html.ui2[data-v="player"] .ground, html.ui2[data-v="card"] .ground, html.ui2[dat
       box = document.createElement("div"); box.id = "ui2Stories"; box.className = "u2-stories"; top.after(box);
       box.onclick = (e) => { const b = e.target.closest("[data-id]"); if (!b) return; haptic("tap"); b.dataset.id === "all" ? go("crew") : go("profile", b.dataset.id); };
     }
-    { const U0 = ui2St();
-      if (!U0.stTick) { U0.stTick = true; let dir = 1, hold = performance.now() + 2500, pos = 0, last = 0;
+    { const U0 = ui2St();   // the row glides on the GPU (sub-pixel, no steps) and loops; a touch hands it over to the finger
+      if (!U0.stTick) { U0.stTick = true; let mode = "auto", hold = performance.now() + 1800, x = 0, v = 0, last = 0;
         const calm = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
-        ["pointerdown", "touchstart", "wheel"].forEach((ev0) => box.addEventListener(ev0, () => { hold = performance.now() + 5000; }, { passive: true }));
-        const step = (t) => { requestAnimationFrame(step); const dt = Math.min(64, t - (last || t)); last = t;
-          if (S.view !== "hub" || document.hidden || t < hold || calm.matches) return;
-          const max = box.scrollWidth - box.clientWidth; if (max <= 4) return;
-          if (Math.abs(box.scrollLeft - pos) > 2) pos = box.scrollLeft;
-          pos = Math.max(0, Math.min(max, pos + dir * dt * 0.016)); box.scrollLeft = pos;
-          if (pos >= max && dir > 0) { dir = -1; hold = t + 1800; } else if (pos <= 0 && dir < 0) { dir = 1; hold = t + 1800; } };
+        const track = () => { const t0 = box.firstElementChild; return t0 && t0.dataset.loop ? t0 : null; };
+        const grab = () => { const tr = track(); if (mode === "auto" && tr) { tr.style.transform = ""; box.scrollLeft = x; mode = "user"; } hold = performance.now() + 4000; };
+        ["pointerdown", "touchstart", "wheel"].forEach((ev0) => box.addEventListener(ev0, grab, { passive: true }));
+        box.addEventListener("scroll", () => { if (mode === "user") hold = performance.now() + 4000; }, { passive: true });
+        const step = (t) => { requestAnimationFrame(step); const dt = Math.min(48, t - (last || t)); last = t;
+          const tr = track(); if (!tr || S.view !== "hub" || document.hidden || calm.matches || t < hold) { if (t < hold) v = 0; return; }
+          const period = (tr.scrollWidth + 10) / 2; if (period < 40) return;
+          if (mode === "user") { x = box.scrollLeft % period; box.scrollLeft = 0; mode = "auto"; v = 0; }
+          v = Math.min(1, v + dt / 900);                       // eases in after a pause
+          x = (x + dt * 0.026 * v * (2 - v)) % period;
+          tr.style.transform = `translate3d(${-x.toFixed(2)}px,0,0)`; };
         requestAnimationFrame(step); } }
     if (!people.length) return;
     const today = bkkToday(), play = new Map();
@@ -6857,7 +6907,8 @@ html.ui2[data-v="player"] .ground, html.ui2[data-v="card"] .ground, html.ui2[dat
       + `<button class="u2-st all" type="button" data-id="all" style="--i:${list.length}"><span class="u2-ring">${people.length}</span><small>все</small></button>`;
     const U = ui2St(); if (U.stHtml === html) return; U.stHtml = html;
     if (U.stShown) box.classList.add("played"); U.stShown = true;
-    box.innerHTML = html;
+    const loop = list.length >= 5;
+    box.innerHTML = `<div class="u2-track" ${loop ? 'data-loop="1"' : ""}>${html}${loop ? html.replace(/<button /g, '<button tabindex="-1" aria-hidden="true" ') : ""}</div>`;
   }
   const U2_SIC = {
     style: '<path d="M12 3a9 9 0 1 0 0 18c1.400 0 2-1 2-2 0-1.600-1.200-2-1.200-3.200 0-1 .800-1.800 2-1.800H17a4 4 0 0 0 4-4c0-3.900-4-7-9-7z"/><circle cx="7.500" cy="11" r="1"/><circle cx="10.500" cy="7.500" r="1"/><circle cx="15" cy="7.500" r="1"/>',
@@ -9352,13 +9403,14 @@ html.ui2[data-v="player"] .ground, html.ui2[data-v="card"] .ground, html.ui2[dat
   };
   const pickWorldPerson = (title, onPick) => pickPerson({ title, sub: "только те, кому открыт DACHA WORLD", exclude: people.map((p) => p.id).filter((id) => id === me.id || !W.people.includes(id)), onPick });
   const worldInvite = (to) => {
-    const ask = (uid) => choose({ eyebrow: "DACHA WORLD", title: `Куда позвать ${personOf(uid).nick}?`, text: "Бот сразу напишет ему в Telegram.",
-      options: W_INVITE.map(([e2, l]) => ({ label: `${e2} ${l}`, run: async () => {
-        const { data: iid, error: e1 } = await sb.rpc("invite_send", { to_: uid, what_: `${e2} ${l}` });
-        if (e1) return toast(/too many/.test(e1.message) ? "Слишком много приглашений — подожди немного" : "Не получилось: " + humanErr(e1));
-        sb.functions.invoke("tg", { body: { action: "world_invite", to: uid, what: l, invite: iid } }).catch(() => {});
-        haptic("card"); toast(`Позвал ${personOf(uid).nick} ${l}. Ответ придёт сюда`);
-      } })) });
+    const send = async (uid, e2, l) => {
+      const { data: iid, error: e1 } = await sb.rpc("invite_send", { to_: uid, what_: `${e2} ${l}` });
+      if (e1) return toast(/too many/.test(e1.message) ? "Слишком много приглашений — подожди немного" : "Не получилось: " + humanErr(e1));
+      sb.functions.invoke("tg", { body: { action: "world_invite", to: uid, what: l, invite: iid } }).catch(() => {});
+      haptic("card"); toast(`Позвал ${personOf(uid).nick} ${l}. Ответ придёт сюда`);
+    };
+    const ask = (uid) => ui2On() ? ui2Invite(uid, send) : choose({ eyebrow: "DACHA WORLD", title: `Куда позвать ${personOf(uid).nick}?`, text: "Бот сразу напишет ему в Telegram.",
+      options: W_INVITE.map(([e2, l]) => ({ label: `${e2} ${l}`, run: () => send(uid, e2, l) })) });
     if (to) return ask(to);
     pickPerson({ title: "Кого позвать?", exclude: [me.id], onPick: ask });
   };
