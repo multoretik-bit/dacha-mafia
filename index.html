@@ -3875,6 +3875,37 @@ html.ui2 .prof-card.is-locked .u2p-lvl { display: none; }
 
 /* UI2 settings polish */
 .u2-set-acc [data-nall] { display: flex !important; align-items: center; justify-content: space-between; gap: 12px; width: 100%; } .u2-set-acc [data-nall] .hr-t { flex: 1; min-width: 0; text-align: left; }
+
+/* ========== UI2 · «Игры»: нарисованные плитки мини-игр (tiles/*.webp, стиль логотипа) ========== */
+html.ui2 .w-gtile { grid-template-columns: minmax(0, 1fr); grid-template-areas: "n" "s" "a"; align-content: end; min-height: 196px !important; padding: 16px !important; color: #fff !important; border-radius: 26px !important;
+  background-color: var(--gc, #0A3BFF) !important; background-image: linear-gradient(90deg, rgba(4,12,60,.78) 0%, rgba(4,12,60,.42) 42%, rgba(4,12,60,0) 72%), var(--art, none) !important; background-size: cover !important; background-position: right center !important; background-repeat: no-repeat !important; }
+html.ui2 .w-gtile > .u2-emb { display: none !important; }
+html.ui2 .w-gtile > .gt-name, html.ui2 .w-gtile > .gt-name:nth-last-child(2) { grid-area: n; grid-row: auto; align-self: end; color: #fff; font-size: 23px; text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+html.ui2 .w-gtile > .gt-next { color: rgba(255,255,255,.92); text-shadow: 0 1px 8px rgba(0,0,0,.5); max-width: 62%; }
+html.ui2 .w-gtile > .w-gacts { margin-top: 12px; max-width: 100%; }
+html.ui2 .w-gtile > .w-gacts button { background: #fff; color: #0B1B4D; min-height: 46px; box-shadow: 0 10px 18px -12px rgba(0,0,0,.6); }
+html.ui2 .w-gtile > .w-gacts button + button { background: rgba(255,255,255,.2); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: inset 0 0 0 1.500px rgba(255,255,255,.55); }
+html.ui2 .w-gtile > .gt-new { background: #FFC533; color: #0B1B4D; box-shadow: 0 6px 12px -8px rgba(0,0,0,.6); }
+html.ui2 .w-gtile.g-sea { --gc: #0A3BFF; --art: url("tiles/sea.webp?v=1"); }
+html.ui2 .w-gtile.g-chess { --gc: #12205E; --art: url("tiles/chess.webp?v=1"); }
+html.ui2 .w-gtile.g-checkers { --gc: #D8384A; --art: url("tiles/checkers.webp?v=1"); }
+html.ui2 .w-gtile.g-durak { --gc: #1E46D8; --art: url("tiles/durak.webp?v=1"); }
+html.ui2 .w-gtile.g-poker { --gc: #128050; --art: url("tiles/poker.webp?v=1"); }
+html.ui2 .w-gtile.g-magnat { --gc: #F27A1A; --art: url("tiles/magnat.webp?v=1"); }
+html.ui2 .w-gtiles > .w-gtile { animation: u2in .35s cubic-bezier(.2,.8,.2,1) backwards; } html.ui2 .w-gtiles > .w-gtile:nth-child(2) { animation-delay: .04s; } html.ui2 .w-gtiles > .w-gtile:nth-child(3) { animation-delay: .08s; } html.ui2 .w-gtiles > .w-gtile:nth-child(4) { animation-delay: .12s; }
+@media (prefers-reduced-motion: reduce) { html.ui2 .w-gtiles > .w-gtile { animation: none; } }
+
+/* UI2 «Игры»: the same rhythm as the home page — a wide block, then pairs */
+html.ui2 .w-gtiles { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 12px !important; }
+html.ui2 .w-gtile.g-sea, html.ui2 .w-gtile.g-magnat { grid-column: span 2 !important; min-height: 212px !important; }
+html.ui2 .w-gtile:not(.g-sea):not(.g-magnat) { min-height: 232px !important; padding: 14px !important; background-position: 82% center !important;
+  background-image: linear-gradient(0deg, rgba(4,12,60,.9) 0%, rgba(4,12,60,.55) 38%, rgba(4,12,60,0) 68%), var(--art, none) !important; }
+html.ui2 .w-gtile:not(.g-sea):not(.g-magnat) > .gt-name { font-size: 19px; }
+html.ui2 .w-gtile:not(.g-sea):not(.g-magnat) > .gt-next { max-width: 100%; font-size: 12px; }
+html.ui2 .w-gtile:not(.g-sea):not(.g-magnat) > .w-gacts { gap: 6px; margin-top: 10px; }
+html.ui2 .w-gtile:not(.g-sea):not(.g-magnat) > .w-gacts button { min-height: 42px; padding: 0 6px; font-size: 13px; border-radius: 13px; }
+html.ui2 .w-gtile > .w-gacts button + button { background: rgba(11,27,77,.62); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5); }
+html.ui2 .w-gtile.g-sea > .w-gacts, html.ui2 .w-gtile.g-magnat > .w-gacts { max-width: 64%; }
 </style>
 </head>
 <body>
@@ -4385,7 +4416,7 @@ html.ui2 .prof-card.is-locked .u2p-lvl { display: none; }
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261112100125"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261112101511"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
