@@ -3719,6 +3719,47 @@ html:not(.ui2) #ui2CrewSeg, html:not(.ui2) #ui2CrewChats { display: none; }
 /* UI2 rating: the chips row scrolls inside the page, never widens it */
 .u2r { grid-template-columns: minmax(0, 1fr); } .u2r > *, #u2rHead, .u2r-ctl, .u2r-body, .u2r-body > * { min-width: 0; } .u2r-body { grid-template-columns: minmax(0, 1fr); }
 html.ui2 #vRat, html.ui2 #ratBody { min-width: 0; max-width: 100%; }
+
+/* ========== UI2 · «Рейтинг» v2: the main rating on top, a tile for every game ========== */
+.u2r-hero { position: relative; padding: 20px 14px 0; border-radius: 30px; overflow: hidden; color: #fff; box-shadow: 0 24px 40px -26px rgba(10,43,184,.95);
+  background: repeating-conic-gradient(from 45deg, rgba(255,255,255,.05) 0 25%, transparent 0 50%) 0 0 / 30px 30px, radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.28), transparent 62%), linear-gradient(180deg, #2E5CFF, #0A2BB8); }
+.u2r-hero-h { display: grid; gap: 5px; text-align: center; padding: 0 10px; } .u2r-hero-h b { font: 800 22px/1.1 var(--f-display); letter-spacing: -.01em; } .u2r-hero-h small { font: 700 12.5px/1.35 var(--f-body); opacity: .85; }
+.u2r-hero .u2r-three { margin-top: 16px; } .u2r-hero .p1 .u2r-pa { background: #FFC533; }
+.u2r-hero-e { margin: 0; padding: 26px 0; text-align: center; font: 700 14px/1.4 var(--f-body); } .u2r-hero-e .wait { color: #fff; justify-content: center; }
+.u2r-hero-me { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: calc(100% + 28px); margin: 0 -14px; padding: 15px 20px; box-sizing: border-box; background: rgba(6,18,84,.62); color: #fff; font: 700 14px/1.3 var(--f-body); text-align: left; }
+.u2r-hero-me b { color: #FFC533; font: 800 17px/1 var(--f-display); } .u2r-hero-me i { font: 600 24px/1 var(--f-code); font-style: normal; color: #FFC533; }
+.u2r-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.u2r-tile { min-height: 150px; } .u2r-tile.g-shron { grid-column: auto; min-height: 150px; } .u2r-tile .gt-name { font-size: 19px; text-shadow: 0 2px 8px rgba(0,0,0,.35); }
+.u2r-tile.g-board { background: radial-gradient(120% 90% at 85% 0%, rgba(255,255,255,.25), transparent 55%), linear-gradient(150deg, #7C5CFF 0%, #4A2BD0 60%, #2B1792 100%); }
+.u2r-bart { position: absolute; right: 10px; top: 12px; display: flex; } .u2r-bart i { font-style: normal; font-size: 34px; line-height: 1; margin-left: -8px; filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); }
+.u2r-bart i:nth-child(1) { transform: rotate(-12deg); } .u2r-bart i:nth-child(2) { transform: translateY(6px); } .u2r-bart i:nth-child(3) { transform: rotate(12deg); }
+.u2r-lead { display: flex; align-items: center; gap: 6px; min-width: 0; margin-top: 3px; font: 800 12px/1.2 var(--f-body); text-shadow: 0 1px 6px rgba(0,0,0,.4); }
+.u2r-lead span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.u2r-lead > .ava, .u2r-lead > .prem { flex: none; width: 22px !important; height: 22px !important; font-size: 10px; box-shadow: 0 0 0 1.5px #fff !important; animation: none !important; } .u2r-lead > .prem > .ava { width: 100% !important; height: 100% !important; box-shadow: none !important; } .u2r-lead .prem-ic, .u2r-lead .cash { display: none; }
+.u2r-my { position: absolute; left: 12px; top: 12px; z-index: 2; padding: 6px 10px; border-radius: 99px; background: rgba(255,255,255,.94); color: #0B1B4D; font: 800 11.5px/1 var(--f-body); box-shadow: 0 6px 12px -8px rgba(0,0,0,.6); }
+.u2r-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; } .u2r-top b { font: 800 21px/1.1 var(--f-display); letter-spacing: -.01em; color: var(--u-ink, #0B1B4D); }
+.u2r-back { flex: none; width: 42px; height: 42px; border-radius: 50%; background: #fff; box-shadow: var(--sh); font: 600 28px/1 var(--f-code); color: var(--u-ink, #0B1B4D); display: grid; place-items: center; padding-bottom: 3px; transition: transform .12s; } .u2r-back:active { transform: scale(.9); }
+.u2r-tiles > .u2r-tile { animation: u2in .35s cubic-bezier(.2,.8,.2,1) backwards; } .u2r-tiles > .u2r-tile:nth-child(2) { animation-delay: .04s; } .u2r-tiles > .u2r-tile:nth-child(3) { animation-delay: .08s; } .u2r-tiles > .u2r-tile:nth-child(4) { animation-delay: .12s; } .u2r-tiles > .u2r-tile:nth-child(5) { animation-delay: .16s; }
+@media (prefers-reduced-motion: reduce) { .u2r-tiles > .u2r-tile { animation: none; } }
+
+/* ========== UI2 · «Дачники»: карта, потом один список — люди вместе с чатами ========== */
+html.ui2 #worldBox .w-lvl, html.ui2 #worldBox .w-me-t .eyebrow, html.ui2 #worldBox .w-xp { display: none !important; }
+.u2p-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; padding: 0 12px 0 0; border-top: 1px solid var(--hair); }
+.u2p-main { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 0 10px 16px; text-align: left; min-width: 0; transition: background .15s; }
+.u2p-main:active { background: var(--u-mist, #EEF2FB); }
+.u2p-main > .ava, .u2p-main > .prem { width: 52px; height: 52px; font-size: 22px; } .u2p-main > .prem > .ava { width: 100%; height: 100%; }
+.u2p-main .nm { min-width: 0; display: grid; gap: 3px; } .u2p-main .nm b { font: 800 15.5px/1.2 var(--f-body); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.u2p-main .nm small { font: 600 13px/1.3 var(--f-body); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.u2p-row.unread .nm small { color: var(--u-ink, #0B1B4D); font-weight: 800; }
+.u2p-t { font: 700 11.5px/1 var(--f-body); color: #9AA3B8; white-space: nowrap; }
+.u2p-chat { position: relative; flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--u-mist, #EEF2FB); color: var(--u-blue, #0A3BFF); transition: transform .12s, background .15s; }
+.u2p-chat:active { transform: scale(.9); } .u2p-row.unread .u2p-chat { background: var(--u-blue, #0A3BFF); color: #fff; }
+.u2p-chat em { position: absolute; right: -3px; top: -3px; min-width: 18px; height: 18px; padding: 0 4px; box-sizing: border-box; border-radius: 9px; background: #FF4D5E; color: #fff; font: 800 10.5px/18px var(--f-body); font-style: normal; box-shadow: 0 0 0 2px #fff; }
+.u2r-me span small { display: block; margin-top: 3px; font: 700 12px/1.2 var(--f-body); opacity: .75; }
+
+/* UI2 rating tiles polish */
+.u2r-tile.g-board { box-shadow: var(--sh); } .u2r-tile.g-board .gt-name { font-size: 17px; line-height: 1.1; }
+.u2r-lead > .ava, .u2r-lead > .prem, .u2r-lead > .prem > .ava { border-radius: 50%; overflow: hidden; }
 </style>
 </head>
 <body>
@@ -4229,7 +4270,7 @@ html.ui2 #vRat, html.ui2 #ratBody { min-width: 0; max-width: 100%; }
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261112093324"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261112094013"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -6543,7 +6584,9 @@ html.ui2 #vRat, html.ui2 #ratBody { min-width: 0; max-width: 100%; }
       bar.innerHTML = `<span class="u2-ind" aria-hidden="true"></span>` + U2_TABS.map(([v, l, d], i) => `<button type="button" data-t="${i}" aria-label="${l}">${d ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>` : `<span class="u2-meava" id="ui2MeAva"></span>`}<small>${l}</small>${v === "crew" ? `<em id="ui2Bell" hidden></em>` : ""}</button>`).join("");
       document.body.append(bar);
       bar.onclick = (e) => { const b = e.target.closest("[data-t]"); if (!b) return; const v = U2_TABS[+b.dataset.t][0]; haptic("tap");
-        if (v === "profile") return go("profile", me?.id); go(v); };
+        if (v === "profile") return go("profile", me?.id);
+        if (v === "ratings") ui2St().rk = null;
+        go(v); };
       ui2Me();
     }
     const show = !!me && U2_SHOW.includes(view);
@@ -6649,28 +6692,31 @@ html.ui2 #vRat, html.ui2 #ratBody { min-width: 0; max-width: 100%; }
     let el = document.getElementById("ui2Chats"); if (!el) { el = document.createElement("div"); el.id = "ui2Chats"; box.prepend(el); }
     ui2ChatsPaint(el); ui2ChatsLoad(() => { if (S.view === "inbox") ui2ChatsPaint(document.getElementById("ui2Chats")); });
   }
-  // «Дачники»: chats, people and the map behind one switch
+  // «Дачники»: the map on top, then ONE list — people together with their chats (who wrote last goes first)
   function ui2Crew() {
-    if (!ui2On() || !me) return; const sec = $("vCrew"), U = ui2St();
-    let seg = document.getElementById("ui2CrewSeg");
-    if (!seg) {
-      seg = document.createElement("div"); seg.id = "ui2CrewSeg"; seg.className = "u2-seg"; sec.prepend(seg);
-      const ch = document.createElement("div"); ch.id = "ui2CrewChats"; seg.after(ch);
-      seg.onclick = (e) => { const b0 = e.target.closest("[data-cs]"); if (!b0 || b0.dataset.cs === U.crew) return; haptic("tap"); U.crew = b0.dataset.cs; ui2Crew();
-        if (U.crew === "map") { renderWorld().catch(() => {}); setTimeout(() => window.dispatchEvent(new Event("resize")), 80); } };
-    }
-    const unread = (U.chats || []).reduce((t, c) => t + c.unread, 0);
-    if (!U.crew) U.crew = "people";
-    seg.innerHTML = [["people", "Люди"], ["chats", "Чаты"], ["map", "Карта"]].map(([k, l]) => `<button type="button" data-cs="${k}" aria-pressed="${U.crew === k}">${l}${k === "chats" && unread ? `<em>${unread > 9 ? "9+" : unread}</em>` : ""}</button>`).join("");
-    sec.dataset.cs = U.crew;
-    if (U.crew === "chats") ui2ChatsPaint(document.getElementById("ui2CrewChats"));
-    ui2ChatsLoad(() => { if (S.view === "crew") ui2Crew(); });
+    if (!ui2On() || !me) return; const U = ui2St(), box = $("crewList");
+    document.getElementById("ui2CrewSeg")?.remove(); document.getElementById("ui2CrewChats")?.remove(); delete $("vCrew").dataset.cs;
+    if (!U.crewBound) { U.crewBound = true; box.addEventListener("click", (e) => { const c = e.target.closest("[data-chat]"); if (c) { e.stopPropagation(); haptic("tap"); go("chat", c.dataset.chat); } }); }
+    ui2ChatsLoad(() => { if (S.view === "crew") drawCrew(); });
+  }
+  function ui2CrewList() {
+    if (!me) return false; const U = ui2St(), q = $("crewQ").value.trim().toLowerCase().replace(/^@/, "");
+    const chat = new Map((U.chats || []).map((c) => [c.peer, c]));
+    const list = people.filter((q0) => q0.id !== me.id && (!q || q0.nick.toLowerCase().includes(q) || String(q0.tg_username || "").toLowerCase().includes(q)))
+      .sort((x, y) => lockedIds.has(x.id) - lockedIds.has(y.id) || chat.has(y.id) - chat.has(x.id)
+        || (chat.has(x.id) ? String(chat.get(y.id).at).localeCompare(String(chat.get(x.id).at)) : !!y.tg_photo - !!x.tg_photo || (+y.games || 0) - (+x.games || 0) || x.nick.localeCompare(y.nick)));
+    const ic = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>';
+    $("crewList").innerHTML = list.length ? list.map((q0) => { const c = chat.get(q0.id);
+      if (lockedIds.has(q0.id)) return `<button class="crew-row locked" type="button" data-id="${q0.id}">${ava(q0.nick, q0.id, "", q0.tg_photo)}<span class="nm"><b>${esc(q0.nick)}</b><small>🔒 аккаунт заблокирован</small></span><span class="go">›</span></button>`;
+      const bd = bdays.get(q0.id), soon = bd && bdayIn(bd) <= 7;
+      return `<div class="u2p-row ${c?.unread ? "unread" : ""}"><button class="u2p-main" type="button" data-id="${q0.id}">${avaP(q0)}<span class="nm"><b>${esc(q0.nick)}${soon ? " 🎂" : ""}</b><small>${c ? `${c.mine ? "Ты: " : ""}${esc(c.body)}` : esc(tgLine(q0) || "дачник")}</small></span></button>
+        ${c ? `<span class="u2p-t">${timeAgo(c.at)}</span>` : "<span></span>"}<button class="u2p-chat" type="button" data-chat="${q0.id}" aria-label="Написать: ${esc(q0.nick)}">${ic}${c?.unread ? `<em>${c.unread > 9 ? "9+" : c.unread}</em>` : ""}</button></div>`;
+    }).join("") : `<div class="empty-note">${q ? `Никого не нашли по «${esc(q)}».` : "Пока никого."}</div>`;
+    return true;
   }
 
   /* ---------- «Рейтинг»: one page for every game, the board games and the level ---------- */
-  const U2_RK = [["mafia", "Мафия", "#E3263A"], ["volley", "Волейбол", "#F27A1A"], ["foot", "Футбол", "#14903F"], ["bunker", "Бункерные", "#8A6A12"], ["level", "Уровень дачника", "#0A3BFF"],
-    ["online", "Все настольные", "#5B3FD6"], ["sea", "Морской бой", "#0C55B4"], ["magnat", "Магнат", "#F2701C"], ["chess", "Шахматы", "#22368A"], ["checkers", "Шашки", "#B3172B"], ["durak", "Дурак", "#1537A6"], ["poker", "Ривер", "#10734A"]];
-  const U2_ONL = ["online", "sea", "magnat", "chess", "checkers", "durak", "poker"];
+  const U2_RK = { level: ["Рейтинг дачников", "#1E4BFF"], mafia: ["Мафия", "#E3263A"], volley: ["Волейбол", "#F27A1A"], foot: ["Футбол", "#14903F"], bunker: ["Бункерные", "#8A6A12"], online: ["Настольные игры", "#5B3FD6"] };
   const u2Ic = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   async function ui2RatData(k, month) {
     if (k === "level") { const { data } = await sb.rpc("dacha_levels"); return (data || []).filter((r) => +r.xp > 0).map((r) => ({ id: r.user_id, xp: +r.xp, lvl: wLevel(+r.xp).lvl })).sort((x, y) => y.xp - x.xp); }
@@ -6680,47 +6726,71 @@ html.ui2 #vRat, html.ui2 #ratBody { min-width: 0; max-width: 100%; }
     }
     if (k === "volley" || k === "foot" || k === "bunker") return (await sportBoard(k, month || undefined)).filter((q) => +q.games > 0).map((q) => ({ id: q.id, g: +q.games, w: +q.wins }));
     if (!W.grate) await loadGamesRating();
-    return grList(k === "online" ? "all" : k).map((x) => ({ id: x.u, g: x.p, w: x.w }));
+    return grList("all").map((x) => ({ id: x.u, g: x.p, w: x.w }));   // every board game together
+  }
+  const u2Wins = (rows) => [...rows].sort((x, y) => y.w - x.w || y.w / y.g - x.w / x.g || y.g - x.g);
+  const u2Pod = (top, val) => [1, 0, 2].map((i) => { const r = top[i]; if (!r) return `<span class="u2r-p ghost p${i + 1}"><span class="u2r-ped">${i + 1}</span></span>`; const pp = personOf(r.id);
+    return `<button class="u2r-p p${i + 1}" type="button" data-u2r="${r.id}">${i === 0 ? `<i class="u2r-crown" aria-hidden="true">👑</i>` : ""}<span class="u2r-pa">${avaP({ ...pp, id: r.id })}</span><b>${esc(pp.nick)}</b><em>${val(r)}</em><span class="u2r-ped">${i + 1}</span></button>`; }).join("");
+  function ui2RatBind(box) {
+    const U = ui2St(); if (U.ratBound) return; U.ratBound = true;
+    box.addEventListener("click", (e) => {
+      if (!ui2On()) return;
+      const pb = e.target.closest("[data-rper]"); if (pb) { if (pb.dataset.rper !== U.rper) { U.rper = pb.dataset.rper; haptic("tap"); ui2Rat(); } return; }
+      const rb = e.target.closest("[data-u2r]"); if (rb) { haptic("tap"); return ["mafia", "volley", "foot", "bunker"].includes(U.rk) ? openPersonRating(rb.dataset.u2r, U.rk) : go("profile", rb.dataset.u2r); }
+      const kb = e.target.closest("[data-rk]"); if (kb) { U.rk = kb.dataset.rk || null; haptic("tap"); window.scrollTo(0, 0); ui2Rat(); }
+    });
+  }
+  // the first page: the main rating of dachniks on top, then a tile for every game
+  async function ui2RatHome() {
+    const box = $("ratBody"), U = ui2St(), KS = ["level", "mafia", "volley", "foot", "bunker", "online"];
+    const paint = () => {
+      const D = U.rland || {}, lv = D.level || [], mineL = lv.findIndex((r) => r.id === me.id);
+      const tile = (k, cls, art) => { const rows = D[k] ? u2Wins(D[k]) : null, lead = rows && rows[0], mi = rows ? rows.findIndex((r) => r.id === me.id) : -1, pp = lead ? personOf(lead.id) : null;
+        return `<button class="game-tile ${cls} u2r-tile" type="button" data-rk="${k}">${art}${mi >= 0 ? `<span class="u2r-my">ты #${mi + 1}</span>` : ""}
+          <b class="gt-name">${U2_RK[k][0]}</b><small class="u2r-lead">${!rows ? "считаю…" : lead ? `${avaP({ ...pp, id: lead.id })}<span>${esc(pp.nick)} · ${lead.w} ${plural(lead.w, "победа", "победы", "побед")}</span>` : "пока никто не играл"}</small></button>`; };
+      box.innerHTML = `<div class="u2r">
+        <div class="u2r-hero"><div class="u2r-hero-h"><b>Рейтинг дачников</b><small>главный: уровень растёт за игры, победы и жизнь на даче</small></div>
+          ${D.level ? (lv.length ? `<div class="u2r-three">${u2Pod(lv.slice(0, 3), (r) => `${r.lvl}<small>ур.</small>`)}</div>` : `<p class="u2r-hero-e">Пока ни у кого нет уровня.</p>`) : `<div class="u2r-hero-e"><div class="wait"><span class="pulse"></span>Считаю…</div></div>`}
+          <button class="u2r-hero-me" type="button" data-rk="level"><span>${mineL >= 0 ? `Ты на <b>${mineL + 1}</b> месте · ${lv[mineL].lvl} уровень` : "Весь рейтинг дачников"}</span><i aria-hidden="true">›</i></button></div>
+        <div class="sec-title">По играм</div>
+        <div class="u2r-tiles">${tile("mafia", "g-mafia", typeof mafFan === "string" ? mafFan : "")}${tile("volley", "g-volley", `<span class="gt-emoji" aria-hidden="true">${meta("volley").emoji}</span>`)}${tile("foot", "g-foot", `<span class="gt-emoji" aria-hidden="true">${meta("foot").emoji}</span>`)}
+          ${tile("bunker", "g-shron", `<img class="gt-art" src="shron/cover.svg?v=1" alt="" aria-hidden="true">`)}${tile("online", "g-board", `<span class="u2r-bart" aria-hidden="true"><i>♟️</i><i>🎲</i><i>🃏</i></span>`)}</div></div>`;
+    };
+    paint();
+    if (U.rlandAt && Date.now() - U.rlandAt < 30000) return; U.rlandAt = Date.now(); U.rland = U.rland || {};
+    await Promise.all(KS.map((k) => ui2RatData(k, null).then((d) => { U.rland[k] = d; }, () => { U.rland[k] = U.rland[k] || []; })));
+    if (!people.length) await loadPeople().catch(() => {});
+    if (S.view === "ratings" && !U.rk && ui2On()) paint();
   }
   async function ui2Rat() {
-    const box = $("ratBody"), U = ui2St(); U.rk = U.rk || "mafia"; U.rper = U.rper || "all";
-    if (!box.querySelector(".u2r")) {
-      box.innerHTML = `<div class="u2r"><div id="u2rHead"></div><div id="u2rBody" class="u2r-body"></div></div>`;
-      if (!U.ratBound) { U.ratBound = true; box.addEventListener("click", (e) => {
-        if (!ui2On()) return;
-        const pb = e.target.closest("[data-rper]"); if (pb) { if (pb.dataset.rper !== U.rper) { U.rper = pb.dataset.rper; haptic("tap"); ui2Rat(); } return; }
-        const kb = e.target.closest("[data-rk]"); if (kb) { if (kb.dataset.rk !== U.rk) { U.rk = kb.dataset.rk; haptic("tap"); ui2Rat(); } return; }
-        const rb = e.target.closest("[data-u2r]"); if (rb) { haptic("tap"); ["mafia", "volley", "foot", "bunker"].includes(U.rk) ? openPersonRating(rb.dataset.u2r, U.rk) : go("profile", rb.dataset.u2r); }
-      }); }
-    }
-    const k = U.rk, per = U.rper, isLvl = k === "level", noMonth = isLvl || U2_ONL.includes(k), col = U2_RK.find((x) => x[0] === k)[2];
+    const box = $("ratBody"), U = ui2St(); U.rper = U.rper || "all"; ui2RatBind(box);
+    if (!U.rk || !U2_RK[U.rk]) { U.rk = null; return ui2RatHome(); }
+    const k = U.rk, per = U.rper, isLvl = k === "level", noMonth = isLvl || k === "online", [name, col] = U2_RK[k];
     const month = per === "month" && !noMonth ? nightMonth() : null;
-    $("u2rHead").innerHTML = `<div class="u2r-ctl">
-        <div class="u2-seg sm" role="group" aria-label="За какое время"><button type="button" data-rper="all" aria-pressed="${per === "all"}">${u2Ic('<path d="M18.2 8a4 4 0 1 1 0 8c-2.6 0-4.2-2-6.2-4s-3.600-4-6.2-4a4 4 0 1 0 0 8c2.600 0 4.2-2 6.200-4s3.600-4 6.200-4z"/>')}Всё время</button><button type="button" data-rper="month" aria-pressed="${per === "month"}">${u2Ic('<rect x="3.5" y="5" width="17" height="15.500" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>')}За месяц</button></div>
-        <div class="u2-seg sm ${isLvl ? "off" : ""}" role="group" aria-label="Как считать"><button type="button" data-rmode="wins" aria-pressed="${RMODE === "wins"}">${u2Ic('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/>')}Победы</button><button type="button" data-rmode="rate" aria-pressed="${RMODE === "rate"}">${u2Ic('<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.500"/><circle cx="17" cy="17" r="2.500"/>')}Винрейт</button></div></div>
-      <div class="u2r-chips" role="tablist" aria-label="Игра">${U2_RK.map(([key, l, c]) => `<button type="button" role="tab" data-rk="${key}" aria-pressed="${key === k}" style="--gc:${c}">${l}</button>`).join("")}</div>`;
-    $("u2rHead").querySelector('[aria-pressed="true"][data-rk]')?.scrollIntoView({ block: "nearest", inline: "center" });
+    if (!box.querySelector("#u2rBody")) box.innerHTML = `<div class="u2r"><div id="u2rHead"></div><div id="u2rBody" class="u2r-body"></div></div>`;
+    $("u2rHead").innerHTML = `<div class="u2r-top"><button class="u2r-back" type="button" data-rk="" aria-label="Все рейтинги">‹</button><b>${name}</b></div>
+      ${isLvl ? "" : `<div class="u2r-ctl">
+        ${noMonth ? "" : `<div class="u2-seg sm" role="group" aria-label="За какое время"><button type="button" data-rper="all" aria-pressed="${per === "all"}">${u2Ic('<path d="M18.2 8a4 4 0 1 1 0 8c-2.6 0-4.2-2-6.2-4S8.400 8 5.800 8a4 4 0 1 0 0 8c2.600 0 4.200-2 6.200-4s3.600-4 6.200-4z"/>')}Всё время</button><button type="button" data-rper="month" aria-pressed="${per === "month"}">${u2Ic('<rect x="3.5" y="5" width="17" height="15.500" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>')}За месяц</button></div>`}
+        <div class="u2-seg sm" role="group" aria-label="Как считать"><button type="button" data-rmode="wins" aria-pressed="${RMODE === "wins"}">${u2Ic('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/>')}Победы</button><button type="button" data-rmode="rate" aria-pressed="${RMODE === "rate"}">${u2Ic('<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.500"/><circle cx="17" cy="17" r="2.500"/>')}Винрейт</button></div></div>`}`;
     const key = [k, per, RMODE].join(":"), body = $("u2rBody"); U.rkey = key;
     if (body.dataset.key !== key) body.innerHTML = `<div class="u2r-pod wait" style="--gc:${col}"><div class="wait"><span class="pulse"></span>Считаю…</div></div>`;
     let rows = []; try { rows = await ui2RatData(k, month); if (!people.length) await loadPeople(); } catch {}
-    if (U.rkey !== key || S.view !== "ratings") return;
+    if (U.rkey !== key || U.rk !== k || S.view !== "ratings") return;
     const rate = (r) => r.w / r.g;
-    const list = isLvl ? rows : RMODE === "rate" ? rows.filter((r) => r.g >= RM_MIN).sort((x, y) => rate(y) - rate(x) || y.g - x.g) : [...rows].sort((x, y) => y.w - x.w || rate(y) - rate(x) || y.g - x.g);
+    const list = isLvl ? rows : RMODE === "rate" ? rows.filter((r) => r.g >= RM_MIN).sort((x, y) => rate(y) - rate(x) || y.g - x.g) : u2Wins(rows);
     const val = (r) => (isLvl ? `${r.lvl}<small>ур.</small>` : RMODE === "rate" ? `${Math.round(rate(r) * 100)}%` : `${r.w}`);
-    const sub = (r) => (isLvl ? `${r.xp} XP` : RMODE === "rate" ? `${r.w} из ${r.g}` : `${r.g} ${plural(r.g, "игра", "игры", "игр")}`);
-    const top = list.slice(0, 3), mineI = list.findIndex((r) => r.id === me.id), mine = list[mineI], mineAll = rows.find((r) => r.id === me.id);
-    const pod = [1, 0, 2].map((i) => { const r = top[i]; if (!r) return `<span class="u2r-p ghost p${i + 1}"><span class="u2r-ped">${i + 1}</span></span>`; const pp = personOf(r.id);
-      return `<button class="u2r-p p${i + 1}" type="button" data-u2r="${r.id}">${i === 0 ? `<i class="u2r-crown" aria-hidden="true">👑</i>` : ""}<span class="u2r-pa">${avaP({ ...pp, id: r.id })}</span><b>${esc(pp.nick)}</b><em>${val(r)}</em><span class="u2r-ped">${i + 1}</span></button>`; }).join("");
+    const gw = k === "online" ? ["партия", "партии", "партий"] : ["игра", "игры", "игр"];
+    const sub = (r) => (isLvl ? `${r.xp} XP` : RMODE === "rate" ? `${r.w} из ${r.g}` : `${r.g} ${plural(r.g, ...gw)}`);
+    const mineI = list.findIndex((r) => r.id === me.id), mine = list[mineI], mineAll = rows.find((r) => r.id === me.id);
     const what = isLvl ? "по уровню" : RMODE === "rate" ? "по винрейту" : "по победам";
     const when = month ? `за ${MONTHS[+month.slice(5) - 1].toLowerCase()}` : "за всё время";
-    const meLine = mine ? `<div class="u2r-me"><span>Ты на <b>${mineI + 1}</b> месте из ${list.length}</span><em>${val(mine)}</em></div>`
-      : `<div class="u2r-me none"><span>${!isLvl && RMODE === "rate" && mineAll ? `До рейтинга по винрейту тебе ещё ${RM_MIN - mineAll.g} ${plural(RM_MIN - mineAll.g, "игра", "игры", "игр")}` : "Тебя пока нет в этом рейтинге — сыграй"}</span></div>`;
+    const meLine = mine ? `<div class="u2r-me"><span>Ты на <b>${mineI + 1}</b> месте из ${list.length}${isLvl ? `<small>до ${mine.lvl + 1} уровня ещё ${wLevel(mine.xp).left} XP</small>` : ""}</span><em>${val(mine)}</em></div>`
+      : `<div class="u2r-me none"><span>${!isLvl && RMODE === "rate" && mineAll ? `До рейтинга по винрейту тебе ещё ${RM_MIN - mineAll.g} ${plural(RM_MIN - mineAll.g, ...gw)}` : "Тебя пока нет в этом рейтинге — сыграй"}</span></div>`;
     body.dataset.key = key;
-    body.innerHTML = (per === "month" && noMonth ? `<p class="u2r-note">${isLvl ? "Уровень копится всё время — за месяц его не посчитать." : "В настольных играх счёт пока идёт только за всё время."}</p>` : "")
-      + (list.length ? `<div class="u2r-pod" style="--gc:${col}"><div class="u2r-cap">${what} · ${noMonth ? "за всё время" : when}</div><div class="u2r-three">${pod}</div></div>${meLine}
+    body.innerHTML = list.length ? `<div class="u2r-pod" style="--gc:${col}"><div class="u2r-cap">${what} · ${when}${k === "online" ? " · все настольные вместе" : ""}</div><div class="u2r-three">${u2Pod(list.slice(0, 3), val)}</div></div>${meLine}
         ${list.length > 3 ? `<div class="u2r-list">${list.slice(3, 60).map((r, i) => { const pp = personOf(r.id);
           return `<button class="u2r-row ${r.id === me.id ? "me" : ""}" type="button" data-u2r="${r.id}"><span class="n">${i + 4}</span>${avaP({ ...pp, id: r.id })}<span class="nm"><b>${esc(pp.nick)}${r.id === me.id ? " · ты" : ""}</b><small>${sub(r)}</small></span><em>${val(r)}</em></button>`; }).join("")}</div>` : ""}`
-        : `<div class="u2r-pod empty" style="--gc:${col}"><p>${!isLvl && RMODE === "rate" && rows.length ? `Пока ни у кого нет ${RM_MIN} игр — рейтинг по винрейту считается с ${RM_MIN}.` : month ? "В этом месяце ещё никто не сыграл." : "Тут ещё никто не сыграл — будь первым."}</p></div>`);
+      : `<div class="u2r-pod empty" style="--gc:${col}"><p>${!isLvl && RMODE === "rate" && rows.length ? `Пока ни у кого нет ${RM_MIN} ${gw[2]} — рейтинг по винрейту считается с ${RM_MIN}.` : month ? "В этом месяце ещё никто не сыграл." : "Тут ещё никто не сыграл — будь первым."}</p></div>`;
   }
 
   const renderHub = () => {
@@ -6934,6 +7004,7 @@ html.ui2 #vRat, html.ui2 #ratBody { min-width: 0; max-width: 100%; }
     drawCrew();
   };
   const drawCrew = () => {
+    if (ui2On()) { try { if (ui2CrewList()) return; } catch {} }
     if (!crewData) return;
     const q = $("crewQ").value.trim().toLowerCase().replace(/^@/, "");
     const total = (p) => (+p.games || 0) + (+crewData.v[p.id]?.games || 0) + (+crewData.f[p.id]?.games || 0) + (+p.hosted || 0);
