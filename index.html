@@ -3664,6 +3664,61 @@ html.ui2[data-v="hub"] .ground { background: repeating-conic-gradient(from 45deg
 html.ui2 body.pdark .ground { background: #0A0D16 !important; }
 html.ui2[data-v="game"] .ground { height: 142px; }
 html.ui2 .g-wrap .g-title .gt-code { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+/* ========== UI2 · «Рейтинг» и «Дачники» с чатами ========== */
+html.ui2[data-v="ratings"] .back-btn { display: none; }
+html.ui2[data-v="ratings"] .top-title { font-size: 24px; padding: 8px 0 8px 2px; }
+html.ui2[data-v="inbox"] .back-btn { display: flex; } html.ui2[data-v="inbox"] .top-title { font-size: 18px; padding: 0 0 0 6px; }
+/* ratings live on their own tab: gone from everywhere else */
+html.ui2 #goPeople, html.ui2 #gRate, html.ui2 #wRate, html.ui2 .prof-card .pb-rate, html.ui2 .prof-card .lvl-chip, html.ui2 .crew-badges .cb.lvl { display: none !important; }
+.u2-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; border-radius: 18px; background: #fff; box-shadow: var(--sh); }
+.u2-seg button { position: relative; min-height: 42px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; font: 800 13.5px/1 var(--f-body); color: var(--muted); transition: background .22s, color .22s, transform .12s; }
+.u2-seg button:active { transform: scale(.96); }
+.u2-seg button[aria-pressed="true"] { background: var(--u-ink, #0B1B4D); color: #fff; }
+.u2-seg button svg { width: 16px; height: 16px; flex: none; }
+.u2-seg em { min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: #FF4D5E; color: #fff; font: 800 10.5px/18px var(--f-body); font-style: normal; }
+.u2-seg.sm button { min-height: 38px; font-size: 13px; } .u2-seg.off { opacity: .45; pointer-events: none; }
+html.ui2 #vCrew[data-cs="chats"] #worldBox, html.ui2 #vCrew[data-cs="chats"] #crewListBox, html.ui2 #vCrew[data-cs="people"] #worldBox, html.ui2 #vCrew[data-cs="people"] #ui2CrewChats,
+html.ui2 #vCrew[data-cs="map"] #crewListBox, html.ui2 #vCrew[data-cs="map"] #ui2CrewChats { display: none !important; }
+html.ui2 #vCrew .u2-chatbox { margin-bottom: 0; animation: u2in .25s cubic-bezier(.2,.8,.2,1); }
+html:not(.ui2) #ui2CrewSeg, html:not(.ui2) #ui2CrewChats { display: none; }
+.u2r { display: grid; gap: 12px; } .u2r-ctl { display: grid; gap: 8px; } .u2r-body { display: grid; gap: 12px; }
+.u2r-chips { display: flex; gap: 8px; overflow-x: auto; margin: 10px -16px 0; padding: 2px 16px 4px; scrollbar-width: none; } .u2r-chips::-webkit-scrollbar { display: none; }
+.u2r-chips button { flex: none; min-height: 38px; padding: 0 15px; border-radius: 99px; background: #fff; box-shadow: 0 0 0 1px var(--hair); font: 800 13px/1 var(--f-body); color: var(--u-ink, #0B1B4D); transition: background .2s, color .2s, transform .12s; }
+.u2r-chips button:active { transform: scale(.95); }
+.u2r-chips button[aria-pressed="true"] { background: var(--gc); color: #fff; box-shadow: 0 10px 18px -12px var(--gc); }
+.u2r-pod { position: relative; padding: 14px 12px 0; border-radius: 28px; overflow: hidden; color: #fff; box-shadow: var(--sh);
+  background: radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.22), transparent 60%), linear-gradient(180deg, color-mix(in srgb, var(--gc) 86%, #fff), var(--gc)); }
+.u2r-pod.wait, .u2r-pod.empty { padding: 34px 18px; text-align: center; } .u2r-pod.wait .wait { color: #fff; justify-content: center; } .u2r-pod.empty p { margin: 0; font: 800 14.5px/1.4 var(--f-body); }
+.u2r-cap { text-align: center; font: 800 12.5px/1 var(--f-body); opacity: .85; }
+.u2r-three { display: grid; grid-template-columns: 1fr 1.18fr 1fr; align-items: end; gap: 8px; margin-top: 12px; }
+.u2r-p { position: relative; min-width: 0; display: grid; justify-items: center; gap: 4px; color: #fff; }
+.u2r-pa { box-sizing: border-box; width: 62px; height: 62px; padding: 3px; border-radius: 50%; display: grid; background: rgba(255,255,255,.92); animation: u2pop .5s cubic-bezier(.2,1.35,.4,1) backwards; animation-delay: .18s; }
+.p1 .u2r-pa { width: 84px; height: 84px; background: #FFC533; animation-delay: .32s; } .p3 .u2r-pa { animation-delay: .08s; }
+.u2r-pa > .ava, .u2r-pa > .prem { width: 100% !important; height: 100% !important; font-size: 24px; border-radius: 50%; }
+.u2r-pa > .ava, .u2r-pa > .prem > .ava { width: 100%; height: 100%; box-shadow: none !important; animation: none !important; } .u2r-pa .cash { display: none; }
+.u2r-crown { font-style: normal; font-size: 22px; line-height: 1; margin-bottom: -8px; animation: u2pop .5s cubic-bezier(.2,1.5,.4,1) .55s backwards; }
+.u2r-p b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 13px/1.2 var(--f-body); }
+.u2r-p em { font: 800 18px/1 var(--f-display); font-style: normal; } .u2r-p em small, .u2r-row em small, .u2r-me em small { margin-left: 2px; font: 800 10.5px/1 var(--f-body); opacity: .8; }
+.u2r-ped { width: 100%; height: 46px; margin-top: 6px; border-radius: 16px 16px 0 0; display: grid; place-items: center; background: rgba(255,255,255,.2); font: 800 22px/1 var(--f-display); color: #fff; transform-origin: bottom; animation: u2ped .55s cubic-bezier(.2,1.1,.4,1) backwards; }
+.p1 .u2r-ped { height: 72px; background: rgba(255,255,255,.32); animation-delay: .14s; } .p3 .u2r-ped { height: 30px; }
+.u2r-p.ghost { opacity: .5; }
+@keyframes u2ped { from { transform: scaleY(0); } }
+.u2r-me { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-radius: 20px; background: var(--u-ink, #0B1B4D); color: #fff; font: 700 14px/1.3 var(--f-body); }
+.u2r-me b { color: #FFC533; font: 800 17px/1 var(--f-display); } .u2r-me em { font: 800 18px/1 var(--f-display); font-style: normal; color: #FFC533; } .u2r-me.none { background: #fff; color: var(--muted); box-shadow: var(--sh); }
+.u2r-list { display: grid; border-radius: 24px; background: #fff; box-shadow: var(--sh); overflow: hidden; }
+.u2r-row { display: grid; grid-template-columns: 26px 44px minmax(0, 1fr) auto; gap: 11px; align-items: center; padding: 9px 16px; text-align: left; transition: background .15s; }
+.u2r-row:active { background: var(--u-mist, #EEF2FB); } .u2r-row + .u2r-row { border-top: 1px solid var(--hair); } .u2r-row.me { background: #FFF6DA; }
+.u2r-row .n { text-align: center; font: 800 13.5px/1 var(--f-display); color: #9AA3B8; }
+.u2r-row > .ava, .u2r-row > .prem { width: 44px; height: 44px; font-size: 19px; } .u2r-row > .prem > .ava { width: 100%; height: 100%; }
+.u2r-row .nm { min-width: 0; display: grid; gap: 2px; } .u2r-row .nm b { font: 800 15px/1.2 var(--f-body); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .u2r-row .nm small { font: 600 12px/1.2 var(--f-body); color: var(--muted); }
+.u2r-row em { font: 800 17px/1 var(--f-display); font-style: normal; color: var(--u-ink, #0B1B4D); }
+.u2r-note { margin: 0 4px; font: 700 12.5px/1.4 var(--f-body); color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .u2r-pa, .u2r-ped, .u2r-crown { animation: none; } }
+
+/* UI2 rating: the chips row scrolls inside the page, never widens it */
+.u2r { grid-template-columns: minmax(0, 1fr); } .u2r > *, #u2rHead, .u2r-ctl, .u2r-body, .u2r-body > * { min-width: 0; } .u2r-body { grid-template-columns: minmax(0, 1fr); }
+html.ui2 #vRat, html.ui2 #ratBody { min-width: 0; max-width: 100%; }
 </style>
 </head>
 <body>
@@ -4174,7 +4229,7 @@ html.ui2 .g-wrap .g-title .gt-code { white-space: nowrap; overflow: hidden; text
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261112092418"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261112093324"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -6473,7 +6528,7 @@ html.ui2 .g-wrap .g-title .gt-code { white-space: nowrap; overflow: hidden; text
     ["hub", "Дом", '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-5.5h4V20h5V9.5"/>'],
     ["crew", "Дачники", '<circle cx="9" cy="8" r="3.6"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.6"/><path d="M17 14.2a5 5 0 0 1 4.5 5"/>'],
     ["online", "Игры", '<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="15.5" cy="11.4" r=".9" fill="currentColor"/><circle cx="18" cy="13.6" r=".9" fill="currentColor"/>'],
-    ["inbox", "Чаты", '<path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/>'],
+    ["ratings", "Рейтинг", '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>'],
     ["profile", "Я", ""],
   ];
   const U2_SHOW = ["hub", "crew", "online", "inbox", "ratings", "profile", "fm", "sport", "sportlist", "sportrate", "cevent", "premium", "people", "month", "deck", "events", "requests"];
@@ -6485,7 +6540,7 @@ html.ui2 .g-wrap .g-title .gt-code { white-space: nowrap; overflow: hidden; text
     if (!ui2On()) { if (bar) bar.hidden = true; R.classList.remove("u2-tabs"); return; }
     if (!bar) {
       bar = document.createElement("nav"); bar.id = "ui2Tab"; bar.className = "u2-tab"; bar.setAttribute("aria-label", "Разделы");
-      bar.innerHTML = `<span class="u2-ind" aria-hidden="true"></span>` + U2_TABS.map(([v, l, d], i) => `<button type="button" data-t="${i}" aria-label="${l}">${d ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>` : `<span class="u2-meava" id="ui2MeAva"></span>`}<small>${l}</small>${v === "inbox" ? `<em id="ui2Bell" hidden></em>` : ""}</button>`).join("");
+      bar.innerHTML = `<span class="u2-ind" aria-hidden="true"></span>` + U2_TABS.map(([v, l, d], i) => `<button type="button" data-t="${i}" aria-label="${l}">${d ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>` : `<span class="u2-meava" id="ui2MeAva"></span>`}<small>${l}</small>${v === "crew" ? `<em id="ui2Bell" hidden></em>` : ""}</button>`).join("");
       document.body.append(bar);
       bar.onclick = (e) => { const b = e.target.closest("[data-t]"); if (!b) return; const v = U2_TABS[+b.dataset.t][0]; haptic("tap");
         if (v === "profile") return go("profile", me?.id); go(v); };
@@ -6493,10 +6548,10 @@ html.ui2 .g-wrap .g-title .gt-code { white-space: nowrap; overflow: hidden; text
     }
     const show = !!me && U2_SHOW.includes(view);
     bar.hidden = !show; R.classList.toggle("u2-tabs", show);
-    const tab = view === "hub" ? 0 : view === "crew" ? 1 : view === "online" || view === "ratings" ? 2 : view === "inbox" ? 3 : view === "profile" && profileId === me?.id ? 4 : -1;
+    const tab = view === "hub" ? 0 : view === "crew" ? 1 : view === "online" ? 2 : view === "ratings" ? 3 : view === "profile" && profileId === me?.id ? 4 : -1;
     bar.classList.toggle("none", tab < 0); if (tab >= 0) bar.style.setProperty("--i", tab);
     bar.querySelectorAll("[data-t]").forEach((b, i) => (i === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
-    const T = { inbox: "чаты", crew: "дачники", online: "игры" }; if (T[view] && $("topTitle")) $("topTitle").textContent = T[view];
+    const T = { crew: "дачники", online: "игры", ratings: "рейтинг" }; if (T[view] && $("topTitle")) $("topTitle").textContent = T[view];
     const key = view + ":" + (view === "profile" ? profileId : "");
     if (U.v !== key) { U.v = key; const sec = [...document.querySelectorAll(".app > section")].find((x) => !x.hidden);
       if (sec) { sec.classList.remove("u2-in"); void sec.offsetWidth; sec.classList.add("u2-in"); } }
@@ -6511,7 +6566,10 @@ html.ui2 .g-wrap .g-title .gt-code { white-space: nowrap; overflow: hidden; text
     if (c && !c.dataset.u2) { c.dataset.u2 = "1"; c.textContent = c.textContent.replace(/^\s*[A-Z]{3}(\s*·\s*)?/, ""); }
   }
   function ui2Me() { const el = document.getElementById("ui2MeAva"); if (el) el.innerHTML = me ? avaP(me) : ""; }
-  function ui2Badge(n) { const b = document.getElementById("ui2Bell"); if (!b) return; b.hidden = !n; b.textContent = n > 9 ? "9+" : n; }
+  // the dot on «Дачники» counts unread chats only (the bell on the home page keeps everything else)
+  function ui2Badge() { const b = document.getElementById("ui2Bell"); if (!b) return; const U = ui2St();
+    const n = U.chats ? U.chats.reduce((t, c) => t + c.unread, 0) : DM.threads.reduce((t, x) => t + (+x.unread || 0), 0);
+    b.hidden = !n; b.textContent = n > 9 ? "9+" : n; }
   function ui2Home() {
     if (!ui2On()) return; const top = document.querySelector("#vHub .hub-top"); if (!top || top.querySelector(".u2-logo")) return;
     top.insertAdjacentHTML("afterbegin", `<img class="u2-logo" src="logo-dacha-hub.webp?v=2" alt="DACHA" draggable="false">`);
@@ -6549,11 +6607,11 @@ html.ui2 .g-wrap .g-title .gt-code { white-space: nowrap; overflow: hidden; text
         acts.onclick = (e) => { const b = e.target.closest("[data-a]"); if (!b) return; haptic("tap"); const a = b.dataset.a, pid = acts.dataset.id;
           if (a === "chat") return go("chat", pid);
           if (a === "call") return worldInvite(pid);
-          if (a === "rate") return go("ratings");
+          if (a === "set") return openProfMenu();
           if (a === "edit") { const on = card.classList.toggle("u2-edit"); b.textContent = on ? "Готово" : "Изменить профиль"; } };
       }
       acts.dataset.id = id; card.classList.remove("u2-edit");
-      acts.innerHTML = isMe ? `<button class="u2-btn" type="button" data-a="edit">Изменить профиль</button><button class="u2-btn ghost" type="button" data-a="rate">Рейтинги</button>`
+      acts.innerHTML = isMe ? `<button class="u2-btn" type="button" data-a="edit">Изменить профиль</button><button class="u2-btn ghost" type="button" data-a="set">Настройки</button>`
         : `<button class="u2-btn" type="button" data-a="chat">Написать</button><button class="u2-btn ghost" type="button" data-a="call">Позвать</button>`;
       return;
     }
@@ -6565,31 +6623,104 @@ html.ui2 .g-wrap .g-title .gt-code { white-space: nowrap; overflow: hidden; text
     items[0].before(d); d.lastElementChild.append(...items);
     d.addEventListener("toggle", () => { U.moreOpen = d.open ? id : null; });
   }
-  // «Чаты»: every conversation, newest first; notifications stay below
-  function ui2Inbox() {
-    if (!ui2On() || !me || !sb) return; const box = $("inboxBox"), U = ui2St(); if (!box) return;
-    const paint = () => {
-      let el = document.getElementById("ui2Chats");
-      if (!el) {
-        el = document.createElement("div"); el.id = "ui2Chats"; el.className = "u2-chatbox"; box.prepend(el);
-        el.onclick = (e) => { if (e.target.closest("[data-newchat]")) { haptic("tap"); return pickPerson({ title: "Кому написать?", exclude: [me.id], onPick: (u) => go("chat", u) }); }
-          const b = e.target.closest("[data-peer]"); if (b) { haptic("tap"); go("chat", b.dataset.peer); } };
-      }
-      const list = U.chats || [];
-      el.innerHTML = `<button class="u2-new" type="button" data-newchat><span aria-hidden="true">+</span>Написать дачнику</button>` + (U.chats == null ? `<div class="u2-chats"><div class="u2-chat-empty">Загружаю чаты…</div></div>`
-        : list.length ? `<div class="u2-chats">${list.map((c) => { const pp = personOf(c.peer);
-            return `<button class="u2-chat ${c.unread ? "unread" : ""}" type="button" data-peer="${c.peer}">${avaP({ ...pp, id: c.peer })}<span><b>${esc(pp.nick)}</b><small>${c.mine ? "Ты: " : ""}${esc(c.body)}</small></span><time>${timeAgo(c.at)}${c.unread ? `<em>${c.unread > 9 ? "9+" : c.unread}</em>` : ""}</time></button>`; }).join("")}</div>`
-          : `<div class="u2-chats"><div class="u2-chat-empty">Пока ни одного чата. Напиши кому-нибудь из дачников.</div></div>`);
-    };
-    paint();
-    if (U.chatsAt && Date.now() - U.chatsAt < 5000) return; U.chatsAt = Date.now();
+  // chats: every conversation, newest first — lives inside «Дачники» (and above the notifications)
+  function ui2ChatsPaint(el) {
+    if (!el) return; const U = ui2St(), list = U.chats || [];
+    if (!el.dataset.b) { el.dataset.b = "1"; el.classList.add("u2-chatbox");
+      el.onclick = (e) => { if (e.target.closest("[data-newchat]")) { haptic("tap"); return pickPerson({ title: "Кому написать?", exclude: [me.id], onPick: (u) => go("chat", u) }); }
+        const b0 = e.target.closest("[data-peer]"); if (b0) { haptic("tap"); go("chat", b0.dataset.peer); } }; }
+    el.innerHTML = `<button class="u2-new" type="button" data-newchat><span aria-hidden="true">+</span>Написать дачнику</button>` + (U.chats == null ? `<div class="u2-chats"><div class="u2-chat-empty">Загружаю чаты…</div></div>`
+      : list.length ? `<div class="u2-chats">${list.map((c) => { const pp = personOf(c.peer);
+          return `<button class="u2-chat ${c.unread ? "unread" : ""}" type="button" data-peer="${c.peer}">${avaP({ ...pp, id: c.peer })}<span><b>${esc(pp.nick)}</b><small>${c.mine ? "Ты: " : ""}${esc(c.body)}</small></span><time>${timeAgo(c.at)}${c.unread ? `<em>${c.unread > 9 ? "9+" : c.unread}</em>` : ""}</time></button>`; }).join("")}</div>`
+        : `<div class="u2-chats"><div class="u2-chat-empty">Пока ни одного чата. Напиши кому-нибудь из дачников.</div></div>`);
+  }
+  function ui2ChatsLoad(done) {
+    const U = ui2St(); if (!sb || !me || (U.chatsAt && Date.now() - U.chatsAt < 5000)) return; U.chatsAt = Date.now();
     sb.from("dm_messages").select("from_id, to_id, body, created_at, read_at").or(`from_id.eq.${me.id},to_id.eq.${me.id}`).order("created_at", { ascending: false }).limit(400).then(({ data }) => {
       const by = new Map();
       (data || []).forEach((m) => { const peer = m.from_id === me.id ? m.to_id : m.from_id; let c = by.get(peer);
         if (!c) by.set(peer, (c = { peer, body: m.body, at: m.created_at, mine: m.from_id === me.id, unread: 0 }));
         if (m.to_id === me.id && !m.read_at) c.unread++; });
-      U.chats = [...by.values()]; if (S.view === "inbox") paint();
-    }, () => { U.chats = U.chats || []; if (S.view === "inbox") paint(); });
+      U.chats = [...by.values()]; ui2Badge(); done && done();
+    }, () => { U.chats = U.chats || []; done && done(); });
+  }
+  function ui2Inbox() {
+    if (!ui2On() || !me || !sb) return; const box = $("inboxBox"); if (!box) return;
+    let el = document.getElementById("ui2Chats"); if (!el) { el = document.createElement("div"); el.id = "ui2Chats"; box.prepend(el); }
+    ui2ChatsPaint(el); ui2ChatsLoad(() => { if (S.view === "inbox") ui2ChatsPaint(document.getElementById("ui2Chats")); });
+  }
+  // «Дачники»: chats, people and the map behind one switch
+  function ui2Crew() {
+    if (!ui2On() || !me) return; const sec = $("vCrew"), U = ui2St();
+    let seg = document.getElementById("ui2CrewSeg");
+    if (!seg) {
+      seg = document.createElement("div"); seg.id = "ui2CrewSeg"; seg.className = "u2-seg"; sec.prepend(seg);
+      const ch = document.createElement("div"); ch.id = "ui2CrewChats"; seg.after(ch);
+      seg.onclick = (e) => { const b0 = e.target.closest("[data-cs]"); if (!b0 || b0.dataset.cs === U.crew) return; haptic("tap"); U.crew = b0.dataset.cs; ui2Crew();
+        if (U.crew === "map") { renderWorld().catch(() => {}); setTimeout(() => window.dispatchEvent(new Event("resize")), 80); } };
+    }
+    const unread = (U.chats || []).reduce((t, c) => t + c.unread, 0);
+    if (!U.crew) U.crew = "people";
+    seg.innerHTML = [["people", "Люди"], ["chats", "Чаты"], ["map", "Карта"]].map(([k, l]) => `<button type="button" data-cs="${k}" aria-pressed="${U.crew === k}">${l}${k === "chats" && unread ? `<em>${unread > 9 ? "9+" : unread}</em>` : ""}</button>`).join("");
+    sec.dataset.cs = U.crew;
+    if (U.crew === "chats") ui2ChatsPaint(document.getElementById("ui2CrewChats"));
+    ui2ChatsLoad(() => { if (S.view === "crew") ui2Crew(); });
+  }
+
+  /* ---------- «Рейтинг»: one page for every game, the board games and the level ---------- */
+  const U2_RK = [["mafia", "Мафия", "#E3263A"], ["volley", "Волейбол", "#F27A1A"], ["foot", "Футбол", "#14903F"], ["bunker", "Бункерные", "#8A6A12"], ["level", "Уровень дачника", "#0A3BFF"],
+    ["online", "Все настольные", "#5B3FD6"], ["sea", "Морской бой", "#0C55B4"], ["magnat", "Магнат", "#F2701C"], ["chess", "Шахматы", "#22368A"], ["checkers", "Шашки", "#B3172B"], ["durak", "Дурак", "#1537A6"], ["poker", "Ривер", "#10734A"]];
+  const U2_ONL = ["online", "sea", "magnat", "chess", "checkers", "durak", "poker"];
+  const u2Ic = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  async function ui2RatData(k, month) {
+    if (k === "level") { const { data } = await sb.rpc("dacha_levels"); return (data || []).filter((r) => +r.xp > 0).map((r) => ({ id: r.user_id, xp: +r.xp, lvl: wLevel(+r.xp).lvl })).sort((x, y) => y.xp - x.xp); }
+    if (k === "mafia") {
+      if (!month) { await loadPeople(); return people.filter((q) => +q.games > 0).map((q) => ({ id: q.id, g: +q.games, w: +q.wins })); }
+      const { data } = await sb.rpc("month_board", { m: month + "-01" }); return (data || []).filter((q) => +q.games > 0).map((q) => ({ id: q.id, g: +q.games, w: +q.wins }));
+    }
+    if (k === "volley" || k === "foot" || k === "bunker") return (await sportBoard(k, month || undefined)).filter((q) => +q.games > 0).map((q) => ({ id: q.id, g: +q.games, w: +q.wins }));
+    if (!W.grate) await loadGamesRating();
+    return grList(k === "online" ? "all" : k).map((x) => ({ id: x.u, g: x.p, w: x.w }));
+  }
+  async function ui2Rat() {
+    const box = $("ratBody"), U = ui2St(); U.rk = U.rk || "mafia"; U.rper = U.rper || "all";
+    if (!box.querySelector(".u2r")) {
+      box.innerHTML = `<div class="u2r"><div id="u2rHead"></div><div id="u2rBody" class="u2r-body"></div></div>`;
+      if (!U.ratBound) { U.ratBound = true; box.addEventListener("click", (e) => {
+        if (!ui2On()) return;
+        const pb = e.target.closest("[data-rper]"); if (pb) { if (pb.dataset.rper !== U.rper) { U.rper = pb.dataset.rper; haptic("tap"); ui2Rat(); } return; }
+        const kb = e.target.closest("[data-rk]"); if (kb) { if (kb.dataset.rk !== U.rk) { U.rk = kb.dataset.rk; haptic("tap"); ui2Rat(); } return; }
+        const rb = e.target.closest("[data-u2r]"); if (rb) { haptic("tap"); ["mafia", "volley", "foot", "bunker"].includes(U.rk) ? openPersonRating(rb.dataset.u2r, U.rk) : go("profile", rb.dataset.u2r); }
+      }); }
+    }
+    const k = U.rk, per = U.rper, isLvl = k === "level", noMonth = isLvl || U2_ONL.includes(k), col = U2_RK.find((x) => x[0] === k)[2];
+    const month = per === "month" && !noMonth ? nightMonth() : null;
+    $("u2rHead").innerHTML = `<div class="u2r-ctl">
+        <div class="u2-seg sm" role="group" aria-label="За какое время"><button type="button" data-rper="all" aria-pressed="${per === "all"}">${u2Ic('<path d="M18.2 8a4 4 0 1 1 0 8c-2.6 0-4.2-2-6.2-4s-3.600-4-6.2-4a4 4 0 1 0 0 8c2.600 0 4.2-2 6.200-4s3.600-4 6.200-4z"/>')}Всё время</button><button type="button" data-rper="month" aria-pressed="${per === "month"}">${u2Ic('<rect x="3.5" y="5" width="17" height="15.500" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>')}За месяц</button></div>
+        <div class="u2-seg sm ${isLvl ? "off" : ""}" role="group" aria-label="Как считать"><button type="button" data-rmode="wins" aria-pressed="${RMODE === "wins"}">${u2Ic('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/>')}Победы</button><button type="button" data-rmode="rate" aria-pressed="${RMODE === "rate"}">${u2Ic('<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.500"/><circle cx="17" cy="17" r="2.500"/>')}Винрейт</button></div></div>
+      <div class="u2r-chips" role="tablist" aria-label="Игра">${U2_RK.map(([key, l, c]) => `<button type="button" role="tab" data-rk="${key}" aria-pressed="${key === k}" style="--gc:${c}">${l}</button>`).join("")}</div>`;
+    $("u2rHead").querySelector('[aria-pressed="true"][data-rk]')?.scrollIntoView({ block: "nearest", inline: "center" });
+    const key = [k, per, RMODE].join(":"), body = $("u2rBody"); U.rkey = key;
+    if (body.dataset.key !== key) body.innerHTML = `<div class="u2r-pod wait" style="--gc:${col}"><div class="wait"><span class="pulse"></span>Считаю…</div></div>`;
+    let rows = []; try { rows = await ui2RatData(k, month); if (!people.length) await loadPeople(); } catch {}
+    if (U.rkey !== key || S.view !== "ratings") return;
+    const rate = (r) => r.w / r.g;
+    const list = isLvl ? rows : RMODE === "rate" ? rows.filter((r) => r.g >= RM_MIN).sort((x, y) => rate(y) - rate(x) || y.g - x.g) : [...rows].sort((x, y) => y.w - x.w || rate(y) - rate(x) || y.g - x.g);
+    const val = (r) => (isLvl ? `${r.lvl}<small>ур.</small>` : RMODE === "rate" ? `${Math.round(rate(r) * 100)}%` : `${r.w}`);
+    const sub = (r) => (isLvl ? `${r.xp} XP` : RMODE === "rate" ? `${r.w} из ${r.g}` : `${r.g} ${plural(r.g, "игра", "игры", "игр")}`);
+    const top = list.slice(0, 3), mineI = list.findIndex((r) => r.id === me.id), mine = list[mineI], mineAll = rows.find((r) => r.id === me.id);
+    const pod = [1, 0, 2].map((i) => { const r = top[i]; if (!r) return `<span class="u2r-p ghost p${i + 1}"><span class="u2r-ped">${i + 1}</span></span>`; const pp = personOf(r.id);
+      return `<button class="u2r-p p${i + 1}" type="button" data-u2r="${r.id}">${i === 0 ? `<i class="u2r-crown" aria-hidden="true">👑</i>` : ""}<span class="u2r-pa">${avaP({ ...pp, id: r.id })}</span><b>${esc(pp.nick)}</b><em>${val(r)}</em><span class="u2r-ped">${i + 1}</span></button>`; }).join("");
+    const what = isLvl ? "по уровню" : RMODE === "rate" ? "по винрейту" : "по победам";
+    const when = month ? `за ${MONTHS[+month.slice(5) - 1].toLowerCase()}` : "за всё время";
+    const meLine = mine ? `<div class="u2r-me"><span>Ты на <b>${mineI + 1}</b> месте из ${list.length}</span><em>${val(mine)}</em></div>`
+      : `<div class="u2r-me none"><span>${!isLvl && RMODE === "rate" && mineAll ? `До рейтинга по винрейту тебе ещё ${RM_MIN - mineAll.g} ${plural(RM_MIN - mineAll.g, "игра", "игры", "игр")}` : "Тебя пока нет в этом рейтинге — сыграй"}</span></div>`;
+    body.dataset.key = key;
+    body.innerHTML = (per === "month" && noMonth ? `<p class="u2r-note">${isLvl ? "Уровень копится всё время — за месяц его не посчитать." : "В настольных играх счёт пока идёт только за всё время."}</p>` : "")
+      + (list.length ? `<div class="u2r-pod" style="--gc:${col}"><div class="u2r-cap">${what} · ${noMonth ? "за всё время" : when}</div><div class="u2r-three">${pod}</div></div>${meLine}
+        ${list.length > 3 ? `<div class="u2r-list">${list.slice(3, 60).map((r, i) => { const pp = personOf(r.id);
+          return `<button class="u2r-row ${r.id === me.id ? "me" : ""}" type="button" data-u2r="${r.id}"><span class="n">${i + 4}</span>${avaP({ ...pp, id: r.id })}<span class="nm"><b>${esc(pp.nick)}${r.id === me.id ? " · ты" : ""}</b><small>${sub(r)}</small></span><em>${val(r)}</em></button>`; }).join("")}</div>` : ""}`
+        : `<div class="u2r-pod empty" style="--gc:${col}"><p>${!isLvl && RMODE === "rate" && rows.length ? `Пока ни у кого нет ${RM_MIN} игр — рейтинг по винрейту считается с ${RM_MIN}.` : month ? "В этом месяце ещё никто не сыграл." : "Тут ещё никто не сыграл — будь первым."}</p></div>`);
   }
 
   const renderHub = () => {
@@ -6750,6 +6881,7 @@ html.ui2 .g-wrap .g-title .gt-code { white-space: nowrap; overflow: hidden; text
   const renderRat = async () => {
     const box = $("ratBody");
     if (!sb || !me) { box.innerHTML = loginPrompt(); return; }
+    if (ui2On()) return ui2Rat();
     box.innerHTML = `<div class="ticket"><div class="ticket-in"><div class="t-body"><div class="wait"><span class="pulse"></span>Считаю рейтинги…</div></div></div></div>`;
     const [, v, f, bk] = await Promise.all([loadPeople(), sportBoard("volley").catch(() => []), sportBoard("foot").catch(() => []), sportBoard("bunker").catch(() => [])]);
     if (S.view !== "ratings") return;
@@ -6789,6 +6921,7 @@ html.ui2 .g-wrap .g-title .gt-code { white-space: nowrap; overflow: hidden; text
   });
   const renderCrew = async () => {
     drawCrewTabs();
+    try { ui2Crew(); } catch {}
     renderWorld().catch(() => {});
     const box = $("crewList");
     if (!sb || !me) { box.innerHTML = `<div class="empty-note">${loginPrompt()}</div>`; return; }
