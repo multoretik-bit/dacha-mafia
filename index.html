@@ -3730,7 +3730,7 @@ html.ui2 #vRat, html.ui2 #ratBody { min-width: 0; max-width: 100%; }
 .u2r-hero-me b { color: #FFC533; font: 800 17px/1 var(--f-display); } .u2r-hero-me i { font: 600 24px/1 var(--f-code); font-style: normal; color: #FFC533; }
 .u2r-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .u2r-tile { min-height: 150px; } .u2r-tile.g-shron { grid-column: auto; min-height: 150px; } .u2r-tile .gt-name { font-size: 19px; text-shadow: 0 2px 8px rgba(0,0,0,.35); }
-.u2r-tile.g-board { background: radial-gradient(120% 90% at 85% 0%, rgba(255,255,255,.25), transparent 55%), linear-gradient(150deg, #7C5CFF 0%, #4A2BD0 60%, #2B1792 100%); }
+.u2r-tile.g-tabletop { background: radial-gradient(120% 90% at 85% 0%, rgba(255,255,255,.25), transparent 55%), linear-gradient(150deg, #7C5CFF 0%, #4A2BD0 60%, #2B1792 100%); }
 .u2r-bart { position: absolute; right: 10px; top: 12px; display: flex; } .u2r-bart i { font-style: normal; font-size: 34px; line-height: 1; margin-left: -8px; filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); }
 .u2r-bart i:nth-child(1) { transform: rotate(-12deg); } .u2r-bart i:nth-child(2) { transform: translateY(6px); } .u2r-bart i:nth-child(3) { transform: rotate(12deg); }
 .u2r-lead { display: flex; align-items: center; gap: 6px; min-width: 0; margin-top: 3px; font: 800 12px/1.2 var(--f-body); text-shadow: 0 1px 6px rgba(0,0,0,.4); }
@@ -3758,7 +3758,7 @@ html.ui2 #worldBox .w-lvl, html.ui2 #worldBox .w-me-t .eyebrow, html.ui2 #worldB
 .u2r-me span small { display: block; margin-top: 3px; font: 700 12px/1.2 var(--f-body); opacity: .75; }
 
 /* UI2 rating tiles polish */
-.u2r-tile.g-board { box-shadow: var(--sh); } .u2r-tile.g-board .gt-name { font-size: 17px; line-height: 1.1; }
+.u2r-tile.g-tabletop { box-shadow: var(--sh); } .u2r-tile.g-tabletop .gt-name { font-size: 17px; line-height: 1.1; }
 .u2r-lead > .ava, .u2r-lead > .prem, .u2r-lead > .prem > .ava { border-radius: 50%; overflow: hidden; }
 
 /* ========== UI2 · свои эмблемы игр и «Морской бой» в цветах логотипа ========== */
@@ -3960,6 +3960,15 @@ html.ui2 .sea-ship.len4.h i { --ship: url("data:image/svg+xml,%3Csvg xmlns='http
 /* notes (mafia arrows): a premium avatar keeps the size of its slot, like everybody else's */
 .arl-p > .prem > .ava { width: 100% !important; height: 100% !important; font-size: 11px; } .arl-p .prem-ic, .arl-p .cash { display: none !important; }
 .arl-p > .prem > .ava.premium { box-shadow: 0 0 0 1.5px #FFC533 !important; }
+
+/* UI2 rating tiles: drawn covers for volleyball, football and board games */
+.u2r-tile { grid-template-columns: minmax(0, 1fr); overflow: hidden; outline: none; }
+.u2r-tile.g-volley, .u2r-tile.g-foot, .u2r-tile.g-tabletop { background-size: cover !important; background-position: right center !important; background-repeat: no-repeat !important; box-shadow: var(--sh) !important; }
+.u2r-tile.g-volley { background-image: linear-gradient(0deg, rgba(60,20,4,.82) 0%, rgba(60,20,4,.3) 46%, rgba(60,20,4,0) 70%), url("tiles/volley.svg?v=1") !important; }
+.u2r-tile.g-foot { background-image: linear-gradient(0deg, rgba(4,40,20,.85) 0%, rgba(4,40,20,.3) 46%, rgba(4,40,20,0) 70%), url("tiles/foot.svg?v=1") !important; }
+.u2r-tile.g-tabletop { background-image: linear-gradient(0deg, rgba(20,10,70,.88) 0%, rgba(20,10,70,.3) 46%, rgba(20,10,70,0) 70%), url("tiles/board.svg?v=1") !important; }
+.u2r-tile.g-volley .gt-emoji, .u2r-tile.g-foot .gt-emoji, .u2r-tile.g-tabletop .u2r-bart { display: none !important; }
+.u2r-tile .gt-name, .u2r-tile .u2r-lead { grid-column: 1; min-width: 0; }
 </style>
 </head>
 <body>
@@ -4470,7 +4479,7 @@ html.ui2 .sea-ship.len4.h i { --ship: url("data:image/svg+xml,%3Csvg xmlns='http
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261112113802"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261112120757"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -7124,7 +7133,7 @@ html.ui2 .sea-ship.len4.h i { --ship: url("data:image/svg+xml,%3Csvg xmlns='http
           <button class="u2r-hero-me" type="button" data-rk="level"><span>${mineL >= 0 ? `Ты на <b>${mineL + 1}</b> месте из ${lv.length} · весь рейтинг` : "Весь рейтинг дачников"}</span><i aria-hidden="true">›</i></button></div>
         <div class="sec-title">По играм</div>
         <div class="u2r-tiles">${tile("mafia", "g-mafia", typeof mafFan === "string" ? mafFan : "")}${tile("volley", "g-volley", `<span class="gt-emoji" aria-hidden="true">${meta("volley").emoji}</span>`)}${tile("foot", "g-foot", `<span class="gt-emoji" aria-hidden="true">${meta("foot").emoji}</span>`)}
-          ${tile("bunker", "g-shron", `<img class="gt-art" src="shron/cover.svg?v=1" alt="" aria-hidden="true">`)}${tile("online", "g-board", `<span class="u2r-bart" aria-hidden="true">${u2Emb("chess")}${u2Emb("sea")}${u2Emb("durak")}</span>`)}</div></div>`;
+          ${tile("bunker", "g-shron", `<img class="gt-art" src="shron/cover.svg?v=1" alt="" aria-hidden="true">`)}${tile("online", "g-tabletop", `<span class="u2r-bart" aria-hidden="true">${u2Emb("chess")}${u2Emb("sea")}${u2Emb("durak")}</span>`)}</div></div>`;
     };
     paint();
     if (U.rlandAt && Date.now() - U.rlandAt < 30000) return; U.rlandAt = Date.now(); U.rland = U.rland || {};
