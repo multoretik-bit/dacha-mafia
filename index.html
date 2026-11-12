@@ -3606,6 +3606,10 @@ html.ui2 #crewListBox .h1 { display: none; }
 .u2-new { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 0 16px; box-sizing: border-box; border-radius: 20px; background: #fff; box-shadow: var(--sh); color: var(--u-blue, #0A3BFF); font: 800 15px/1 var(--f-body); text-align: left; transition: transform .12s; }
 .u2-new:active { transform: scale(.98); }
 .u2-new span { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--u-blue, #0A3BFF); color: #fff; font: 600 22px/1 var(--f-body); }
+
+/* bell: a small neat counter, rings twice and calms down */
+.bell-n { right: -1px; top: -1px; min-width: 16px; height: 16px; padding: 0 4px; font: 800 10px/16px var(--f-body); font-style: normal; box-shadow: 0 0 0 2px #fff; }
+.bell-btn.ring svg { animation-iteration-count: 2; }
 </style>
 </head>
 <body>
@@ -4116,7 +4120,7 @@ html.ui2 #crewListBox .h1 { display: none; }
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261112091154"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261112091741"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -10662,7 +10666,7 @@ html.ui2 #crewListBox .h1 { display: none; }
       <button class="gc-fab" id="gcFab" type="button" aria-label="Открыть чат стола"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/></svg><i id="gcFabN" hidden></i></button>`;
     GC.io?.disconnect();
     if (window.IntersectionObserver) {
-      GC.io = new IntersectionObserver(([en]) => { GC.seen = en.isIntersecting; if (GC.seen) { GC.unread = 0; if (GC.gid) sb.rpc("dm_read_game", { g: GC.gid }).then(() => refreshBell()); } drawGcFab(); }, { threshold: 0.35 });
+      GC.io = new IntersectionObserver(([en]) => { GC.seen = en.isIntersecting; if (GC.seen) { GC.unread = 0; if (GC.gid) sb.rpc("dm_read_game", { g: GC.gid }).then(() => refreshBell()); } drawGcFab(); }, { threshold: 0.12 });
       GC.io.observe($("gcBox"));
     }
     drawGcHead(); drawGcFab(); gcSync(true);
@@ -10704,13 +10708,14 @@ html.ui2 #crewListBox .h1 { display: none; }
       const mine = m.from_id === me.id, first = prev !== m.from_id; prev = m.from_id;
       return `<div class="gc2-row ${mine ? "me" : ""} ${first ? "first" : ""}">${mine ? "" : `<span class="gc2-av">${first ? avaP({ ...personOf(m.from_id), id: m.from_id }) : ""}</span>`}
         <div class="ch-msg ${mine ? "me" : ""} ${m._new ? "new" : ""}">${!mine && first && many ? `<b class="gc2-nm">${esc(personOf(m.from_id).nick)}</b>` : ""}${esc(m.body)}<i>${new Date(m.created_at).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })}${m.via_tg ? " · из Telegram" : ""}</i></div></div>`;
-    }).join("") : `<div class="gc-empty">${many ? "Пиши всем за столом — кто не в приложении, получит сообщение в Telegram" : "Напиши сопернику — если он не в приложении, сообщение придёт ему в Telegram"}</div>`;
+    }).join("") : `<div class="gc-empty">${many ? "Пиши всем за столом — сообщения видят все игроки" : "Напиши сопернику — он увидит сообщение в приложении"}</div>`;
     GC.msgs.forEach((m) => delete m._new); box.scrollTop = box.scrollHeight;
   };
   // somebody wrote while the chat is out of sight: a bubble over the table + a counter on the chat button
   const gcIncoming = (m) => {
     if (GC.seen) return;
     GC.unread++; drawGcFab(); haptic("tap");
+    if (GC.gid && !document.hidden) sb.rpc("dm_read_game", { g: GC.gid }).then(() => refreshBell(), () => {});
     document.querySelector(".gc-pop")?.remove();
     const b = document.createElement("button"); b.type = "button"; b.className = "gc-pop";
     b.innerHTML = `${avaP({ ...personOf(m.from_id), id: m.from_id })}<span><b>${esc(personOf(m.from_id).nick)}</b>${esc(m.body)}</span>`;
@@ -10726,8 +10731,7 @@ html.ui2 #crewListBox .h1 { display: none; }
     const { data: grp, error } = await sb.rpc("game_say", { g: r.id, body_: t });
     temp.grp = grp || undefined; GC.sending--;
     if (error) { GC.msgs = GC.msgs.filter((m) => m !== temp); drawGameChat(); toast(/too fast/.test(error.message) ? "Слишком быстро — подожди немного" : "Не получилось: " + humanErr(error)); return false; }
-    sb.functions.invoke("tg", { body: { action: "chat_notify", grp } }).catch(() => {});
-    return true;
+    return true;   // 12.11: по просьбе владельца сообщения стола не дублируются в бота
   };
   $("gameChat").addEventListener("submit", async (e) => {
     if (e.target.id !== "gcForm") return; e.preventDefault();
@@ -10741,8 +10745,7 @@ html.ui2 #crewListBox .h1 { display: none; }
   const sendDM = async (to, text, g) => {
     const { data: id, error } = await sb.rpc("dm_send", { to_: to, body_: text, g });
     if (error) { toast(/too fast/.test(error.message) ? "Слишком быстро — подожди немного" : "Не получилось: " + humanErr(error)); return null; }
-    sb.functions.invoke("tg", { body: { action: "dm_notify", id } }).catch(() => {});
-    return id;
+    return id;     // 12.11: и личные тоже — только в приложении
   };
   const startDM = () => {
     if (!sb || !me || DM.chan) return;
@@ -10794,7 +10797,7 @@ html.ui2 #crewListBox .h1 { display: none; }
   };
   const drawChatMsgs = (smooth) => {
     const box = $("chList"); if (!box) return;
-    if (!DM.msgs.length) { box.innerHTML = `<div class="ch-empty">Напиши первым 👋<br><small>Если ${esc(personOf(chatPeer).nick)} не в приложении, сообщение придёт ему в Telegram.</small></div>`; return; }
+    if (!DM.msgs.length) { box.innerHTML = `<div class="ch-empty">Напиши первым 👋<br><small>${esc(personOf(chatPeer).nick)} увидит сообщение в приложении, во вкладке «Чаты».</small></div>`; return; }
     let lastDay = "";
     box.innerHTML = DM.msgs.map((m, i) => {
       const day = new Date(m.created_at).toLocaleDateString("ru-RU", { day: "numeric", month: "long" }), mine = m.from_id === me.id, nx = DM.msgs[i + 1];
