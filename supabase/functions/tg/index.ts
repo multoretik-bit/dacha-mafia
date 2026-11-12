@@ -4,7 +4,7 @@
 // POST {action:"poll", question, options, test} / {action:"poll_close", poll_id} -> @tivishka only
 // POST ?hook=1 (Telegram webhook)  -> answers /start with a "Дача" button, takes poll answers (callback_query pv:<poll>:<i>)
 import { createClient } from "npm:@supabase/supabase-js@2.117.0";
-import { W_CARD, W_EVENT, W_INVITE, W_MAFIA } from "./widgets.ts";
+import { W_EVENT, W_INVITE, W_MAFIA } from "./widgets.ts";
 
 const BOT = Deno.env.get("TELEGRAM_BOT_TOKEN")!;
 const PEPPER = Deno.env.get("TG_AUTH_PEPPER")!;
@@ -231,9 +231,7 @@ async function notify(req: Request, gameId: string) {
   await Promise.all((seats || []).map(async (s: any) => {
     const chat = s.profiles?.tg_id;
     if (!chat || s.user_id === user.id) return;
-    const kb = { inline_keyboard: [[{ text: "Открыть в приложении", web_app: { url: APP + "?v=card" } }]] };
-    let r: any = await sendWidget(chat, W_CARD, { q: `k:${g.id}`, s: s.seat, h: cut(host?.nick || "ведущий", 24) }, `Тебе пришла карта. Место ${s.seat}, ведущий: ${host?.nick || "ведущий"}.`, kb);
-    if (widgetRefused(r)) r = await tgApi("sendMessage", {
+    const r = await tgApi("sendMessage", {
       chat_id: chat,
       text: `🃏 Тебе пришла карта. Место ${s.seat}, ведущий: ${host?.nick || "ведущий"}.\nОткрой, когда никто не смотрит.`,
       reply_markup: { inline_keyboard: [[{ text: "Открыть карту", web_app: { url: APP + "?v=card" } }]] },
@@ -283,9 +281,14 @@ async function broadcast(req: Request, body: any) {
     (data || []).forEach((r: any) => uidOf.set(r.tg_id, r.id));
   }
   // the date as a card: day, place, price, who goes — and "Я буду" right inside the message
-  const wBase0 = eventId && body.button && game !== "fm" ? await eventBase(game, eventId) : null;
-  const wBase = wBase0 && !(wBase0.st as any).x ? wBase0 : null;   // no card for a date that is closed or gone
-  const wGoing = wBase ? await eventGoing(wBase) : [];
+  const wBase0 = eventId && body.widget && game !== "fm" ? await eventBase(game, eventId) : null;
+  let wBase: any = wBase0 && !(wBase0.st as any).x ? wBase0 : null;   // no card for a date that is closed or gone
+  // "отправить себе" before the date exists: the same card from what is typed in the form, without the sign-up
+  const pv = body.preview;
+  if (!wBase && body.test && body.widget && game !== "fm" && pv && /^\d{4}-\d\d-\d\d$/.test(String(pv.day || "")))
+    wBase = { g: game, id: "", day: pv.day, st: { q: "e:p:0", k: W_KIND[game], t: W_TITLE[game], d: ruDay(pv.day), h: hhmm(pv.start), c: baht(parseInt(pv.price, 10) || 0),
+      p: cut([String(pv.place || ""), game === "mafia" && pv.gather && hhmm(pv.gather) !== hhmm(pv.start) ? `сбор ${hhmm(pv.gather)}` : ""].filter(Boolean).join(" · "), 44), x: "Так карточка придёт дачникам. Запись откроется после рассылки." } };
+  const wGoing = wBase?.id ? await eventGoing(wBase) : [];
   const wMarkup = { inline_keyboard: [[{ text: "Открыть в приложении", web_app: { url: APP + btn[1] } }]] };
   const wShort = wBase ? `${wBase.st.t} · ${wBase.st.d}${wBase.st.h ? ", " + wBase.st.h : ""}` : "";
   let sent = 0;
@@ -302,7 +305,7 @@ async function broadcast(req: Request, body: any) {
       fileId = video ? res.result?.video?.file_id || res.result?.document?.file_id || null : res.result?.photo?.at(-1)?.file_id || null;
     };
     // with a card: the words (and the photo or video) stay an ordinary message that any Telegram version shows, the card of the date follows it
-    const mk = wBase ? wMarkup : markup;
+    const mk = wBase ? (body.button ? wMarkup : undefined) : markup;
     if (media && text.length <= 1024) {
       r = await media({ caption: text || undefined, reply_markup: mk });
       keep(r);
@@ -312,7 +315,7 @@ async function broadcast(req: Request, body: any) {
     }
     if (wBase && r.ok) {
       let wr: any = await sendWidget(chat, game === "mafia" ? W_MAFIA : W_EVENT, eventState(wBase, wGoing, uidOf.get(chat) || null), wShort);
-      if (widgetRefused(wr)) wr = await tgApi("sendMessage", { chat_id: chat, text: wShort, reply_markup: { inline_keyboard: [joinBtn] } });
+      if (widgetRefused(wr) && joinBtn) wr = await tgApi("sendMessage", { chat_id: chat, text: wShort, reply_markup: { inline_keyboard: [joinBtn] } });
       if (!text && !media) r = wr;
     }
     if (r.ok) sent++;

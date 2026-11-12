@@ -4486,7 +4486,7 @@ html.ui2 .u2p-n small { font: 700 12px/1 var(--f-body); color: var(--u-mute, #6B
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261112145152"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261112145907"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -6333,7 +6333,7 @@ html.ui2 .u2p-n small { font: 700 12px/1 var(--f-body); color: var(--u-mute, #6B
   const openAnnounce = (preset) => {
     if (!isAnyHost()) return;
     const games = [canGrant || canHost() ? "mafia" : null, ...Object.keys(SPORTS).filter((k) => isSportHost(k))].filter(Boolean);
-    let file = null, uploaded = "", withBtn = true, busy = false, game = games.includes(preset) ? preset : games[0], annEv = null, annDay = null, annKey = "";
+    let file = null, uploaded = "", withBtn = true, asWidget = true, busy = false, game = games.includes(preset) ? preset : games[0], annEv = null, annDay = null, annKey = "";
     const datesOf = (g) => g === "mafia" ? ev.list.filter((x) => x.status === "open") : sp.events.filter((x) => x.sport === g && x.status === "open" && x.day >= bkkToday());
     const v = document.createElement("div");
     v.className = "veil full dim";
@@ -6350,7 +6350,8 @@ html.ui2 .u2p-n small { font: 700 12px/1 var(--f-body); color: var(--u-mute, #6B
       <img id="anPrev" alt="Картинка анонса" hidden style="max-width:100%;border-radius:12px;box-shadow:0 0 0 2px var(--ink)">
       <video id="anVid" controls playsinline preload="metadata" hidden style="max-width:100%;max-height:340px;border-radius:12px;box-shadow:0 0 0 2px var(--ink);background:#000"></video>
       <small id="anHint" style="color:var(--muted);font-weight:700">Картинка до 8 МБ, видео до 20 МБ (mp4, mov, webm)</small>
-      <button class="toggle-row" type="button" data-an="btn" role="switch" aria-checked="true" style="border:1.5px solid var(--hair);border-radius:14px"><div><b>Кнопки «✋ Я буду» и «Открыть»</b><span>«Я буду» сразу записывает на игру, «Открыть» — приложение</span></div><i class="switch on"></i></button>
+      <button class="toggle-row" type="button" data-an="wid" role="switch" aria-checked="true" style="border:1.5px solid var(--hair);border-radius:14px"><div><b>Карточка с записью</b><span>после текста придёт блок: дата, место, цена, кто идёт и кнопка «Я играю» прямо в сообщении. Только в личку, в группу — обычный пост</span></div><i class="switch on"></i></button>
+      <button class="toggle-row" type="button" data-an="btn" role="switch" aria-checked="true" style="border:1.5px solid var(--hair);border-radius:14px"><div><b>Кнопки под текстом</b><span>«Открыть в приложении», а без карточки ещё и «✋ Я буду»</span></div><i class="switch on"></i></button>
       <p class="err" id="anErr" role="alert"></p>
       <div class="row-btns" style="justify-content:flex-start"><button class="pill sm ghost" type="button" data-an="test">отправить себе</button><button class="pill sm" type="button" data-an="all">разослать всем</button><button class="linkish" type="button" data-an="close">закрыть</button></div>
     </div></div></div>`;
@@ -6412,7 +6413,12 @@ html.ui2 .u2p-n small { font: 700 12px/1 var(--f-body); color: var(--u-mute, #6B
       btn.disabled = true; btn.textContent = "отправляю…";
       try {
         // the date: create it or update the one that day (real sending only)
-        let eventId = null;
+        let eventId = null, preview = null;
+        if (test && asWidget) {   // a look at the card: the real one if the date exists, otherwise drawn from the form
+          const f = v.querySelector("#anForm"), ex = evOn(game, annDay);
+          if (ex) eventId = ex.id;
+          else preview = { day: annDay, start: f.elements.as.value, gather: f.elements.ag?.value || "", price: f.elements.ap.value, place: sp.places.find((x) => x.id === f.elements.plid.value)?.name || "" };
+        }
         if (!test) {
           const f = v.querySelector("#anForm");
           if (!f.elements.as.value) throw new Error("Укажи время начала");
@@ -6438,7 +6444,7 @@ html.ui2 .u2p-n small { font: 700 12px/1 var(--f-body); color: var(--u-mute, #6B
         }
         btn.textContent = "отправляю…";
         const isVid = !!file && file.type.startsWith("video/");
-        const { data, error } = await sb.functions.invoke("tg", { body: { action: "broadcast", game, event_id: eventId, text, photo_url: !isVid && uploaded || null, video_url: isVid && uploaded || null, button: withBtn, test } });
+        const { data, error } = await sb.functions.invoke("tg", { body: { action: "broadcast", game, event_id: eventId, text, photo_url: !isVid && uploaded || null, video_url: isVid && uploaded || null, button: withBtn, widget: asWidget, preview, test } });
         if (error || data?.error) throw new Error(data?.error || error.message);
         if (test) toast(data.sent ? "Анонс пришёл тебе в Telegram" : "Не дошло: открой чат с ботом и нажми Start");
         else { toast(`Отправлено ${data.sent} из ${data.total}${data.group === "ok" ? " + в группу" : data.group ? ` · группа: ${data.group}` : ""}`); try { localStorage.removeItem(AN_DRAFT); } catch {} v.remove(); }
@@ -6455,6 +6461,7 @@ html.ui2 .u2p-n small { font: 700 12px/1 var(--f-body); color: var(--u-mute, #6B
       if (k === "pic") v.querySelector("#anFile").click();
       else if (k === "nopic") { file = null; uploaded = ""; v.querySelector("#anPrev").hidden = true; const vd = v.querySelector("#anVid"); vd.pause(); vd.removeAttribute("src"); vd.load(); vd.hidden = true; b.hidden = true; v.querySelector("#anDrop").hidden = false; v.querySelector("#anRe").hidden = true; }
       else if (k === "btn") { withBtn = !withBtn; b.setAttribute("aria-checked", withBtn); b.querySelector(".switch").classList.toggle("on", withBtn); }
+      else if (k === "wid") { asWidget = !asWidget; b.setAttribute("aria-checked", asWidget); b.querySelector(".switch").classList.toggle("on", asWidget); }
       else if (k === "close") v.remove();
       else if (k === "test") send(true);
       else if (k === "all") sheet({ eyebrow: "Анонс", title: "Разослать всем дачникам?", text: "Пост придёт в Telegram каждому, кто открывал бота. Отменить рассылку будет нельзя.", ok: "разослать", onOk: () => send(false) });
