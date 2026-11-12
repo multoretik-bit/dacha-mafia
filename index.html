@@ -3925,6 +3925,11 @@ html.ui2 .w-gtile.g-sea > .w-gacts, html.ui2 .w-gtile.g-magnat > .w-gacts { max-
 .u2w-geo { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 12px; border-radius: 99px; background: var(--u-mist, #EEF2FB); color: var(--u-ink, #0B1B4D); font: 800 12.500px/1 var(--f-body); } .u2w-geo svg { width: 16px; height: 16px; }
 .u2w-geo.bad { background: #FFECEE; color: #C0162A; }
 .u2w-call { min-height: 38px; padding: 0 16px; border-radius: 99px; background: var(--u-blue, #0A3BFF); color: #fff; font: 800 13px/1 var(--f-body); white-space: nowrap; }
+
+/* UI2 for everybody: a blocked account sees no tab bar */
+html.is-blocked .u2-tab { display: none !important; }
+
+html.ui2[data-v="player"] .ground, html.ui2[data-v="card"] .ground, html.ui2[data-v="notes"] .ground { height: 84px; }
 </style>
 </head>
 <body>
@@ -4435,7 +4440,7 @@ html.ui2 .w-gtile.g-sea > .w-gacts, html.ui2 .w-gtile.g-magnat > .w-gacts { max-
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261112102204"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261112111712"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -6715,12 +6720,12 @@ html.ui2 .w-gtile.g-sea > .w-gacts, html.ui2 .w-gtile.g-magnat > .w-gacts { max-
 
   /* ---------- hub ---------- */
   /* ========== UI2 — новый дизайн «жёлтое небо, белый лист». Пока только у владельца (can_grant_premium). ========== */
-  try { if (localStorage.getItem("dachaUi2c") === "1" && localStorage.getItem("dachaUi2") !== "0") document.documentElement.classList.add("ui2"); } catch {}
+  try { if (localStorage.getItem("dachaUi2") !== "0") document.documentElement.classList.add("ui2"); } catch { document.documentElement.classList.add("ui2"); }
   function ui2On() { return document.documentElement.classList.contains("ui2"); }
   function ui2St() { return (window.__ui2 = window.__ui2 || {}); }
   function ui2Set(can) {
-    let off = false; try { off = localStorage.getItem("dachaUi2") === "0"; localStorage.setItem("dachaUi2c", can ? "1" : "0"); } catch {}
-    const on = !!can && !off;
+    let off = false; try { off = !!can && localStorage.getItem("dachaUi2") === "0"; if (!can) localStorage.removeItem("dachaUi2"); } catch {}
+    const on = !off;
     document.documentElement.classList.toggle("ui2", on);
     let t = document.getElementById("ui2Toggle");
     if (can && !t) {
@@ -6828,6 +6833,17 @@ html.ui2 .w-gtile.g-sea > .w-gacts, html.ui2 .w-gtile.g-magnat > .w-gacts { max-
       box = document.createElement("div"); box.id = "ui2Stories"; box.className = "u2-stories"; top.after(box);
       box.onclick = (e) => { const b = e.target.closest("[data-id]"); if (!b) return; haptic("tap"); b.dataset.id === "all" ? go("crew") : go("profile", b.dataset.id); };
     }
+    { const U0 = ui2St();
+      if (!U0.stTick) { U0.stTick = true; let dir = 1, hold = performance.now() + 2500, pos = 0, last = 0;
+        const calm = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+        ["pointerdown", "touchstart", "wheel"].forEach((ev0) => box.addEventListener(ev0, () => { hold = performance.now() + 5000; }, { passive: true }));
+        const step = (t) => { requestAnimationFrame(step); const dt = Math.min(64, t - (last || t)); last = t;
+          if (S.view !== "hub" || document.hidden || t < hold || calm.matches) return;
+          const max = box.scrollWidth - box.clientWidth; if (max <= 4) return;
+          if (Math.abs(box.scrollLeft - pos) > 2) pos = box.scrollLeft;
+          pos = Math.max(0, Math.min(max, pos + dir * dt * 0.016)); box.scrollLeft = pos;
+          if (pos >= max && dir > 0) { dir = -1; hold = t + 1800; } else if (pos <= 0 && dir < 0) { dir = 1; hold = t + 1800; } };
+        requestAnimationFrame(step); } }
     if (!people.length) return;
     const today = bkkToday(), play = new Map();
     try { weekItems(today).forEach((x) => { const list = x.kind === "community" ? ceGoing(x.e, x.day) : x.e.signups || [], em = x.kind === "community" ? x.e.emoji : meta(x.kind).emoji;
