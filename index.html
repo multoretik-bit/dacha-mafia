@@ -4005,6 +4005,11 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
 .u2-geo-b { grid-column: 1 / -1; display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; }
 .u2-geo-b .u2-btn { min-height: 44px; }
 @media (prefers-reduced-motion: reduce) { .u2-geo { animation: none; transition: none; } }
+
+/* Бункерные: the camp of the exiled */
+.shr-ph.camp { background: #14204A; box-shadow: inset 0 0 0 1.5px #FFC83D; }
+.shr-ph.camp small { display: block; margin-bottom: 3px; font: 800 11.5px/1 var(--f-body); color: #FFC83D; }
+.shr-campl { margin: 10px 0 14px; padding-left: 20px; display: grid; gap: 8px; text-align: left; font: 600 13.5px/1.35 var(--f-body); }
 </style>
 </head>
 <body>
@@ -4515,7 +4520,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261113101137"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261113103255"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -9774,8 +9779,8 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     return `<svg class="gl scn sc-scene" viewBox="0 0 320 180" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="320" height="180" style="fill:url(#${k});stroke:none"/>${S0.art}</svg>`; };
   const shVeil = (html, onClick) => { const v = document.createElement("div"); v.className = "shr-veil"; v.innerHTML = `<div class="shr-view">${html}</div>`;
     v.addEventListener("click", (e) => { if (e.target === v || e.target.closest("[data-close]")) return v.remove(); onClick?.(e, v); }); document.body.append(v); return v; };
-  const shErr = (e) => { const m = e?.message || ""; const k = ["not your turn", "not now", "already open", "already used", "already", "bad target", "no vote this round", "profession first", "need four", "table full", "no table", "too many", "host only", "one per round", "muted", "you are out", "not voting", "no offer", "not active", "not a leader"].find((x) => m.includes(x));
-    return { "not your turn": "Сейчас не твой ход", "not now": "Сейчас так нельзя", "already open": "Эта карта уже открыта", "already used": "Козырь уже разыгран", already: "Ты уже открыл карту", "bad target": "Этого игрока выбрать нельзя", "no vote this round": "В этом раунде голосования нет", "profession first": "В первом раунде открывают профессию", "need four": "Нужно минимум 4 человека", "table full": "За столом уже 16 человек", "no table": "Стола с таким кодом нет", "too many": "Слишком много столов — подожди немного", "host only": "Это может только ведущий", "one per round": "Обмен можно предложить один раз за раунд", muted: "В этом голосовании у тебя нет голоса", "you are out": "Ты уже не в игре", "not voting": "Голосование уже закончилось", "no offer": "Предложение уже неактуально", "not active": "Партия уже закончилась", "not a leader": "Столы собирает только ведущий" }[k] || "Не получилось: " + humanErr(e); };
+  const shErr = (e) => { const m = e?.message || ""; const k = ["not your turn", "not now", "already open", "already used", "already", "bad target", "no vote this round", "profession first", "need four", "table full", "no table", "too many", "host only", "one per round", "muted", "you are out", "not voting", "no offer", "not active", "not a leader", "not in camp", "camp used", "almost open"].find((x) => m.includes(x));
+    return { "not in camp": "Это могут только изгнанные", "camp used": "Лагерь уже действовал в этом раунде", "almost open": "У этого игрока почти всё открыто", "not your turn": "Сейчас не твой ход", "not now": "Сейчас так нельзя", "already open": "Эта карта уже открыта", "already used": "Козырь уже разыгран", already: "Ты уже открыл карту", "bad target": "Этого игрока выбрать нельзя", "no vote this round": "В этом раунде голосования нет", "profession first": "В первом раунде открывают профессию", "need four": "Нужно минимум 4 человека", "table full": "За столом уже 16 человек", "no table": "Стола с таким кодом нет", "too many": "Слишком много столов — подожди немного", "host only": "Это может только ведущий", "one per round": "Обмен можно предложить один раз за раунд", muted: "В этом голосовании у тебя нет голоса", "you are out": "Ты уже не в игре", "not voting": "Голосование уже закончилось", "no offer": "Предложение уже неактуально", "not active": "Партия уже закончилась", "not a leader": "Столы собирает только ведущий" }[k] || "Не получилось: " + humanErr(e); };
   const shAct = async (fn, args) => { if (SH.busy) return null; SH.busy = true; try { const res = await sb.rpc(fn, args); if (res.error) { toast(shErr(res.error)); return null; } await refreshGame(); return res; } finally { SH.busy = false; } };
   const shLead = () => !!me && (canGrant || SH.hosts.has(me.id));
   const shIsHost = (r) => (r.state.host || r.a) === me.id;
@@ -9795,7 +9800,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
       <li><b>Таймер.</b> Отсчёт видят все. По нулю телефоны сигналят, а дальше решает ведущий: он может добавить время, остановить таймер или играть вовсе без него.</li>
       <li><b>События.</b> Со второго раунда в бункере каждый раз что-то случается: обыск, авария, находка, драка. Событие действует на всех.</li>
       <li><b>Голосование.</b> Обсудили и тайно проголосовали, кого не берёте. В первых раундах голосований меньше, к концу больше. Ничья: кандидаты оправдываются, голосуете снова, а если опять ничья, решит жребий.</li>
-      <li><b>Изгнанные</b> уже не попадут в бункер, но голосуют до конца и могут отомстить.</li>
+      <li><b>Изгнанные остаются в игре.</b> Они уходят в лагерь снаружи: голосуют до самого конца, а раз в раунд весь лагерь делает одно действие — вскрывает чужую закрытую карту или заступается за игрока, снимая с него один голос. С лагерем выгодно дружить: он может и утопить, и спасти.</li>
       <li><b>Козырь</b> одноразовый и меняет игру: подсмотреть, поменяться, защитить, добавить место. Ещё закрытыми картами можно обменяться с другим игроком, если он согласен.</li>
       <li><b>Мало людей?</b> Ведущий добавляет ботов: они открывают карты и голосуют по тем же правилам.</li>
       <li><b>Финал.</b> Все карты на стол, и приложение пишет хронику на год: кто спас бункер, а кто его погубил.</li></ol></details>`;
@@ -10020,6 +10025,8 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     if (e.k === "deal") return `${nm(e.u)} и ${nm(e.t)} обменялись: ${cn(e.c)}`;
     if (e.k === "nodeal") return `${nm(e.t)} отказывается меняться`;
     if (e.k === "left") return `${nm(e.u)} покидает стол`;
+    if (e.k === "camp") return e.a === "dig" ? `<span class="ev-tr">Лагерь изгнанных (${nm(e.u)}) вскрывает карту: ${nm(e.t)} — ${cn(e.c)}: ${esc(shGet(e.c, e.id)?.t || "")}</span>`
+      : `<span class="ev-tr">Лагерь изгнанных (${nm(e.u)}) заступается за ${nm(e.t)}: минус один голос</span>`;
     return "";
   };
 
@@ -10039,6 +10046,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
         if (ev) { const room = SH.rooms[ev.id]; out.push(`<b>Раунд ${ev.r}.</b> Открылась новая комната: <b>${esc(room?.t || "")}</b>. ${esc(room?.n || "")}.`); }
         const evn = feed.slice(ri + 1).find((x) => x.k === "event"); if (evn) out.push(`<b>Событие: ${shEvName(evn)}.</b> ${shEvText(evn)}.`);
       }
+      if (!(st.done || []).length && (st.out || []).some((o) => o.why !== "left") && +st.campR !== +st.round) out.push("Изгнанные, вы в игре: голосуете до конца, а в этом раунде у вашего лагеря одно действие — вскрыть чью-то закрытую карту или заступиться за игрока.");
       out.push(`<b>${name}</b>, открой любую карту и докажи, что ты нужен.`);
       return out;
     }
@@ -10081,6 +10089,16 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
       const say = shScript(r);
       if (say.length) phaseHTML = `<div class="shr-ph shr-read sm"><div class="shr-readh">Читай вслух</div>${say.map((x) => `<p>${x}</p>`).join("")}</div>` + phaseHTML;
     }
+    // the camp of the exiled: one action per round for all of them, while the table still talks
+    const meOut = !left_ && outs.some((o) => o.u === me.id && o.why !== "left"), campUsed = +st.campR === +st.round, campOpen = ph === "reveal" || ph === "talk";
+    const campLast = [...(st.feed || [])].reverse().find((e) => e.k === "camp" || e.k === "round"), campDid = campUsed && campLast?.k === "camp" ? campLast : null;
+    const campHTML = meOut && ph !== "intro" ? `<div class="shr-ph camp"><div class="tt"><div><small>Ты в лагере изгнанных</small><h3>${campUsed ? "Лагерь уже сделал ход" : campOpen ? "У лагеря одно действие на раунд" : "Голосуй: твой голос считается"}</h3><p>${
+      campDid ? (campDid.a === "dig" ? `Лагерь вскрыл карту игрока ${shName(campDid.t)}.` : `Лагерь заступился за игрока ${shName(campDid.t)}: с него снимут один голос.`) + " Следующее действие — в новом раунде."
+      : campOpen ? "Одно на всех изгнанных, кто первый нажал. Договоритесь между собой и с теми, кто внутри." : "Изгнанные голосуют до самого конца игры."}</p></div></div>${
+      !campUsed && campOpen ? `<div class="acts"><button class="shr-btn sm" type="button" data-shcamp="dig">Вскрыть карту</button><button class="shr-btn sm dark" type="button" data-shcamp="save">Заступиться</button></div>` : ""}</div>` : "";
+    if (meOut && !SH.campTold) { SH.campTold = 1; let n = 0; try { n = +localStorage.getItem("shCampN") || 0; } catch {}
+      if (n < 3) { try { localStorage.setItem("shCampN", n + 1); } catch {}
+        setTimeout(() => { if (G.row?.id === r.id && G.row.status === "active") shVeil(`<h3>Ты снаружи, но игра продолжается</h3><ol class="shr-campl"><li><b>Голосуешь до конца.</b> Твой голос считается наравне с теми, кто внутри.</li><li><b>Раз в раунд лагерь делает ход.</b> Одно действие на всех изгнанных: вскрыть чужую закрытую карту или заступиться за игрока — с него снимется один голос.</li><li><b>Договаривайся.</b> Лагерь может и утопить, и спасти, так что с ним лучше дружить.</li></ol><button class="shr-btn" type="button" data-close style="width:100%">Понятно</button>`); }, 3200); } }
     const ck = st.clock, ckName = { reveal: rev ? `Речь: ${shName(r.turn)}` : `Ход: ${shName(r.turn)}`, talk: "Обсуждение", vote: "Голосование", defense: "Оправдания" }[ph] || "Таймер";
     const fmtS = (x) => (!x ? "выкл" : x % 60 ? `${Math.floor(x / 60)}:${String(x % 60).padStart(2, "0")}` : `${x / 60} мин`);
     const ckBtns = host && ph !== "intro" ? `<div class="ck-chips">${[[30, "30 с"], [60, "1 мин"], [120, "2 мин"], [180, "3 мин"]].map(([t0, l]) => `<button type="button" data-shclock="start:${t0}">${l}</button>`).join("")}<button type="button" data-shclock="add:30">+30 с</button>${ck ? `<button type="button" data-shclock="stop:0">Стоп</button>` : ""}<button type="button" class="wide" data-shclock="auto:0">Авто на речь: ${fmtS(+st.tsec || 0)}</button></div>` : "";
@@ -10088,7 +10106,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     const evNow = st.event && SH.ev?.[st.event.id] ? `<div class="shr-event">${shGl(SH.ev[st.event.id].g)}<span><small>Событие раунда</small><b>${shEvName(st.event)}</b><em>${shEvText(st.event)}</em></span></div>` : "";
     const offers = (st.deals || []).filter((d) => d.to === me.id).map((d) => `<div class="shr-offer"><span class="tx"><b>${shName(d.from)}</b> предлагает поменяться: ${esc(SH.D.cats[d.c].name)}. Карты закрыты, что получишь, узнаешь после обмена.</span><span class="acts2"><button class="shr-btn sm" type="button" data-shdeal="${d.id}:1">Да</button><button class="shr-btn sm dark" type="button" data-shdeal="${d.id}:0">Нет</button></span></div>`).join("");
     const players = order.map((u) => { const o = outs.find((x) => x.u === u), isL = left.includes(u), turnP = ph === "reveal" && r.turn === u;
-      const sub = isL ? "вышел" : o ? `изгнан в ${o.r} раунде` : turnP ? "ходит" : ph === "vote" && (st.voted || []).includes(u) ? "голос принят" : shProf(st, u) || "карты закрыты";
+      const sub = isL ? "вышел" : o ? `изгнан в ${o.r} раунде` : (st.mods?.camp || []).includes(u) && ph !== "reveal" ? "под защитой лагеря" : turnP ? "ходит" : ph === "vote" && (st.voted || []).includes(u) ? "голос принят" : shProf(st, u) || "карты закрыты";
       return `<button class="shr-p ${turnP ? "act" : ""} ${o ? "out" : ""}" type="button" data-shp="${u}"><span class="hd">${shAva(u)}<span class="nm"><b>${shName(u)}${u === me.id ? " · ты" : ""}</b><small>${esc(sub)}</small></span></span>${shMini(st, u)}${o ? `<span class="shr-stamp ${isL ? "dark" : ""}">${isL ? "вышел" : "изгнан"}</span>` : ""}</button>`; }).join("");
     const canReveal = (c) => ph === "reveal" && myTurn && !rev && c !== "trump" && !st.open?.[me.id]?.[c];
     const handCats = [...SH_ORDER, ...(h.trump ? ["trump"] : [])];
@@ -10100,7 +10118,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
       <button class="shr-cat" type="button" data-shcat>${shScene(cat)}<span><small>Катастрофа</small><b>${esc(cat.name)}</b></span></button>
       <div class="shr-sec"><span>Комнаты бункера</span><small>${+st.shOpen || 0} из 5</small></div>
       <div class="shr-rooms">${(st.sh || []).map((id, i) => i < (+st.shOpen || 0) ? `<button type="button" data-shroom="${id}" aria-label="${esc(SH.rooms[id].t)}">${shRoom(id)}</button>` : `<button type="button" disabled aria-label="Закрыта">${shBack(null, "")}</button>`).join("")}</div>
-      ${offers}${evNow}${clockHTML}${phaseHTML}${voteHTML}`;
+      ${offers}${evNow}${clockHTML}${phaseHTML}${voteHTML}${campHTML}`;
     const handSec = h.prof ? `<div class="shr-sec"><span>Мои карты</span><span class="shr-arr"><button type="button" data-shscroll="-1" aria-label="Назад">‹</button><button type="button" data-shscroll="1" aria-label="Вперёд">›</button></span></div><div class="shr-hand">${hand}</div>` : "";
     const rest_ = `<div class="shr-sec"><span>За столом</span><small>нажми на игрока</small></div><div class="shr-ppl">${players}</div>
       ${feed ? `<div class="shr-sec"><span>Что было</span></div><div class="shr-feed">${feed}</div>` : ""}
@@ -10260,8 +10278,12 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
   const shAgain = () => { const r = G.row, st = r.state; SH.preset = ({ mode: st.mode, mission: st.mission, trumps: st.trumps, narrator: st.narrator === me.id, timer: st.tsec || 0, events: !!st.evOn, players: gPlayers(r).filter((u) => u !== me.id && r.lobby?.[u] === "in" && !shBot(u)) }); go("shron", "host"); };
   $("gameBox").addEventListener("click", async (e) => {
     const r = G.row; if (r?.kind !== "shron" || !SH.D) return;
-    const b = e.target.closest("[data-shcard],[data-shcat],[data-shroom],[data-shp],[data-shnext],[data-shpass],[data-shvote],[data-shdeal],[data-shinv],[data-shstart],[data-shans],[data-shleave],[data-shhome],[data-shagain],[data-shsnd],[data-shbot],[data-shbotx],[data-shscroll],[data-shclock]"); if (!b) return;
+    const b = e.target.closest("[data-shcamp],[data-shcard],[data-shcat],[data-shroom],[data-shp],[data-shnext],[data-shpass],[data-shvote],[data-shdeal],[data-shinv],[data-shstart],[data-shans],[data-shleave],[data-shhome],[data-shagain],[data-shsnd],[data-shbot],[data-shbotx],[data-shscroll],[data-shclock]"); if (!b) return;
     const st = r.state;
+    if (b.hasAttribute("data-shcamp")) { haptic("tap"); const act = b.dataset.shcamp, inside = st.alive || [];
+      return shPick(act === "dig" ? inside.filter((u) => shCloses(st, u).length >= 2) : inside, act === "dig" ? "Чью карту вскрыть?" : "За кого заступиться?",
+        act === "dig" ? "Одна случайная закрытая карта этого игрока откроется всему столу." : "На голосовании этого раунда с него снимется один голос против.",
+        async (u) => { sfx("flip"); haptic("card"); await shAct("sh_camp", { g: r.id, act, t: u }); }); }
     if (b.hasAttribute("data-shcard")) { haptic("tap"); return shOpenCard(b.dataset.shcard); }
     if (b.hasAttribute("data-shcat")) { const c0 = shCatOf(st); return shVeil(`<div class="shr-scenecard">${shScene(c0)}</div><h3>${esc(c0.name)}</h3><p>${esc(c0.text)}</p><p>Сидеть внутри: ${c0.months} мес.</p><button class="shr-btn dark" type="button" data-close style="width:100%">Закрыть</button>`); }
     if (b.hasAttribute("data-shroom")) return shVeil(`${shRoom(b.dataset.shroom, "big")}<button class="shr-btn dark" type="button" data-close style="width:100%">Закрыть</button>`);
