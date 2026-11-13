@@ -3986,6 +3986,15 @@ html.ui2 .u2p-n small { font: 700 12px/1 var(--f-body); color: var(--u-mute, #6B
 .mg-c.k, .mg-deed.tr .md-top, .mg-deed.sp .md-top, .mg-chip[aria-pressed="true"], .pill:not(.ghost) > .mg-ic, .mg-roll { --ol: #fff; }
 .mg-c.k .mg-ic { stroke-width: 1.4; }
 .pill > .mg-ic { margin-right: 4px; }
+
+/* DACHA PREMIUM as a floating ad + the card on the home page comes in softly */
+.ad.float.ad-prem .ad-x { top: -10px; left: -6px; }
+.ad.float .ad-pm { position: relative; overflow: hidden; box-shadow: 0 0 0 2px #CDB78A, 0 20px 34px -16px rgba(0,0,0,.75); animation: adFloat 3.2s ease-in-out infinite .9s; }
+.ad-pm-shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 42%, rgba(255,255,255,.3) 50%, transparent 58%) 160% 0 / 250% 100% no-repeat; animation: adShine 2.8s ease-in-out infinite .6s; }
+html.ui2 #hubPrem:not([hidden]) { position: relative; overflow: hidden; animation: u2rise .6s cubic-bezier(.2,.9,.3,1) both; }
+html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 42%, rgba(255,255,255,.26) 50%, transparent 58%) 160% 0 / 250% 100% no-repeat; animation: adShine 3.4s ease-in-out infinite 1s; }
+@keyframes u2rise { from { opacity: 0; transform: translateY(18px) scale(.96); } }
+@media (prefers-reduced-motion: reduce) { .ad.float .ad-pm, .ad-pm-shine, html.ui2 #hubPrem:not([hidden]), html.ui2 #hubPrem:not([hidden])::after { animation: none; } }
 </style>
 </head>
 <body>
@@ -4496,7 +4505,7 @@ html.ui2 .u2p-n small { font: 700 12px/1 var(--f-body); color: var(--u-mute, #6B
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261112170007"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261113090819"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -4751,6 +4760,9 @@ html.ui2 .u2p-n small { font: 700 12px/1 var(--f-body); color: var(--u-mute, #6B
   document.body.insertAdjacentHTML("beforeend", adHTML("float"));
   const adFloat = document.querySelector(".ad.float");
   let adShownAt = 0, adHideT = 0;
+  const PREM_AD = { id: "prem", label: "DACHA PREMIUM", vars: "" };
+  const premInner = () => `<button class="ad-x" type="button" aria-label="Скрыть рекламу">×</button>
+      <button class="pm-card ad-pm" type="button" data-adprem><span class="pm-mark">DACHA <b>PREMIUM</b></span><span class="pm-card-t">50 🍅 каждый месяц, без рекламы, своя иконка</span><span class="pm-card-p">от 400 ฿ / мес ›</span><i class="ad-pm-shine" aria-hidden="true"></i></button>`;
   // never over an open role card or a dialog
   const adBlocked = () => my.open || isOpen || !!document.querySelector(".veil");
   const hideAd = () => {
@@ -4764,18 +4776,20 @@ html.ui2 .u2p-n small { font: 700 12px/1 var(--f-body); color: var(--u-mute, #6B
     if (Date.now() - adShownAt < (force ? 45000 : 90000)) return;
     const typing = !!document.activeElement?.matches?.("input, textarea");
     const dock = [...document.querySelectorAll("main > section:not([hidden]) .dock")][0];
-    const a = pickAd();
-    adFloat.innerHTML = adInner(a, "float");
+    const a = me && !isPremium(me) && Math.random() < 0.25 ? PREM_AD : pickAd();   // every fourth time: our own PREMIUM
+    adFloat.innerHTML = a === PREM_AD ? premInner() : adInner(a, "float");
     adFloat.setAttribute("style", a.vars);
-    ADS.forEach((x) => adFloat.classList.toggle("ad-" + x.id, x === a));
+    [...ADS, PREM_AD].forEach((x) => adFloat.classList.toggle("ad-" + x.id, x === a));
     adFloat.setAttribute("aria-label", "Реклама: " + a.label);
     adFloat.classList.toggle("top", typing);
-    adFloat.style.setProperty("--ad-lift", dock && !typing ? `${Math.round(dock.getBoundingClientRect().height)}px` : "0px");
+    const tabBar = document.getElementById("ui2Tab"), fab = document.querySelector(".gc-fab:not(.hide)");
+    const under = tabBar && !tabBar.hidden && document.documentElement.classList.contains("ui2") ? 78 : fab ? 72 : 0;   // what already lives at the bottom of the screen
+    adFloat.style.setProperty("--ad-lift", typing ? "0px" : `${Math.max(under, dock ? Math.round(dock.getBoundingClientRect().height) : 0)}px`);
     adFloat.classList.remove("out"); void adFloat.offsetWidth; adFloat.classList.add("in");
     adShownAt = Date.now();
     clearTimeout(adHideT); adHideT = setTimeout(hideAd, 6000);
   };
-  adFloat.addEventListener("click", (e) => { if (e.target.closest(".ad-x")) { e.stopPropagation(); hideAd(); } });
+  adFloat.addEventListener("click", (e) => { if (e.target.closest(".ad-x")) { e.stopPropagation(); hideAd(); } else if (e.target.closest("[data-adprem]")) { hideAd(); go("premium"); } });
   document.addEventListener("click", (e) => { if (e.target.closest(".ad.float [data-ad]")) setTimeout(hideAd, 300); });
   document.addEventListener("focusin", (e) => { if (e.target.matches?.("textarea, .pl-name")) setTimeout(() => showAd(), 1500); });
   setInterval(() => { if (document.visibilityState === "visible") showAd(); }, 60000);
@@ -6783,21 +6797,10 @@ html.ui2 .u2p-n small { font: 700 12px/1 var(--f-body); color: var(--u-mute, #6B
 
   /* ---------- hub ---------- */
   /* ========== UI2 — новый дизайн «жёлтое небо, белый лист». Пока только у владельца (can_grant_premium). ========== */
-  try { if (localStorage.getItem("dachaUi2") !== "0") document.documentElement.classList.add("ui2"); } catch { document.documentElement.classList.add("ui2"); }
+  document.documentElement.classList.add("ui2"); try { localStorage.removeItem("dachaUi2"); } catch {}
   function ui2On() { return document.documentElement.classList.contains("ui2"); }
   function ui2St() { return (window.__ui2 = window.__ui2 || {}); }
-  function ui2Set(can) {
-    let off = false; try { off = !!can && localStorage.getItem("dachaUi2") === "0"; if (!can) localStorage.removeItem("dachaUi2"); } catch {}
-    const on = !off;
-    document.documentElement.classList.toggle("ui2", on);
-    let t = document.getElementById("ui2Toggle");
-    if (can && !t) {
-      t = document.createElement("button"); t.id = "ui2Toggle"; t.type = "button"; t.className = "pill dark sm";
-      document.querySelector("#vHub .row-btns")?.append(t);
-      t.onclick = () => { try { localStorage.setItem("dachaUi2", ui2On() ? "0" : "1"); } catch {} location.reload(); };
-    }
-    if (t) { t.hidden = !can; t.textContent = on ? "старый дизайн" : "новый дизайн ✦"; }
-  }
+  function ui2Set() { document.documentElement.classList.add("ui2"); document.getElementById("ui2Toggle")?.remove(); }
   const U2_TABS = [
     ["hub", "Дом", '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-5.5h4V20h5V9.5"/>'],
     ["crew", "Дачники", '<circle cx="9" cy="8" r="3.6"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.6"/><path d="M17 14.2a5 5 0 0 1 4.5 5"/>'],
