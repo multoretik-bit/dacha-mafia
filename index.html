@@ -3995,6 +3995,16 @@ html.ui2 #hubPrem:not([hidden]) { position: relative; overflow: hidden; animatio
 html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 42%, rgba(255,255,255,.26) 50%, transparent 58%) 160% 0 / 250% 100% no-repeat; animation: adShine 3.4s ease-in-out infinite 1s; }
 @keyframes u2rise { from { opacity: 0; transform: translateY(18px) scale(.96); } }
 @media (prefers-reduced-motion: reduce) { .ad.float .ad-pm, .ad-pm-shine, html.ui2 #hubPrem:not([hidden]), html.ui2 #hubPrem:not([hidden])::after { animation: none; } }
+
+/* «показать тебя на карте?» — a small card above the bottom bar */
+.u2-geo { position: fixed; z-index: 46; left: 14px; right: 14px; bottom: calc(90px + env(safe-area-inset-bottom, 0px)); max-width: 430px; margin: 0 auto; box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 12px; align-items: center; padding: 14px; border-radius: 22px; background: #fff; color: var(--u-ink, #0B1B4D); box-shadow: 0 0 0 1px rgba(11,27,77,.06), 0 22px 40px -18px rgba(11,27,77,.55); animation: u2rise .5s cubic-bezier(.2,.9,.3,1) both; transition: transform .25s ease-in, opacity .25s; }
+.u2-geo.out { transform: translateY(24px); opacity: 0; pointer-events: none; }
+.u2-geo-ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--u-sun, #FFC533); color: var(--u-ink, #0B1B4D); }
+.u2-geo-ic svg { width: 24px; height: 24px; }
+.u2-geo-t { display: grid; gap: 3px; } .u2-geo-t b { font: 800 16px/1.15 var(--f-display); } .u2-geo-t small { font: 600 12.5px/1.3 var(--f-body); color: #6B7392; }
+.u2-geo-b { grid-column: 1 / -1; display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; }
+.u2-geo-b .u2-btn { min-height: 44px; }
+@media (prefers-reduced-motion: reduce) { .u2-geo { animation: none; transition: none; } }
 </style>
 </head>
 <body>
@@ -4505,7 +4515,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261113090819"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261113101137"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -4764,7 +4774,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
   const premInner = () => `<button class="ad-x" type="button" aria-label="Скрыть рекламу">×</button>
       <button class="pm-card ad-pm" type="button" data-adprem><span class="pm-mark">DACHA <b>PREMIUM</b></span><span class="pm-card-t">50 🍅 каждый месяц, без рекламы, своя иконка</span><span class="pm-card-p">от 400 ฿ / мес ›</span><i class="ad-pm-shine" aria-hidden="true"></i></button>`;
   // never over an open role card or a dialog
-  const adBlocked = () => my.open || isOpen || !!document.querySelector(".veil");
+  const adBlocked = () => my.open || isOpen || !!document.querySelector(".veil, .u2-geo");
   const hideAd = () => {
     clearTimeout(adHideT);
     if (!adFloat.classList.contains("in")) return;
@@ -4851,7 +4861,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
   const fpBar = (view) => { if (FP.list.length) fpSave(true); const show = !!FP.list.length && FP_BAR.includes(view); $("fmMini").hidden = !show; document.body.classList.toggle("fm-mini-on", show); };
   const go = (view, arg) => {
     // whatever screen DACHA opens on, the map point of those who share it gets refreshed
-    if (me && !window.__geoBoot) { window.__geoBoot = 1; setTimeout(() => autoHere(), 2500); setTimeout(() => { startInvites().then(() => startDM()).catch(() => startDM()); }, 800); }
+    if (me && !window.__geoBoot) { window.__geoBoot = 1; setTimeout(() => autoHere(), 2500); setTimeout(() => { try { geoInvite(); } catch {} }, 6000); setTimeout(() => { startInvites().then(() => startDM()).catch(() => startDM()); }, 800); }
     if (view !== "profile") { setPdark(false); try { const U0 = ui2St(); U0.setOpen = null; U0.dark = null; } catch {} }
     if (navReady && !navBack && S.view && (S.view !== view || (view === "profile" && arg && arg !== profileId) || (view === "sport" && arg && arg !== sportId))) {
       navStack.push({ v: S.view, a: S.view === "profile" ? profileId : ["sport", "sportorg", "sportrate", "sportlist"].includes(S.view) ? sportId : S.view === "cevent" ? ceId : S.view === "chat" ? chatPeer : S.view === "game" ? gameId : S.view === "shron" ? SH.page : undefined });
@@ -9593,6 +9603,43 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
   const openLiveHelp = () => sheet({ eyebrow: "Карта", title: "Чтобы точка обновлялась всегда",
     text: "Открой чат с ботом @dacha_play_game → 📎 → Геопозиция → «Транслировать геопозицию» → «Пока не выключу». Тогда ты на карте даже с закрытым приложением. Выключить можно в любой момент в том же чате.",
     ok: "открыть бота", onOk: () => { try { tg?.openTelegramLink ? tg.openTelegramLink("https://t.me/dacha_play_game") : window.open("https://t.me/dacha_play_game", "_blank"); } catch { window.open("https://t.me/dacha_play_game", "_blank"); } } });
+  // on entry: a small card for those who have never chosen whether to be on the map (no presence row at all).
+  // "да" -> Telegram's own location prompt, the pin appears and follows while DACHA is open; then the way to stay visible with the app closed.
+  // "не сейчас" -> ask again in two weeks, three times at most. Who switched himself off on the map is never asked.
+  const geoInvite = async (tries = 0) => {
+    if (!sb || !me || geoInvite.done || document.querySelector(".u2-geo") || document.documentElement.classList.contains("is-blocked")) return;
+    let st = {}; try { st = JSON.parse(localStorage.getItem("geoInv") || "{}") || {}; } catch {}
+    if (st.n >= 3 || (st.at && Date.now() - st.at < 14 * 864e5)) return;
+    if (!["hub", "crew", "online", "ratings", "profile"].includes(S.view) || document.querySelector(".veil") || document.hidden) { if (tries < 8) setTimeout(() => geoInvite(tries + 1), 10000); return; }
+    const { data: pr, error } = await sb.from("world_presence").select("visible").eq("user_id", me.id).maybeSingle();
+    if (error) return;
+    if (pr) { geoInvite.done = true; return; }
+    const keep = () => { try { localStorage.setItem("geoInv", JSON.stringify({ n: (st.n || 0) + 1, at: Date.now() })); } catch {} };
+    const el = document.createElement("div"); el.className = "u2-geo"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Показать тебя на карте дачников?");
+    el.innerHTML = `<span class="u2-geo-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.600"/></svg></span>
+      <div class="u2-geo-t"><b>Показать тебя на карте?</b><small>Дачники увидят, что ты рядом. Выключить можно в любой момент.</small></div>
+      <div class="u2-geo-b"><button class="u2-btn" type="button" data-g="yes">Да, показывать</button><button class="u2-btn ghost" type="button" data-g="no">Не сейчас</button></div>`;
+    const close = () => { el.classList.add("out"); setTimeout(() => el.remove(), 260); };
+    el.addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-g]"); if (!b || el.dataset.busy) return; haptic("tap");
+      if (b.dataset.g === "no") { keep(); return close(); }
+      el.dataset.busy = "1"; b.textContent = "Ищу тебя…";
+      const h = await getHere();
+      if (h.lat == null) {
+        geoNote("invite: " + (h.err || "no fix")); keep(); close();
+        return /tg denied|tg off/.test(h.err || "") ? openGeoSettings() : toast("Разреши Telegram доступ к геопозиции — и включи себя на карте во вкладке «Дачники»");
+      }
+      const { error: e2 } = await sb.rpc("world_here", { la: h.lat, ln: h.lng, st: null, em: null, vis: true });
+      if (e2) { keep(); close(); return toast("Не получилось: " + humanErr(e2)); }
+      geoInvite.done = true; W.sharing = true; W.here = { lat: h.lat, lng: h.lng, acc: h.acc, at: Date.now() }; W.sent = W.here; geoNote("invite ok " + h.src);
+      autoHere.last = 0; setTimeout(autoHere, 30000); close(); haptic("card");
+      sb.functions.invoke("tg", { body: { action: "live_hint" } }).catch(() => {});
+      sheet({ eyebrow: "Карта дачников", title: "Ты на карте", ok: "открыть бота",
+        text: "Пока DACHA открыта, точка обновляется сама. Чтобы тебя было видно всегда, даже с закрытым приложением, включи трансляцию: в чате с ботом нажми 📎 → «Геопозиция» → «Транслировать геопозицию» → «Пока не выключу».",
+        onOk: () => { try { tg?.openTelegramLink ? tg.openTelegramLink("https://t.me/dacha_play_game") : window.open("https://t.me/dacha_play_game", "_blank"); } catch { window.open("https://t.me/dacha_play_game", "_blank"); } } });
+    });
+    document.body.append(el);
+  };
   const shareLocation = (quiet) => new Promise((res) => {
     const done = async (lat, lng) => {
       const pr = myPres();
