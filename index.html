@@ -4279,6 +4279,54 @@ html.kb #vPick .dock { display: none; }
 /* substitution while typing: the search and the people only */
 .sub-sheet.pk-find .eyebrow, .sub-sheet.pk-find .h1, .sub-sheet.pk-find .lead, .sub-sheet.pk-find .sub-guest { display: none; }
 .sub-sheet.pk-find .sub-grid { max-height: 60vh; }
+
+/* ---------- beta «несколько дач», the third look: planets you swipe, a ticket you tear ---------- */
+.dx-plh { margin: 0 -20px; }
+.dx-pl-row { position: relative; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 6px 0 2px; overscroll-behavior-x: contain; } .dx-pl-row::-webkit-scrollbar { display: none; }
+.dx-pl-row::before, .dx-pl-row::after { content: ""; flex: 0 0 15%; }
+.dx-pl { flex: 0 0 70%; scroll-snap-align: center; display: grid; justify-items: center; gap: 12px; padding: 0; color: inherit; text-align: center; transform: scale(calc(1 - var(--t, 0) * .34)); opacity: calc(1 - var(--t, 0) * .5); transition: transform .08s linear; }
+.dx-pl-g { position: relative; display: block; width: min(100%, 268px); }
+.dx-pl-g img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 26px rgba(4,14,90,.4)); animation: dxBob 5.5s ease-in-out infinite; }
+.dx-pl.lock .dx-pl-g img { filter: grayscale(1) brightness(1.08) contrast(.78) drop-shadow(0 14px 20px rgba(4,14,90,.22)); animation: none; }
+.dx-pl.mine.c-bali .dx-pl-g img { filter: hue-rotate(-82deg) saturate(1.05) drop-shadow(0 18px 26px rgba(4,60,40,.4)); }
+.dx-lock { position: absolute; left: 50%; top: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #0B1B4D; box-shadow: 0 10px 24px -8px rgba(4,14,90,.6); }
+.dx-lock svg { width: 30px; height: 30px; }
+.dx-pl-n { display: grid; gap: 5px; } .dx-pl-n b { font: 800 19px/1.1 var(--f-display); letter-spacing: -.01em; } .dx-pl-n small { font: 700 12.5px/1.2 var(--f-body); opacity: .78; }
+.dx-dots { display: flex; justify-content: center; gap: 6px; margin-top: 12px; } .dx-dots i { width: 7px; height: 7px; border-radius: 99px; background: currentColor; opacity: .28; transition: width .25s, opacity .25s; } .dx-dots i.on { width: 20px; opacity: .9; }
+/* the entrance */
+.dx-gate.v3 .dx-gate-in { padding-top: calc(env(safe-area-inset-top, 0px) + 60px); }
+.dx-gate.v3 h1 { margin: 0 0 8px; font-size: 28px; }
+.dx-gate.v3 p { margin-bottom: 14px; }
+.dx-gt { margin: 18px 0 22px; min-height: 90px; } .dx-gt .dx-tix1 { animation: dxSwap .32s cubic-bezier(.2,.9,.3,1.1); }
+@keyframes dxSwap { from { transform: translateY(16px) scale(.96); opacity: 0; } }
+/* the home page */
+.dx-hero { color: var(--u-ink, #0B1B4D); margin: -4px 0 6px; }
+.dx-hero-h { margin: 0 0 6px; font: 800 26px/1.08 var(--f-display); letter-spacing: -.02em; text-wrap: balance; } .dx-hero-h b { font: inherit; }
+.dx-hero .dx-plh { margin: 0 -16px; }
+html[data-dx] #ui2Stories, html[data-dx] #vHub .u2-logo, html[data-dx] #goFm { display: none !important; }
+html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground { height: 520px; }
+/* the ticket you tear */
+.dx-open.v3 .dx-tk-stub { display: grid; width: 100%; box-sizing: border-box; color: #0B1B4D; text-align: center; transform-origin: 18% 0; touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; }
+.dx-open.v3 .dx-tk-main { transform-origin: 50% 100%; }
+.dx-pull { display: none; align-items: center; justify-content: center; gap: 7px; font: 800 13px/1 var(--f-body); color: #0A3BFF; }
+.dx-pull svg { animation: dxNudge 1.1s ease-in-out infinite; }
+@keyframes dxNudge { 50% { transform: translateY(4px); } }
+.dx-open.v3.ready .dx-pull { display: flex; }
+.dx-open.v3.ready .dx-tk-stub { animation: dxLoose 2.6s ease-in-out 1s infinite; }
+@keyframes dxLoose { 0%, 86%, 100% { transform: none; } 90% { transform: translateY(5px) rotate(1.6deg); } 95% { transform: translateY(2px) rotate(-.8deg); } }
+.dx-open.v3.ripe .dx-pull { color: #E5243B; }
+.dx-open.v3:not(.ready) .dx-tk-stub { cursor: default; }
+/* a soft glare crosses the picture of the ticket */
+.dx-open.v3 .dx-tk-art { position: relative; overflow: hidden; }
+.dx-open.v3 .dx-tk-art::after { content: ""; position: absolute; inset: -40% -60%; background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.55) 50%, transparent 58%); transform: translateX(-60%); animation: dxGlare 3.6s ease-in-out 1s infinite; pointer-events: none; }
+@keyframes dxGlare { 0%, 55% { transform: translateX(-60%); } 100% { transform: translateX(60%); } }
+/* the flight: the plane and the wind */
+.dx-plane path { fill: #fff; stroke: #0B1B4D; stroke-width: 1.2; stroke-linejoin: round; }
+.dx-wind { position: absolute; inset: 0; pointer-events: none; }
+.dx-wind i { position: absolute; width: 2px; height: 70px; border-radius: 2px; background: linear-gradient(transparent, rgba(255,255,255,.75), transparent); opacity: 0; animation: dxWind .7s cubic-bezier(.4,0,1,1) both; }
+@keyframes dxWind { 0% { transform: translateY(-40px) scaleY(.4); opacity: 0; } 30% { opacity: .9; } 100% { transform: translateY(46vh) scaleY(2.4); opacity: 0; } }
+.dx-fly.calm .dx-wind { display: none; }
+@media (prefers-reduced-motion: reduce) { .dx-pl-g img, .dx-pull svg, .dx-open.v3.ready .dx-tk-stub, .dx-open.v3 .dx-tk-art::after, .dx-gt .dx-tix1 { animation: none; } }
 </style>
 </head>
 <body>
@@ -4794,7 +4842,7 @@ html.kb #vPick .dock { display: none; }
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261114083600"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261114090845"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -7632,8 +7680,10 @@ html.kb #vPick .dock { display: none; }
     const v = document.createElement("div"); v.className = `dx-fly c-${k}${calm ? " calm" : ""}`; v.setAttribute("role", "status");
     v.innerHTML = `<svg class="dx-sea" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <path class="gr" d="M-20 190Q195 140 410 190M-20 330Q195 290 410 330M-20 480Q195 450 410 480M-20 630Q195 610 410 630M95 -20Q72 422 95 864M295 -20Q318 422 295 864"/>
-        <path class="arc" pathLength="100" d="M-40 770C40 580 90 440 195 332"/></svg>
+        <path class="arc" id="dxArcP" pathLength="100" d="M-40 770C40 580 90 440 195 332"/>
+        ${calm ? "" : `<g class="dx-plane" opacity="0"><path d="M11 0-9-8-4 0-9 8Z"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.9;1" begin="0.75s" dur="1.15s" fill="freeze"/><animateMotion begin="0.75s" dur="1.15s" fill="freeze" rotate="auto" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .2 1"><mpath href="#dxArcP" xlink:href="#dxArcP"/></animateMotion></g>`}</svg>
       <span class="dx-globe" aria-hidden="true"></span>
+      <span class="dx-wind" aria-hidden="true">${[[18, 22, 0], [72, 30, .08], [10, 58, .16], [84, 64, .05], [30, 80, .2], [64, 12, .12]].map(([x, y, dl]) => `<i style="left:${x}%;top:${y}%;animation-delay:${dl}s"></i>`).join("")}</span>
       <svg class="dx-isl" viewBox="-8 -8 116 116" aria-hidden="true">${g ? `<path class="sh" d="${g.d}"/><path class="land" d="${g.d}"/>` : ""}
         ${pin ? `<g transform="translate(${pin[0].toFixed(1)} ${pin[1].toFixed(1)})"><g class="dx-pin"><circle r="6.2"/><circle r="2.5"/></g></g>` : ""}</svg>
       <div class="dx-fly-t"><small>летим в</small><b>${d.to}</b><span>${d.where}</span></div>`;
@@ -7649,31 +7699,50 @@ html.kb #vPick .dock { display: none; }
   const dxCount = (d) => (d.k === "phuket" ? people.filter((q) => !lockedIds.has(q.id)).length : d.n) || 0;
   const dxTicket = (k) => {
     const d = dxOf(k); if (!d) return; document.querySelector(".dx-open")?.remove();
-    const mine = dxPaid(k), n = dxCount(d), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const v = document.createElement("div"); v.className = `dx-open c-${k}`; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", `Билет в ${d.to}`);
+    if (d.soon) return toast(`${d.name} откроется позже`);
+    let mine = dxPaid(k); const n = dxCount(d), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const v = document.createElement("div"); v.className = `dx-open v3 c-${k}${mine ? " ready" : ""}`; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", `Билет в ${d.to}`);
     v.innerHTML = `<button class="dx-open-x" type="button" data-close aria-label="Закрыть">×</button>
       <div class="dx-tk">
         <div class="dx-tk-main">
           <div class="dx-tk-top"><span>билет в дачу</span><b>${d.code}</b></div>
           <div class="dx-tk-art">${dxEmb(k)}</div>
           <h2>${d.name}</h2><p>${d.where}</p>
-          <div class="dx-tk-f"><span><small>дачников</small><b>${n || "—"}</b></span><span><small>вход</small><b>${mine ? "твой билет" : d.soon ? "скоро" : `${d.price} ฿ / мес`}</b></span></div>
+          <div class="dx-tk-f"><span><small>дачников</small><b>${n || "—"}</b></span><span><small>вход</small><b data-dxin>${mine ? "твой билет" : `${d.price} ฿ / мес`}</b></span></div>
           <i class="dx-stamp" hidden>оплачено</i>
         </div>
-        <div class="dx-tk-stub">${dxBars(k)}<small>${d.code} · DACHA · ${new Date().getFullYear()}</small></div>
+        <button class="dx-tk-stub" type="button" data-dxstub aria-label="Оторвать корешок и лететь">
+          <span class="dx-pull"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.500 12.500 12 19l6.500-6.500"/></svg>потяни вниз и оторви</span>
+          ${dxBars(k)}<small>${d.code} · DACHA · ${new Date().getFullYear()}</small></button>
       </div>
-      <button class="dx-fly-btn" type="button" data-dxfly ${d.soon ? "disabled" : ""}>${mine ? "Лететь" : d.soon ? "Откроется позже" : `Купить билет · ${d.price} ฿`}</button>
-      ${!mine && !d.soon ? `<small class="dx-test">Тестовая покупка: деньги не списываются</small>` : ""}`;
-    let busy = false;
-    const fly = () => { v.classList.add("tear"); haptic("card"); setTimeout(() => { dxGo(k); setTimeout(() => v.remove(), 350); }, calm ? 0 : 560); };
+      ${mine ? "" : `<button class="dx-fly-btn" type="button" data-dxbuy>Купить билет · ${d.price} ฿</button><small class="dx-test">Тестовая покупка: деньги не списываются</small>`}`;
+    const stub = v.querySelector("[data-dxstub]"), main = v.querySelector(".dx-tk-main");
+    let busy = false, gone = false, drag = null;
+    const fly = (dx = 0) => { if (gone) return; gone = true; haptic("card"); try { sfx("flip"); } catch {} stub.style.animation = "none";
+      stub.style.transition = "transform .6s cubic-bezier(.35,0,.9,.5), opacity .5s"; stub.style.transform = `translate(${dx * 1.4}px, 72vh) rotate(${dx >= 0 ? 26 : -26}deg)`; stub.style.opacity = "0";
+      v.classList.add("tear"); setTimeout(() => { dxGo(k); setTimeout(() => v.remove(), 350); }, calm ? 0 : 520); };
+    // the stub follows the finger; past the line it comes off, before it — springs back
+    stub.addEventListener("pointerdown", (e) => { if (!mine || gone || busy) return; drag = { x: e.clientX, y: e.clientY, dy: 0, dx: 0, t: Date.now(), tick: 0, moved: false }; try { stub.setPointerCapture(e.pointerId); } catch {} stub.style.animation = "none"; stub.style.transition = "none"; main.style.transition = "none"; });
+    stub.addEventListener("pointermove", (e) => { if (!drag) return; const dy = Math.max(0, e.clientY - drag.y), dx = e.clientX - drag.x; drag.dy = dy; drag.dx = dx; if (dy > 6 || Math.abs(dx) > 6) drag.moved = true;
+      stub.style.transform = `translate(${(dx * 0.4).toFixed(1)}px, ${dy.toFixed(1)}px) rotate(${(dx * 0.06 + dy * 0.035).toFixed(2)}deg)`;
+      main.style.transform = `translateY(${Math.min(9, dy * 0.1).toFixed(1)}px) perspective(800px) rotateX(${(-Math.min(7, dy * 0.07)).toFixed(2)}deg)`;
+      v.classList.toggle("ripe", dy > 78);
+      const tk = Math.floor(dy / 15); if (tk !== drag.tick) { drag.tick = tk; haptic("tap"); } });
+    const drop = () => { if (!drag) return; const g = drag; drag = null; const fast = g.dy > 30 && g.dy / Math.max(1, Date.now() - g.t) > 0.55;
+      main.style.transition = ""; main.style.transform = "";
+      if (g.dy > 78 || fast) return fly(g.dx);
+      stub.style.transition = "transform .4s cubic-bezier(.3,1.5,.5,1)"; stub.style.transform = ""; v.classList.remove("ripe");
+      if (!g.moved) fly(0); };   // a plain tap (or the keyboard) tears it too
+    stub.addEventListener("pointerup", drop); stub.addEventListener("pointercancel", () => { if (drag) { drag.moved = true; drop(); } });
+    stub.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && mine && !gone && !busy) { e.preventDefault(); fly(0); } });
     v.addEventListener("click", (e) => {
-      if (busy) return;
+      if (busy || gone) return;
       if (e.target === v || e.target.closest("[data-close]")) return v.remove();
-      const b = e.target.closest("[data-dxfly]"); if (!b || b.disabled) return;
-      busy = true; haptic("tap");
-      if (mine) return fly();
-      b.textContent = "Оплата…";
-      setTimeout(() => { dxSet("dachaPaid", [...new Set([...dxGet("dachaPaid", []), k])]); v.querySelector(".dx-stamp").hidden = false; haptic("card"); b.textContent = "Билет твой"; setTimeout(fly, calm ? 300 : 950); }, 750);
+      const b = e.target.closest("[data-dxbuy]"); if (!b || b.disabled) return;
+      busy = true; b.disabled = true; b.textContent = "Оплата…"; haptic("tap");
+      setTimeout(() => { dxSet("dachaPaid", [...new Set([...dxGet("dachaPaid", []), k])]); mine = true; busy = false;
+        v.querySelector(".dx-stamp").hidden = false; v.querySelector("[data-dxin]").textContent = "твой билет"; haptic("card");
+        b.remove(); v.querySelector(".dx-test")?.remove(); v.classList.add("ready"); }, 750);
     });
     document.body.append(v);
   };
@@ -7696,20 +7765,43 @@ html.kb #vPick .dock { display: none; }
     });
     document.body.append(v);
   };
-  // the entrance: the planet and the tickets
+  // the planets: the big DACHA globe in the middle, the neighbours smaller at the sides; a swipe moves between dachas, the closed ones are grey with a lock
+  const DX_LOCK = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2.800" fill="currentColor"/><path d="M8.200 10.500V7.900a3.800 3.800 0 0 1 7.600 0v2.600" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round"/></svg>`;
+  const dxPlanets = (host, { cur, onFocus, onPick, hero }) => {
+    const order = [dxOf(cur), ...DX_LIST.filter((d) => d.k !== cur)];
+    host.innerHTML = `<div class="dx-pl-row">${order.map((d) => { const mine = dxPaid(d.k);
+        return `<button class="dx-pl ${mine ? "mine" : "lock"} c-${d.k}" type="button" data-dxp="${d.k}" aria-label="${d.name}${mine ? "" : d.soon ? ": скоро" : ": закрыта"}">
+          <span class="dx-pl-g"><img src="logo-dacha-hub.webp?v=2" alt="" draggable="false">${mine ? "" : `<i class="dx-lock">${DX_LOCK}</i>`}</span>
+          <span class="dx-pl-n">${hero && d.k === cur ? "" : `<b>${d.name}</b>`}<small>${d.k === cur ? (hero ? "листни вбок — другие дачи" : "ты здесь") : mine ? "твой билет — лететь" : d.soon ? "скоро откроется" : `закрыта · билет ${d.price} ฿`}</small></span></button>`; }).join("")}</div>
+      <div class="dx-dots" aria-hidden="true">${order.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>`;
+    const row = host.querySelector(".dx-pl-row"), items = [...row.children], dots = [...host.querySelectorAll(".dx-dots i")]; let focus = 0, raf = 0;
+    const paint = () => { raf = 0; const c = row.scrollLeft + row.clientWidth / 2; let best = 0, bd = 1e9;
+      items.forEach((el, i) => { const m = el.offsetLeft + el.offsetWidth / 2, t = Math.min(1, Math.abs(m - c) / (el.offsetWidth || 1)); el.style.setProperty("--t", t.toFixed(3)); if (Math.abs(m - c) < bd) { bd = Math.abs(m - c); best = i; } });
+      if (best !== focus) { focus = best; dots.forEach((x, i) => x.classList.toggle("on", i === best)); haptic("tap"); onFocus && onFocus(order[best].k); } };
+    row.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+    row.addEventListener("click", (e) => { const b = e.target.closest("[data-dxp]"); if (!b) return; const i = items.indexOf(b);
+      if (i !== focus) return row.scrollTo({ left: b.offsetLeft + b.offsetWidth / 2 - row.clientWidth / 2, behavior: "smooth" });
+      onPick && onPick(b.dataset.dxp); });
+    requestAnimationFrame(paint); setTimeout(paint, 300);
+  };
+  const dxTix = (d) => { const n = dxCount(d), mine = dxPaid(d.k);
+    return `<button class="dx-tix1 ${mine ? "mine" : "off"} c-${d.k}" type="button" data-dxt="${d.k}" style="--i:0"><span class="tx-code">${d.code}</span>
+      <span class="tx-t"><b>${d.name}</b><small>${d.where}${n ? ` · ${n} ${plural(n, "дачник", "дачника", "дачников")}` : ""}</small></span>
+      <span class="tx-stub">${dxEmb(d.k)}<em>${mine ? "открыть" : d.soon ? "скоро" : `${d.price} ฿`}</em></span></button>`; };
+  // the entrance: swipe the planets, the ticket of the one in the middle lies under it
   const dxWelcome = () => {
     if (!dxOn() || document.querySelector(".dx-gate")) return;
-    const v = document.createElement("div"); v.className = "dx-gate v2"; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", "Выбор дачи");
+    const v = document.createElement("div"); v.className = "dx-gate v2 v3"; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", "Выбор дачи");
     v.innerHTML = `<div class="dx-gate-in">
-        <div class="dx-planet" aria-hidden="true"><img src="logo-dacha-hub.webp?v=2" alt="" draggable="false"><span class="dx-orbit"><span><i></i></span></span></div>
         <h1>Добро пожаловать в&nbsp;Дачу</h1>
-        <p>Выбери билет в свою дачу</p>
-        <div class="dx-tix">${DX_LIST.map((d, i) => { const n = dxCount(d);
-          return `<button class="dx-tix1 ${dxPaid(d.k) ? "mine" : "off"} c-${d.k}" type="button" data-dxt="${d.k}" style="--i:${i}"><span class="tx-code">${d.code}</span>
-            <span class="tx-t"><b>${d.name}</b><small>${d.where}${n ? ` · ${n} ${plural(n, "дачник", "дачника", "дачников")}` : ""}</small></span>
-            <span class="tx-stub">${dxEmb(d.k)}<em>${dxPaid(d.k) ? "твой" : d.soon ? "скоро" : `${d.price} ฿`}</em></span></button>`; }).join("")}</div>
+        <p>Листай планеты и открой билет в свою дачу</p>
+        <div class="dx-plh"></div>
+        <div class="dx-gt" id="dxGateTk"></div>
         <button class="dx-none" type="button" data-dxnone>Меня ещё нет ни в одной даче</button>
       </div>`;
+    const tk = v.querySelector("#dxGateTk"), show = (k) => { tk.innerHTML = dxTix(dxOf(k)); };
+    dxPlanets(v.querySelector(".dx-plh"), { cur: dxCity(), onFocus: show, onPick: dxPick });
+    show(dxCity());
     v.addEventListener("click", (e) => {
       const b = e.target.closest("[data-dxt]"); if (b) return dxPick(b.dataset.dxt);
       if (e.target.closest("[data-dxnone]")) { haptic("tap"); dxHow(); }
@@ -7726,18 +7818,17 @@ html.kb #vPick .dock { display: none; }
         ${DX_BALI_EV.map(([off, t, nm, sub, pr], i) => { const dt = new Date(Date.now() + off * 864e5), on = going.includes(i);
           return `<div class="dx-ev"><span class="dx-day"><b>${dt.getDate()}</b><small>${dt.toLocaleDateString("ru-RU", { weekday: "short" })}</small></span><span><b>${nm} · ${t}</b><small>${sub} · ${pr}</small></span><button type="button" data-dxgo="${i}" aria-pressed="${on}">${on ? "иду ✓" : "я буду"}</button></div>`; }).join("")}</div>
       <p class="dx-note">Модель. Люди и ивенты ${d.short} — примеры, чтобы посмотреть, как выглядит другая дача.</p>`; };
-  // the home page: «ты сейчас в Даче …» and the row of dachas (the others are grey until you are in)
+  // the home page: «Вы в Даче …» and the huge planet; a swipe shows the other dachas, the closed ones can be bought
   const dxHub = () => {
     const hub = $("vHub"), top = hub?.querySelector(".hub-top"); let bar = $("dxBar"), box = $("dxCityBox");
     dxApply();
     if (!dxOn() || !me || !top) { bar?.remove(); box?.remove(); return; }
-    const c = dxCity(), cur = dxOf(c);
-    if (!bar) { bar = document.createElement("div"); bar.id = "dxBar"; bar.className = "dx-bar";
-      bar.addEventListener("click", (e) => { const b = e.target.closest("[data-dxc]"); if (!b) return; if (b.dataset.dxc === dxCity()) { haptic("tap"); return dxWelcome(); } dxPick(b.dataset.dxc); }); }
+    const c = dxCity(), cur = dxOf(c), key = c + "|" + DX_LIST.filter((d) => dxPaid(d.k)).map((d) => d.k).join(",");
+    if (!bar) { bar = document.createElement("div"); bar.id = "dxBar"; bar.className = "dx-hero"; }
     if (top.nextElementSibling !== bar) top.after(bar);
-    bar.innerHTML = `<div class="dx-now"><span>ты сейчас в</span><b>${cur.at}</b><i class="dx-beta">бета · видишь только ты</i></div>
-      <div class="dx-row">${DX_LIST.map((d) => `<button class="dx-chip ${d.k === c ? "cur" : ""} ${dxPaid(d.k) ? "" : "off"} c-${d.k}" type="button" data-dxc="${d.k}">${dxEmb(d.k)}<span><b>${d.short}</b><small>${d.k === c ? "ты здесь" : dxState(d)}</small></span></button>`).join("")}</div>`;
-    bar.querySelector(".dx-chip.cur")?.scrollIntoView({ block: "nearest", inline: "center" });
+    if (bar.dataset.key !== key) { bar.dataset.key = key;
+      bar.innerHTML = `<h2 class="dx-hero-h">Вы в&nbsp;<b>${cur.at}</b></h2><div class="dx-plh"></div>`;
+      dxPlanets(bar.querySelector(".dx-plh"), { cur: c, hero: true, onPick: (k) => { if (k !== dxCity()) dxPick(k); } }); }
     if (c === "phuket") { box?.remove(); return; }
     if (!box) { box = document.createElement("div"); box.id = "dxCityBox"; box.className = "dx-city";
       box.addEventListener("click", (e) => { const b = e.target.closest("[data-dxgo]"); if (!b) return; const i = +b.dataset.dxgo, g = dxGet("dachaGo", []);
