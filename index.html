@@ -4010,6 +4010,68 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
 .shr-ph.camp { background: #14204A; box-shadow: inset 0 0 0 1.5px #FFC83D; }
 .shr-ph.camp small { display: block; margin-bottom: 3px; font: 800 11.5px/1 var(--f-body); color: #FFC83D; }
 .shr-campl { margin: 10px 0 14px; padding-left: 20px; display: grid; gap: 8px; text-align: left; font: 600 13.5px/1.35 var(--f-body); }
+
+/* 14.11 choose people: search + three in a row (host's «кто играет», «кто пришёл», замена) */
+#vPick .ticket-in { overflow: visible; }
+#vPick .guest-box { border-radius: 0 0 22px 22px; }
+.pk-top { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 58px); z-index: 6; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 8px 16px 10px; background: var(--card, #fff); box-shadow: 0 12px 12px -14px rgba(11,27,77,.45); }
+.pk-top .field { min-height: 46px; width: 100%; box-sizing: border-box; }
+.pk-line { min-width: 0; } .pk-line[hidden] { display: none; }
+.pk-lh { display: flex; align-items: center; gap: 16px; min-height: 24px; } .pk-lh b { margin-right: auto; font: 800 13px/1 var(--f-body); color: var(--navy-ink); } .pk-lh .linkish { font-size: 12.5px; }
+.pk-seats { display: flex; gap: 4px; overflow-x: auto; padding: 8px 4px 2px; margin: 0 -4px; scrollbar-width: none; overscroll-behavior-x: contain; } .pk-seats::-webkit-scrollbar { display: none; }
+.pk-s { flex: none; display: grid; justify-items: center; gap: 4px; width: 56px; color: var(--ink); }
+.pk-s .pk-a { width: 40px; height: 40px; } .pk-s .pk-a > .ava, .pk-s .pk-a > .prem { font-size: 17px; }
+.pk-s b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 10.5px/1.1 var(--f-body); }
+.pk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 6px 16px 16px; align-content: start; }
+.pk { position: relative; display: grid; justify-items: center; align-content: start; gap: 4px; min-width: 0; min-height: 104px; box-sizing: border-box; padding: 12px 4px 8px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1.5px #DCE0E8; color: var(--ink); text-align: center; transition: transform .08s; }
+.pk[hidden], .pk-h[hidden], .pk-none[hidden] { display: none; }
+.pk:active { transform: scale(.96); }
+.pk-a { position: relative; display: grid; width: 52px; height: 52px; flex: none; }
+.pk-a > .ava, .pk-a > .prem { width: 100%; height: 100%; font-size: 22px; } .pk-a > .prem > .ava { width: 100%; height: 100%; font-size: inherit; } .pk-a .cash, .pk-a .prem-ic { display: none !important; }
+.pk-n { position: absolute; right: -7px; top: -7px; z-index: 3; min-width: 23px; height: 23px; padding: 0 5px; box-sizing: border-box; border-radius: 99px; background: #FFC533; color: #0B1B4D; font: 800 12.5px/23px var(--f-body); font-style: normal; text-align: center; box-shadow: 0 0 0 2px #fff; }
+.pk-n:empty { display: none; }
+.pk b { max-width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; font: 800 12.5px/1.15 var(--f-body); }
+.pk small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 10.5px/1.15 var(--f-body); color: var(--muted); }
+.pk small:empty { display: none; }
+.pk[aria-pressed="true"] { background: var(--blue); box-shadow: none; color: #fff; } .pk[aria-pressed="true"] small { color: rgba(255,255,255,.78); } .pk[aria-pressed="true"] .pk-n { box-shadow: 0 0 0 2px var(--blue); }
+.pk-h { grid-column: 1 / -1; padding: 10px 2px 0; font: 800 12.5px/1.2 var(--f-body); color: var(--muted); } .pk-h:first-child { padding-top: 0; }
+.pk-none { grid-column: 1 / -1; display: grid; justify-items: start; gap: 8px; padding: 14px; border-radius: 16px; background: #F4F6FB; color: var(--ink); } .pk-none b { font: 800 15px/1.2 var(--f-body); } .pk-none span { font: 600 13px/1.35 var(--f-body); color: var(--muted); }
+.ps-list.pk-grid { padding: 2px; border-radius: 0; background: none; box-shadow: none; }
+/* the sheet keeps its height while you type: the search stays at the top, above the keyboard */
+.pp-sheet { height: min(86vh, 720px); } .pp-sheet .ps-list { max-height: none; }
+.sub-grid.pk-grid { padding: 2px; }
+/* sheets from the bottom: a sheet taller than the screen scrolls with its veil, the close button stays reachable */
+.bank-veil { align-items: flex-start; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-top: 60px; }
+.bank-veil > * { margin-top: auto; flex: none; }
+/* notes: the table does not hold the page; who plays with whom */
+.tbl, .tseat { touch-action: pan-y; }
+.tbl-box.sorting, .tbl-box.sorting .tbl, .tbl-box.sorting .tseat { touch-action: none; }
+.rs-a { position: relative; display: grid; width: 34px; height: 34px; flex: none; }
+.rs-a > .ava, .rs-a > .prem { width: 100%; height: 100%; font-size: 14px; } .rs-a > .prem > .ava { width: 100%; height: 100%; font-size: inherit; } .rs-a .cash, .rs-a .prem-ic { display: none !important; }
+.rs-a i { position: absolute; right: -5px; top: -5px; z-index: 3; min-width: 17px; height: 17px; padding: 0 3px; box-sizing: border-box; border-radius: 99px; background: #0B1B4D; color: #fff; font: 800 10px/17px var(--f-body); font-style: normal; text-align: center; box-shadow: 0 0 0 1.5px #fff; }
+.ss-rel { display: grid; gap: 10px; }
+.rs { display: grid; gap: 10px; padding: 12px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--hair); }
+.rs-h { display: flex; align-items: center; gap: 8px; } .rs-h b { display: inline-flex; align-items: center; gap: 8px; font: 800 15px/1 var(--f-body); color: var(--ink); } .rs-h b i { width: 12px; height: 12px; border-radius: 50%; background: #E3263A; } .rs.c-black .rs-h b i { background: #111; }
+.rs-h small { min-width: 20px; padding: 3px 6px; border-radius: 99px; background: #EEF0F5; font: 800 11.5px/1 var(--f-body); color: var(--navy-ink); text-align: center; }
+.rs-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.rs-chip { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 4px 11px 4px 4px; border-radius: 99px; background: #E3263A; color: #fff; } .rs.c-black .rs-chip { background: #111; }
+.rs-chip b { font: 800 13px/1 var(--f-body); } .rs-chip em { font: 800 16px/1 var(--f-body); font-style: normal; opacity: .75; }
+.rs-add { min-height: 42px; padding: 0 16px; border-radius: 99px; border: 1.5px dashed #AEB6C8; color: var(--navy-ink); font: 800 13px/1 var(--f-body); }
+.rs-add[aria-expanded="true"] { border: 1.5px solid #0B1B4D; background: #0B1B4D; color: #fff; }
+.rs-pick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.rs-p { display: grid; justify-items: center; align-content: start; gap: 4px; min-width: 0; padding: 10px 2px 7px; border-radius: 14px; background: #F4F6FB; color: var(--ink); }
+.rs-p .rs-a { width: 40px; height: 40px; }
+.rs-p b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 11.5px/1.15 var(--f-body); }
+.rs-p small { font: 700 10px/1 var(--f-body); color: var(--muted); }
+.rs-p.out .rs-a > :first-child { filter: grayscale(1); opacity: .5; }
+.rs-p:active { background: #E6EAF3; }
+.rs-e { font: 700 12.5px/1.3 var(--f-body); color: var(--muted); }
+.rl { display: grid; gap: 6px; max-width: 440px; margin: 14px auto 0; }
+.rl-h { display: flex; align-items: center; gap: 8px; margin-top: 6px; font: 800 13.5px/1 var(--f-body); color: var(--navy-ink); } .rl-h i { width: 11px; height: 11px; border-radius: 50%; background: #111; } .rl-h i.r { background: #E3263A; }
+.rl-g { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px 8px 14px; border-radius: 16px; background: var(--card, #fff); box-shadow: 0 0 0 1px var(--hair), inset 4px 0 0 #111; } .rl-g.c-red { box-shadow: 0 0 0 1px var(--hair), inset 4px 0 0 #E3263A; }
+.rl-g em { font: 700 12px/1 var(--f-body); font-style: normal; color: var(--muted); }
+.rl-p { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 3px 11px 3px 4px; border-radius: 99px; background: var(--soft, #EEF0F5); color: var(--navy-ink); } .rl-p .rs-a { width: 28px; height: 28px; } .rl-p .rs-a > .ava, .rl-p .rs-a > .prem { font-size: 12px; } .rl-p b { font: 800 12.5px/1 var(--f-body); }
+.rl-tip { text-align: center; color: var(--muted); font: 700 11.5px/1.2 var(--f-body); }
 </style>
 </head>
 <body>
@@ -4329,13 +4391,17 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     <div class="seg mode-seg" data-modeseg></div>
     <div id="liveGames" hidden></div>
     <div class="ticket"><div class="ticket-in">
-      <div class="t-body" style="padding-bottom:12px">
+      <div class="t-body" style="padding-bottom:8px">
         <div class="eyebrow">Шаг 1 из 3</div>
-        <h1 class="h1">Кто из дачников играет?</h1>
-        <p class="lead">Отмечай в том порядке, как сидят за столом: это будут номера мест.</p>
+        <h1 class="h1">Кто играет?</h1>
+        <p class="lead">Нажимай на игроков по порядку, как они сидят за столом: это номера мест.</p>
+      </div>
+      <div class="pk-top">
+        <input class="field" id="pickQ" type="search" placeholder="Найти по имени или @нику" autocomplete="off" enterkeyhint="search" aria-label="Найти дачника">
+        <div class="pk-line" id="pickLine" hidden></div>
       </div>
       <div class="pick-quick" id="pickQuick" hidden></div>
-      <div class="pick-list" id="pickList"></div>
+      <div class="pk-grid" id="pickList"></div>
       <div class="empty-note" id="pickEmpty" hidden></div>
       <form class="guest-box" id="guestForm" autocomplete="off">
         <div class="eyebrow">Гости без аккаунта</div>
@@ -4520,7 +4586,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261113103255"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261114074210"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -4693,6 +4759,9 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     if (/too big/.test(m)) return "Слишком большая сумма — пополнение до 20 000 ฿";
     if (/rate limit|too many/i.test(m)) return "Слишком много попыток. Подожди минуту";
     if (/fetch|network/i.test(m)) return "Нет связи с сервером. Проверь интернет";
+    if (/duplicate key/i.test(m)) return "Это уже сделано — обнови страницу, если не видно";
+    if (/already started/i.test(m)) return "Стол уже начал игру без тебя";
+    if (/JWT|jwt expired/i.test(m)) return "Вход устарел. Закрой и открой приложение";
     return m || "Что-то пошло не так";
   };
   const tgAuth = async () => {
@@ -4702,10 +4771,18 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
   };
   const loadMe = async (session) => {
     if (!session) { me = null; return; }
-    const { data } = await sb.from("profiles").select("id,nick,color,tg_id,tg_username,tg_name,tg_photo").eq("id", session.user.id).maybeSingle();
+    // a request that failed is not "no profile" and not "not a host": try again, never sign out or take host rights away because of the network
+    let data, error;
+    for (let i = 0; i < 3; i++) {
+      ({ data, error } = await sb.from("profiles").select("id,nick,color,tg_id,tg_username,tg_name,tg_photo").eq("id", session.user.id).maybeSingle());
+      if (!error) break;
+      await new Promise((r) => setTimeout(r, 700 * (i + 1)));
+    }
+    if (error) { if (me?.id !== session.user.id) me = null; return; }
     if (!data || !data.tg_id) { me = null; await sb.auth.signOut().catch(() => {}); return; }
-    const { data: ch } = await sb.rpc("can_host");
-    me = { ...data, canHost: !!ch };
+    let ch = await sb.rpc("can_host");
+    if (ch.error) { await new Promise((r) => setTimeout(r, 700)); ch = await sb.rpc("can_host"); }
+    me = { ...data, canHost: ch.error ? !!(me?.id === data.id && me.canHost) : !!ch.data };
   };
   // the list of all dachniki: names and photos everywhere come from here.
   // An expired session (phone woke the app after an hour) or a network blip used to leave it empty → everyone was «Дачник».
@@ -5371,6 +5448,12 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     S.hostMode = b.dataset.mode; save(); go("host");
   });
 
+  /* ---------- one look for every "choose a person": avatar + name, three in a row, search by name or @username (ё = е) ---------- */
+  const pkNorm = (t) => String(t || "").toLowerCase().replace(/ё/g, "е").trim().replace(/^@/, "");
+  const pkKey = (p) => [p.nick, p.tg_username, p.tg_name].map(pkNorm).filter(Boolean).join(" ");
+  const pkTile = (p, attr, tag = "") => `<button class="pk" type="button" ${attr} data-s="${esc(pkKey(p))}"><span class="pk-a">${avaP(p)}<i class="pk-n"></i></span><b>${esc(p.nick)}${p.id === me?.id ? " · ты" : ""}</b><small>${tag || esc(tgLine(p))}</small></button>`;
+  const pkFilter = (root, q) => { let n = 0; root.querySelectorAll(".pk").forEach((b) => { const h = !!q && !b.dataset.s.includes(q); b.hidden = h; if (!h) n++; }); root.querySelectorAll(".pk-h").forEach((h) => (h.hidden = !!q)); return n; };
+
   /* ---------- host online: pick ---------- */
   const lineupN = () => S.on.lineup.length;
   const renderPick = async () => {
@@ -5388,9 +5471,11 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     if ($("vPick").hidden) return;
     // today's sign-ups come in by themselves once, in the order they signed up
     const t = todayEvent();
-    if (t && t.signups.length && S.on.autoFrom !== t.id) {
-      S.on.lineup = [];                       // a new date: start from its sign-ups
-      const n = addSignups(t);
+    if (t && t.signups.length && people.length && S.on.autoFrom !== t.id) {
+      // a new date starts from its sign-ups — but a table the host touched tonight stays as it is (second game after midnight, first sign-up at the table)
+      const fresh = S.on.lineup.length && Date.now() - (S.on.touched || 0) < 18 * 3600e3;
+      if (!fresh) S.on.lineup = [];
+      const n = fresh ? 0 : addSignups(t);
       S.on.autoFrom = t.id; save();
       if (n) toast(`Выбрал ${n} ${plural(n, "записавшегося", "записавшихся", "записавшихся")} на ${dayLabel(t.day)}`, { label: "рассадить", run: () => openSeating() });
     }
@@ -5433,19 +5518,37 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     if (n) S.on.counts = null;
     return n;
   };
+  const pickSearch = () => {
+    const raw = $("pickQ").value.trim(), q = pkNorm(raw), n = pkFilter($("pickList"), q), none = $("pickNone");
+    if (!none) return;
+    none.hidden = !(q && !n);
+    if (q && !n) none.innerHTML = `<b>Никого не нашёл</b><span>Дачника «${esc(raw)}» в приложении нет. Можно посадить его гостем: карту он посмотрит на твоём телефоне.</span><button class="pill sm" type="button" data-guestq>посадить гостем: ${esc(raw.slice(0, 20))}</button>`;
+  };
   const drawPick = () => {
     const L = S.on.lineup, list = $("pickList"), empty = $("pickEmpty");
     const t = todayEvent(), signed = new Set((t?.signups || []).map((x) => x.user_id));
-    const sorted = [...people].sort((a, b) => signed.has(b.id) - signed.has(a.id) || (a.id === me.id) - (b.id === me.id) || a.nick.localeCompare(b.nick));
-    list.innerHTML = sorted.map((p) => {
-      const i = L.findIndex((x) => x.u === p.id);
-      return `<button class="pick" data-u="${p.id}" aria-pressed="${i >= 0}">${avaP(p)}<span class="nm">${esc(p.nick)}${p.id === me.id ? " (ты)" : ""}${tgLine(p) ? `<small>${esc(tgLine(p))}</small>` : ""}${signed.has(p.id) ? `<small class="signed">записан</small>` : ""}</span><span class="ord">${i >= 0 ? i + 1 : ""}</span></button>`;
-    }).join("");
-    const q = $("pickQuick"), missing = t ? t.signups.filter((x) => !L.some((y) => y.u === x.user_id)).length : 0;
-    q.hidden = !(t || L.length);
-    const seatBtn = L.length >= 2 ? `<button class="pill sm ghost" type="button" data-seating>рассадить по местам</button>` : "";
-    q.innerHTML = `${t ? `<button class="pill sm" type="button" data-allsigned ${missing ? "" : "disabled"}>${missing ? `выбрать всех записавшихся (${t.signups.length})` : `все записавшиеся выбраны ✓`}</button>` : ""}
-      ${seatBtn}${L.length ? `<button class="linkish" type="button" data-clearpick>снять всех</button>` : ""}`;
+    // the grid is built once per list of people; a tap only repaints the pressed state and the seat numbers
+    const sig = (t?.id || "") + "#" + people.map((p) => p.id + (signed.has(p.id) ? "+" : "") + (p.tg_photo || "") + p.nick).join("|");
+    if (drawPick.sig !== sig || !list.firstElementChild) {
+      drawPick.sig = sig;
+      const sorted = [...people].sort((a, b) => (a.id === me.id) - (b.id === me.id) || a.nick.localeCompare(b.nick));
+      const A = sorted.filter((p) => signed.has(p.id)), B = sorted.filter((p) => !signed.has(p.id)), tile = (p) => pkTile(p, `data-u="${p.id}" aria-pressed="false"`);
+      list.innerHTML = (A.length ? `<div class="pk-h">Записались на ${esc(dayLabel(t.day))} · ${A.length}</div>${A.map(tile).join("")}${B.length ? `<div class="pk-h">Остальные дачники · ${B.length}</div>` : ""}` : "") + B.map(tile).join("") + `<div class="pk-none" id="pickNone" hidden></div>`;
+    }
+    const at = new Map(); L.forEach((x, i) => { if (x.u) at.set(x.u, i); });
+    list.querySelectorAll(".pk").forEach((b) => { const i = at.get(b.dataset.u); b.setAttribute("aria-pressed", i != null); b.querySelector(".pk-n").textContent = i != null ? i + 1 : ""; });
+    pickSearch();
+    // the table so far, in seat order: a tap takes the player off
+    const line = $("pickLine"), was = line.querySelector(".pk-seats")?.scrollLeft || 0;
+    line.hidden = !L.length;
+    line.innerHTML = L.length ? `<div class="pk-lh"><b>За столом · ${L.length}</b>${L.length >= 2 ? `<button class="linkish" type="button" data-seating>рассадить</button>` : ""}<button class="linkish" type="button" data-clearpick>снять всех</button></div>
+      <div class="pk-seats">${L.map((x, i) => { const pp = x.u ? people.find((y) => y.id === x.u) : null, nm = pp?.nick || x.g || "Дачник";
+        return `<button class="pk-s" type="button" data-rm="${i}" aria-label="Убрать из-за стола: ${esc(nm)}"><span class="pk-a">${pp ? avaP(pp) : `<span class="ava guest">${esc([...nm][0] || "?")}</span>`}<i class="pk-n">${i + 1}</i></span><b>${esc(nm)}</b></button>`; }).join("")}</div>` : "";
+    const seats = line.querySelector(".pk-seats"); if (seats) seats.scrollLeft = L.length > (drawPick.n || 0) ? seats.scrollWidth : was;
+    drawPick.n = L.length;
+    const q = $("pickQuick"), missing = t ? t.signups.filter((x) => people.some((y) => y.id === x.user_id) && !L.some((y) => y.u === x.user_id)).length : 0;
+    q.hidden = !missing;
+    q.innerHTML = missing ? `<button class="pill sm" type="button" data-allsigned>${missing === t.signups.length ? `посадить всех записавшихся (${missing})` : `добавить ещё ${missing} ${plural(missing, "записавшегося", "записавшихся", "записавшихся")}`}</button>` : "";
     empty.hidden = people.length > 1;
     empty.textContent = "Пока в списке только ты. Скинь друзьям бота @dacha_play_game: как только они нажмут «Дача», появятся здесь.";
     $("guestChips").innerHTML = L.map((x, i) => (x.g ? `<span class="gchip"><b>${i + 1}</b>${esc(x.g)}<button type="button" data-rmg="${i}" aria-label="Убрать гостя">×</button></span>` : "")).join("");
@@ -5458,10 +5561,25 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     $("pickNext").disabled = !me || n < 1;
   };
   $("pickList").onclick = (e) => {
+    const L = S.on.lineup;
+    if (e.target.closest("[data-guestq]")) { const name = $("pickQ").value.trim().slice(0, 20); if (!name) return;
+      L.push({ g: name }); S.on.counts = null; S.on.touched = Date.now(); $("pickQ").value = ""; haptic("tap"); drawPick(); save(); return; }
     const b = e.target.closest("[data-u]"); if (!b) return;
-    const L = S.on.lineup, i = L.findIndex((x) => x.u === b.dataset.u);
+    const i = L.findIndex((x) => x.u === b.dataset.u);
     i >= 0 ? L.splice(i, 1) : L.push({ u: b.dataset.u });
-    S.on.counts = null; drawPick(); save();
+    S.on.counts = null; S.on.touched = Date.now(); haptic("tap");
+    $("pickQ").value = "";            // found and tapped: the search is ready for the next name
+    drawPick(); save();
+  };
+  $("pickQ").addEventListener("input", pickSearch);
+  $("pickQ").addEventListener("keydown", (e) => { if (e.key === "Enter") e.target.blur(); });
+  $("pickLine").onclick = (e) => {
+    const L = S.on.lineup, rm = e.target.closest("[data-rm]");
+    if (rm) { L.splice(+rm.dataset.rm, 1); S.on.counts = null; S.on.touched = Date.now(); haptic("tap"); drawPick(); save(); return; }
+    if (e.target.closest("[data-seating]")) return openSeating();
+    if (e.target.closest("[data-clearpick]")) { const was = L.slice();
+      S.on.lineup = []; S.on.counts = null; save(); drawPick();
+      toast("Стол пустой", { label: "вернуть", run: () => { if (!S.on.lineup.length) { S.on.lineup = was; S.on.counts = null; save(); drawPick(); } } }); }
   };
   // seating round the table: the host taps players in order, place 1, 2, 3… clockwise
   const openSeating = () => {
@@ -5493,28 +5611,23 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
       if (b.dataset.i !== undefined) { const i = +b.dataset.i, k = order.indexOf(i); k >= 0 ? order.splice(k, 1) : order.push(i); haptic("tap"); draw(); }
       else if (b.hasAttribute("data-reset")) { order.length = 0; draw(); }
       else if (b.hasAttribute("data-no")) v.remove();
-      else if (b.hasAttribute("data-ok")) { S.on.lineup = order.map((i) => L[i]); save(); v.remove(); drawPick(); toast("Места расставлены по кругу"); }
+      else if (b.hasAttribute("data-ok")) { S.on.lineup = order.map((i) => L[i]); S.on.touched = Date.now(); save(); v.remove(); drawPick(); toast("Места расставлены по кругу"); }
     });
     draw();
     document.body.append(v);
   };
   $("pickQuick").onclick = (e) => {
-    if (e.target.closest("[data-allsigned]")) {
-      const t = todayEvent(); if (!t) return;
-      const n = addSignups(t); save(); drawPick();
-      toast(n ? `Добавил ${n} ${plural(n, "человека", "человек", "человек")}` : "Все записавшиеся уже выбраны");
-    } else if (e.target.closest("[data-seating]")) {
-      openSeating();
-    } else if (e.target.closest("[data-clearpick]")) {
-      S.on.lineup = []; S.on.counts = null; save(); drawPick();
-    }
+    if (!e.target.closest("[data-allsigned]")) return;
+    const t = todayEvent(); if (!t) return;
+    const n = addSignups(t); S.on.touched = Date.now(); save(); drawPick();
+    toast(n ? `Добавил ${n} ${plural(n, "человека", "человек", "человек")}` : "Все записавшиеся уже выбраны");
   };
   $("guestChips").onclick = (e) => { const b = e.target.closest("[data-rmg]"); if (b) { S.on.lineup.splice(+b.dataset.rmg, 1); S.on.counts = null; drawPick(); save(); } };
   $("guestForm").onsubmit = (e) => {
     e.preventDefault();
     const name = $("guestName").value.trim();
     if (!name) return $("guestName").focus();
-    S.on.lineup.push({ g: name }); S.on.counts = null; $("guestName").value = ""; drawPick(); save();
+    S.on.lineup.push({ g: name }); S.on.counts = null; S.on.touched = Date.now(); $("guestName").value = ""; drawPick(); save();
   };
   $("pickNext").onclick = () => { if (!S.on.counts) S.on.counts = suggest(lineupN()); setPhase("roles"); };
 
@@ -5651,7 +5764,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
   let dealing = false;
   const dealOnline = async () => {
     if (dealing || !sb || !me) return;
-    dealing = true; $("toDeal").disabled = true; $("toDeal").textContent = "запускаю игру…";
+    dealing = true; live.finishOnOpen = false; S.on.touched = Date.now(); $("toDeal").disabled = true; $("toDeal").textContent = "запускаю игру…";
     try {
       const L = S.on.lineup, deck = buildDeck(S.on.counts, L.length), arts = pickArts(deck);
       const { data: g, error } = await sb.from("games").insert({ host_id: me.id, mafia_sees_family: S.on.mafiaSees }).select().single();
@@ -5674,19 +5787,38 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
   const renderLive = async () => {
     const gid = S.on.gameId;
     $("liveSeats").innerHTML = `<div class="empty-note"><div class="wait"><span class="pulse"></span>Загружаю игру…</div></div>`;
-    const [{ data: game }, { data: seats }] = await Promise.all([
+    const fin = live.finishOnOpen; live.finishOnOpen = false;
+    const [{ data: game, error: e1 }, { data: seats, error: e2 }] = await Promise.all([
       sb.from("games").select("*").eq("id", gid).maybeSingle(),
       sb.from("seats").select("*, profiles(nick,tg_username)").eq("game_id", gid).order("seat"),
     ]);
     if (S.on.gameId !== gid) return;
+    if (e1 || e2) {
+      // no connection is not "the game is over": the game stays, the screen shows what it had and tries again
+      if (live.game?.id === gid && live.seats.length) drawLive();
+      else $("liveSeats").innerHTML = `<div class="empty-note">Нет связи: игра не загрузилась. Она никуда не делась.<div class="row-btns" style="margin-top:10px"><button class="pill sm" type="button" data-relive>повторить</button></div></div>`;
+      live.retry = (live.retry || 0) + 1;
+      if (live.retry <= 6) setTimeout(() => { if (S.view === "host" && S.on.gameId === gid && !$("vLive")?.hidden) renderLive(); }, 3000);
+      else toast("Нет связи с сервером", { label: "повторить", run: () => { live.retry = 0; renderLive(); } });
+      return;
+    }
+    live.retry = 0;
     if (!game || game.status !== "live") { S.on.gameId = null; S.on.phase = "pick"; save(); return go("host"); }
     live.game = game; live.seats = seats || [];
     drawLive();
-    if (live.finishOnOpen) { live.finishOnOpen = false; $("liveFinish").onclick(); }
+    if (fin) $("liveFinish").onclick();
     if (!live.chan) {
       live.chan = sb.channel("live-" + gid)
         .on("postgres_changes", { event: "UPDATE", schema: "public", table: "seats", filter: `game_id=eq.${gid}` }, (p) => {
-          const s = live.seats.find((x) => x.id === p.new.id); if (s) { s.seen_at = p.new.seen_at; drawLive(); }
+          const s = live.seats.find((x) => x.id === p.new.id); if (!s) return;
+          if ((s.user_id || null) !== (p.new.user_id || null) || (s.guest_name || null) !== (p.new.guest_name || null)) return renderLive();   // another host seated somebody else here
+          Object.assign(s, { seen_at: p.new.seen_at, alive: p.new.alive, fouls: p.new.fouls, died_round: p.new.died_round, died_how: p.new.died_how }); drawLive();
+        })
+        // another host has finished this game: say so and leave, instead of running a game nobody is in any more
+        .on("postgres_changes", { event: "UPDATE", schema: "public", table: "games", filter: `id=eq.${gid}` }, (p) => {
+          if (p.new.status === "live" || S.on.gameId !== gid) return;
+          S.on.gameId = null; S.on.test = false; S.on.phase = "pick"; save(); forgetGame(gid);
+          toast("Эту игру завершил другой ведущий"); if (S.view === "host") go("host");
         })
         .subscribe();
     }
@@ -5766,7 +5898,9 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
   const killSeats = async (list, how) => {
     for (const v of list) {
       const s = seatBy(v.seat); if (!s) continue;
-      const { error } = await sb.from("seats").update({ alive: false, died_round: live.game.round || 0, died_how: how }).eq("id", s.id);
+      let { error } = await sb.from("seats").update({ alive: false, died_round: live.game.round || 0, died_how: how }).eq("id", s.id);
+      // an older database does not know this reason: the player must leave anyway
+      if (error && how !== "host" && /check|died_how/i.test(error.message || "")) { how = "host"; ({ error } = await sb.from("seats").update({ alive: false, died_round: live.game.round || 0, died_how: how }).eq("id", s.id)); }
       if (error) { toast("Не получилось: " + humanErr(error)); return false; }
       s.alive = false; s.died_round = live.game.round || 0; s.died_how = how;
     }
@@ -5899,7 +6033,8 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     if (b.dataset.nom) { f.noms[b.dataset.nom] = Math.min(2, (f.noms[b.dataset.nom] || 0) + 1); haptic("tap"); save(); return drawConsole(); }
     if (b.dataset.unnom) { delete f.noms[b.dataset.unnom]; delete f.votes[b.dataset.unnom]; save(); return drawConsole(); }
     if (b.dataset.vote) { f.votes[b.dataset.vote] = Math.max(0, (f.votes[b.dataset.vote] || 0) + +b.dataset.d); save(); return drawConsole(); }
-    if (b.dataset.win) return endGame({ status: "finished", winner: b.dataset.win }, TEAM[b.dataset.win].won);
+    if (b.dataset.win) { const w = b.dataset.win;
+      return sheet({ eyebrow: "Конец игры", title: "Записать победу?", text: `${TEAM[w].won}. Игра закончится у всех, карты закроются, победа уйдёт в статистику.`, ok: "да, игра окончена", onOk: () => endGame({ status: "finished", winner: w }, TEAM[w].won) }); }
     if (b.dataset.flow === "night") {
       if (!(await setPhaseDb("night", (g.round || 0) + 1))) return;
       f.night = {}; logIt("город засыпает"); toast(`Ночь ${g.round}: город засыпает`); return drawLive();
@@ -5960,28 +6095,29 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
       <h2 class="h1">Кто сядет вместо ${esc(seatName(s))}?</h2>
       <p class="lead">Карта на месте останется та же. Новому игроку она придёт в «Дачу», у ${esc(seatName(s))} пропадёт.</p>
       <input class="sub-q" type="search" placeholder="Найти дачника" autocomplete="off" aria-label="Найти дачника">
-      <div class="seat-grid sub-grid"></div>
+      <div class="pk-grid sub-grid"></div>
       <form class="sub-guest"><input type="text" maxlength="40" placeholder="или имя гостя" aria-label="Имя гостя"><button class="pill sm" type="submit">посадить гостя</button></form>
       <div class="row-btns" style="justify-content:flex-start"><button class="linkish" type="button" data-no>отмена</button></div>
     </div></div></div>`;
     const grid = v.querySelector(".sub-grid");
     const draw = () => {
-      const L = pool.filter((p) => !q || p.nick.toLowerCase().includes(q));
-      grid.innerHTML = L.length ? L.map((p) => `<button class="pick" type="button" data-to="${p.id}">${avaP(p)}<span class="nm">${esc(p.nick)}${p.id === me.id ? " (ты)" : ""}${signed.has(p.id) ? `<small class="signed">записан</small>` : tgLine(p) ? `<small>${esc(tgLine(p))}</small>` : ""}</span></button>`).join("")
+      const L = pool.filter((p) => !q || pkKey(p).includes(q));
+      grid.innerHTML = L.length ? L.map((p) => pkTile(p, `data-to="${p.id}"`, signed.has(p.id) ? "записан" : "")).join("")
         : `<p class="sub-empty">${pool.length ? "Никого не нашёл" : "Все дачники уже за столом — посади гостя"}</p>`;
     };
     const go2 = async (to) => {
       if (busy) return; busy = true; v.querySelectorAll("button").forEach((b) => (b.disabled = true));
-      const was = seatName(s), patch = { user_id: to.u || null, guest_name: to.u ? null : to.g, seen_at: null };
+      const was = seatName(s), oldU = s.user_id, oldG = s.guest_name, patch = { user_id: to.u || null, guest_name: to.u ? null : to.g, seen_at: null };
       const { error } = await sb.from("seats").update(patch).eq("id", s.id);
       if (error) { busy = false; v.querySelectorAll("button").forEach((b) => (b.disabled = false)); return toast("Не получилось: " + humanErr(error)); }
       const p = to.u ? people.find((x) => x.id === to.u) : null;
+      { const li = S.on.lineup.findIndex((x) => (oldU ? x.u === oldU : x.g && x.g === oldG)); if (li >= 0) { S.on.lineup[li] = to.u ? { u: to.u } : { g: to.g }; save(); } }
       Object.assign(s, patch, { profiles: p ? { nick: p.nick, tg_username: p.tg_username || null } : null });
       if (S.notes.gameId === s.game_id) { const n = S.notes.players.find((x) => x.seat === s.seat); if (n) Object.assign(n, { name: p ? p.nick : to.g, uid: to.u || null, photo: p?.tg_photo || "", handle: p ? (p.tg_username ? "@" + p.tg_username : "") : "гость", self: to.u === me.id }); save(); }
       v.remove(); haptic("card"); drawLive();
       toast(`Место ${pad(s.seat)}: ${seatName(s)} вместо ${was}`);
     };
-    v.addEventListener("input", (e) => { if (e.target.classList.contains("sub-q")) { q = e.target.value.trim().toLowerCase(); draw(); } });
+    v.addEventListener("input", (e) => { if (e.target.classList.contains("sub-q")) { q = pkNorm(e.target.value); draw(); } });
     v.addEventListener("submit", (e) => { e.preventDefault(); const i = v.querySelector(".sub-guest input"), g = i.value.trim(); if (!g) return i.focus(); go2({ g }); });
     v.addEventListener("click", (e) => {
       const b = e.target.closest("button"); if (!b) { if (e.target === v) v.remove(); return; }
@@ -5991,6 +6127,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     draw(); document.body.append(v);
   };
   $("liveSeats").onclick = (e) => {
+    if (e.target.closest("[data-relive]")) { live.retry = 0; return renderLive(); }
     const sb2 = e.target.closest("[data-subst]");
     if (sb2) { const s = live.seats.find((x) => x.id === +sb2.dataset.subst); if (s && !s.seen_at) openSubst(s); return; }
     const b = e.target.closest("[data-guest]"); if (!b) return;
@@ -5999,12 +6136,15 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
   };
   $("liveNotes").onclick = () => go("notes");
   const endGame = async (patch, msg) => {
-    const { error } = await sb.from("games").update({ ...patch, finished_at: new Date().toISOString() }).eq("id", S.on.gameId);
+    const gid = S.on.gameId; if (!gid || endGame.busy) return;
+    endGame.busy = true;
+    const { error } = await sb.from("games").update({ ...patch, finished_at: new Date().toISOString() }).eq("id", gid);
+    endGame.busy = false;
     if (error) return toast("Не получилось: " + humanErr(error));
-    const gid = S.on.gameId;
-    S.on.gameId = null; S.on.test = false; S.on.phase = "pick"; save(); people = []; forgetGame(gid); go("host"); toast(msg);
+    S.on.gameId = null; S.on.test = false; S.on.phase = "pick"; save(); forgetGame(gid); go("host"); toast(msg);
   };
   $("liveFinish").onclick = () => {
+    if (!S.on.gameId || document.querySelector(".veil")) return;
     if (S.on.test) return endGame({ status: "cancelled" }, "Тест закончен, в статистику не попал");
     const hasSolo = live.seats.some((s) => s.team === "solo");
     choose({
@@ -6120,8 +6260,8 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
   const loadMyCard = async () => {
     if (!sb || !me) { my.seat = null; return; }
     const { data, error } = await sb.from("seats").select("*, games!inner(id,status,mafia_sees_family,host_id,phase,round)")
-      .eq("user_id", me.id).eq("games.status", "live").order("created_at", { ascending: false }).limit(1);
-    if (error) return;
+      .eq("user_id", me.id).eq("games.status", "live").gte("games.created_at", new Date(Date.now() - 16 * 3600e3).toISOString()).order("created_at", { ascending: false }).limit(1);
+    if (error) { if (!loadMyCard.again) { loadMyCard.again = true; setTimeout(() => { loadMyCard.again = false; loadMyCard().then(() => { try { refreshCardUI(); } catch {} }); }, 2500); } return; }
     const s = data?.[0] || null;
     const changed = (s?.id || null) !== (my.seat?.id || null);
     if (changed) {
@@ -6187,7 +6327,10 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     lockUntil = Date.now() + 450;
     if (!my.open && !my.seat.seen_at && !my.ok) {
       const id = my.seat.id;
+      if (my.checking === id) return;
+      my.checking = id;
       sb.from("seats").select("id").eq("id", id).eq("user_id", me.id).maybeSingle().then(({ data, error }) => {
+        my.checking = null;
         if (my.seat?.id !== id) return;
         if (!error && !data) { my.seat = null; toast("Твоё место отдали другому игроку"); loadMyCard(); refreshCardUI(); return; }
         my.ok = id; lockUntil = 0; $("cStage").click();
@@ -6373,7 +6516,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     if (!isAnyHost()) return;
     const games = [canGrant || canHost() ? "mafia" : null, ...Object.keys(SPORTS).filter((k) => isSportHost(k))].filter(Boolean);
     let file = null, uploaded = "", withBtn = true, asWidget = true, busy = false, game = games.includes(preset) ? preset : games[0], annEv = null, annDay = null, annKey = "";
-    const datesOf = (g) => g === "mafia" ? ev.list.filter((x) => x.status === "open") : sp.events.filter((x) => x.sport === g && x.status === "open" && x.day >= bkkToday());
+    const datesOf = (g) => g === "mafia" ? ev.list.filter((x) => x.status === "open" && x.day >= bkkToday()) : sp.events.filter((x) => x.sport === g && x.status === "open" && x.day >= bkkToday());
     const v = document.createElement("div");
     v.className = "veil full dim";
     v.innerHTML = `<div class="ticket seat-sheet" role="dialog" aria-modal="true" aria-label="Сделать анонс"><div class="ticket-in"><div class="t-body">
@@ -6641,13 +6784,23 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
   };
   document.addEventListener("visibilitychange", () => { if (me && document.visibilityState === "visible") setTimeout(checkTomatoes, 600); });
   // fallback when the phone slept and the socket dropped
-  setInterval(() => { if (me && document.visibilityState === "visible" && (S.view === "card" || S.view === "home" || S.view === "hub")) loadMyCard(); }, 12000);
+  setInterval(() => { if (me && document.visibilityState === "visible" && ["card", "home", "hub", "player", "notes"].includes(S.view)) loadMyCard(); }, 12000);
   document.addEventListener("visibilitychange", () => { if (me && document.visibilityState === "visible") loadMyCard(); });
+  document.addEventListener("visibilitychange", async () => {
+    const gid = S.on.gameId; if (!me || document.visibilityState !== "visible" || S.view !== "host" || !gid || live.game?.id !== gid) return;
+    const { data, error } = await sb.from("seats").select("id,seen_at,alive,fouls,died_round,died_how,user_id,guest_name").eq("game_id", gid);
+    if (error || !data || S.on.gameId !== gid || S.view !== "host") return;
+    if (data.some((x) => { const s0 = live.seats.find((y) => y.id === x.id); return !s0 || (s0.user_id || null) !== (x.user_id || null) || (s0.guest_name || null) !== (x.guest_name || null); })) return renderLive();
+    data.forEach((x) => Object.assign(live.seats.find((y) => y.id === x.id), { seen_at: x.seen_at, alive: x.alive, fouls: x.fouls, died_round: x.died_round, died_how: x.died_how }));
+    drawLive();
+  });
   document.addEventListener("visibilitychange", () => { if (me && document.visibilityState === "visible" && !people.length) healPeople(); });
 
   // Telegram keeps the mini app alive in the background; reload quietly when a new version is out
   let updateReady = false;
-  const busy = () => my.open || isOpen || !!document.querySelector(".veil") || !!document.activeElement?.matches?.("input, textarea");
+  const busy = () => my.open || isOpen || !!document.querySelector(".veil") || !!document.activeElement?.matches?.("input, textarea, select")
+    || (S.view === "host" && !!S.on.gameId) || !!my.seat || S.view === "game" || S.view === "notes"
+    || !!(sp.editing || sp.seriesEdit || ev.editing || soRows?.dirty);
   const applyUpdate = () => { if (updateReady && !busy()) location.reload(); };
   const checkUpdate = async () => {
     if (updateReady || BUILD === "dev" || !location.protocol.startsWith("http")) return applyUpdate();
@@ -6741,6 +6894,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     const { data, error } = await sb.from("places").insert({ name, maps_url: url, lat: m ? +m[1] : null, lng: m ? +m[2] : null, created_by: me.id }).select("id").single();
     if (error) throw error;
     sp.places.push({ id: data.id, name, maps_url: url });
+    { const sel = f.elements.plid; if (sel) { const o = document.createElement("option"); o.value = data.id; o.textContent = name; sel.insertBefore(o, sel.querySelector('option[value="new"]')); sel.value = data.id; const nb = f.querySelector(".new-place"); if (nb) nb.hidden = true; } }
     return data.id;
   };
   const EVERY = ["каждое воскресенье", "каждый понедельник", "каждый вторник", "каждую среду", "каждый четверг", "каждую пятницу", "каждую субботу"];
@@ -6758,7 +6912,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     healT = setTimeout(async () => {
       healT = 0; healAt = Date.now(); const before = people.length;
       await loadPeople(); if (people.length === before && before) return;
-      if (isSportView()) renderSport(true); else if (S.view === "events") drawEvents(); else if (S.view === "crew") renderCrew(); else if (S.view === "hub") drawCrewBtn();
+      if (isSportView()) { if (!(sp.editing || sp.seriesEdit)) renderSport(true); } else if (S.view === "events") { if (!ev.editing) drawEvents(); } else if (S.view === "crew") renderCrew(); else if (S.view === "hub") drawCrewBtn();
     }, 300);
   };
   const personOf = (uid) => people.find((p) => p.id === uid) || (uid && healPeople(), { id: uid, nick: "Дачник" });
@@ -6790,7 +6944,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
         try { await loadSports(); } catch { return; }
         sp.board = {};
         if (S.view === "hub") { drawWeek(); drawHubGames(); }
-        if (isSportView()) renderSport(true);
+        if (isSportView()) { if (sp.editing || sp.seriesEdit) { drawSportList(); if (!soRows?.dirty) drawOrgDay(); } else renderSport(true); }
       }, 600);
     };
     sp.chan = sb.channel("sports")
@@ -7781,7 +7935,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     const head = `<div class="org-head"><div class="pm-mark">DACHA <b>${X.code}</b> · организатор</div><h1>${X.emoji} ${X.name}</h1><p>${X.auto ? "Рейтинг считается сам по сыгранным партиям. Здесь только даты и запись." : "Отмечай, кто сколько выиграл и проиграл за день — это идёт в рейтинг."}</p></div>`;
     if (X.auto) { box.innerHTML = head; return; }
     if (!e) { box.innerHTML = head + `<div class="ticket"><div class="ticket-in"><div class="t-body"><p class="lead">Игр пока нет. Поставь дату ниже.</p></div></div></div>`; return; }
-    if (!soRows || soRows.id !== e.id) {
+    if (!soRows || soRows.id !== e.id || !soRows.dirty) {
       const m = new Map();
       [...e.signups.map((x) => x.user_id), ...e.results.map((x) => x.user_id)].forEach((u) => { if (!m.has(u)) { const r = e.results.find((x) => x.user_id === u); m.set(u, { w: r?.wins || 0, l: r?.losses || 0, d: r?.draws || 0 }); } });
       soRows = { id: e.id, m, dirty: false };
@@ -7863,9 +8017,10 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     if (!e) return;
     const pays = JSON.parse($("spList").dataset.pays || "{}");
     if (b.dataset.slgot) {
+      if (b.disabled) return; b.disabled = true;
       const u = b.dataset.slgot, p = pays[u];
       const r = p?.st === "claim" ? await sb.rpc("pay_decide", { tx: p.id, ok: true }) : await sb.rpc("pay_receive", { u, amount: e.price, m: "cash", e: e.id, g: X.id });
-      if (r.error) return toast("Не получилось: " + humanErr(r.error));
+      if (r.error) { b.disabled = false; return toast("Не получилось: " + humanErr(r.error)); }
       notifyTx(p?.st === "claim" ? p.id : r.data); haptic("tap"); toast(`Записал оплату: ${personOf(u).nick}`); return drawSportList();
     }
     if (b.dataset.sldebt) return sheet({ eyebrow: "Долг", title: `${personOf(b.dataset.sldebt).nick} не заплатил?`, text: `С его баланса спишется ${e.price} ฿ в долг. Когда отдаст — нажми «получил».`, ok: "в долг", okClass: "red",
@@ -7956,6 +8111,9 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
         ${x ? `<button class="pill sm ${x.active ? "red" : "ghost"}" type="button" data-seroff="${x.id}">${x.active ? "остановить" : "возобновить"}</button>` : ""}
         <button class="pill sm ghost" type="button" data-sercancel>отмена</button></div>
     </form>`;
+  // dates of a regular game that were taken off (a stop, another weekday) come back when the game runs on that weekday again
+  const serDays = (dow) => { let d = addDays(bkkToday(), 1); for (let k = 0; k < 7 && new Date(d + "T12:00:00Z").getUTCDay() !== +dow; k++) d = addDays(d, 1); return [0, 1, 2, 3, 4, 5, 6, 7].map((w) => addDays(d, 7 * w)); };
+  const serReopen = (id, x) => sb.from("sport_events").update({ status: "open", start_time: x.start_time, place_id: x.place_id, place: sp.places.find((q) => q.id === x.place_id)?.name || null, price: x.price, note: x.note }).eq("series_id", id).eq("status", "removed").in("day", serDays(x.dow));
   const saveSeries = async (f) => {
     const id = f.dataset.seriesform, v = (k) => f.elements[k].value;
     let place_id; try { place_id = await placeFromForm(f); } catch (x) { return toast(humanErr(x)); }
@@ -7970,7 +8128,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
       if (error) return toast("Не получилось: " + humanErr(error));
       // future open dates follow the series; a new weekday moves them
       const fut = sb.from("sport_events");
-      if (old && old.dow !== row.dow) await fut.update({ status: "removed" }).eq("series_id", id).eq("status", "open").gte("day", t);
+      if (old && old.dow !== row.dow) { await fut.update({ status: "removed" }).eq("series_id", id).eq("status", "open").gte("day", t); await serReopen(id, row); }
       else await fut.update({ start_time: row.start_time, place_id, place: sp.places.find((p) => p.id === place_id)?.name || null, price: row.price, note: row.note }).eq("series_id", id).eq("status", "open").gte("day", t);
     }
     sp.seriesEdit = null;
@@ -8028,7 +8186,9 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
   $("spFwd").onclick = () => { sp.month = shiftMonth(sp.month || spMonthNow(), 1); drawSportBoard(); };
   $("spBoard").onclick = (e) => { const b = e.target.closest("[data-id]"); if (!b) return; const c = sp.scope === "month" && sp.month ? prCtxOf(MONTHS[+sp.month.slice(5, 7) - 1], sp.board[sportId + ":" + sp.month], b.dataset.id) : null; openPersonRating(b.dataset.id, sportId, c && { ...c, k: sportId }); };
   const spAction = async (fn, okMsg) => {
-    const { error } = await fn();
+    if (spAction.busy) return false;
+    spAction.busy = true; setTimeout(() => { spAction.busy = false; }, 12000);
+    let error; try { ({ error } = await fn()); } catch (x) { error = x; } finally { spAction.busy = false; }
     if (error) { toast("Не получилось: " + humanErr(error)); return false; }
     if (okMsg) toast(okMsg);
     sp.board = {};
@@ -8080,6 +8240,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
         const { error } = await sb.from("sport_series").update({ active: !stop }).eq("id", x.id);
         if (error) return toast("Не получилось: " + humanErr(error));
         if (stop) await sb.from("sport_events").update({ status: "removed" }).eq("series_id", x.id).eq("status", "open").gte("day", addDays(bkkToday(), 1));
+        else await serReopen(x.id, x);
         sp.seriesEdit = null;
         spAction(() => sb.rpc("ensure_sport_events"), stop ? "Регулярная игра остановлена" : "Регулярная игра возобновлена");
       };
@@ -8159,7 +8320,8 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     if (S.view === "pay") drawPay();
     if (S.view === "hub") drawWeek();
     if (S.view === "home") drawHomeEvent();
-    if (isSportView()) drawSportNext();
+    if (isSportView()) { if (!(sp.editing || sp.seriesEdit)) drawSportNext(); drawSportList(); }
+    if (S.view === "events" && !ev.editing && !document.activeElement?.closest?.("[data-evform], #qrNoteForm")) { try { await loadEvents(); } catch {} if (S.view === "events") drawEvents(); }
   };
   const subscribeWallet = () => {
     if (wal.chan || !sb || !me) return;
@@ -8939,7 +9101,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
       if (b.hasAttribute("data-cerl")) { syncLinks(); const i0 = [...v.querySelectorAll("[data-cerl]")].indexOf(b); links = links.filter((_, k) => k !== i0); return draw(true); }
       if (b.dataset.cekind) { kind = b.dataset.cekind; if (kind === "trip") { weekly = false; if (emoji === "✨") emoji = "🏝️"; } else if (emoji === "🏝️") emoji = "✨"; return draw(); }
       if (b.dataset.cee) { emoji = b.dataset.cee; return draw(); }
-      if (b.dataset.ced) { day = b.dataset.ced; return draw(); }
+      if (b.dataset.ced) { day = b.dataset.ced; const dd = v.querySelector("[name=dd]"); if (dd) dd.value = ""; return draw(); }
       if (b.hasAttribute("data-cewk")) { weekly = !weekly; return draw(); }
       if (b.hasAttribute("data-cesend")) {
         if (busy) return; busy = true; const f = v.querySelector("form"), err = v.querySelector("#ceErr"); err.textContent = "";
@@ -9260,7 +9422,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
       document.querySelectorAll("#gameBox .pk-seat.act .ps-av, #gameBox .dk-opp.act .do-av").forEach((x) => x.style.setProperty("--tl", Math.max(0, Math.min(100, (left / MOVE_MS) * 100))));
       el.className = "g-clock " + (mine ? "mine " : "") + (sec <= 15 ? "low" : "");
       el.innerHTML = `<i style="width:${Math.max(0, Math.min(100, (left / MOVE_MS) * 100))}%"></i><span>${mine ? "Твой ход" : gPlayers(r).length > 2 && r.turn ? `Ходит ${esc(personOf(r.turn).nick)}` : "Ход соперника"} · ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}</span>`;
-      if (left <= 0) { clearInterval(gTick); sb.rpc("game_timeout", { g: r.id }).then(() => refreshGame()); }
+      if (left <= 0 && Date.now() - (G.toAt || 0) > 3000) { G.toAt = Date.now(); sb.rpc("game_timeout", { g: r.id }).then(() => refreshGame()); }
     };
     upd(); gTick = setInterval(upd, 1000);
   };
@@ -9722,13 +9884,23 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
   const gMyTurn = () => G.local ? !G.local.over : G.row?.status === "active" && G.row?.turn === me.id;
   const refreshGame = async () => {
     if (G.local || !gameId) return;
-    const { data } = await sb.from("world_games").select("*").eq("id", gameId).maybeSingle();
-    if (!data) return; const changed = !G.row || data.ver !== G.row.ver || data.status !== G.row.status;
+    const { data, error } = await sb.from("world_games").select("*").eq("id", gameId).maybeSingle();
+    G.err = !!error;
+    if (error) return;
+    if (!data) {
+      // the table went on without me (I had not sat down) or was closed: say so instead of a lobby frozen for ever
+      if (G.row && G.row.id === gameId && S.view === "game") { G.row = null; clearInterval(G.poll); clearInterval(gTick);
+        $("gameBox").innerHTML = `<div class="ticket"><div class="ticket-in"><div class="t-body"><h2 class="h2">Этот стол закрыт</h2><p class="lead">Игра началась без тебя или стол убрали. Вернись к играм и собери новый.</p></div></div></div>`; }
+      return;
+    }
+    if (G.row && G.row.id === data.id && +data.ver < +G.row.ver) return;   // a slow answer that is already out of date
+    const changed = !G.row || data.ver !== G.row.ver || data.status !== G.row.status; let handCh = false;
     const before = G.row && G.row.id === data.id ? G.row : null, prevHand = G.hand;
     clearTimeout(G.dkHoldT);
     G.row = data;
-    if (data.kind === "shron" && data.status !== "invite") { const { data: h } = await sb.from("shron_hands").select("cards").eq("game_id", data.id).eq("user_id", me.id).maybeSingle(); G.shHand = h?.cards || {}; }
-    if (gMulti(data) && data.kind !== "magnat" && data.status !== "invite") { const { data: h } = await sb.from("durak_hands").select("cards").eq("game_id", data.id).eq("user_id", me.id).maybeSingle(); G.hand = h?.cards || []; }
+    if (data.kind === "shron" && data.status !== "invite") { const { data: h, error: he } = await sb.from("shron_hands").select("cards").eq("game_id", data.id).eq("user_id", me.id).maybeSingle();
+      if (!he) { const nh = h?.cards || {}; handCh = JSON.stringify(nh) !== JSON.stringify(G.shHand || {}); G.shHand = nh; } }
+    if (gMulti(data) && data.kind !== "magnat" && data.status !== "invite") { const { data: h, error: he } = await sb.from("durak_hands").select("cards").eq("game_id", data.id).eq("user_id", me.id).maybeSingle(); if (!he) G.hand = h?.cards || []; }
     if (data.kind === "sea" && data.status !== "invite" && (G.seaFleetFor !== data.id || !G.seaFleet)) { const { data: f } = await sb.from("sea_fleet").select("ships").eq("game_id", data.id).eq("user_id", me.id).maybeSingle(); if (f?.ships) { G.seaFleet = f.ships; G.seaFleetFor = data.id; } }
     if (data.kind === "sea" && before && changed) seaDiff(before, data);
     if (data.kind === "magnat" && before && changed) mgDiff(before, data);
@@ -9742,8 +9914,11 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
       return;
     }
     if (changed) { G.sel = null; const ops = before && gMulti(data) && data.kind !== "magnat" ? fxDiff(before, data) : []; drawGame(); fxRun(ops); }
+    else if (handCh && S.view === "game") drawGame();
     if (rmOk(data)) rmCheck(data);
   };
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && me && S.view === "game" && gameId && !G.local) refreshGame(); });
+  addEventListener("online", () => { if (me && S.view === "game" && gameId && !G.local) refreshGame(); });
   const dkFreeze = (p, n) => {
     const a = p.state || {}, b = n.state || {}, la = b.la, at = a.table || [];
     if (!la || la.a !== "defend" || !la.c || la.i === a.la?.i || !at.length || (b.table || []).length || !((+b.out || 0) > (+a.out || 0))) return null;
@@ -9779,9 +9954,9 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     return `<svg class="gl scn sc-scene" viewBox="0 0 320 180" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="320" height="180" style="fill:url(#${k});stroke:none"/>${S0.art}</svg>`; };
   const shVeil = (html, onClick) => { const v = document.createElement("div"); v.className = "shr-veil"; v.innerHTML = `<div class="shr-view">${html}</div>`;
     v.addEventListener("click", (e) => { if (e.target === v || e.target.closest("[data-close]")) return v.remove(); onClick?.(e, v); }); document.body.append(v); return v; };
-  const shErr = (e) => { const m = e?.message || ""; const k = ["not your turn", "not now", "already open", "already used", "already", "bad target", "no vote this round", "profession first", "need four", "table full", "no table", "too many", "host only", "one per round", "muted", "you are out", "not voting", "no offer", "not active", "not a leader", "not in camp", "camp used", "almost open"].find((x) => m.includes(x));
-    return { "not in camp": "Это могут только изгнанные", "camp used": "Лагерь уже действовал в этом раунде", "almost open": "У этого игрока почти всё открыто", "not your turn": "Сейчас не твой ход", "not now": "Сейчас так нельзя", "already open": "Эта карта уже открыта", "already used": "Козырь уже разыгран", already: "Ты уже открыл карту", "bad target": "Этого игрока выбрать нельзя", "no vote this round": "В этом раунде голосования нет", "profession first": "В первом раунде открывают профессию", "need four": "Нужно минимум 4 человека", "table full": "За столом уже 16 человек", "no table": "Стола с таким кодом нет", "too many": "Слишком много столов — подожди немного", "host only": "Это может только ведущий", "one per round": "Обмен можно предложить один раз за раунд", muted: "В этом голосовании у тебя нет голоса", "you are out": "Ты уже не в игре", "not voting": "Голосование уже закончилось", "no offer": "Предложение уже неактуально", "not active": "Партия уже закончилась", "not a leader": "Столы собирает только ведущий" }[k] || "Не получилось: " + humanErr(e); };
-  const shAct = async (fn, args) => { if (SH.busy) return null; SH.busy = true; try { const res = await sb.rpc(fn, args); if (res.error) { toast(shErr(res.error)); return null; } await refreshGame(); return res; } finally { SH.busy = false; } };
+  const shErr = (e) => { const m = e?.message || ""; const k = ["not your game", "bad card", "no access", "not your turn", "not now", "already open", "already used", "already", "bad target", "no vote this round", "profession first", "need four", "table full", "no table", "too many", "host only", "one per round", "muted", "you are out", "not voting", "no offer", "not active", "not a leader", "not in camp", "camp used", "almost open"].find((x) => m.includes(x));
+    return { "not your game": "Карты уже раздали — этот стол играет без тебя", "bad card": "Эта карта уже открыта", "no access": "Нет доступа к игре", "not in camp": "Это могут только изгнанные", "camp used": "Лагерь уже действовал в этом раунде", "almost open": "У этого игрока почти всё открыто", "not your turn": "Сейчас не твой ход", "not now": "Сейчас так нельзя", "already open": "Эта карта уже открыта", "already used": "Козырь уже разыгран", already: "Ты уже открыл карту", "bad target": "Этого игрока выбрать нельзя", "no vote this round": "В этом раунде голосования нет", "profession first": "В первом раунде открывают профессию", "need four": "Нужно минимум 4 человека", "table full": "За столом уже 16 человек", "no table": "Стола с таким кодом нет", "too many": "Слишком много столов — подожди немного", "host only": "Это может только ведущий", "one per round": "Обмен можно предложить один раз за раунд", muted: "В этом голосовании у тебя нет голоса", "you are out": "Ты уже не в игре", "not voting": "Голосование уже закончилось", "no offer": "Предложение уже неактуально", "not active": "Партия уже закончилась", "not a leader": "Столы собирает только ведущий" }[k] || "Не получилось: " + humanErr(e); };
+  const shAct = async (fn, args) => { if (SH.busy) return null; SH.busy = true; const guard = setTimeout(() => { SH.busy = false; }, 12000); try { const res = await sb.rpc(fn, args); clearTimeout(guard); if (res.error) { toast(shErr(res.error)); return null; } await refreshGame(); return res; } finally { SH.busy = false; } };
   const shLead = () => !!me && (canGrant || SH.hosts.has(me.id));
   const shIsHost = (r) => (r.state.host || r.a) === me.id;
   const shBot = (u) => G.row?.state?.bots?.[u] || null;
@@ -9813,7 +9988,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     try { await shLoad(); } catch { return; }
     const { data } = await sb.from("world_games").select("*").eq("kind", "shron").in("status", ["invite", "active"]).contains("players", [me.id]).order("updated_at", { ascending: false }).limit(10);
     if (S.view !== "sport" || sportId !== "bunker") return;
-    el.innerHTML = shTableRows((data || []).filter((g) => g.lobby?.[me.id] !== "declined"));
+    el.innerHTML = shTableRows((data || []).filter((g) => g.lobby?.[me.id] !== "declined" && !(g.state?.left || []).includes(me.id) && !(g.status === "active" && Date.now() - new Date(g.updated_at).getTime() > 3 * 3600e3)));
     el.querySelectorAll(".gl").forEach((x) => { x.style.width = "34px"; x.style.height = "34px"; x.style.flex = "none"; });
   };
   // a player has no code to type: he is either at a table already, or sits at the open one, or waits for the leader
@@ -9824,7 +9999,8 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
       sb.rpc("sh_open_tables"),
     ]);
     if (S.view !== "shron" || SH.page !== "player" || tok !== SH.waitTok) return;
-    const at = (my || []).filter((g) => g.lobby?.[me.id] === "in" || g.lobby?.[me.id] === "invited");
+    const shStale = (g) => (g.state?.left || []).includes(me.id) || (g.status === "active" && Date.now() - new Date(g.updated_at).getTime() > 3 * 3600e3);
+    const at = (my || []).filter((g) => (g.lobby?.[me.id] === "in" || g.lobby?.[me.id] === "invited") && !shStale(g));
     const enter = (id) => { clearInterval(SH.wait); go("game", id); navStack.pop(); };
     if (at.length === 1) return enter(at[0].id);
     const free = (open || []).filter((t) => t.n < SH_MAX && !at.some((g) => g.id === t.id)), fresh = free.filter((t) => !t.declined);
@@ -9989,7 +10165,8 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
       const p0 = e.target.closest("[data-tpick]");
       if (p0) { const id = p0.dataset.tpick; sel.has(id) ? sel.delete(id) : sel.add(id); p0.setAttribute("aria-pressed", sel.has(id)); haptic("tap"); const b = v.querySelector("[data-tgo]"); b.disabled = !sel.size; b.textContent = sel.size ? `позвать ${sel.size}` : "выбери, кого позвать"; return; }
       if (e.target.closest("[data-tgo]") && sel.size) {
-        const { data: added, error } = await sb.rpc("sh_invite", { g: r.id, uids: [...sel] }); if (error) return toast(shErr(error));
+        if (v.dataset.busy) return; v.dataset.busy = "1";
+        const { data: added, error } = await sb.rpc("sh_invite", { g: r.id, uids: [...sel] }); if (error) { delete v.dataset.busy; return toast(shErr(error)); }
         (added || []).forEach((to) => sb.functions.invoke("tg", { body: { action: "world_invite", to, what: "сыграть в Бункерные", game: r.id } }).catch(() => {}));
         haptic("card"); v.remove(); toast("Позвал — придёт сообщение от бота"); refreshGame();
       }
@@ -10077,7 +10254,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
       phaseHTML = `<div class="shr-ph bad"><div class="tt"><div><h3>Ничья</h3><p>${(st.cand || []).map(shName).join(", ")} ${live ? "оправдываются вслух" : "оправдываются в чате"}, потом голосуем снова.</p></div>${secs}</div>${host ? `<div class="acts">${hostBtn("К переголосованию")}</div>` : ""}</div>`;
     } else if (ph === "vote") {
       const pool = (st.rv && (st.cand || []).length > 1 ? st.cand : alive).filter((u) => u !== me.id);
-      const key = `${st.round}:${st.ex}:${st.rv ? 1 : 0}:${(st.feed || []).filter((e) => e.k === "out").length}`, chosen = SH.vote?.key === key ? SH.vote.u : null;
+      const key = `${r.id}:${st.round}:${st.ex}:${st.rv ? 1 : 0}:${(st.feed || []).filter((e) => e.k === "out").length}`, chosen = SH.vote?.key === key ? SH.vote.u : null;
       phaseHTML = `<div class="shr-ph bad"><div class="tt"><div><h3>${st.rv ? "Переголосование" : "Голосование"}</h3><p>${left_ ? "Ты вышел из игры." : muted ? "В этот раз у тебя нет голоса." : voted ? "Голос принят. Можно передумать, пока голосуют другие." : "Кого не берём в бункер? Голос тайный."} Проголосовали ${(st.voted || []).length} из ${voters.length}.</p></div>${secs}</div>${host ? `<div class="acts">${hostBtn("Закрыть голосование")}</div>` : ""}</div>`;
       if (!muted && !left_) voteHTML = `<div class="shr-vote">${pool.map((u) => `<button class="shr-v" type="button" data-shvote="${u}" aria-pressed="${chosen === u}">${shAva(u)}<span>${shName(u)}<small>${esc(shProf(st, u))}</small></span></button>`).join("")}</div>`;
     }
@@ -10106,7 +10283,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     const evNow = st.event && SH.ev?.[st.event.id] ? `<div class="shr-event">${shGl(SH.ev[st.event.id].g)}<span><small>Событие раунда</small><b>${shEvName(st.event)}</b><em>${shEvText(st.event)}</em></span></div>` : "";
     const offers = (st.deals || []).filter((d) => d.to === me.id).map((d) => `<div class="shr-offer"><span class="tx"><b>${shName(d.from)}</b> предлагает поменяться: ${esc(SH.D.cats[d.c].name)}. Карты закрыты, что получишь, узнаешь после обмена.</span><span class="acts2"><button class="shr-btn sm" type="button" data-shdeal="${d.id}:1">Да</button><button class="shr-btn sm dark" type="button" data-shdeal="${d.id}:0">Нет</button></span></div>`).join("");
     const players = order.map((u) => { const o = outs.find((x) => x.u === u), isL = left.includes(u), turnP = ph === "reveal" && r.turn === u;
-      const sub = isL ? "вышел" : o ? `изгнан в ${o.r} раунде` : (st.mods?.camp || []).includes(u) && ph !== "reveal" ? "под защитой лагеря" : turnP ? "ходит" : ph === "vote" && (st.voted || []).includes(u) ? "голос принят" : shProf(st, u) || "карты закрыты";
+      const sub = isL ? "вышел" : o && ph === "vote" && !(st.mods?.mute || []).includes(u) ? ((st.voted || []).includes(u) ? "изгнан · голос принят" : "изгнан · ждём его голос") : o ? `изгнан в ${o.r} раунде` : (st.mods?.camp || []).includes(u) && ph !== "reveal" ? "под защитой лагеря" : turnP ? "ходит" : ph === "vote" && (st.voted || []).includes(u) ? "голос принят" : ph === "vote" && !(st.mods?.mute || []).includes(u) ? "ждём голос" : shProf(st, u) || "карты закрыты";
       return `<button class="shr-p ${turnP ? "act" : ""} ${o ? "out" : ""}" type="button" data-shp="${u}"><span class="hd">${shAva(u)}<span class="nm"><b>${shName(u)}${u === me.id ? " · ты" : ""}</b><small>${esc(sub)}</small></span></span>${shMini(st, u)}${o ? `<span class="shr-stamp ${isL ? "dark" : ""}">${isL ? "вышел" : "изгнан"}</span>` : ""}</button>`; }).join("");
     const canReveal = (c) => ph === "reveal" && myTurn && !rev && c !== "trump" && !st.open?.[me.id]?.[c];
     const handCats = [...SH_ORDER, ...(h.trump ? ["trump"] : [])];
@@ -10291,7 +10468,10 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     if (b.hasAttribute("data-shclock")) { haptic("tap"); const [act, v0] = b.dataset.shclock.split(":"); const AUTO = [0, 30, 60, 90, 120]; const secs = act === "auto" ? AUTO[(AUTO.indexOf(+r.state.tsec || 0) + 1) % AUTO.length] : +v0; return shAct("sh_clock", { g: r.id, act, secs }); }
     if (b.hasAttribute("data-shnext")) { haptic("tap"); return shAct("sh_next", { g: r.id }); }
     if (b.hasAttribute("data-shpass")) { haptic("tap"); return shAct("sh_pass", { g: r.id }); }
-    if (b.hasAttribute("data-shvote")) { const key = `${st.round}:${st.ex}:${st.rv ? 1 : 0}:${(st.feed || []).filter((x) => x.k === "out").length}`; SH.vote = { key, u: b.dataset.shvote }; haptic("card"); sfx("beat"); return shAct("sh_vote", { g: r.id, t: b.dataset.shvote }); }
+    if (b.hasAttribute("data-shvote")) { const key = `${r.id}:${st.round}:${st.ex}:${st.rv ? 1 : 0}:${(st.feed || []).filter((x) => x.k === "out").length}`, was = SH.vote;
+      if (SH.busy) return toast("Секунду — отправляю прошлое нажатие");
+      SH.vote = { key, u: b.dataset.shvote }; haptic("card"); sfx("beat");
+      return shAct("sh_vote", { g: r.id, t: b.dataset.shvote }).then((res) => { if (!res) { SH.vote = was; if (S.view === "game" && G.row?.id === r.id) drawGame(); } }); }
     if (b.hasAttribute("data-shdeal")) { const [id, ok] = b.dataset.shdeal.split(":"); const res = await shAct("sh_deal", { g: r.id, id_: id, ok: ok === "1" }); if (res?.data?.done && res.data.card) shShowResult({ cat: res.data.cat, card: res.data.card }); return; }
     if (b.hasAttribute("data-shscroll")) return box_hand().scrollBy({ left: +b.dataset.shscroll * 150, behavior: "smooth" });
     if (b.hasAttribute("data-shinv")) return shInvite();
@@ -10299,21 +10479,27 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     if (b.hasAttribute("data-shbotx")) { haptic("tap"); return shAct("sh_del_bot", { g: r.id, bot_: b.dataset.shbotx }); }
     if (b.hasAttribute("data-shstart")) { haptic("card"); sfx("deal"); return shAct("sh_start", { g: r.id }); }
     if (b.hasAttribute("data-shans")) return shAct("sh_answer", { g: r.id, ok: b.dataset.shans === "1" });
-    if (b.hasAttribute("data-shleave")) return sheet({ eyebrow: "Бункерные", title: r.status === "invite" ? (shIsHost(r) ? "Отменить стол?" : "Выйти из-за стола?") : "Выйти из игры?", text: r.status === "active" ? "Твоё место закроется, игра продолжится без тебя." : "", ok: "выйти", okClass: "red", onOk: async () => { const { error } = await sb.rpc("sh_leave", { g: r.id }); if (error) return toast(shErr(error)); if (r.status === "invite" || r.status === "active") go("shron"); } });
+    if (b.hasAttribute("data-shleave")) return sheet({ eyebrow: "Бункерные", title: r.status === "invite" ? (shIsHost(r) ? "Отменить стол?" : "Выйти из-за стола?") : "Выйти из игры?", text: r.status === "active" ? (shIsHost(r) ? "Ты ведущий: игра закончится для всех и уйдёт в финал. Если хочешь только отойти — не выходи, передай телефон." : "Твоё место закроется, игра продолжится без тебя.") : "", ok: r.status === "active" && shIsHost(r) ? "закончить игру для всех" : "выйти", okClass: "red", onOk: async () => { const { error } = await sb.rpc("sh_leave", { g: r.id }); if (error) return toast(shErr(error)); if (r.status === "invite" || r.status === "active") go("shron"); } });
     if (b.hasAttribute("data-shhome")) return go("sport", "bunker");
     if (b.hasAttribute("data-shagain")) return shAgain();
     if (b.hasAttribute("data-shsnd")) { SND.on = !SND.on; try { localStorage.setItem("gameSnd", SND.on ? "1" : "0"); } catch {} if (SND.on) { sndCtx(); sfx("turn"); } b.textContent = SND.on ? "🔊" : "🔇"; return; }
   });
+  $("gameBox").addEventListener("click", (e) => { if (e.target.closest("[data-regame]")) renderGame(); });
   const renderGame = async () => {
     const box = $("gameBox");
     box.innerHTML = `<div class="empty-note"><div class="wait"><span class="pulse"></span>Открываю доску…</div></div>`;
-    try { await loadChess(); } catch {}
-    if (String(gameId).startsWith("local:")) { const [k, bt] = gameId.slice(6).split(":"); if (!G.local || G.local.kind !== k || (k !== "sea" && !!G.local.bot !== !!bt)) G.local = k === "sea" ? (G.seaDraftFor = null, seaLocalNew()) : { kind: k, fen: null, board: k === "checkers" ? ckInit() : null, turn: "w", over: null, bot: bt ? "b" : null }; G.row = null; }
-    else { G.local = null; G.row = null; await refreshGame(); if (!G.row) { box.innerHTML = `<div class="ticket"><div class="ticket-in"><div class="t-body"><h2 class="h2">Партия не найдена</h2></div></div></div>`; return; }
+    const chessLib = () => Promise.race([loadChess().catch(() => {}), new Promise((res) => setTimeout(res, 8000))]);
+    if (String(gameId).startsWith("local:")) { const [k, bt] = gameId.slice(6).split(":"); if (k === "chess") await chessLib(); if (!G.local || G.local.kind !== k || (k !== "sea" && !!G.local.bot !== !!bt)) G.local = k === "sea" ? (G.seaDraftFor = null, seaLocalNew()) : { kind: k, fen: null, board: k === "checkers" ? ckInit() : null, turn: "w", over: null, bot: bt ? "b" : null }; G.row = null; }
+    else { G.local = null; G.row = null; await refreshGame();
+      if (!G.row && G.err) { await new Promise((res) => setTimeout(res, 1200)); await refreshGame(); }
+      if (!G.row) { box.innerHTML = G.err
+        ? `<div class="ticket"><div class="ticket-in"><div class="t-body"><h2 class="h2">Нет связи</h2><p class="lead">Партия не загрузилась, но она на месте.</p><div class="row-btns" style="justify-content:flex-start"><button class="pill sm" type="button" data-regame>повторить</button></div></div></div></div>`
+        : `<div class="ticket"><div class="ticket-in"><div class="t-body"><h2 class="h2">Партия не найдена</h2></div></div></div>`; return; }
+      if (G.row.kind === "chess") await chessLib();
       if (!W.chan) W.chan = sb.channel("world").on("postgres_changes", { event: "*", schema: "public", table: "world_games" }, worldAgain).subscribe();
       if (!people.length) await loadPeople(); }
     G.sel = null; drawGame();
-    clearInterval(G.poll); G.poll = setInterval(() => { if (S.view !== "game" || !G.row) return clearInterval(G.poll); if (!document.hidden && (gMulti(G.row) || G.row.kind === "shron" || G.row.kind === "sea") && ["invite", "active"].includes(G.row.status)) refreshGame(); }, 3000);
+    clearInterval(G.poll); G.poll = setInterval(() => { if (S.view !== "game" || !G.row) return clearInterval(G.poll); if (!document.hidden && ["invite", "active"].includes(G.row.status)) refreshGame(); }, 3000);
   };
   const CH_GLYPH = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" }, CH_LINE = { k: "♔", q: "♕", r: "♖", b: "♗", n: "♘", p: "♙" };
   // ---------- durak ----------
@@ -10388,9 +10574,10 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
       if (r0) { const id = r0.dataset.tpick; if (sel.has(id)) sel.delete(id); else { if (sel.size >= maxF) return toast(k === "magnat" ? "В магната играют до 6 человек" : "За столом максимум 8 человек"); sel.add(id); }
         r0.setAttribute("aria-pressed", sel.has(id)); haptic("tap"); return sync(); }
       if (e.target.closest("[data-tgo]") && sel.size) {
+        if (v.dataset.busy) return; v.dataset.busy = "1";
         const ids = [...sel];
         const { data: id, error } = await sb.rpc("game_create", { k, opps: ids, o: k === "durak" ? { cheat } : k === "poker" && mode !== "own" ? { stack, mode, grow: mode === "tour", rebuy: true } : { stack, mins, grow, rebuy } });
-        if (error) return toast(/too many/.test(error.message) ? "Слишком много приглашений — подожди немного" : "Не получилось: " + humanErr(error));
+        if (error) { delete v.dataset.busy; return toast(/too many/.test(error.message) ? "Слишком много приглашений — подожди немного" : "Не получилось: " + humanErr(error)); }
         const what = k === "magnat" ? "сыграть в Дачного магната" : k === "poker" ? "сыграть в Ривер" : `сыграть в дурака${ids.length > 1 ? " компанией" : ""}${cheat ? " с мухлежом 🕵️" : ""}`;
         ids.forEach((to) => sb.functions.invoke("tg", { body: { action: "world_invite", to, what, game: id } }).catch(() => {}));
         haptic("card"); v.remove(); toast(ids.length > 1 ? `Позвал ${ids.length} человек — как сядут, начнёте` : `Позвал ${personOf(ids[0]).nick} — как примет, начнёте`);
@@ -10589,8 +10776,12 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
       ${pkLedger(r, st, ps, res)}
     </div>`;
     clearTimeout(G.pkNext);
-    if (act && st.street === "result") G.pkNext = setTimeout(async () => { if (G.row?.id !== r.id) return; await sb.rpc("poker_next", { g: r.id }); refreshGame(); }, 5200);
-    else if (act && st.street === "wait") G.pkNext = setTimeout(async () => { if (G.row?.id !== r.id) return; await sb.rpc("poker_next", { g: r.id }); refreshGame(); }, Math.max(3000, 61000 - (Date.now() - new Date(r.updated_at).getTime())));
+    // the next deal: asked again every 3 s until the table really moves on (a refused or lost request used to leave it waiting for ever)
+    const pkNextTry = async (n) => { if (G.row?.id !== r.id || S.view !== "game") return; const v0 = G.row.ver;
+      const { data: ok, error } = await sb.rpc("poker_next", { g: r.id }); await refreshGame();
+      if ((error || ok === false) && n < 40 && G.row?.id === r.id && G.row.ver === v0 && G.row.status === "active") G.pkNext = setTimeout(() => pkNextTry(n + 1), 3000); };
+    if (act && st.street === "result") G.pkNext = setTimeout(() => pkNextTry(0), 5200);
+    else if (act && st.street === "wait") G.pkNext = setTimeout(() => pkNextTry(0), Math.max(3000, 61000 - (Date.now() - new Date(r.updated_at).getTime())));
   };
   const pkPlay = async (act, amt = null) => {
     if (G.busy) return; G.busy = true;
@@ -10770,7 +10961,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
       if (!targets.length && r.opts?.cheat) targets = tbl.map((x, i) => (!x[1] ? i : -1)).filter((i) => i >= 0);
       if (!targets.length) return toast("Эта карта ничего не бьёт");
       if (targets.length === 1) return dkPlay("defend", c, targets[0]);
-      G.sel = c; haptic("tap"); drawDurak(); return toast("Нажми, какую карту на столе бьёшь");
+      G.sel = c; haptic("tap"); drawDurak(); moveClock(); return toast("Нажми, какую карту на столе бьёшь");
     }
     if (!tbl.length && st.att !== me.id) return toast(`Первым ходит ${personOf(st.att).nick}`);
     return dkPlay("attack", c);
@@ -10887,7 +11078,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
       const left = SEA_PLACE_MS - (Date.now() - new Date(r.updated_at).getTime()), sec = Math.max(0, Math.ceil(left / 1000)), mine = !r.state?.ready?.[me.id];
       el.className = "g-clock " + (mine ? "mine " : "") + (sec <= 30 ? "low" : "");
       el.innerHTML = `<i style="width:${Math.max(0, Math.min(100, (left / SEA_PLACE_MS) * 100))}%"></i><span>На расстановку · ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}</span>`;
-      if (left <= 0) { clearInterval(G.seaTick); sb.rpc("game_timeout", { g: r.id }).then(() => refreshGame()); } };
+      if (left <= 0 && Date.now() - (G.toAt || 0) > 3000) { G.toAt = Date.now(); sb.rpc("game_timeout", { g: r.id }).then(() => refreshGame()); } };
     upd(); G.seaTick = setInterval(upd, 1000);
   };
   const seaTap = (b, c) => {
@@ -11304,8 +11495,8 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.pk) { if (b.dataset.pk !== "raise") return pkPlay(b.dataset.pk); const v0 = +(document.querySelector("[data-pkrange]")?.value || 0); return pkPlay(v0 >= +(document.querySelector("[data-pkrange]")?.max || 0) ? "allin" : "raise", v0); }
     if (b.hasAttribute("data-gsnd")) { SND.on = !SND.on; try { localStorage.setItem("gameSnd", SND.on ? "1" : "0"); } catch {} b.remove(); fxAfterDraw(); if (SND.on) { sndCtx(); sfx("turn"); } return toast(SND.on ? "Звук включён" : "Звук выключен"); }
-    if (b.hasAttribute("data-pkopen")) { G.pkRaise = G.pkRaise == null ? -1 : null; haptic("tap"); return drawPoker(); }
-    if (b.dataset.pkset) { G.pkRaise = +b.dataset.pkset; haptic("tap"); return drawPoker(); }
+    if (b.hasAttribute("data-pkopen")) { G.pkRaise = G.pkRaise == null ? -1 : null; haptic("tap"); drawPoker(); return moveClock(); }
+    if (b.dataset.pkset) { G.pkRaise = +b.dataset.pkset; haptic("tap"); drawPoker(); return moveClock(); }
     if (b.hasAttribute("data-lbstart")) { const { error } = await sb.rpc("game_start", { g: G.row.id }); if (error) return toast("Не получилось: " + humanErr(error)); haptic("card"); return refreshGame(); }
     if (b.hasAttribute("data-lbadd")) return lobbyAdd();
     if (b.dataset.lbsw) return lobbyPick(b.dataset.lbsw);
@@ -11808,7 +11999,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
       const all = (e.signups || []).sort((a, b) => a.created_at.localeCompare(b.created_at));
       void hostSet; // a host can host or just play: the role is on the sign-up
       return { ...e, hosts: all.filter((x) => x.role === "host"), signups: all.filter((x) => x.role !== "host") };
-    }).filter((e) => e.day >= bkkToday() || stillOn(e));   // last night's game stays until 4 h after its start
+    }).filter((e) => e.day >= bkkToday() || Date.parse(`${e.day}T${hm(e.start_time) || "00:00"}:00+07:00`) + 12 * 3600e3 > Date.now());   // last night's game stays till the morning: payments are marked after midnight
     ev.set = set || null;
     ev.pays = {};
     if (ev.list.length) {
@@ -11833,7 +12024,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
   };
   const drawHomeEvent = () => {
     const box = $("homeEvent");
-    const e = ev.list.find((x) => x.status === "open");
+    const e = ev.list.find((x) => x.status === "open" && (x.day >= bkkToday() || stillOn(x)));
     if (!me || !e) {
       box.innerHTML = `<button class="mode hot" data-goev><div class="ticket"><div class="ticket-in"><div class="mode-main">
         <div class="mode-code">SAT</div><div class="mode-title">Запись на мафию</div><div class="mode-text">Каждую субботу на даче. Выбери дату и отметься</div>
@@ -11875,17 +12066,19 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
       ${pay?.rejected_at ? `<p class="lead" style="color:var(--red)">Ведущий отметил, что не получил оплату. ${m === "qr" ? "Проверь перевод и нажми «я перевёл» ещё раз или отдай наличными." : "Подойди к ведущему и отдай наличные или переведи по QR."}</p>` : ""}
     </div>`;
   };
-  // choose a person: a sheet with search, avatars and @username
+  // choose a person: a sheet with search; avatars with names, three in a row
   const pickPerson = ({ title, sub = "", exclude = [], onPick }) => {
     const ex = new Set(exclude);
     const list = people.filter((p) => !ex.has(p.id)).sort((a, b) => a.nick.localeCompare(b.nick));
     const v = document.createElement("div"); v.className = "veil bank-veil";
-    v.innerHTML = `<div class="bank pick-sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}">
+    v.innerHTML = `<div class="bank pick-sheet pp-sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}">
         <div class="ps-h">${sub ? `<div class="eyebrow">${esc(sub)}</div>` : ""}<h2 class="h2">${esc(title)}</h2></div>
-        <input class="field" type="search" placeholder="Найти по нику или @username" data-q autocomplete="off" enterkeyhint="search">
-        <div class="ps-list">${list.map((p) => `<button class="ps-row" type="button" data-pick="${p.id}" data-s="${esc((p.nick + " " + (p.tg_username || "")).toLowerCase())}">${avaP(p)}<span class="nm"><b>${esc(p.nick)}</b><small>${esc(tgLine(p) || "дачник")}</small></span><span class="ps-add">＋</span></button>`).join("") || `<div class="empty-note">Некого добавить.</div>`}</div>
+        <input class="field" type="search" placeholder="Найти по имени или @нику" data-q autocomplete="off" enterkeyhint="search" aria-label="Найти дачника">
+        <div class="ps-list pk-grid">${list.map((p) => pkTile(p, `data-pick="${p.id}"`)).join("")}<div class="pk-none"${list.length ? " hidden" : ""}><b>Некого добавить</b></div></div>
         <button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`;
-    v.addEventListener("input", (e) => { if (!e.target.matches("[data-q]")) return; const q = e.target.value.trim().toLowerCase().replace(/^@/, ""); v.querySelectorAll("[data-pick]").forEach((r) => (r.hidden = !!q && !r.dataset.s.includes(q))); });
+    v.addEventListener("input", (e) => { if (!e.target.matches("[data-q]")) return; const n = pkFilter(v, pkNorm(e.target.value)), none = v.querySelector(".pk-none");
+      none.hidden = !!n; if (!n && list.length) none.innerHTML = `<b>Никого не нашёл</b><span>Проверь имя или @ник.</span>`; });
+    v.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("[data-q]")) e.target.blur(); });
     v.addEventListener("click", (e) => {
       if (e.target === v || e.target.closest("[data-close]")) return v.remove();
       const r = e.target.closest("[data-pick]"); if (!r) return;
@@ -11917,7 +12110,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
   // the host's own screen: one Saturday at a time, who comes and who paid
   const drawHostEvents = () => {
     const box = $("eventsList");
-    if (!ev.list.some((x) => x.id === ev.sel)) ev.sel = (ev.list.find((x) => x.status === "open") || ev.list[0]).id;
+    if (!ev.list.some((x) => x.id === ev.sel)) ev.sel = (ev.list.find((x) => x.status === "open" && (x.day >= bkkToday() || stillOn(x))) || ev.list.find((x) => x.status === "open") || ev.list[0]).id;
     const e = ev.list.find((x) => x.id === ev.sel), { d, m } = dayParts(e.day), off = e.status !== "open";
     const ps = e.signups.map((x) => ({ x, p: x.profiles || {}, pay: payOf(e.id, x.user_id) }));
     const paid = ps.filter((r) => r.pay?.confirmed_at).length, bad = ps.filter((r) => r.pay?.rejected_at).length;
@@ -11996,7 +12189,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     $("paySettings").innerHTML = "";
     const box = $("eventsList"), t = bkkToday(), host = canHost();
     if (!ev.list.length) { box.innerHTML = `<div class="ticket"><div class="ticket-in"><div class="t-body"><p class="lead">Ближайших игр пока нет.</p></div></div></div>`; return; }
-    if (!ev.list.some((x) => x.id === ev.sel)) ev.sel = (ev.list.find((x) => x.status === "open") || ev.list[0]).id;
+    if (!ev.list.some((x) => x.id === ev.sel)) ev.sel = (ev.list.find((x) => x.status === "open" && (x.day >= bkkToday() || stillOn(x))) || ev.list.find((x) => x.status === "open") || ev.list[0]).id;
     const e = ev.list.find((x) => x.id === ev.sel), off = e.status !== "open", mine = isMine(e);
     const st = (u) => { const p = payOf(e.id, u); return p?._st === "confirmed" ? "paid" : p?._st === "pending" ? "claim" : null; };
     const rows = e.signups, paidN = rows.filter((x) => st(x.user_id) === "paid").length;
@@ -12046,7 +12239,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     clearTimeout(evReloadT);
     evReloadT = setTimeout(async () => {
       await loadEvents();
-      if (S.view === "events" && !document.activeElement?.closest?.("[data-evform], #qrNoteForm")) drawEvents();
+      if (S.view === "events" && !ev.editing && !document.activeElement?.closest?.("[data-evform], #qrNoteForm")) drawEvents();
       if (S.view === "home") drawHomeEvent();
     }, 400);
   };
@@ -12090,7 +12283,9 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     } catch { window.open(dl, "_blank"); }
   };
   const evAction = async (fn, okMsg) => {
-    const { error } = await fn();
+    if (evAction.busy) return;
+    evAction.busy = true; setTimeout(() => { evAction.busy = false; }, 12000);
+    let error; try { ({ error } = await fn()); } catch (x) { error = x; } finally { evAction.busy = false; }
     if (error) return toast("Не получилось: " + humanErr(error));
     if (okMsg) toast(okMsg);
     await loadEvents(); if (S.view === "events") drawEvents();
@@ -12269,7 +12464,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     $("notesStatus").innerHTML = liveNow ? `<span class="pulse"></span>Игра идёт · записи видишь только ты` : "Игра завершена · это записи прошлой игры. Новые появятся с новой раздачей";
     $("notesEmpty").hidden = ps.length > 0;
     $("dragHint").hidden = ps.length < 2;
-    $("dragHint").textContent = "нажми на игрока — заметки и цвет · зажми и тащи — пересадить";
+    $("dragHint").textContent = "нажми на игрока — цвет, заметка и с кем он играет · зажми и тащи — пересадить";
     if (!ps.length) {
       $("notesEmptyBody").innerHTML = !sb || !me
         ? `<h2 class="h2">Записи работают в игре через Telegram</h2><p class="lead">Открой бота @dacha_play_game и нажми «Дача». Когда ведущий раздаст карты, здесь появятся все игроки за столом.</p><div class="row-btns"><a class="pill sm" href="${BOT_URL}" target="_blank" rel="noopener" data-tglink>открыть бота</a></div>`
@@ -12312,156 +12507,81 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
   /* ---------- notes as a round table: avatars around, ring = your colour; tap = notes, hold & drag = reseat ---------- */
   const TRUST = [["gray", "Серый", "не знаю"], ["black", "Чёрный", "мафия"], ["red", "Красный", "верю"]];
   const shortName = (n) => { const t = String(n || "").trim(); return t.length > 9 ? t.slice(0, 8) + "…" : t; };
-  // arrows between players: who plays with / against whom (only in your notes)
-  const AR = { on: false, src: null, c: "red", no: false };
+  // who plays with whom — only in your notes. A link joins two players: red = играет с, black = не играет с
   const arrows = () => (S.notes.arrows ||= []);
-  const arrKey = (x) => x.a + ">" + x.b;
-  const addArrow = (a, b, c, no) => {
-    const L = arrows(), same = L.find((x) => x.a === a && x.b === b);
-    if (same) { same.c = c; same.no = !!no; } else L.push({ a, b, c, no: !!no });
-    save(); haptic("tap");
+  const relHas = (x, a, b) => (x.a === a && x.b === b) || (x.a === b && x.b === a);
+  const relC = (x) => (x ? (x.c === "red" ? "red" : "black") : null);
+  const relOf = (a, b) => arrows().find((x) => relHas(x, a, b));
+  const relSet = (a, b, c) => { S.notes.arrows = arrows().filter((x) => !relHas(x, a, b)); if (c) S.notes.arrows.push({ a, b, c }); save(); };
+  const relWith = (id, c) => (S.notes.players || []).filter((o) => o.id !== id && relC(relOf(id, o.id)) === c);
+  const REL = [["red", "Играет с"], ["black", "Не играет с"]];
+  const relAva = (q) => `<span class="rs-a">${avaP({ nick: q.name, id: q.uid || q.name, tg_photo: q.photo })}<i>${esc(q.seat)}</i></span>`;
+  // under the table, in words: red links gather players into teams, black links stay pairs
+  const relList = () => {
+    const ps = S.notes.players || [], L = arrows().filter((x) => pById(x.a) && pById(x.b)); if (!L.length) return "";
+    const par = new Map(ps.map((q) => [q.id, q.id])), root = (i) => { while (par.get(i) !== i) i = par.get(i); return i; };
+    L.filter((x) => relC(x) === "red").forEach((x) => par.set(root(x.a), root(x.b)));
+    const teams = new Map(); ps.forEach((q) => { const r = root(q.id); if (!teams.has(r)) teams.set(r, []); teams.get(r).push(q); });
+    const tm = [...teams.values()].filter((t) => t.length > 1), seen = new Set();
+    const vs = L.filter((x) => relC(x) === "black").filter((x) => { const k = [x.a, x.b].sort().join("|"); if (seen.has(k)) return false; seen.add(k); return true; });
+    const chip = (q) => `<button class="rl-p" type="button" data-open="${esc(q.id)}">${relAva(q)}<b>${esc(shortName(q.name))}</b></button>`;
+    return `<div class="rl">${tm.length ? `<div class="rl-h"><i class="r"></i>Играют вместе</div>${tm.map((t) => `<div class="rl-g c-red">${t.map(chip).join("")}</div>`).join("")}` : ""}
+      ${vs.length ? `<div class="rl-h"><i></i>Не играют вместе</div>${vs.map((x) => `<div class="rl-g">${chip(pById(x.a))}<em>и</em>${chip(pById(x.b))}</div>`).join("")}` : ""}
+      <small class="rl-tip">нажми на игрока, чтобы изменить</small></div>`;
   };
-  const delArrow = (k) => { S.notes.arrows = arrows().filter((x) => arrKey(x) !== k); save(); };
-  const ARR_L = { black: "чёрная", red: "красная" };
-  const arrNo = (x) => x.c !== "red", ARR_K = (x) => (arrNo(x) ? "не играет" : "играет");
-  // the two switches: играет / не играет and the colour
-  const arrSw = () => `<div class="arr-sw"><div class="arr-cols" role="group" aria-label="Стрелка">${[["red", "красная — играет"], ["black", "чёрная — не играет"]].map(([c, l]) => `<button type="button" class="c-${c}" data-arc="${c}" aria-pressed="${AR.c === c}"><i></i>${l}</button>`).join("")}</div></div>`;
-  // tap on an arrow = delete it, with «вернуть»
-  const zapArrow = (k) => { const L = arrows(), i = L.findIndex((y) => arrKey(y) === k); if (i < 0) return; const [x] = L.splice(i, 1); save(); haptic("tap"); drawTable();
-    toast("Стрелка удалена", { label: "вернуть", run: () => { if (!arrows().some((y) => arrKey(y) === k)) arrows().push(x); save(); drawTable(); } }); };
-  const drawArrows = () => {
-    const tbl = document.querySelector("#tableBox .tbl"), svg = tbl?.querySelector(".tbl-arr"); if (!svg) return;
-    const W = tbl.clientWidth || 360, sz = parseFloat(getComputedStyle(tbl).getPropertyValue("--sz")) || 50;
-    const pos = new Map(); tbl.querySelectorAll(".tseat").forEach((el) => {
-      const ring = el.querySelector(".seat-ring"); const r = ring.getBoundingClientRect(), t = tbl.getBoundingClientRect();
-      pos.set(el.dataset.pid, [((r.left + r.width / 2 - t.left) / t.width) * 100, ((r.top + r.height / 2 - t.top) / t.height) * 100]);
-    });
-    const rad = ((sz / 2 + 4) / W) * 100, L0 = arrows(), done = new Set(), f = (v) => v.toFixed(2);
-    const unit = (x, y) => { const l = Math.hypot(x, y) || 1; return [x / l, y / l]; };
-    const head = (tip, t) => { const h = 4.6, w = 2.7, b = [tip[0] - t[0] * h, tip[1] - t[1] * h]; return { b, pts: `${f(tip[0])},${f(tip[1])} ${f(b[0] - t[1] * w)},${f(b[1] + t[0] * w)} ${f(b[0] + t[1] * w)},${f(b[1] - t[0] * w)}` }; };
-    svg.innerHTML = L0.map((x) => {
-      if (done.has(arrKey(x))) return "";
-      const A = pos.get(x.a), B = pos.get(x.b); if (!A || !B) return "";
-      const rev = L0.find((y) => y.a === x.b && y.b === x.a), both = rev && rev.c === x.c; if (both) done.add(arrKey(rev));
-      // the line bends into the table: neighbours get a clear loop instead of a stub hidden under the avatars
-      const L = Math.hypot(B[0] - A[0], B[1] - A[1]), k = Math.max(0.2, Math.min(0.6, 0.66 - (0.46 * L) / 82));
-      const [nx, ny] = unit(-(B[1] - A[1]), B[0] - A[0]), o = rev && !both ? 2.2 : 0;
-      const P1 = [A[0] + (50 - A[0]) * k + nx * o, A[1] + (50 - A[1]) * k + ny * o], P2 = [B[0] + (50 - B[0]) * k + nx * o, B[1] + (50 - B[1]) * k + ny * o];
-      const ua = unit(P1[0] - A[0], P1[1] - A[1]), ub = unit(P2[0] - B[0], P2[1] - B[1]);
-      const s0 = [A[0] + ua[0] * rad, A[1] + ua[1] * rad], e0 = [B[0] + ub[0] * rad, B[1] + ub[1] * rad];
-      const hb = head(e0, [-ub[0], -ub[1]]), ha = both ? head(s0, [-ua[0], -ua[1]]) : null, st = ha ? ha.b : s0;
-      const d = `M${f(st[0])} ${f(st[1])} C${f(P1[0])} ${f(P1[1])} ${f(P2[0])} ${f(P2[1])} ${f(hb.b[0])} ${f(hb.b[1])}`;
-      const col = x.c === "red" ? "#E3263A" : "#111", heads = [hb, ha].filter(Boolean);
-      const M = [(st[0] + 3 * P1[0] + 3 * P2[0] + hb.b[0]) / 8, (st[1] + 3 * P1[1] + 3 * P2[1] + hb.b[1]) / 8], z = 2.1;
-      const cross = false ? `M${f(M[0] - z)} ${f(M[1] - z)} L${f(M[0] + z)} ${f(M[1] + z)} M${f(M[0] + z)} ${f(M[1] - z)} L${f(M[0] - z)} ${f(M[1] + z)}` : "";
-      return `<g class="arr c-${x.c}" data-arr="${esc(arrKey(x))}">
-        <path d="${d}" class="arr-halo"/>${heads.map((q) => `<polygon points="${q.pts}" class="arr-halo"/>`).join("")}${cross ? `<path d="${cross}" class="arr-xh"/>` : ""}
-        <path d="${d}" stroke="${col}" class="arr-line"/>${heads.map((q) => `<polygon points="${q.pts}" fill="${col}"/>`).join("")}${cross ? `<path d="${cross}" stroke="${col}" class="arr-x"/>` : ""}
-        <path d="${d}" class="arr-hit"/></g>`;
-    }).join("");
-  };
-  // under the table, in words: who plays together (groups) and who is against whom
-  const arrList = () => {
-    const L = arrows().filter((x) => pById(x.a) && pById(x.b)); if (!L.length) return "";
-    const av = (q) => `<span class="arl-p">${avaP({ nick: q.name, id: q.uid || q.name, tg_photo: q.photo })}<b>${esc(shortName(q.name))}</b></span>`;
-    const sec = (no) => { const seen = new Set(), rows = L.filter((x) => arrNo(x) === no).filter((x) => { const r = L.find((y) => y.a === x.b && y.b === x.a && y.c === x.c && arrNo(y) === no); if (r && seen.has(arrKey(r))) return false; seen.add(arrKey(x)); return true; });
-      if (!rows.length) return "";
-      return `<div class="arl-h"><b>${no ? "⚫ Не играют вместе · чёрные" : "🔴 Играют вместе · красные"}</b></div>${rows.map((x) => { const two = L.some((y) => y.a === x.b && y.b === x.a && y.c === x.c && arrNo(y) === no);
-        return `<button class="arl-g arl-x c-${x.c}${no ? " no" : ""}" type="button" data-arr="${esc(arrKey(x))}">${av(pById(x.a))}<em class="vs">${two ? "⇄" : "→"}</em>${av(pById(x.b))}<small class="arl-c">${ARR_L[x.c]}</small></button>`; }).join("")}`; };
-    return `<div class="arl">${sec(false)}${sec(true)}<small class="arl-tip">нажми на строку или стрелку на столе — удалить</small></div>`;
-  };
-  addEventListener("resize", () => { if (S?.view === "notes") drawArrows(); });
   const drawTable = () => {
     const box = $("tableBox"); if (!box) return;
     const ps = S.notes.players || [];
-    if (!ps.length) { box.innerHTML = ""; AR.on = false; AR.src = null; return; }
-    if (AR.src && !ps.some((p) => p.id === AR.src)) AR.src = null;
-    const nA = arrows().length, srcP = AR.src && ps.find((p) => p.id === AR.src);
+    if (!ps.length) { box.innerHTML = ""; return; }
     const n = ps.length, R = n > 14 ? 43 : 41, sz = n > 16 ? 38 : n > 12 ? 44 : n > 8 ? 50 : 56;
     const alive = ps.filter((p) => !p.out), cnt = (c) => alive.filter((p) => (p.c || "gray") === c).length;
     box.innerHTML = `<div class="tbl" style="--sz:${sz}px">
       <div class="tbl-felt"><b>${alive.length}</b><small>в игре из ${n}</small>
         <div class="tbl-tally"><span class="red">${cnt("red")}</span><span class="black">${cnt("black")}</span><span class="gray">${cnt("gray")}</span></div></div>
-      <svg class="tbl-arr" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
       ${ps.map((p, i) => { const a = ((-90 + (i * 360) / n) * Math.PI) / 180;
-        return `<button class="tseat c-${p.c || "gray"} ${p.out ? "out" : ""} ${p.self ? "self" : ""} ${AR.src === p.id ? "arr-src" : ""}" type="button" data-pid="${esc(p.id)}" data-i="${i}" style="left:${(50 + R * Math.cos(a)).toFixed(2)}%;top:${(50 + R * Math.sin(a)).toFixed(2)}%">
+        return `<button class="tseat c-${p.c || "gray"} ${p.out ? "out" : ""} ${p.self ? "self" : ""}" type="button" data-pid="${esc(p.id)}" data-i="${i}" style="left:${(50 + R * Math.cos(a)).toFixed(2)}%;top:${(50 + R * Math.sin(a)).toFixed(2)}%">
           <span class="seat-ring">${avaP({ nick: p.name, id: p.uid || p.name, tg_photo: p.photo })}</span><i class="seat-n">${esc(p.seat)}</i>${p.note ? `<em class="seat-note">✎</em>` : ""}
           <span class="seat-nm">${esc(shortName(p.name))}</span></button>`; }).join("")}
     </div>
-    <div class="arr-bar ${AR.on ? "on" : ""}">
-      <button class="arr-tg" type="button" data-armode aria-pressed="${AR.on}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5"/><path d="M9 5h10v10"/></svg><span>${AR.on ? "готово" : nA ? `стрелки · ${nA}` : "стрелки"}</span></button>
-      ${AR.on ? arrSw()
-        : nA ? `<button class="arr-clear" type="button" data-arclear>убрать все</button>` : ""}
-    </div>
-    ${AR.on ? `<p class="arr-hint">${srcP ? `От <b>${esc(shortName(srcP.name))}</b> — теперь нажми, на кого` : "Красная — играет, чёрная — не играет. Нажми, от кого стрелка, потом — на кого. Нажми на стрелку — удалить"}</p>` : ""}
-    ${arrList()}`;
-    box.classList.toggle("arrowing", AR.on);
-    const dh = $("dragHint"); if (dh) dh.style.display = AR.on ? "none" : "";
-    requestAnimationFrame(drawArrows);
+    ${relList()}`;
   };
-  const pickArrow = (p) => {
-    if (!AR.src) { AR.src = p.id; haptic("tap"); return drawTable(); }
-    if (AR.src === p.id) { AR.src = null; return drawTable(); }
-    addArrow(AR.src, p.id, AR.c, AR.no); AR.src = null; drawTable();
-  };
-  const openArrow = (k) => {
-    const x = arrows().find((y) => arrKey(y) === k); if (!x) return;
-    const A = pById(x.a), B = pById(x.b); if (!A || !B) return;
-    const v = document.createElement("div"); v.className = "veil bank-veil";
-    const draw = () => {
-      v.innerHTML = `<div class="bank arr-sheet" role="dialog" aria-modal="true" aria-label="Стрелка">
-        <div class="as-h">${avaP({ nick: A.name, id: A.uid || A.name, tg_photo: A.photo })}<i class="as-to c-${x.c}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5"/><path d="M9 5h10v10"/></svg></i>${avaP({ nick: B.name, id: B.uid || B.name, tg_photo: B.photo })}</div>
-        <p class="as-t"><b>${esc(A.name)}</b> → <b>${esc(B.name)}</b> · ${ARR_L[x.c] || "чёрная"}</p>
-        <div class="arr-cols big">${[["black", "чёрная"], ["red", "красная"]].map(([c, l]) => `<button type="button" class="c-${c}" data-asc="${c}" aria-pressed="${x.c === c}"><i></i>${l}</button>`).join("")}</div>
-        <div class="ss-acts"><button class="pill sm ghost" type="button" data-aflip>⇄ развернуть</button><button class="pill sm red" type="button" data-adel>удалить</button></div>
-        <button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`;
-    };
-    draw();
-    v.addEventListener("click", (e) => {
-      if (e.target === v || e.target.closest("[data-close]")) { v.remove(); return; }
-      const c = e.target.closest("[data-asc]");
-      if (c) { x.c = c.dataset.asc; save(); haptic("tap"); drawTable(); v.remove(); return; }
-      if (e.target.closest("[data-aflip]")) { const k2 = x.b + ">" + x.a; S.notes.arrows = arrows().filter((y) => arrKey(y) !== k2); [x.a, x.b] = [x.b, x.a]; save(); drawTable(); v.remove(); return; }
-      if (e.target.closest("[data-adel]")) { delArrow(k); drawTable(); v.remove(); toast("Стрелка удалена"); }
-    });
-    document.body.append(v);
-  };
-  $("tableBox").addEventListener("click", (e) => {
-    if (e.target.closest("[data-armode]")) { AR.on = !AR.on; AR.src = null; haptic("tap"); return drawTable(); }
-    const c = e.target.closest("[data-arc]"); if (c) { AR.c = c.dataset.arc; return drawTable(); }
-    const nn = e.target.closest("[data-arn]"); if (nn) { AR.no = nn.dataset.arn === "1"; return drawTable(); }
-    if (e.target.closest("[data-arclear]")) return choose({ eyebrow: "Заметки", title: "Убрать все стрелки?", text: "Цвета и записи у игроков останутся.", options: [{ label: "убрать", cls: "red", run: () => { S.notes.arrows = []; save(); drawTable(); } }] });
-    const g = e.target.closest("[data-arr]"); if (g) return zapArrow(g.dataset.arr);
-  });
+  $("tableBox").addEventListener("click", (e) => { const o = e.target.closest("[data-open]"), q = o && pById(o.dataset.open); if (q) { haptic("tap"); openSeat(q); } });
+  // a player's sheet: his colour, your note, who he plays with and who he does not. The sheet itself stays, only its parts are repainted
   const openSeat = (p) => {
+    document.querySelector(".seat-sheet2")?.closest(".veil")?.remove();
     const v = document.createElement("div"); v.className = "veil bank-veil";
-    const draw = () => {
-      v.innerHTML = `<div class="bank seat-sheet2" role="dialog" aria-modal="true" aria-label="${esc(p.name)}">
-        <div class="ss-h">${avaP({ nick: p.name, id: p.uid || p.name, tg_photo: p.photo })}<span><b>${esc(p.name)}${p.self ? " · ты" : ""}</b><small>место ${esc(p.seat)}${p.out ? " · выбыл" : ""}</small></span></div>
-        <div class="ss-colors">${TRUST.map(([c, l, sub]) => `<button type="button" class="c-${c}" data-sc="${c}" aria-pressed="${(p.c || "gray") === c}"><i></i><b>${l}</b><small>${sub}</small></button>`).join("")}</div>
-        <textarea class="field ss-note" placeholder="Что говорил, за кого голосовал…">${esc(p.note || "")}</textarea>
-        ${(() => { const others = (S.notes.players || []).filter((o) => o.id !== p.id), arOf = (o) => arrows().find((x) => x.a === p.id && x.b === o.id);
-          const inc = arrows().filter((x) => x.b === p.id && pById(x.a));
-          return `<div class="ss-arr"><div class="ss-arr-h"><b>Стрелки от ${esc(shortName(p.name))}</b><small>выбери цвет и нажимай на игроков · ещё раз — убрать</small></div>
-            ${arrSw()}
-            <div class="ss-pick">${others.map((o) => { const x = arOf(o), c = x ? x.c : "gray"; return `<button type="button" class="ssp c-${c}${o.out ? " out" : ""}" data-sp="${esc(o.id)}" aria-label="${esc(o.name)}: ${x ? ARR_K(x) + ", " + ARR_L[c] : "серый"}"><span class="ssp-a">${avaP({ nick: o.name, id: o.uid || o.name, tg_photo: o.photo })}<i>${esc(o.seat)}</i></span><b>${esc(shortName(o.name))}</b><small>${x ? ARR_K(x) : "серый"}</small></button>`; }).join("")}</div>
-            ${inc.length ? `<small class="ss-arr-e">Стрелки к нему: ${inc.map((x) => `<b class="c-${x.c}">${esc(shortName(pById(x.a).name))} (${ARR_K(x)})</b>`).join(", ")}</small>` : ""}</div>`; })()}
-        <div class="ss-acts"><button class="pill" type="button" data-close>готово</button><button class="pill sm ${p.out ? "ghost" : "red"}" type="button" data-sout>${p.out ? "вернуть в игру" : "выбыл"}</button></div>
+    let add = null;
+    const rel = () => REL.map(([c, l]) => { const L = relWith(p.id, c), free = (S.notes.players || []).filter((o) => o.id !== p.id && relC(relOf(p.id, o.id)) !== c);
+      return `<section class="rs c-${c}"><div class="rs-h"><b><i></i>${l}</b>${L.length ? `<small>${L.length}</small>` : ""}</div>
+        <div class="rs-row">${L.map((o) => `<button class="rs-chip" type="button" data-rm="${esc(o.id)}" aria-label="Убрать: ${esc(o.name)}">${relAva(o)}<b>${esc(shortName(o.name))}</b><em aria-hidden="true">×</em></button>`).join("")}
+          ${free.length || add === c ? `<button class="rs-add" type="button" data-add="${c}" aria-expanded="${add === c}">${add === c ? "готово" : "+ добавить"}</button>` : ""}</div>
+        ${add === c ? `<div class="rs-pick">${free.map((o) => { const other = relC(relOf(p.id, o.id));
+          return `<button class="rs-p${o.out ? " out" : ""}" type="button" data-put="${esc(o.id)}">${relAva(o)}<b>${esc(shortName(o.name))}</b>${other ? `<small>${other === "red" ? "играет с" : "не играет с"}</small>` : o.out ? "<small>выбыл</small>" : ""}</button>`; }).join("") || `<small class="rs-e">Все игроки уже здесь</small>`}</div>` : ""}</section>`; }).join("");
+    v.innerHTML = `<div class="bank seat-sheet2" role="dialog" aria-modal="true" aria-label="${esc(p.name)}">
+        <div class="ss-h">${avaP({ nick: p.name, id: p.uid || p.name, tg_photo: p.photo })}<span><b>${esc(p.name)}${p.self ? " · ты" : ""}</b><small data-sub></small></span></div>
+        <div class="ss-colors">${TRUST.map(([c, l, sub]) => `<button type="button" class="c-${c}" data-sc="${c}"><i></i><b>${l}</b><small>${sub}</small></button>`).join("")}</div>
+        <textarea class="field ss-note" placeholder="Что говорил, за кого голосовал…" aria-label="Заметка про ${esc(p.name)}">${esc(p.note || "")}</textarea>
+        <div class="ss-rel"></div>
+        <div class="ss-acts"><button class="pill" type="button" data-close>готово</button><button class="pill sm" type="button" data-sout></button></div>
         <button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`;
+    const sync = () => {
+      v.querySelector("[data-sub]").textContent = `место ${p.seat}${p.out ? " · выбыл" : ""}`;
+      v.querySelectorAll("[data-sc]").forEach((b) => b.setAttribute("aria-pressed", (p.c || "gray") === b.dataset.sc));
+      v.querySelector(".ss-rel").innerHTML = rel();
+      const o = v.querySelector("[data-sout]"); o.textContent = p.out ? "вернуть в игру" : "выбыл"; o.classList.toggle("ghost", !!p.out); o.classList.toggle("red", !p.out);
     };
-    draw();
+    sync();
     v.addEventListener("input", (e) => { if (e.target.classList.contains("ss-note")) { p.note = e.target.value; save(true); } });
     v.addEventListener("click", (e) => {
       if (e.target === v || e.target.closest("[data-close]")) { v.remove(); renderNotes(false); return; }
       const c = e.target.closest("[data-sc]");
-      if (c) { p.c = c.dataset.sc; save(); haptic("tap"); draw(); drawTable(); return; }
-      const spk = e.target.closest("[data-sp]");
-      if (spk) { const o = spk.dataset.sp, L = arrows(), x = L.find((y) => y.a === p.id && y.b === o);
-        if (x && x.c === AR.c) S.notes.arrows = L.filter((y) => y !== x); else if (x) { x.c = AR.c; x.no = AR.no; } else L.push({ a: p.id, b: o, c: AR.c, no: AR.no });
-        save(); haptic("tap"); draw(); drawTable(); return; }
-      const sc2 = e.target.closest("[data-arc]"); if (sc2) { AR.c = sc2.dataset.arc; haptic("tap"); return draw(); }
-      const sn2 = e.target.closest("[data-arn]"); if (sn2) { AR.no = sn2.dataset.arn === "1"; haptic("tap"); return draw(); }
-      const sd = e.target.closest("[data-sdel]"); if (sd) { delArrow(sd.dataset.sdel); draw(); drawTable(); return; }
+      if (c) { p.c = c.dataset.sc; save(); haptic("tap"); sync(); drawTable(); return; }
+      const ad = e.target.closest("[data-add]");
+      if (ad) { add = add === ad.dataset.add ? null : ad.dataset.add; haptic("tap"); sync(); if (add) v.querySelector(".rs-pick")?.scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
+      const put = e.target.closest("[data-put]");
+      if (put && add) { relSet(p.id, put.dataset.put, add); haptic("tap"); sync(); drawTable(); return; }
+      const rm = e.target.closest("[data-rm]");
+      if (rm) { relSet(p.id, rm.dataset.rm, null); haptic("tap"); sync(); drawTable(); return; }
       if (e.target.closest("[data-sout]")) { p.out = !p.out; p.outAt = p.out ? Date.now() : 0; save(); if (p.out) toast(`${p.name} выбыл`); v.remove(); renderNotes(false); }
     });
     document.body.append(v);
@@ -12473,7 +12593,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     box.addEventListener("pointerdown", (e) => {
       const el = e.target.closest(".tseat"); if (!el) return;
       pend = { el, x: e.clientX, y: e.clientY, t: setTimeout(() => {
-        if (!pend || AR.on) return;
+        if (!pend) return;
         drag = { el, id: el.dataset.pid };
         el.classList.add("dragging"); box.classList.add("sorting");
         try { navigator.vibrate?.(15); } catch {} haptic("tap");
@@ -12497,10 +12617,12 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
         drag.el.style.left = drag.el.style.top = "";
         drag.el.classList.remove("dragging"); box.classList.remove("sorting"); drag = null; drawTable(); return;
       }
-      if (pend) { clearTimeout(pend.t); const p = pById(pend.el.dataset.pid); pend = null; if (p && e.type === "pointerup") AR.on ? pickArrow(p) : openSeat(p); }
+      if (pend) { clearTimeout(pend.t); const p = pById(pend.el.dataset.pid); pend = null; if (p && e.type === "pointerup") openSeat(p); }
     };
     box.addEventListener("pointerup", end);
     box.addEventListener("pointercancel", end);
+    // the table lets the page scroll under the finger; only a held player (drag) stops it
+    box.addEventListener("touchmove", (e) => { if (drag && e.cancelable) e.preventDefault(); }, { passive: false });
   })();
 
   $("players").addEventListener("click", (e) => {
