@@ -4075,6 +4075,29 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
 
 /* Бункерные: a table left without its leader */
 .shr-ph.take { background: #2A1B12; box-shadow: inset 0 0 0 1.5px #FF9A3D; }
+
+/* table chat: nothing under the board. Messages drop in at the top; the button opens a small sheet over the game */
+#gameChat .gc-veil { position: fixed; z-index: 48; left: 0; right: 0; top: 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; background: rgba(7,27,77,.3); animation: fade .2s; }
+#gameChat .gc-veil[hidden] { display: none; }
+#gameChat .gc-sheet { width: 100%; max-width: 460px; box-sizing: border-box; margin: 0; padding: 14px 14px calc(14px + env(safe-area-inset-bottom, 0px)); border-radius: 26px 26px 0 0; background: #fff; box-shadow: 0 -18px 40px -22px rgba(7,27,77,.6); animation: rise .28s cubic-bezier(.2,.8,.2,1); }
+#gameChat .gc-sheet .gc2-list { min-height: 88px; max-height: min(36vh, 280px); }
+.gc-x { width: 38px; height: 38px; flex: none; border-radius: 50%; background: #F1F3F8; color: #071B4D; font: 800 21px/1 var(--f-body); }
+.gc-top { position: fixed; z-index: 47; left: 12px; right: 12px; top: calc(env(safe-area-inset-top, 0px) + 66px); display: grid; gap: 6px; justify-items: center; pointer-events: none; }
+.gc-b { pointer-events: auto; display: flex; align-items: center; gap: 9px; max-width: min(100%, 420px); box-sizing: border-box; padding: 6px 15px 6px 6px; border-radius: 99px; background: rgba(11,27,77,.95); color: #fff; box-shadow: 0 14px 26px -14px rgba(7,27,77,.85); text-align: left; animation: gcDrop .35s cubic-bezier(.2,.9,.3,1.2) both; transition: opacity .35s, transform .35s; }
+.gc-b.out { opacity: 0; transform: translateY(-12px); }
+.gc-b > .ava, .gc-b > .prem { width: 32px; height: 32px; flex: none; font-size: 14px; } .gc-b > .prem > .ava { width: 100%; height: 100%; font-size: inherit; } .gc-b .prem-ic, .gc-b .cash { display: none !important; }
+.gc-b span { min-width: 0; display: grid; gap: 2px; } .gc-b b { font: 800 11.5px/1 var(--f-body); color: #FFC533; }
+.gc-b em { font: 600 13.5px/1.25 var(--f-body); font-style: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+@keyframes gcDrop { from { opacity: 0; transform: translateY(-18px) scale(.96); } }
+@media (prefers-reduced-motion: reduce) { .gc-b, #gameChat .gc-veil, #gameChat .gc-sheet { animation: none; } }
+/* the chat button sits in the top bar, next to the avatar: it never covers the game's own buttons at the bottom */
+#gameChat .gc-fab, html.ui2.u2-tabs #gameChat .gc-fab { top: calc(env(safe-area-inset-top, 0px) + 9px); bottom: auto; right: 66px; width: 44px; height: 44px; z-index: 46; box-shadow: 0 8px 16px -8px rgba(0,51,255,.8), 0 0 0 2px rgba(255,255,255,.85); }
+#gameChat .gc-fab svg { width: 21px; height: 21px; }
+/* the owner's test bench */
+.lab-list { padding: 0; }
+.lab-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; box-sizing: border-box; padding: 13px 16px; border-top: 1px solid var(--hair); text-align: left; color: var(--ink); }
+.lab-row:first-child { border-top: 0; } .lab-row:active { background: var(--soft); }
+.lab-row span { display: grid; gap: 3px; min-width: 0; } .lab-row b { font: 800 15.5px/1.15 var(--f-body); } .lab-row small { font: 600 12.5px/1.3 var(--f-body); color: var(--muted); } .lab-row em { font: 800 20px/1 var(--f-body); font-style: normal; color: #AEB6C8; }
 </style>
 </head>
 <body>
@@ -4138,6 +4161,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
       <button class="pill dark sm ic-pill" id="goReq" type="button" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>запросы</button>
       <button class="pill dark sm" id="goAnnounce" hidden>сделать анонс</button>
       <button class="pill dark sm" id="goPolls" hidden>опрос в боте</button>
+      <button class="pill dark sm" id="goLab" hidden>тест игр</button>
     </div>
   </section>
 
@@ -4589,7 +4613,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261114074946"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261114080432"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -4762,6 +4786,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     if (/too big/.test(m)) return "Слишком большая сумма — пополнение до 20 000 ฿";
     if (/rate limit|too many/i.test(m)) return "Слишком много попыток. Подожди минуту";
     if (/fetch|network/i.test(m)) return "Нет связи с сервером. Проверь интернет";
+    if (/demo table/.test(m)) return "это демо-стол";
     if (/duplicate key/i.test(m)) return "Это уже сделано — обнови страницу, если не видно";
     if (/already started/i.test(m)) return "Стол уже начал игру без тебя";
     if (/JWT|jwt expired/i.test(m)) return "Вход устарел. Закрой и открой приложение";
@@ -4962,7 +4987,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     if (view === "cevent" && arg) ceId = arg;
     if (view === "game" && arg) gameId = arg;
     if (view === "shron") SH.page = arg === "host" ? "host" : "player";
-    if (view === "chat" && arg) chatPeer = arg;
+    if (view === "chat") { view = "inbox"; arg = undefined; }   // 14.11: personal chats are closed, the chat lives only at online tables
     if (view === "world") { view = "crew"; crewTab = "map"; }
     if (view === "pay" && S.view !== "pay") payFrom = S.view;
     if (view === "profile" && !profileId) view = "auth";
@@ -5559,7 +5584,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
   };
   const drawPickSum = () => {
     const n = lineupN(), g = S.on.lineup.filter((x) => x.g).length;
-    $("pickSum").textContent = n ? `${n} ${plural(n, "игрок", "игрока", "игроков")}${g ? `, из них ${g} ${plural(g, "гость", "гостя", "гостей")}` : ""}` : "Никто не выбран";
+    $("pickSum").textContent = (n ? `${n} ${plural(n, "игрок", "игрока", "игроков")}${g ? `, из них ${g} ${plural(g, "гость", "гостя", "гостей")}` : ""}` : "Никто не выбран") + (S.on.testNext && n ? " · тест, в статистику не идёт" : "");
     $("pickSum").classList.remove("bad");
     $("pickNext").disabled = !me || n < 1;
   };
@@ -5581,7 +5606,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     if (rm) { L.splice(+rm.dataset.rm, 1); S.on.counts = null; S.on.touched = Date.now(); haptic("tap"); drawPick(); save(); return; }
     if (e.target.closest("[data-seating]")) return openSeating();
     if (e.target.closest("[data-clearpick]")) { const was = L.slice();
-      S.on.lineup = []; S.on.counts = null; save(); drawPick();
+      S.on.lineup = []; S.on.counts = null; S.on.testNext = false; save(); drawPick();
       toast("Стол пустой", { label: "вернуть", run: () => { if (!S.on.lineup.length) { S.on.lineup = was; S.on.counts = null; save(); drawPick(); } } }); }
   };
   // seating round the table: the host taps players in order, place 1, 2, 3… clockwise
@@ -5778,7 +5803,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
       });
       const { error: e2 } = await sb.from("seats").insert(rows);
       if (e2) { await sb.from("games").delete().eq("id", g.id); throw e2; }
-      S.on.gameId = g.id; S.on.test = false; live.showRoles = false; save(); syncNotesGame();
+      S.on.gameId = g.id; S.on.test = !!S.on.testNext; S.on.testNext = false; live.showRoles = false; save(); syncNotesGame();
       sb.functions.invoke("tg", { body: { action: "notify", game_id: g.id } }).catch(() => {});
       go("host"); toast("Карты разлетелись по телефонам");
     } catch (x) { toast("Не получилось разослать: " + humanErr(x)); }
@@ -7019,7 +7044,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
   function ui2Me() { const el = document.getElementById("ui2MeAva"); if (el) el.innerHTML = me ? avaP(me) : ""; }
   // the dot on «Дачники» counts unread chats only (the bell on the home page keeps everything else)
   function ui2Badge() { const b = document.getElementById("ui2Bell"); if (!b) return; const U = ui2St();
-    const n = U.chats ? U.chats.reduce((t, c) => t + c.unread, 0) : DM.threads.reduce((t, x) => t + (+x.unread || 0), 0);
+    const n = DM.threads.reduce((t, x) => t + (+x.unread || 0), 0);
     b.hidden = !n; b.textContent = n > 9 ? "9+" : n; }
   const U2_EMB = {
     magnat: '<path d="M12.500 24.500 24 14l11.500 10.500V34a1.500 1.500 0 0 1-1.500 1.500H14A1.500 1.500 0 0 1 12.500 34z" fill="#FFC533"/><rect x="21" y="27" width="6" height="8.500" rx="1.200" fill="#0B1B4D"/>',
@@ -7166,7 +7191,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
       }
       acts.dataset.id = id;
       acts.innerHTML = isMe ? `<button class="u2-btn wide" type="button" data-a="set">Настройки профиля</button>`
-        : `<button class="u2-btn" type="button" data-a="chat">Написать</button><button class="u2-btn ghost" type="button" data-a="call">Позвать</button>`;
+        : `<button class="u2-btn wide" type="button" data-a="call">Позвать</button>`;
       return;
     }
     const pb = $("profBtns");
@@ -7230,6 +7255,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
         : `<div class="u2-chats"><div class="u2-chat-empty">Пока ни одного чата. Напиши кому-нибудь из дачников.</div></div>`);
   }
   function ui2ChatsLoad(done) {
+    { const U0 = ui2St(); U0.chats = []; return; }   // 14.11: personal chats are closed
     const U = ui2St(); if (!sb || !me || (U.chatsAt && Date.now() - U.chatsAt < 5000)) return; U.chatsAt = Date.now();
     sb.from("dm_messages").select("from_id, to_id, body, created_at, read_at").or(`from_id.eq.${me.id},to_id.eq.${me.id}`).order("created_at", { ascending: false }).limit(400).then(({ data }) => {
       const by = new Map();
@@ -7240,6 +7266,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     }, () => { U.chats = U.chats || []; done && done(); });
   }
   function ui2Inbox() {
+    document.getElementById("ui2Chats")?.remove(); return;   // 14.11: no list of personal chats above the notifications
     if (!ui2On() || !me || !sb) return; const box = $("inboxBox"); if (!box) return;
     let el = document.getElementById("ui2Chats"); if (!el) { el = document.createElement("div"); el.id = "ui2Chats"; box.prepend(el); }
     ui2ChatsPaint(el); ui2ChatsLoad(() => { if (S.view === "inbox") ui2ChatsPaint(document.getElementById("ui2Chats")); });
@@ -7265,7 +7292,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
       if (lockedIds.has(q0.id)) return `<button class="crew-row locked" type="button" data-id="${q0.id}">${ava(q0.nick, q0.id, "", q0.tg_photo)}<span class="nm"><b>${esc(q0.nick)}</b><small>🔒 аккаунт заблокирован</small></span><span class="go">›</span></button>`;
       const bd = bdays.get(q0.id), soon = bd && bdayIn(bd) <= 7;
       return `<div class="u2p-row ${c?.unread ? "unread" : ""}"><button class="u2p-main" type="button" data-id="${q0.id}">${avaP(q0)}<span class="nm"><b>${esc(q0.nick)}${soon ? " 🎂" : ""}</b><small>${c ? `${c.mine ? "Ты: " : ""}${esc(c.body)}` : esc(tgLine(q0) || "дачник")}</small></span></button>
-        ${c ? `<span class="u2p-t">${timeAgo(c.at)}</span>` : "<span></span>"}<button class="u2p-chat" type="button" data-chat="${q0.id}" aria-label="Написать: ${esc(q0.nick)}">${ic}${c?.unread ? `<em>${c.unread > 9 ? "9+" : c.unread}</em>` : ""}</button></div>`;
+        <span></span><span></span></div>`;
     }).join("") : `<div class="empty-note">${q ? `Никого не нашли по «${esc(q)}».` : "Пока никого."}</div>`;
     return true;
   }
@@ -7380,6 +7407,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     $("goAnnounce").hidden = !isAnyHost();
     refreshReqCount();
     $("goPolls").hidden = true;
+    $("goLab").hidden = !canGrant;
     drawGameOn();
     $("hubHello").innerHTML = me ? "" : loginPrompt();
     try { ui2Home(); } catch {}
@@ -9886,7 +9914,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
   const gTurnColor = () => { const st = gState(); if (gKind() === "chess") return (st.fen ? new Chess(st.fen) : new Chess()).turn(); return st.turn || "w"; };
   const gMyTurn = () => G.local ? !G.local.over : G.row?.status === "active" && G.row?.turn === me.id;
   const refreshGame = async () => {
-    if (G.local || !gameId) return;
+    if (G.local || !gameId || String(gameId).startsWith("demo:")) return;
     const { data, error } = await sb.from("world_games").select("*").eq("id", gameId).maybeSingle();
     G.err = !!error;
     if (error) return;
@@ -10516,12 +10544,76 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     if (b.hasAttribute("data-shsnd")) { SND.on = !SND.on; try { localStorage.setItem("gameSnd", SND.on ? "1" : "0"); } catch {} if (SND.on) { sndCtx(); sfx("turn"); } b.textContent = SND.on ? "🔊" : "🔇"; return; }
   });
   $("gameBox").addEventListener("click", (e) => { if (e.target.closest("[data-regame]")) renderGame(); });
+  /* ---------- the owner's test bench: every game without real players. Nobody else sees the button, nothing is written for the demo tables ---------- */
+  const labTable = (k) => {
+    const P = people.filter((q) => q.id !== me.id && q.tg_photo && !lockedIds.has(q.id)).slice(0, 5).map((q) => q.id), m = me.id, now = new Date().toISOString();
+    const lob = (ps) => Object.fromEntries(ps.map((u) => [u, "in"]));
+    if (k === "durak") { const ps = [m, P[0], P[1], P[2]];
+      G.row = { id: "demo-durak", kind: "durak", status: "active", a: m, players: ps, lobby: lob(ps), opts: {}, turn: m, ver: 1, updated_at: now,
+        state: { trump: "7H", deck: 17, out: 6, att: P[0], def: m, limit: 5, table: [["9S", "KS"], ["9C", null], ["TD", null]], hands: { [m]: 7, [P[0]]: 4, [P[1]]: 6, [P[2]]: 5 }, done: [], passed: [], log: "Ход: 10♦" } };
+      G.hand = ["JS", "QH", "2H", "8C", "JC", "AD", "5S"]; }
+    else if (k === "poker") { const ps = [m, P[0], P[1], P[2], P[3]];
+      G.row = { id: "demo-poker", kind: "poker", status: "active", a: m, players: ps, lobby: lob(ps), opts: { stack: 500 }, turn: m, ver: 1, updated_at: now,
+        state: { hand: 7, sb: 5, bb: 10, dealer: P[1], street: "flop", board: ["AH", "7C", "TD"], pot: 120, cur: 40, minr: 30, bet: { [P[0]]: 40, [P[2]]: 10 }, chips: { [m]: 455, [P[0]]: 310, [P[1]]: 0, [P[2]]: 620, [P[3]]: 380 }, live: [m, P[0], P[2], P[3]], seats: [m, P[0], P[2], P[3]], allin: [], out: [P[1]], acted: [P[0]] } };
+      G.hand = ["AS", "JD"]; G.pkRaise = null; }
+    else if (k === "magnat") { const ps = [m, P[0], P[1], P[2]];
+      G.row = { id: "demo-magnat", kind: "magnat", status: "active", a: m, players: ps, lobby: lob(ps), opts: { mins: 45 }, turn: m, ver: 30, updated_at: now,
+        state: { phase: "act", end_at: new Date(Date.now() + 31 * 60000).toISOString(), dice: [4, 4], rolls: 40, dbl: 0, n: 60, pos: { [m]: 13, [P[0]]: 22, [P[1]]: 7, [P[2]]: 27 }, cash: { [m]: 640, [P[0]]: 1210, [P[1]]: 85, [P[2]]: 930 }, jail: { [P[1]]: 1 }, free: { [m]: 1 }, afk: {},
+          own: { 1: m, 2: m, 5: P[0], 6: P[0], 12: m, 13: m, 4: P[2], 11: P[2], 22: P[0], 26: P[2], 27: P[2], 19: P[1] }, lvl: { 1: 2, 2: 2, 12: 3, 13: 3, 26: 5, 27: 4 }, out: [],
+          log: [{ u: P[0], x: "покупает «ALI BBQ» за 300" }, { u: P[2], x: "строит виллу на «Патонг»" }, { u: P[1], x: "выбрасывает 2+5 и остаётся на визаране" }, { u: m, x: "бросает 4+4 → «Пхукет-Таун»" }, { u: m, x: "строит домик на «Пхукет-Таун»" }],
+          card: { k: "cash", v: 80, x: "продал фото заката: +80", u: m, n: 59 }, trade: { from: P[0], to: m, give: { m: 150, c: [5] }, get: { m: 0, c: [1] } } } };
+      G.mgCardAt = Date.now(); }
+    else return;
+    G.demo = k; G.rm = null;
+  };
+  // on a demo table every move stays on this phone: the server is not asked
+  if (sb) { const rpc0 = sb.rpc.bind(sb); let told = 0;
+    sb.rpc = (fn, args, opt) => { if (!(G.demo && S.view === "game")) return rpc0(fn, args, opt);
+      if (Date.now() - told > 4000) { told = Date.now(); toast("Демо-стол: ходы никуда не отправляются"); }
+      return Promise.resolve({ data: null, error: { message: "demo table" } }); }; }
+  const openLab = () => {
+    if (!canGrant) return;
+    const rows = [
+      ["mafia", "Мафия", "ты ведущий, за столом ты и 9 ботов-гостей; карты ботов смотришь у себя; в статистику не идёт"],
+      ["shron", "Бункерные", "собери стол и добавь ботов кнопкой «бот»: они сами открывают карты и голосуют"],
+      ["demo:durak", "Дурак", "демо-стол на четверых: как выглядит ход, стол, рука"],
+      ["demo:poker", "Ривер", "демо-стол на пятерых: флоп, банк, твой ход"],
+      ["demo:magnat", "Дачный магнат", "демо-партия: поле, участки, сделка, карточка"],
+      ["local:chess:bot", "Шахматы", "настоящая партия против бота"],
+      ["local:checkers:bot", "Шашки", "настоящая партия против бота"],
+      ["local:sea:bot", "Морской бой", "настоящая партия против бота"],
+    ];
+    const v = document.createElement("div"); v.className = "veil bank-veil";
+    v.innerHTML = `<div class="bank pick-sheet lab-sheet" role="dialog" aria-modal="true" aria-label="Тест игр">
+        <div class="ps-h"><div class="eyebrow">видишь только ты</div><h2 class="h2">Тест игр</h2></div>
+        <div class="ps-list lab-list">${rows.map(([k, t, d]) => `<button class="lab-row" type="button" data-lab="${k}"><span><b>${t}</b><small>${d}</small></span><em aria-hidden="true">›</em></button>`).join("")}</div>
+        <button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`;
+    v.addEventListener("click", (e) => {
+      if (e.target === v || e.target.closest("[data-close]")) return v.remove();
+      const b = e.target.closest("[data-lab]"); if (!b) return; const k = b.dataset.lab; haptic("tap"); v.remove();
+      if (k === "shron") return go("shron", "host");
+      if (k === "mafia") {
+        if (S.on.gameId) { toast("Сначала заверши игру, которая идёт"); return go("host"); }
+        // real cards, a real host console — the other nine seats are guests without accounts; the game is closed as a test and never reaches the statistics
+        S.on.lineup = [{ u: me.id }, ...Array.from({ length: 9 }, (_, i) => ({ g: "Бот " + (i + 1) }))];
+        S.on.counts = null; S.on.touched = Date.now(); S.on.testNext = true; S.on.phase = "pick"; save();
+        toast("Тест мафии: стол собран, жми «дальше: роли»"); return go("host");
+      }
+      go("game", k);
+    });
+    document.body.append(v);
+  };
+  $("goLab").onclick = () => { haptic("tap"); openLab(); };
   const renderGame = async () => {
     const box = $("gameBox");
     box.innerHTML = `<div class="empty-note"><div class="wait"><span class="pulse"></span>Открываю доску…</div></div>`;
     const chessLib = () => Promise.race([loadChess().catch(() => {}), new Promise((res) => setTimeout(res, 8000))]);
-    if (String(gameId).startsWith("local:")) { const [k, bt] = gameId.slice(6).split(":"); if (k === "chess") await chessLib(); if (!G.local || G.local.kind !== k || (k !== "sea" && !!G.local.bot !== !!bt)) G.local = k === "sea" ? (G.seaDraftFor = null, seaLocalNew()) : { kind: k, fen: null, board: k === "checkers" ? ckInit() : null, turn: "w", over: null, bot: bt ? "b" : null }; G.row = null; }
-    else { G.local = null; G.row = null; await refreshGame();
+    if (String(gameId).startsWith("local:")) { G.demo = null; const [k, bt] = gameId.slice(6).split(":"); if (k === "chess") await chessLib(); if (!G.local || G.local.kind !== k || (k !== "sea" && !!G.local.bot !== !!bt)) G.local = k === "sea" ? (G.seaDraftFor = null, seaLocalNew()) : { kind: k, fen: null, board: k === "checkers" ? ckInit() : null, turn: "w", over: null, bot: bt ? "b" : null }; G.row = null; }
+    else if (String(gameId).startsWith("demo:")) { G.local = null; G.row = null; G.demo = null;
+      if (!canGrant) { box.innerHTML = `<div class="ticket"><div class="ticket-in"><div class="t-body"><h2 class="h2">Партия не найдена</h2></div></div></div>`; return; }
+      if (!people.length) await loadPeople();
+      labTable(gameId.slice(5)); }
+    else { G.local = null; G.row = null; G.demo = null; await refreshGame();
       if (!G.row && G.err) { await new Promise((res) => setTimeout(res, 1200)); await refreshGame(); }
       if (!G.row) { box.innerHTML = G.err
         ? `<div class="ticket"><div class="ticket-in"><div class="t-body"><h2 class="h2">Нет связи</h2><p class="lead">Партия не загрузилась, но она на месте.</p><div class="row-btns" style="justify-content:flex-start"><button class="pill sm" type="button" data-regame>повторить</button></div></div></div></div>`
@@ -11734,24 +11826,23 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     const r = G.row, host = $("gameChat"); if (!host) return;
     if (!r || G.local || r.status === "declined" || !gcOthers(r).length) { host.innerHTML = ""; GC.gid = null; return; }
     if (GC.gid === r.id && host.firstChild) { gcSync(); return drawGcHead(); }   // the same table: keep the input as it is, fetch what arrived meanwhile
-    GC.gid = r.id; GC.msgs = []; GC.unread = 0;
-    host.innerHTML = `<div class="g-chat2" id="gcBox">
+    GC.gid = r.id; GC.msgs = []; GC.unread = 0; GC.seen = false; document.querySelector(".gc-top")?.remove();
+    host.innerHTML = `<div class="gc-veil" id="gcVeil" hidden><div class="g-chat2 gc-sheet" id="gcBox" role="dialog" aria-label="Чат стола">
         <div class="gc2-h"><span class="gc2-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/></svg></span>
-          <span class="gc2-t"><b>Чат стола</b><small id="gcWho"></small></span><span class="gc2-faces" id="gcFaces"></span></div>
+          <span class="gc2-t"><b>Чат стола</b><small id="gcWho"></small></span><span class="gc2-faces" id="gcFaces"></span><button class="gc-x" type="button" data-gcx aria-label="Закрыть чат">×</button></div>
         <div class="gc2-list" id="gcList"></div>
         <div class="gc2-quick">${GC_QUICK.map((q) => `<button type="button" data-gq="${esc(q)}">${esc(q)}</button>`).join("")}</div>
         <form class="gc2-bar" id="gcForm"><input id="gcIn" maxlength="500" placeholder="Написать за стол…" autocomplete="off" enterkeyhint="send">
           <button type="submit" aria-label="Отправить"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg></button></form>
-      </div>
+      </div></div>
       <button class="gc-fab" id="gcFab" type="button" aria-label="Открыть чат стола"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/></svg><i id="gcFabN" hidden></i></button>`;
-    GC.io?.disconnect();
-    if (window.IntersectionObserver) {
-      GC.io = new IntersectionObserver(([en]) => { GC.seen = en.isIntersecting; if (GC.seen) { GC.unread = 0; if (GC.gid) sb.rpc("dm_read_game", { g: GC.gid }).then(() => refreshBell()); } drawGcFab(); }, { threshold: 0.12 });
-      GC.io.observe($("gcBox"));
-    }
-    drawGcHead(); drawGcFab(); gcSync(true);
+    drawGcHead(); drawGcFab();
+    if (G.demo) { const o = gcOthers(r), at = (k) => new Date(Date.now() - k * 60e3).toISOString();   // the owner's demo table: a few lines to look at, nothing is sent
+      GC.msgs = [{ id: "d1", from_id: o[0], body: "го ещё одну после этой?", created_at: at(4) }, { id: "d2", from_id: me.id, body: "давай, только быстро", created_at: at(3) }, { id: "d3", from_id: o[1] || o[0], body: "ходи уже 😅", created_at: at(1) }];
+      drawGameChat(); clearInterval(GC.poll); return; }
+    gcSync(true);
     // the live channel can silently die on a phone: while the table is open, ask the server too
-    clearInterval(GC.poll); GC.poll = setInterval(() => { if (S.view === "game" && GC.gid && !document.hidden) gcSync(); }, 3000);
+    clearInterval(GC.poll); GC.poll = setInterval(() => { if (S.view !== "game") { if (GC.seen) gcClose(); document.querySelector(".gc-top")?.remove(); return; } if (GC.gid && !document.hidden) gcSync(); }, 3000);
   };
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && S.view === "game" && GC.gid) gcSync(); });
   const drawGcHead = () => {
@@ -11765,7 +11856,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     f.classList.toggle("ping", GC.unread > 0);
   };
   const gcSync = async (first = false) => {
-    const gid = GC.gid; if (!gid || !sb || GC.syncing === gid || (GC.sending > 0 && !first)) return;
+    const gid = GC.gid; if (!gid || !sb || G.demo || GC.syncing === gid || (GC.sending > 0 && !first)) return;
     GC.syncing = gid;
     const res = await sb.rpc("game_chat", { g: gid }).catch(() => ({ error: true }));
     if (GC.syncing === gid) GC.syncing = null;
@@ -11791,22 +11882,29 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     }).join("") : `<div class="gc-empty">${many ? "Пиши всем за столом — сообщения видят все игроки" : "Напиши сопернику — он увидит сообщение в приложении"}</div>`;
     GC.msgs.forEach((m) => delete m._new); box.scrollTop = box.scrollHeight;
   };
-  // somebody wrote while the chat is out of sight: a bubble over the table + a counter on the chat button
+  // somebody wrote while the chat is closed: the line drops in at the top of the screen and leaves by itself; the button counts what was missed
   const gcIncoming = (m) => {
-    if (GC.seen) return;
+    if (GC.seen || S.view !== "game") return;
     GC.unread++; drawGcFab(); haptic("tap");
-    if (GC.gid && !document.hidden) sb.rpc("dm_read_game", { g: GC.gid }).then(() => refreshBell(), () => {});
-    document.querySelector(".gc-pop")?.remove();
-    const b = document.createElement("button"); b.type = "button"; b.className = "gc-pop";
-    b.innerHTML = `${avaP({ ...personOf(m.from_id), id: m.from_id })}<span><b>${esc(personOf(m.from_id).nick)}</b>${esc(m.body)}</span>`;
-    b.onclick = () => { b.remove(); gcOpen(); };
-    document.body.append(b); setTimeout(() => b.classList.add("out"), 4200); setTimeout(() => b.remove(), 4700);
+    if (GC.gid && !document.hidden && !G.demo) sb.rpc("dm_read_game", { g: GC.gid }).then(() => refreshBell(), () => {});
+    let top = document.querySelector(".gc-top"); if (!top) { top = document.createElement("div"); top.className = "gc-top"; document.body.append(top); }
+    while (top.children.length >= 3) top.firstElementChild.remove();
+    const b = document.createElement("button"); b.type = "button"; b.className = "gc-b";
+    b.innerHTML = `${avaP({ ...personOf(m.from_id), id: m.from_id })}<span><b>${esc(personOf(m.from_id).nick)}</b><em>${esc(m.body)}</em></span>`;
+    b.onclick = () => { top.remove(); gcOpen(); };
+    top.append(b); setTimeout(() => b.classList.add("out"), 6000); setTimeout(() => { b.remove(); if (!top.children.length) top.remove(); }, 6400);
   };
-  const gcOpen = () => { $("gcBox")?.scrollIntoView({ behavior: "smooth", block: "end" }); setTimeout(() => $("gcIn")?.focus({ preventScroll: true }), 450); };
+  // the sheet stands on the keyboard: it follows the visible part of the screen
+  const gcFit = () => { const el = $("gcVeil"), vv = window.visualViewport; if (!el || el.hidden) return; el.style.height = (vv ? vv.height : innerHeight) + "px"; el.style.top = (vv ? vv.offsetTop : 0) + "px"; };
+  window.visualViewport?.addEventListener("resize", gcFit); window.visualViewport?.addEventListener("scroll", gcFit);
+  const gcOpen = () => { const el = $("gcVeil"); if (!el) return; el.hidden = false; GC.seen = true; GC.unread = 0; document.querySelector(".gc-top")?.remove();
+    gcFit(); drawGcFab(); drawGameChat(); if (GC.gid && !G.demo) sb.rpc("dm_read_game", { g: GC.gid }).then(() => refreshBell(), () => {}); };
+  const gcClose = () => { const el = $("gcVeil"); if (el) el.hidden = true; GC.seen = false; $("gcIn")?.blur(); drawGcFab(); };
   const gcSend = async (t) => {
     const r = G.row; if (!t || !r) return false;
     const temp = { id: "t" + Date.now(), from_id: me.id, body: t, created_at: new Date().toISOString(), game_id: r.id, _new: true };
     GC.msgs.push(temp); drawGameChat(); haptic("tap");
+    if (G.demo) { const o = gcOthers(r)[0]; setTimeout(() => { if (!G.demo || GC.gid !== r.id) return; const m = { id: "d" + Date.now(), from_id: o, body: "это демо-стол, но чат выглядит так 👌", created_at: new Date().toISOString(), _new: true }; GC.msgs.push(m); drawGameChat(); gcIncoming(m); }, 1600); return true; }
     GC.sending = (GC.sending || 0) + 1;
     const { data: grp, error } = await sb.rpc("game_say", { g: r.id, body_: t });
     temp.grp = grp || undefined; GC.sending--;
@@ -11820,7 +11918,8 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
   });
   $("gameChat").addEventListener("click", (e) => {
     const q = e.target.closest("[data-gq]"); if (q) return gcSend(q.dataset.gq);
-    if (e.target.closest("#gcFab")) { haptic("tap"); gcOpen(); }
+    if (e.target.closest("#gcFab")) { haptic("tap"); return gcOpen(); }
+    if (e.target.id === "gcVeil" || e.target.closest("[data-gcx]")) gcClose();
   });
   const sendDM = async (to, text, g) => {
     const { data: id, error } = await sb.rpc("dm_send", { to_: to, body_: text, g });
@@ -12823,7 +12922,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     if (SPORTS[deep]) { startView = "sport"; sportId = deep; }
     if (deep === "game") { const qg = new URLSearchParams(location.search).get("g"); if (qg) { startView = "game"; gameId = qg; } }
     if (deep === "world" || deep === "map") { startView = "crew"; crewTab = "map"; }
-    if (deep === "chat") startView = "inbox";
+    if (deep === "chat") startView = "hub";
     if (deep === "inbox") startView = "inbox";
     if (!deep && fpWas?.open) startView = "fmplayer";
     const deepInv = deep === "invite" ? new URLSearchParams(location.search).get("i") : null;
