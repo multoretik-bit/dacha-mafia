@@ -4596,6 +4596,25 @@ html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground 
 .dx-pg-row { overflow-y: hidden; overscroll-behavior: contain; touch-action: pan-x; }
 .dx-pg, .dx-sl, .dx-sl * { touch-action: pan-x; }
 .dx-sl { overflow: hidden; }
+
+/* my next event: a small ticket — the event on the left, the countdown on the stub */
+.dx-mini.tk > button { --px: calc(100% - 96px); display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 0; padding: 0; min-height: 64px; border-radius: 16px; color: #fff;
+  background: radial-gradient(90% 130% at 0% 0%, rgba(255,255,255,.22), transparent 60%), linear-gradient(135deg, color-mix(in srgb, var(--gc) 72%, #0B1B4D), var(--gc));
+  box-shadow: 0 12px 20px -14px color-mix(in srgb, var(--gc) 85%, transparent);
+  -webkit-mask: radial-gradient(circle 7px at var(--px) 0, #0000 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 7px at var(--px) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle 7px at var(--px) 0, #0000 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 7px at var(--px) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat; }
+.dx-tk-l { display: grid; align-content: center; gap: 4px; min-width: 0; padding: 10px 10px 10px 13px; }
+.dx-tk-l b { font: 800 18px/1.05 var(--f-display); letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dx-tk-l em { font: 700 11.500px/1 var(--f-body); font-style: normal; opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dx-tk-r { display: grid; align-content: center; justify-items: center; gap: 4px; border-left: 2px dashed rgba(255,255,255,.45); background: rgba(255,255,255,.14); }
+.dx-tk-r small { font: 700 10px/1 var(--f-body); opacity: .9; }
+.dx-tk-r b { font: 800 16px/1 var(--f-display); font-variant-numeric: tabular-nums; letter-spacing: -.01em; white-space: nowrap; }
+
+.dx-mini.tk > button { --px: calc(100% - 88px); grid-template-columns: minmax(0, 1fr) 88px; }
+.dx-tk-l b { font-size: 16px; }
+.dx-tk-r b { font-size: 15px; }
+.dx-pg { margin-bottom: 8px; }
+html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground { height: 226px; }
 </style>
 </head>
 <body>
@@ -5111,7 +5130,7 @@ html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261114103040"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261114103354"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -8026,15 +8045,20 @@ html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground 
     return m < 60 ? `через ${m} мин` : m < 36 * 60 ? `через ${Math.floor(m / 60)} ч${m % 60 ? ` ${m % 60} мин` : ""}` : `через ${dd} ${plural(dd, "день", "дня", "дней")}`; };
   const dxEvClick = async (e) => { if (e.target.closest("[data-dxcrew]")) { haptic("tap"); return go("crew"); }
     try { await $("weekList").onclick(e); } catch {} [0, 1500, 4000].forEach((ms) => setTimeout(() => { try { dxEvDraw(); } catch {} }, ms)); };
+  const DX_TILL = { mafia: "до мафии", volley: "до волейбола", foot: "до футбола", bunker: "до бункерных" };
+  const dxCd = (ms) => { if (ms <= 0) return "идёт"; const sec = Math.floor(ms / 1000), d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600), m = Math.floor((sec % 3600) / 60), x = sec % 60, p2 = (n) => String(n).padStart(2, "0");
+    return d ? `${d} ${plural(d, "день", "дня", "дней")}${h ? ` ${h} ч` : ""}` : `${h}:${p2(m)}:${p2(x)}`; };
+  setInterval(() => { if (S.view !== "hub" || document.hidden) return; const el = document.querySelector("#dxMini [data-cd]"); if (el) { const v = dxCd(+el.dataset.cd - Date.now()); if (el.textContent !== v) el.textContent = v; } }, 1000);
   const dxEvDraw = () => {
     const mini = $("dxMini"), bt = $("dxBdToday");
     if (mini) { const now = Date.now(), c = dxCity();
       const x = c === "phuket" ? dxUpcoming(21).find((y) => (y.kind === "community" ? ceMine(y.e, y.day) : isMine(y.e)) && dxWhen(y.day, y.time) > now - 2 * 3600e3) : null;
       if (x) { const com = x.kind === "community", e = x.e, t0 = dxWhen(x.day, x.time), t = bkkToday(), { d, w } = dayParts(x.day);
         const g = (com ? ceGoing(e, x.day) : e.signups || []).filter((y) => y.user_id !== me.id);
-        mini.innerHTML = `<div class="dx-mini" data-kind="${x.kind}" data-id="${e.id}" data-day="${x.day}"><button type="button" data-wopen>
-            <span class="dx-mini-l"><small>твой ближайший ивент</small><b>${com ? esc(e.title) : meta(x.kind).name}</b><em>${x.day === t ? "сегодня" : x.day === addDays(t, 1) ? "завтра" : `${DOW[w]}, ${d}`} · ${x.time}</em><em>${t0 <= now ? "идёт сейчас" : dxLeft(t0 - now)}</em></span>
-            ${g.length ? `<span class="dx-mini-f"><span>${faceList(g, 3)}</span><i>+${g.length}</i></span>` : ""}</button></div>`; }
+        // a small ticket: the event and how long until it starts, ticking
+        mini.innerHTML = `<div class="dx-mini tk" data-kind="${x.kind}" data-id="${e.id}" data-day="${x.day}" style="--gc:${com ? CE_COLOR : meta(x.kind).color}"><button type="button" data-wopen>
+            <span class="dx-tk-l"><b>${com ? esc(e.title) : meta(x.kind).name}</b><em>${x.day === t ? "сегодня" : x.day === addDays(t, 1) ? "завтра" : `${DOW[w]}, ${d}`} · ${x.time}</em></span>
+            <span class="dx-tk-r"><small>${DX_TILL[x.kind] || "до начала"}</small><b data-cd="${t0}">${dxCd(t0 - now)}</b></span></button></div>`; }
       else if (c === "phuket") mini.innerHTML = `<div class="dx-mini none"><span class="dx-mini-l"><small>твой ближайший ивент</small><b>Пока никуда не записан</b><em>выбери день в календаре ниже</em></span></div>`;
       else { const n = dxCount(dxOf(c)); mini.innerHTML = `<div class="dx-mini none"><span class="dx-mini-l"><small>${dxOf(c).where}</small><b>${n} ${plural(n, "дачник", "дачника", "дачников")}</b></span></div>`; } }
     if (bt) { const list = [...bdays.entries()].map(([id, b]) => ({ id, b, n: bdayIn(b) })).filter((x) => x.n === 0 && people.some((q) => q.id === x.id));
