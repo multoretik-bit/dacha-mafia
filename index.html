@@ -4524,6 +4524,33 @@ html[data-dx] #vHub .wk .wk-leave, html[data-dx] #vHub .wk .pill { background: r
 html[data-dx] #vHub .wk .wk-joins .pill:last-child { background: #fff !important; color: #0B1B4D !important; }
 .dx-swipe { white-space: nowrap; }
 .dx-hero .dx-pl.lock .dx-pl-g img, .dx-hero .dx-pl.lock .dx-tag { opacity: 1; }
+
+/* ---------- beta 15.11b: a short yellow top; the planet does not jump ---------- */
+.dx-hero { margin: -54px 0 0; grid-template-columns: minmax(0, 1fr) 124px; align-items: start; gap: 0 8px; pointer-events: none; position: relative; z-index: 1; }
+.dx-hero-t, .dx-hero .dx-pl-row, .dx-hero .dx-dots { pointer-events: auto; }
+.dx-hero-t { padding-top: 4px; }
+.dx-hero-t b { font-size: 25px; }
+.dx-hero .dx-plh { padding-top: 58px; }
+.dx-hero .dx-pl-row { padding: 6px 0 2px; }
+.dx-hero .dx-pl-g { width: 116px; }
+.dx-hero .dx-pl { transform: none !important; opacity: 1 !important; }
+.dx-hero .dx-pl:first-child .dx-pl-g > img { animation: none; }
+.dx-hero .dx-pl-n { bottom: -6px; padding: 4px 8px; } .dx-hero .dx-pl-n b { font-size: 11px; } .dx-hero .dx-pl-n small { font-size: 9.500px; }
+.dx-hero .dx-lock { width: 38px; height: 38px; margin: -19px 0 0 -19px; } .dx-hero .dx-lock svg { width: 19px; height: 19px; }
+.dx-hero .dx-dots { margin-top: 4px; }
+.dx-pl { transform: none !important; }
+html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground { height: 226px; }
+html[data-dx] #vHub > #hubGames, html[data-dx] #vHub > #hubGames + #goOnline, html[data-dx] #vHub > .sec-title:has(+ #hubGames) { display: none !important; }
+/* ---------- the tab «Ивенты»: two signed blocks ---------- */
+#vOnline.dx-tab > .sec-title { margin: 6px 2px 12px !important; font: 800 24px/1.05 var(--f-display); letter-spacing: -.02em; color: var(--u-ink, #0B1B4D); text-transform: none; }
+#vOnline.dx-tab > #onlineTitle { margin-top: 26px !important; }
+#vOnline.dx-tab > .dx-sub { margin: 18px 2px 10px !important; font: 800 16px/1.1 var(--f-display); color: var(--u-ink, #0B1B4D); }
+#vOnline.dx-tab > #hubGames { margin-bottom: 0; }
+
+/* the tab «Ивенты»: the page heading «Ивенты» stands right over the events; «Ивенты дачников» and «Игры» are signed too */
+html.ui2 #vOnline.dx-tab > .sec-title { display: block; }
+html.ui2 #vOnline.dx-tab > .sec-title:first-child { display: none; }
+html.ui2 #vOnline.dx-tab > #ceTitle[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -4553,7 +4580,7 @@ html[data-dx] #vHub .wk .wk-joins .pill:last-child { background: #fff !important
   <section id="vInbox" class="col" hidden><div id="inboxBox"></div></section>
   <section id="vChat" class="col" hidden><div id="chatBox"></div></section>
   <section id="vShron" class="col" hidden><div id="shronBox"></div></section>
-  <section id="vOnline" class="col" hidden><div class="sec-title" style="margin:2px 2px 10px">Онлайн-игры</div><div id="hubOnline"></div></section>
+  <section id="vOnline" class="col" hidden><div class="sec-title" id="onlineTitle" style="margin:2px 2px 10px">Онлайн-игры</div><div id="hubOnline"></div></section>
   <section id="vHub" class="col" hidden>
     <div class="game-on" id="gameOnHub" hidden></div>
     <div class="hub-top">
@@ -5039,7 +5066,7 @@ html[data-dx] #vHub .wk .wk-joins .pill:last-child { background: #fff !important
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261114101040"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261114101926"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -7331,7 +7358,7 @@ html[data-dx] #vHub .wk .wk-joins .pill:last-child { background: #fff !important
     const tab = view === "hub" ? 0 : view === "crew" ? 1 : view === "online" ? 2 : view === "ratings" ? 3 : view === "profile" && profileId === me?.id ? 4 : -1;
     bar.classList.toggle("none", tab < 0); if (tab >= 0) bar.style.setProperty("--i", tab);
     bar.querySelectorAll("[data-t]").forEach((b, i) => (i === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
-    const T = { crew: "дачники", online: "игры", ratings: "рейтинг" }; if (T[view] && $("topTitle")) $("topTitle").textContent = T[view];
+    const T = { crew: "дачники", online: dxOn() && dxCity() === "phuket" ? "ивенты" : "игры", ratings: "рейтинг" }; if (T[view] && $("topTitle")) $("topTitle").textContent = T[view];
     const key = view + ":" + (view === "profile" ? profileId : "");
     if (U.v !== key) { U.v = key; const sec = [...document.querySelectorAll(".app > section")].find((x) => !x.hidden);
       if (sec) { sec.classList.remove("u2-in"); void sec.offsetWidth; sec.classList.add("u2-in"); } }
@@ -7839,7 +7866,7 @@ html[data-dx] #vHub .wk .wk-joins .pill:last-child { background: #fff !important
     measure(); addEventListener("resize", () => { if (row.isConnected) { measure(); paint(); } });
     const paint = () => { raf = 0; const c = row.scrollLeft + row.clientWidth / 2; let best = 0, bd = 1e9;
       items.forEach((el, i) => { const g0 = geo[i], m = g0[0] + g0[1] / 2, t = Math.min(1, Math.abs(m - c) / (g0[1] || 1)), q = Math.round(t * 50);
-        if (el._q !== q) { el._q = q; el.style.transform = `scale(${(1 - (q / 50) * 0.34).toFixed(3)})`; el.style.opacity = (1 - (q / 50) * 0.5).toFixed(2); }
+        if (el._q !== q) { el._q = q; el.style.opacity = (1 - (q / 50) * 0.45).toFixed(2); }
         if (Math.abs(m - c) < bd) { bd = Math.abs(m - c); best = i; } });
       if (best !== focus) { focus = best; dots.forEach((x, i) => x.classList.toggle("on", i === best)); haptic("tap"); onFocus && onFocus(order[best].k); } };
     row.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
@@ -7939,13 +7966,16 @@ html[data-dx] #vHub .wk .wk-joins .pill:last-child { background: #fff !important
   };
   setInterval(() => { if (canGrant && S.view === "hub" && !document.hidden && $("dxMine")) { try { dxEvDraw(); } catch {} } }, 60000);   // the countdown
   // the tab «Ивенты» (the old «Игры»): the offline games, then the online ones, then the events of dachniki. The blocks are the home page's own, moved (and moved back when the beta is off)
-  // 15.11: the offline events (mafia, sport, Бункерные) and the events of dachniki are on the home page; the tab is «Игры» with the online games only
+  // the tab «Ивенты» (beta): a signed block «Ивенты» — mafia, sport, Бункерные and the events of dachniki — then a separate block «Игры». Without the beta everything goes back
   const dxGamesTab = () => {
-    const vo = $("vOnline"), hg = $("hubGames"), ct = $("ceTitle"), hc = $("hubCev"); if (!vo || !hg || !ct || !hc) return;
-    const st = (dxGamesTab.st ||= hg.previousElementSibling);
+    const vo = $("vOnline"), hg = $("hubGames"), ct = $("ceTitle"), hc = $("hubCev"), ot = $("onlineTitle"); if (!vo || !hg || !ct || !hc || !ot) return;
+    const st = (dxGamesTab.st ||= hg.previousElementSibling), on = dxOn() && dxCity() === "phuket";
     $("dxAll")?.remove();
-    { const i0 = U2_TABS.findIndex((x) => x[0] === "online"), b = document.querySelector(`#ui2Tab [data-t="${i0}"]`); if (b) { b.setAttribute("aria-label", "Игры"); const sm = b.querySelector("small"); if (sm && sm.textContent !== "Игры") sm.textContent = "Игры"; } }
-    if (hg.parentNode === vo) { st.textContent = "Ивенты"; $("goOnline").before(st, hg); $("hubPrem").before(ct, hc); }
+    { const i0 = U2_TABS.findIndex((x) => x[0] === "online"), b = document.querySelector(`#ui2Tab [data-t="${i0}"]`), nm = on ? "Ивенты" : "Игры"; if (b) { b.setAttribute("aria-label", nm); const sm = b.querySelector("small"); if (sm && sm.textContent !== nm) sm.textContent = nm; } }
+    vo.classList.toggle("dx-tab", on);
+    if (on) { if (hg.parentNode !== vo) { st.textContent = "Ивенты"; ct.classList.add("dx-sub"); vo.prepend(st, hg, ct, hc); } ot.textContent = "Игры"; return; }
+    if (hg.parentNode === vo) { st.textContent = "Ивенты"; ct.classList.remove("dx-sub"); $("goOnline").before(st, hg); $("hubPrem").before(ct, hc); }
+    ot.textContent = "Онлайн-игры";
   };
   // in the model of another dacha only the home page exists
   document.addEventListener("click", (e) => {
@@ -11185,7 +11215,8 @@ html[data-dx] #vHub .wk .wk-joins .pill:last-child { background: #fff !important
       ["local:chess:bot", "Шахматы", "настоящая партия против бота"],
       ["local:checkers:bot", "Шашки", "настоящая партия против бота"],
       ["local:sea:bot", "Морской бой", "настоящая партия против бота"],
-      ["dx:show", "Несколько дач: вход", "он показывается один раз, при первом заходе; здесь — посмотреть снова"],
+      ["dx:new", "Первый вход новичка", "всё с начала, как у человека, который только открыл Дачу: выбор дачи, билет, главная"],
+      ["dx:show", "Несколько дач: вход", "только экран выбора дачи, ничего не сбрасывая"],
       ["dx:reset", "Несколько дач: начать заново", "снова выйти из Дачи Бали — вход опять платный"],
       ["dx:toggle", dxGet("dachaBeta", 1) !== 0 ? "Несколько дач: выключить бету" : "Несколько дач: включить бету", "вход при запуске и переключатель дач на главной"],
     ];
@@ -11198,6 +11229,12 @@ html[data-dx] #vHub .wk .wk-joins .pill:last-child { background: #fff !important
       if (e.target === v || e.target.closest("[data-close]")) return v.remove();
       const b = e.target.closest("[data-lab]"); if (!b) return; const k = b.dataset.lab; haptic("tap"); v.remove();
       if (k === "dx:show") { dxSet("dachaBeta", 1); dxApply(); return dxPrep().then(dxWelcome); }
+      if (k === "dx:new") {   // a person who opens DACHA for the first time: no dacha chosen, nothing bought, never asked about the map
+        ["dachaSeen", "dachaPaid", "dachaCity", "dachaGo", "geoInv"].forEach((x) => { try { localStorage.removeItem(x); } catch {} });
+        dxSet("dachaBeta", 1); dxApply(); if (geoInvite.done) geoInvite.done = false;
+        S.view === "hub" ? renderHub() : go("hub"); window.scrollTo(0, 0);
+        return dxPrep().then(() => { dxWelcome(); toast("Так Дачу видит новичок"); });
+      }
       if (k === "dx:reset") { dxSet("dachaSeen", 0); dxSet("dachaPaid", []); dxSet("dachaCity", "phuket"); dxSet("dachaGo", []); dxApply(); toast("Бета сброшена: ты снова только в Даче Пхукет"); return S.view === "hub" ? renderHub() : go("hub"); }
       if (k === "dx:toggle") { const on = dxGet("dachaBeta", 1) !== 0; dxSet("dachaBeta", on ? 0 : 1); dxApply(); toast(on ? "Бета «несколько дач» выключена" : "Бета «несколько дач» включена"); return S.view === "hub" ? renderHub() : go("hub"); }
       if (k === "shron") return go("shron", "host");
