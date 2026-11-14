@@ -4615,6 +4615,60 @@ html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground 
 .dx-tk-r b { font-size: 15px; }
 .dx-pg { margin-bottom: 8px; }
 html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground { height: 226px; }
+
+/* ---------- what is new: from the bottom, from the side ---------- */
+html.ui2 #gameOnHub, html.ui2 #gameOnHome { display: none !important; }
+.inv-pop { top: auto; left: auto; right: 12px; bottom: calc(94px + env(safe-area-inset-bottom, 0px)); transform: none; width: min(calc(100% - 24px), 400px); box-sizing: border-box; touch-action: pan-y; animation: popSide .45s cubic-bezier(.2,.9,.3,1.12) both; transition: transform .35s cubic-bezier(.3,.8,.3,1), opacity .35s; }
+html:not(.u2-tabs) .inv-pop { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+html.gp-on.u2-tabs .inv-pop { bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
+.inv-pop.out { opacity: 0; transform: translateX(115%); }
+@keyframes popSide { from { transform: translateX(115%); opacity: 0; } }
+.ip-ic { width: 42px; height: 42px; flex: none; border-radius: 14px; display: grid; place-items: center; background: #E3263A; color: #fff; }
+.ip-ic svg { width: 24px; height: 24px; }
+/* the game that is on */
+.go-pill { position: fixed; z-index: 44; right: 12px; bottom: calc(94px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 10px; max-width: calc(100% - 24px); padding: 7px 14px 7px 7px; border-radius: 99px; background: #0B1B4D; color: #fff; text-align: left; box-shadow: 0 14px 26px -12px rgba(7,27,77,.75), 0 0 0 1.500px rgba(255,255,255,.18); animation: popSide .45s cubic-bezier(.2,.9,.3,1.12) both; }
+.go-pill[hidden] { display: none; }
+html:not(.u2-tabs) .go-pill { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+html[data-v="game"] .go-pill, html[data-v="host"] .go-pill, html[data-v="card"] .go-pill, html[data-v="player"] .go-pill, html[data-v="notes"] .go-pill, html[data-v="shron"] .go-pill, body:has(.u2-geo) .go-pill { display: none; }
+.gp-ic { position: relative; width: 38px; height: 38px; flex: none; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.14); color: #FFC533; }
+.gp-ic svg { width: 21px; height: 21px; }
+.gp-t { display: grid; gap: 2px; min-width: 0; } .gp-t b { font: 800 14px/1.1 var(--f-body); } .gp-t small { font: 700 11.500px/1.15 var(--f-body); opacity: .8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.go-pill em { font: 800 18px/1 var(--f-body); font-style: normal; opacity: .7; }
+.go-pill.day { background: #0A3BFF; } .go-pill.day .gp-ic { color: #FFE27A; }
+.go-pill.fresh { background: linear-gradient(135deg, #E3263A, #FF5A4E); } .go-pill.fresh .gp-ic { color: #fff; background: rgba(255,255,255,.2); }
+.go-pill.fresh .gp-ic::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 2px #fff; animation: gpRing 1.6s ease-out infinite; }
+@keyframes gpRing { from { transform: scale(1); opacity: .9; } to { transform: scale(1.600); opacity: 0; } }
+.go-pill:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) { .inv-pop, .go-pill, .go-pill.fresh .gp-ic::after { animation: none; } }
+
+/* ---------- one button to make something: at the bottom of the home page and of «Ивенты» ---------- */
+html.ui2 #vHub > .row-btns:has(#goAnnounce) { display: none !important; }
+.mk-btn { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; box-sizing: border-box; margin-top: 8px; padding: 12px 16px 12px 12px; border-radius: 22px; background: #fff; color: var(--u-ink, #0B1B4D); text-align: left; box-shadow: 0 0 0 1.500px rgba(10,59,255,.18), 0 14px 26px -20px rgba(11,27,77,.55); }
+.mk-btn:active { transform: scale(.98); }
+.mk-ic { width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; background: #0A3BFF; color: #fff; box-shadow: 0 10px 18px -10px rgba(10,59,255,.9); }
+.mk-ic svg { width: 22px; height: 22px; }
+.mk-t { display: grid; gap: 3px; min-width: 0; } .mk-t b { font: 800 16px/1.15 var(--f-display); letter-spacing: -.01em; } .mk-t small { font: 600 12.500px/1.3 var(--f-body); color: var(--muted); }
+.mk-btn em, .mk-row em { font: 800 20px/1 var(--f-body); font-style: normal; color: #AEB6C8; }
+.mk-n { min-width: 24px; height: 24px; padding: 0 7px; box-sizing: border-box; border-radius: 99px; background: #FF4D5E; color: #fff; font: 800 12px/24px var(--f-body); font-style: normal; text-align: center; }
+.mk-sheet { gap: 14px; }
+.mk-list { display: grid; gap: 8px; }
+.mk-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; box-sizing: border-box; padding: 12px 14px 12px 12px; border-radius: 20px; background: #fff; color: var(--u-ink, #0B1B4D); text-align: left; box-shadow: 0 0 0 1px rgba(11,27,77,.06); }
+.mk-row:active { background: var(--soft, #EEF0F5); }
+.mk-ri { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; } .mk-ri svg { width: 22px; height: 22px; }
+.mk-ev .mk-ri { background: #F1EAFE; color: #7B3FE4; } .mk-ann .mk-ri { background: #EEF2FB; color: #0A3BFF; } .mk-req .mk-ri { background: #FFF4D6; color: #B07A00; } .mk-lab .mk-ri { background: #E6F7EF; color: #178A5B; }
+.mk-rt { display: grid; gap: 3px; min-width: 0; } .mk-rt b { font: 800 15.500px/1.15 var(--f-body); } .mk-rt small { font: 600 12.500px/1.3 var(--f-body); color: var(--muted); }
+
+/* «Привет, …»: a big avatar and the name, nothing else */
+.dx-hello { display: flex; align-items: center; gap: 12px; justify-self: start; max-width: 100%; padding: 0; color: inherit; text-align: left; margin-bottom: 4px; }
+.dx-hello > .ava, .dx-hello > .prem { width: 58px; height: 58px; flex: none; font-size: 24px; box-shadow: 0 0 0 3px #fff, 0 10px 20px -10px rgba(11,27,77,.6); border-radius: 50%; } .dx-hello > .prem > .ava { width: 100%; height: 100%; font-size: inherit; } .dx-hello .cash, .dx-hello .prem-ic { display: none !important; }
+.dx-hello span { display: grid; gap: 2px; min-width: 0; font: 700 15px/1 var(--f-body); opacity: .95; }
+.dx-hello b { font: 800 26px/1.05 var(--f-display); letter-spacing: -.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dx-sl.cur .dx-sl-t { gap: 10px; padding-top: 4px; }
+
+.dx-hello { max-width: 206px; }
+
+/* the page ends above the game pill, so the last button is never under it */
+html.gp-on.u2-tabs .app { padding-bottom: 168px; }
 </style>
 </head>
 <body>
@@ -5130,7 +5184,7 @@ html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261114103354"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261114104446"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -5401,7 +5455,7 @@ html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground 
   const premInner = () => `<button class="ad-x" type="button" aria-label="Скрыть рекламу">×</button>
       <button class="pm-card ad-pm" type="button" data-adprem><span class="pm-mark">DACHA <b>PREMIUM</b></span><span class="pm-card-t">50 🍅 каждый месяц, без рекламы, своя иконка</span><span class="pm-card-p">от 400 ฿ / мес ›</span><i class="ad-pm-shine" aria-hidden="true"></i></button>`;
   // never over an open role card or a dialog
-  const adBlocked = () => my.open || isOpen || !!document.querySelector(".veil, .u2-geo");
+  const adBlocked = () => my.open || isOpen || !!document.querySelector(".veil, .u2-geo, .inv-pop, .go-pill:not([hidden])");
   const hideAd = () => {
     clearTimeout(adHideT);
     if (!adFloat.classList.contains("in")) return;
@@ -5656,8 +5710,23 @@ html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground 
     $("goPlayer").classList.toggle("hot", fresh);
   };
   const phaseText = (ph, r) => (ph === "night" ? `Ночь ${r} · город спит` : ph === "day" ? `День ${r} · обсуждение и голосование` : "Карты розданы, ждём первую ночь");
+  const IC_CARD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.500" y="3" width="13" height="18" rx="2.800"/><path d="m12 8.600 2.300 3.400-2.300 3.400L9.700 12z" fill="currentColor" stroke="none"/></svg>';
+  const IC_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.600A8.200 8.200 0 1 1 9.400 4a6.600 6.600 0 0 0 10.600 10.600z"/></svg>';
+  const IC_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.300"/><path d="M12 2.500v2.300M12 19.200v2.300M2.500 12h2.300M19.200 12h2.300M5.300 5.300l1.600 1.600M17.100 17.100l1.600 1.600M5.300 18.700l1.600-1.600M17.100 6.900l1.600-1.600"/></svg>';
+  // the game that is on, as a small pill at the bottom: it never pushes the page; a tap takes you to the card, the notes or the host's console
+  const drawGoPill = (g, ph) => {
+    let el = $("goPill"); const R = document.documentElement;
+    if (!g || !me) { if (el) el.hidden = true; R.classList.remove("gp-on"); return; }
+    if (!el) { el = document.createElement("button"); el.id = "goPill"; el.type = "button";
+      el.onclick = () => { haptic("tap"); go(canHost() && S.on.gameId ? "host" : my.seat && !my.seat.seen_at ? "card" : "player"); }; document.body.append(el); }
+    const host = canHost() && S.on.gameId, fresh = !host && my.seat && !my.seat.seen_at;
+    el.hidden = false; R.classList.add("gp-on"); el.className = `go-pill ${fresh ? "fresh" : ph}`;
+    el.setAttribute("aria-label", fresh ? "Пришла твоя карта — открыть" : "Игра идёт — открыть");
+    el.innerHTML = `<span class="gp-ic">${fresh || ph === "setup" ? IC_CARD : ph === "night" ? IC_MOON : IC_SUN}</span><span class="gp-t"><b>${fresh ? "Пришла твоя карта" : host ? "Ты ведёшь игру" : "Игра идёт"}</b><small>${fresh ? "нажми, чтобы открыть" : esc(phaseText(ph, g.round || 0))}</small></span><em aria-hidden="true">›</em>`;
+  };
   const drawGameOn = () => {
     const g = canHost() && S.on.gameId && live.game?.id === S.on.gameId ? live.game : my.seat?.games;
+    try { drawGoPill(g, g?.phase || "setup"); } catch {}
     const ph = g?.phase || "setup", html = g ? `<span class="gi">${ph === "night" ? "🌙" : ph === "day" ? "☀️" : "🎲"}</span><div><b>Игра идёт</b><small>${esc(phaseText(ph, g.round || 0))}</small></div>` : "";
     ["gameOnHub", "gameOnHome", "gameOnPlayer"].forEach((id) => { const el = $(id); el.hidden = !g; el.className = "game-on " + ph; el.innerHTML = html; });
   };
@@ -6843,6 +6912,7 @@ html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground 
   };
   const refreshCardUI = () => {
     $("cardDot").hidden = !(my.seat && !my.seat.seen_at);
+    try { drawGameOn(); } catch {}
     if (S.view === "card") renderCard();
     if (S.view === "home") renderHome();
     if (S.view === "player") renderPlayer();
@@ -7177,8 +7247,8 @@ html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground 
         syncNotesGame();
         try { navigator.vibrate?.([120, 60, 120]); } catch {}
         haptic("card");
-        if (["hub", "crew", "sport", "home", "card", "profile", "people", "player", "events"].includes(S.view)) go("card");
-        else toast("Пришла твоя карта", { label: "открыть", run: () => go("card") });
+        if (["card", "player"].includes(S.view)) go("card");
+        else popUp({ icon: IC_CARD, tone: "card", title: "Тебе пришла карта", sub: "Мафия · открой и посмотри свою роль", cta: "открыть", onClick: () => go("card"), ms: 15000 });
       };
   const subscribeMine = () => {
     if (mineChan) sb.removeChannel(mineChan);
@@ -7402,7 +7472,7 @@ html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground 
   ];
   const U2_SHOW = ["hub", "crew", "online", "inbox", "ratings", "profile", "fm", "sport", "sportlist", "sportrate", "cevent", "premium", "people", "month", "deck", "events", "requests"];
   function ui2Nav(view) {
-    const R = document.documentElement, U = ui2St(); R.dataset.v = view;
+    const R = document.documentElement, U = ui2St(); R.dataset.v = view; try { drawGameOn(); } catch {}
     if (["sport", "sportlist", "sportrate", "sportorg"].includes(view)) R.dataset.s = sportId || ""; else delete R.dataset.s;
     if (view === "game") { try { ui2Game(); } catch {} }
     let bar = document.getElementById("ui2Tab");
@@ -7981,8 +8051,8 @@ html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground 
     const order = [dxOf(c), ...DX_LIST.filter((d) => d.k !== c)], nm = String(me?.nick || "").trim().split(/\s+/)[0] || "дачник";
     return `<div class="dx-pg-row">${order.map((d, i) => { const mine = dxPaid(d.k), n = dxCount(d);
         if (!i) return `<section class="dx-sl cur c-${d.k}"><div class="dx-sl-t">
-            <button class="dx-hi" type="button" data-dxme>${avaP(me)}<span>Привет, <b>${esc(nm)}</b></span></button>
-            <h2>Вы в&nbsp;${d.at}</h2><div id="dxMini"></div></div>
+            <button class="dx-hello" type="button" data-dxme>${avaP(me)}<span>Привет,<b>${esc(nm)}</b></span></button>
+            <div id="dxMini"></div></div>
           <button class="dx-sl-p" type="button" data-dxp="${d.k}" aria-label="${d.name}">${dxPlanet(d, true, true)}</button></section>`;
         return `<section class="dx-sl ${mine ? "mine" : "lock"} c-${d.k}"><div class="dx-sl-t">
             <span class="dx-sl-k">${mine ? "твой билет" : d.soon ? "скоро откроется" : "закрытая дача"}</span>
@@ -8098,7 +8168,7 @@ html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground 
     });
   };
   const renderHub = () => {
-    setTimeout(() => { try { dxHub(); } catch {} }, 0);
+    setTimeout(() => { try { dxHub(); drawMakeBtn(); } catch {} }, 0);
     $("goAnnounce").hidden = !isAnyHost();
     refreshReqCount();
     $("goPolls").hidden = true;
@@ -9662,11 +9732,51 @@ html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground 
     };
     ok ? run() : sheet({ eyebrow: "Запрос", title: "Отклонить?", text: "Человек увидит, что запрос не подтверждён. Заблокированные деньги вернутся на его баланс.", ok: "отклонить", okClass: "red", onOk: run });
   });
+  let REQN = 0;
+  const MK_IC = {
+    ev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 3v4M16 3v4M12 13v5M9.500 15.500h5"/></svg>',
+    ann: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4a1 1 0 0 0 1 1h2l6 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16.500 9a4 4 0 0 1 0 6M19 6.500a7.500 7.500 0 0 1 0 11"/></svg>',
+    req: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.500 5.100 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.500-6.900A2 2 0 0 0 16.800 4H7.200a2 2 0 0 0-1.700 1.100z"/></svg>',
+    lab: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.500L4.600 18.400A1.700 1.700 0 0 0 6.100 21h11.800a1.700 1.700 0 0 0 1.500-2.600L14 9.500V3"/><path d="M7.200 15h9.600"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  };
+  // the one button: at the very bottom of the home page and of the tab «Ивенты»
+  const drawMakeBtn = () => {
+    if (!me) { document.querySelectorAll(".mk-btn").forEach((x) => x.remove()); return; }
+    const host = isAnyHost(), owner = canGrant;
+    const html = `<span class="mk-ic">${MK_IC.plus}</span><span class="mk-t"><b>${host ? "Ивент или анонс" : "Создать свой ивент"}</b><small>${host ? "свой ивент, дата игры и сообщение всем в боте" : "встреча, поездка, что угодно — увидят все после проверки"}</small></span>${owner && REQN ? `<i class="mk-n" aria-label="Новых запросов: ${REQN}">${REQN > 9 ? "9+" : REQN}</i>` : `<em aria-hidden="true">›</em>`}`;
+    const put = (host0, id, after) => { if (!host0) return; let b = $(id); if (!b) { b = document.createElement("button"); b.type = "button"; b.id = id; b.className = "mk-btn"; b.onclick = () => { haptic("tap"); openMake(); }; }
+      if (b.innerHTML !== html) b.innerHTML = html; const ref = after(); if (ref ? ref.nextElementSibling !== b : host0.lastElementChild !== b) ref ? ref.after(b) : host0.append(b); };
+    put($("vHub"), "mkHub", () => document.querySelector("#vHub > [data-ad-slot]") || null);
+    const vo = $("vOnline"); if (vo?.classList.contains("dx-tab")) put(vo, "mkTab", () => null); else $("mkTab")?.remove();
+  };
+  // a dachnik makes an event right away; hosts and the owner choose what to make
+  const openMake = () => {
+    if (!me) return go("auth");
+    const host = isAnyHost(), owner = canGrant;
+    if (!host && !owner) return openCevCreate();
+    const rows = [
+      ["ev", "Свой ивент", "встреча, поездка, что угодно — увидят все после проверки", () => openCevCreate()],
+      host ? ["ann", "Анонс игры", "мафия, волейбол, футбол, бункерные: дата в календаре и сообщение всем в боте — сразу вместе", () => openAnnounce()] : null,
+      owner ? ["req", "Запросы", REQN ? `ждут ответа: ${REQN} — пополнения, премиум, выводы, ивенты на проверке` : "пополнения, премиум, выводы, ивенты на проверке", () => go("requests"), REQN] : null,
+      owner ? ["lab", "Тест игр", "любая игра с ботами или на демо-столе, первый вход новичка", () => openLab()] : null,
+    ].filter(Boolean);
+    const v = document.createElement("div"); v.className = "veil bank-veil";
+    v.innerHTML = `<div class="bank mk-sheet" role="dialog" aria-modal="true" aria-label="Что делаем">
+        <div class="ps-h"><h2 class="h2">Что делаем?</h2></div>
+        <div class="mk-list">${rows.map(([k, t, d, , n]) => `<button class="mk-row mk-${k}" type="button" data-mk="${k}"><span class="mk-ri">${MK_IC[k]}</span><span class="mk-rt"><b>${t}</b><small>${esc(d)}</small></span>${n ? `<i class="mk-n">${n > 9 ? "9+" : n}</i>` : `<em aria-hidden="true">›</em>`}</button>`).join("")}</div>
+        <button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`;
+    v.addEventListener("click", (e) => {
+      if (e.target === v || e.target.closest("[data-close]")) return v.remove();
+      const b = e.target.closest("[data-mk]"); if (!b) return; const r = rows.find((x) => x[0] === b.dataset.mk); haptic("tap"); v.remove(); r?.[3]();
+    });
+    document.body.append(v);
+  };
   const refreshReqCount = async () => {
     const b = $("goReq"); if (!b) return;
     b.hidden = !canGrant; if (!canGrant || !sb) return;
     const [{ count: c1 }, { count: c2 }] = await Promise.all([sb.from("wallet_tx").select("id", { count: "exact", head: true }).eq("status", "pending").in("purpose", ["topup", "premium", "withdraw"]).is("event_id", null), sb.from("cevents").select("id", { count: "exact", head: true }).eq("status", "pending")]);
-    const count = (c1 || 0) + (c2 || 0);
+    const count = (c1 || 0) + (c2 || 0); REQN = count; try { drawMakeBtn(); } catch {}
     b.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>запросы${count ? ` <i class="req-n">${count}</i>` : ""}`;
   };
 
@@ -9729,7 +9839,7 @@ html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground 
         return `<button class="ce-card" type="button" data-ce="${e.id}"><span class="ce-ic">${esc(e.emoji)}</span><span class="ce-t"><b>${esc(e.title)}</b><small>${esc(dayLabel(d))} · ${hm(e.start_time)}${e.weekly ? " · каждую неделю" : ""} · ${e.price ? e.price + " ฿" : "бесплатно"}</small><small>от ${esc(org.nick)}${g.length ? ` · ${g.length} ${plural(g.length, "идёт", "идут", "идут")}` : ""}</small></span><span class="wk-go">›</span></button>`; }).join("")
       }${mine.map((e) => `<button class="ce-card mine" type="button" data-ce="${e.id}"><span class="ce-ic">${esc(e.emoji)}</span><span class="ce-t"><b>${esc(e.title)}</b><small>${e.status === "pending" ? "⏳ на проверке" : "❌ не прошёл проверку"} · ${esc(dayLabel(e.day))}</small></span><span class="wk-go">›</span></button>`).join("")}
       ${!ok.length && !mine.length ? `<p class="bio-meta" style="margin:0 4px">Пока нет. Организуй первым: чайная церемония, шахматы, прогулка — что угодно.</p>` : ""}</div>
-      <button class="add-came-btn" type="button" data-cecreate><span>＋</span>Создать свой ивент</button>`;
+`;
   };
   $("hubCev").addEventListener("click", (e) => {
     if (e.target.closest("[data-cecreate]")) return openCevCreate();
@@ -10181,7 +10291,7 @@ html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground 
   };
   const drawHubOnline = async () => {
     if (!$("hubOnline")) return;
-    try { dxGamesTab(); if (dxOn()) { drawHubGames(); drawHubCev(); dxEvDraw(); } } catch {}
+    try { dxGamesTab(); if (dxOn()) { drawHubGames(); drawHubCev(); dxEvDraw(); } drawMakeBtn(); } catch {}
     drawWorldGames();
     if (!me || !sb) return;
     await loadMyGames(); drawOnlineBadge(); drawBell(); if (S.view === "inbox") drawInbox(); if (S.view !== "online") return; drawWorldGames();
@@ -12516,13 +12626,8 @@ html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground 
   const invBanner = (x) => {
     if (INV.shown.has(x.id + x.status)) return; INV.shown.add(x.id + x.status);
     const incoming = x.to_id === me.id, pp = personOf(incoming ? x.from_id : x.to_id);
-    document.querySelector(".inv-pop")?.remove();
-    const b = document.createElement("button"); b.type = "button"; b.className = "inv-pop";
-    b.innerHTML = `${avaP({ ...pp, id: pp.id })}<span><b>${incoming ? `${esc(pp.nick)} зовёт тебя` : `${esc(pp.nick)} ${x.status === "accepted" ? "придёт ✅" : x.status === "declined" ? "не сможет" : "ответил 💬"}`}</b><small>${esc(invWhat(x.what))}${!incoming && x.reply ? ` · «${esc(x.reply)}»` : ""}</small></span><em>${incoming ? "ответить" : "›"}</em>`;
-    b.onclick = () => { b.remove(); openInvite(x.id); };
-    document.body.append(b);
-    try { navigator.vibrate?.([40, 60, 40]); } catch {} haptic("card");
-    setTimeout(() => b.classList.add("out"), 9000); setTimeout(() => b.remove(), 9600);
+    popUp({ uid: pp.id, title: incoming ? `${pp.nick} зовёт тебя` : `${pp.nick} ${x.status === "accepted" ? "придёт" : x.status === "declined" ? "не сможет" : "ответил"}`,
+      sub: invWhat(x.what) + (!incoming && x.reply ? ` · «${x.reply}»` : ""), cta: incoming ? "ответить" : "›", onClick: () => openInvite(x.id), ms: 10000 });
   };
   const startInvites = async () => {
     if (!sb || !me || INV.chan) return;
@@ -12553,16 +12658,24 @@ html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground 
   const refreshBell = async () => { if (!me) return; await Promise.all([loadThreads(), loadInvites(), loadMyGames()]); drawBell(); drawOnlineBadge(); };
   const timeAgo = (t) => { const d = (Date.now() - new Date(t).getTime()) / 60000; if (d < 1) return "сейчас"; if (d < 60) return Math.floor(d) + " мин"; if (d < 1440) return Math.floor(d / 60) + " ч";
     return new Date(t).toLocaleDateString("ru-RU", { day: "numeric", month: "short" }); };
-  // a banner at the top for anything new
-  const popBanner = ({ uid, title, sub, cta, onClick }) => {
+  // anything new: a card slides in at the bottom from the side; a tap takes you there, a swipe to the right sends it away
+  const popUp = ({ uid, icon, title, sub, cta, onClick, ms = 8000, tone = "" }) => {
     document.querySelector(".inv-pop")?.remove();
-    const pp = personOf(uid), b = document.createElement("button"); b.type = "button"; b.className = "inv-pop";
-    b.innerHTML = `${avaP({ ...pp, id: uid })}<span><b>${esc(title)}</b><small>${esc(sub || "")}</small></span><em>${esc(cta || "›")}</em>`;
-    b.onclick = () => { b.remove(); onClick?.(); };
+    const b = document.createElement("button"); b.type = "button"; b.className = `inv-pop ${tone}`;
+    const pp = uid ? personOf(uid) : null;
+    b.innerHTML = `${icon ? `<span class="ip-ic">${icon}</span>` : avaP({ ...pp, id: uid })}<span><b>${esc(title)}</b><small>${esc(sub || "")}</small></span><em>${esc(cta || "›")}</em>`;
+    let x0 = null, dx = 0, gone = false;
+    const away = () => { if (gone) return; gone = true; b.classList.add("out"); setTimeout(() => b.remove(), 420); };
+    b.addEventListener("pointerdown", (e) => { x0 = e.clientX; dx = 0; b.style.transition = "none"; });
+    b.addEventListener("pointermove", (e) => { if (x0 == null) return; dx = e.clientX - x0; b.style.transform = dx > 0 ? `translateX(${dx}px)` : ""; });
+    const up = () => { if (x0 == null) return; x0 = null; b.style.transition = ""; b.style.transform = ""; if (dx > 70) away(); };
+    b.addEventListener("pointerup", up); b.addEventListener("pointercancel", up);
+    b.onclick = () => { if (Math.abs(dx) > 8 || gone) return; gone = true; b.remove(); onClick?.(); };
     document.body.append(b);
     try { navigator.vibrate?.([40, 60, 40]); } catch {} haptic("card");
-    setTimeout(() => b.classList.add("out"), 8000); setTimeout(() => b.remove(), 8600);
+    setTimeout(away, ms);
   };
+  const popBanner = ({ uid, title, sub, cta, onClick }) => popUp({ uid, title, sub, cta, onClick });
   // ---------- the table chat: everybody at the table sees everything; it lives outside the board, so a move never wipes what you type ----------
   const GC = { gid: null, msgs: [], unread: 0, seen: false, io: null };
   const gcKey = (m) => m.grp || m.id;
