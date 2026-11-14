@@ -4853,6 +4853,21 @@ html.gp-on body:has(.inv-pop) .toast { bottom: calc(236px + env(safe-area-inset-
 .dx-mini.tk > button { align-items: stretch; }
 .dx-tk-l { align-self: center; }
 .dx-tk-r { align-self: stretch; }
+
+/* my next event: a small ticket of the app — white, notches at the tear line, a stub with the game's code and the countdown */
+.dx-evt > button { --cut: calc(100% - 78px); display: grid; grid-template-columns: minmax(0, 1fr) 78px; width: 100%; min-height: 68px; box-sizing: border-box; padding: 0; border-radius: 16px; background: #fff; color: var(--u-ink, #0B1B4D); text-align: left;
+  -webkit-mask: radial-gradient(circle 7px at var(--cut) 0, #0000 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 7px at var(--cut) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle 7px at var(--cut) 0, #0000 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 7px at var(--cut) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+  filter: drop-shadow(0 10px 14px rgba(11,27,77,.18)); }
+.dx-evt > button:active { transform: scale(.98); }
+.ev-main { position: relative; display: grid; align-content: center; gap: 3px; min-width: 0; padding: 9px 10px 9px 15px; }
+.ev-main::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: 0 4px 4px 0; background: var(--gc, #0A3BFF); }
+.ev-main small { font: 700 11px/1 var(--f-body); color: #6B7392; }
+.ev-main b { font: 800 17px/1.05 var(--f-display); letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ev-main em { font: 700 11.500px/1.2 var(--f-body); font-style: normal; color: #3A4256; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ev-stub { display: grid; align-content: center; justify-items: center; gap: 4px; border-left: 2px dashed #D3DAEA; }
+.ev-stub i { font: 800 15px/1 var(--f-display); font-style: normal; letter-spacing: .04em; color: var(--gc, #0A3BFF); }
+.ev-stub b { font: 800 12.500px/1 var(--f-body); font-variant-numeric: tabular-nums; color: var(--u-ink, #0B1B4D); white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -5368,7 +5383,7 @@ html.gp-on body:has(.inv-pop) .toast { bottom: calc(236px + env(safe-area-inset-
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261114113952"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261114114936"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -5474,29 +5489,41 @@ html.gp-on body:has(.inv-pop) .toast { bottom: calc(236px + env(safe-area-inset-
 
   /* ---------- account ---------- */
   let me = null;
-  let people = [];
+  let people = (() => { try { const x = JSON.parse(localStorage.getItem("dachaMafia.people") || "null"); return Array.isArray(x) && x.length ? x : []; } catch { return []; } })();
   const avaClass = (key) => { let h = 0; for (const c of String(key)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return "c" + (h % 4); };
   // avatars are kept as data URLs (memory + localStorage), so re-renders and restarts show them instantly
-  const AVA_KEY = "dachaMafia.ava";
-  const avaMem = new Map((() => { try { return Object.entries(JSON.parse(localStorage.getItem(AVA_KEY)) || {}); } catch { return []; } })());
+  // avatars live on the phone: the Cache Storage keeps the files, memory keeps ready blob URLs for this session
+  const AVA_KEY = "dachaMafia.ava", AVA_CACHE = "dacha-ava-v1";
+  const avaMem = new Map((() => { try { return Object.entries(JSON.parse(localStorage.getItem(AVA_KEY)) || {}); } catch { return []; } })());   // the old store, read once
   const avaPending = new Set();
-  const avaSave = () => { try { localStorage.setItem(AVA_KEY, JSON.stringify(Object.fromEntries([...avaMem].slice(-80)))); } catch {} };
+  const avaPaint = (url, src) => document.querySelectorAll("img[data-ava]").forEach((i) => { if (i.dataset.ava === url && i.src !== src) i.src = src; });
+  const avaBox = () => (avaBox.p ||= (window.caches ? caches.open(AVA_CACHE).catch(() => null) : Promise.resolve(null)));
+  const avaKeep = (url, blob) => { const u = URL.createObjectURL(blob); avaMem.set(url, u); avaPaint(url, u); return u; };
+  // on start: everything already on the phone is made ready; the old localStorage copy moves into the cache and is removed
+  (async () => { const box = await avaBox(); if (!box) return;
+    try {
+      const old = [...avaMem].filter(([, v]) => String(v).startsWith("data:"));
+      for (const [url, data] of old) { try { const b = await (await fetch(data)).blob(); await box.put(url, new Response(b, { headers: { "Content-Type": b.type || "image/jpeg" } })); avaKeep(url, b); } catch {} }
+      if (old.length) { try { localStorage.removeItem(AVA_KEY); } catch {} }
+      const keys = await box.keys();
+      await Promise.all(keys.map(async (rq) => { if (avaMem.has(rq.url) && !String(avaMem.get(rq.url)).startsWith("data:")) return; const r = await box.match(rq); if (r) avaKeep(rq.url, await r.blob()); }));
+    } catch {} })();
+  const avaSave = () => {};   // nothing is written to localStorage any more
   const avaSrc = (url) => {
     const hit = avaMem.get(url);
     if (hit) return hit;
     if (!avaPending.has(url) && url.startsWith(SB_URL)) {
       avaPending.add(url);
-      fetch(url).then((r) => (r.ok ? r.blob() : Promise.reject()))
-        .then((b) => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(b); }))
-        .then((data) => {
-          avaMem.set(url, data); avaSave();
-          document.querySelectorAll("img[data-ava]").forEach((i) => { if (i.dataset.ava === url) i.src = data; });
-        })
-        .catch(() => {});
+      (async () => {
+        const box = await avaBox();
+        let r = box ? await box.match(url).catch(() => null) : null;
+        if (!r) { const net = await fetch(url).catch(() => null); if (!net || !net.ok) return; r = net; if (box) { try { await box.put(url, net.clone()); } catch {} } }
+        avaKeep(url, await r.blob());
+      })().catch(() => {});
     }
     return url;
   };
-  const ava = (nick, key, extra = "", photo = "") => `<span class="ava ${avaClass(key || nick)} ${extra}">${esc([...(nick || "?")][0])}${photo ? `<img src="${esc(avaSrc(photo))}" data-ava="${esc(photo)}" alt="" decoding="sync" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</span>`;
+  const ava = (nick, key, extra = "", photo = "") => `<span class="ava ${avaClass(key || nick)} ${extra}">${esc([...(nick || "?")][0])}${photo ? `<img src="${esc(avaSrc(photo))}" data-ava="${esc(photo)}" alt="" decoding="sync" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</span>`;
   let premiumIds = new Set(), canGrant = false;
   const isPremium = (p) => !!p && premiumIds.has(p.id || p.uid || p.user_id);
   const noAds = () => isPremium(me);
@@ -5574,7 +5601,7 @@ html.gp-on body:has(.inv-pop) .toast { bottom: calc(236px + env(safe-area-inset-
     if (!sb || !me) return people;
     for (let i = 0; i < 3; i++) {
       const { data, error } = await sb.rpc("leaderboard");
-      if (!error && data?.length) { people = data; break; }
+      if (!error && data?.length) { people = data; try { localStorage.setItem("dachaMafia.people", JSON.stringify(data)); } catch {} break; }
       if (i === 0) { try { await sb.auth.refreshSession(); } catch {} } else await new Promise((r) => setTimeout(r, 1500));
     }
     return people;
@@ -8401,9 +8428,11 @@ html.gp-on body:has(.inv-pop) .toast { bottom: calc(236px + env(safe-area-inset-
       if (x) { const com = x.kind === "community", e = x.e, t0 = dxWhen(x.day, x.time), t = bkkToday(), { d, w } = dayParts(x.day);
         const g = (com ? ceGoing(e, x.day) : e.signups || []).filter((y) => y.user_id !== me.id);
         // a small ticket: the event and how long until it starts, ticking
-        mini.innerHTML = `<div class="dx-mini tk" data-kind="${x.kind}" data-id="${e.id}" data-day="${x.day}" style="--gc:${com ? CE_COLOR : meta(x.kind).color}"><button type="button" data-wopen>
-            <span class="dx-tk-l"><small><i></i>твой ивент</small><b>${com ? esc(e.title) : meta(x.kind).name}</b><em>${x.day === t ? "сегодня" : x.day === addDays(t, 1) ? "завтра" : `${DOW[w]}, ${d}`} · ${x.time}</em></span>
-            <span class="dx-tk-r"><small>${DX_TILL[x.kind] || "до начала"}</small><b data-cd="${t0}">${dxCd(t0 - now)}</b></span></button></div>`; }
+        const DOW_IN = ["в воскресенье", "в понедельник", "во вторник", "в среду", "в четверг", "в пятницу", "в субботу"], pl = placeOf(e)?.name || e.place || "";
+        const code = com ? "EVT" : meta(x.kind).code || "DCH";
+        mini.innerHTML = `<div class="dx-evt" data-kind="${x.kind}" data-id="${e.id}" data-day="${x.day}" style="--gc:${com ? CE_COLOR : meta(x.kind).color}"><button type="button" data-wopen aria-label="${esc((com ? e.title : meta(x.kind).name) + ", " + x.time)}">
+            <span class="ev-main"><small>у тебя ${x.day === t ? "сегодня" : x.day === addDays(t, 1) ? "завтра" : DOW_IN[w]}</small><b>${com ? esc(e.title) : meta(x.kind).name}</b><em>${x.time}${pl ? ` · ${esc(pl)}` : ""}</em></span>
+            <span class="ev-stub"><i>${code}</i><b data-cd="${t0}">${dxCd(t0 - now)}</b></span></button></div>`; }
       else if (c === "phuket") mini.innerHTML = `<div class="dx-mini none"><span class="dx-mini-l"><small>твой ближайший ивент</small><b>Пока никуда не записан</b><em>выбери день в календаре ниже</em></span></div>`;
       else { const n = dxCount(dxOf(c)); mini.innerHTML = `<div class="dx-mini none"><span class="dx-mini-l"><small>${dxOf(c).where}</small><b>${n} ${plural(n, "дачник", "дачника", "дачников")}</b></span></div>`; } }
     if (bt) { const list = [...bdays.entries()].map(([id, b]) => ({ id, b, n: bdayIn(b) })).filter((x) => x.n === 0 && people.some((q) => q.id === x.id));
