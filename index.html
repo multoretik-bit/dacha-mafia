@@ -4706,6 +4706,92 @@ html.gp-on.u2-tabs .toast { bottom: calc(150px + env(safe-area-inset-bottom, 0px
 /* empty blocks of the home page take no room (each one used to add a gap) */
 #vHub > #hubHello:empty, #vHub > #hubInv:empty, #vHub > #hubTrips:empty, #vHub > .dx-bdt-box[hidden], #vHub > #hubBdays[hidden] { display: none !important; }
 html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground { height: 214px; }
+
+/* ---------- the host's screens: notifications stand above the bottom bar ---------- */
+html[data-v="host"] .toast, html[data-v="host"] .inv-pop { bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
+/* ---------- the mafia host's console ---------- */
+.hc { display: grid; gap: 12px; }
+.hc-ph { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px 12px; align-items: center; padding: 14px; border-radius: 24px; color: #fff; background: radial-gradient(90% 130% at 100% 0%, rgba(255,255,255,.18), transparent 60%), linear-gradient(135deg, #0A3BFF, #3D6BFF); box-shadow: 0 16px 28px -18px rgba(10,59,255,.9); }
+.hc-ph.night { background: radial-gradient(90% 130% at 100% 0%, rgba(255,255,255,.12), transparent 60%), linear-gradient(135deg, #0B1240, #1B2A6B); box-shadow: 0 16px 28px -18px rgba(11,18,64,.9); }
+.hc-ph.day { background: radial-gradient(90% 130% at 100% 0%, rgba(255,255,255,.3), transparent 60%), linear-gradient(135deg, #FFB020, #FFD15C); color: #0B1B4D; box-shadow: 0 16px 28px -18px rgba(224,154,0,.9); }
+.hc-ph-ic { width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; background: rgba(255,255,255,.18); color: #FFD15C; } .hc-ph.day .hc-ph-ic { background: rgba(255,255,255,.5); color: #C77800; } .hc-ph-ic svg { width: 26px; height: 26px; }
+.hc-ph-t { display: grid; gap: 3px; } .hc-ph-t small { font: 700 12px/1 var(--f-body); opacity: .8; } .hc-ph-t b { font: 800 24px/1.05 var(--f-display); letter-spacing: -.02em; }
+.hc-ph-b { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.hc-ph-b .pill { margin: 0; background: #fff; color: #0B1B4D; box-shadow: none; min-height: 44px; padding: 0 20px; }
+.hc-ph.day .hc-ph-b .pill { background: #0B1B4D; color: #fff; }
+.hc-ph-b .linkish { color: inherit; opacity: .85; }
+.hc-sec { display: grid; gap: 10px; padding: 14px; border-radius: 22px; background: #fff; box-shadow: var(--sh); }
+.hc-sh { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; font: 800 16px/1.1 var(--f-display); color: var(--u-ink, #0B1B4D); } .hc-sh small { font: 700 12px/1.2 var(--f-body); color: var(--muted); } .hc-sh .linkish { margin-left: auto; font-size: 12.500px; }
+.hc-empty { margin: 0; font: 600 13px/1.4 var(--f-body); color: var(--muted); }
+.hc-tip { margin: 0; text-align: center; font: 700 11.500px/1.2 var(--f-body); color: var(--muted); }
+/* avatars with the seat number */
+.hc-a { position: relative; display: grid; width: 48px; height: 48px; flex: none; }
+.hc-a > .ava, .hc-a > .prem { width: 100%; height: 100%; font-size: 19px; } .hc-a > .prem > .ava { width: 100%; height: 100%; font-size: inherit; } .hc-a .cash, .hc-a .prem-ic { display: none !important; }
+.hc-n { position: absolute; left: -5px; top: -5px; z-index: 3; min-width: 20px; height: 20px; padding: 0 4px; box-sizing: border-box; border-radius: 99px; background: #0B1B4D; color: #fff; font: 800 11px/20px var(--f-body); font-style: normal; text-align: center; box-shadow: 0 0 0 2px #fff; }
+.hc-a.big { width: 64px; height: 64px; }
+/* the players' tiles */
+.hc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.hc-t { display: grid; justify-items: center; align-content: start; gap: 5px; min-width: 0; padding: 12px 4px 10px; border-radius: 18px; background: #F5F7FB; color: var(--u-ink, #0B1B4D); text-align: center; }
+.hc-t:active { transform: scale(.97); }
+.hc-t > b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 12.500px/1.15 var(--f-body); }
+.hc-role { display: inline-block; max-width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 4px 8px; border-radius: 99px; font: 800 10.500px/1 var(--f-body); }
+.hc-role.t-mafia { background: #0B1B4D; color: #fff; } .hc-role.t-city { background: #FDE7EA; color: #C21F33; } .hc-role.t-solo { background: #E8EEFF; color: #0A3BFF; }
+.hc-grid.hide .hc-role { color: transparent !important; background: #DCE1EC !important; }
+.hc-f { display: flex; gap: 4px; } .hc-f i { width: 9px; height: 9px; border-radius: 50%; background: #DCE1EC; } .hc-f i.on { background: #E5243B; }
+.hc-st { font: 700 10.500px/1.1 var(--f-body); color: var(--muted); } .hc-st.ok { color: #178A5B; }
+.hc-t.dead { background: #F0F1F4; } .hc-t.dead .hc-a > * { filter: grayscale(1); opacity: .45; } .hc-t.dead > b { text-decoration: line-through; color: var(--muted); }
+/* night: one row per role */
+.hn-act { display: grid; gap: 8px; padding: 10px; border-radius: 18px; background: #F5F7FB; }
+.hn-h { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.hn-ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: #fff; } .hn-ic svg { width: 21px; height: 21px; }
+.k-maf .hn-ic { background: #0B1B4D; } .k-doc .hn-ic { background: #16A34A; } .k-man .hn-ic { background: #7B3FE4; } .k-kur .hn-ic { background: #E5243B; }
+.hn-l { display: grid; gap: 3px; min-width: 0; } .hn-l b { font: 800 14.500px/1.1 var(--f-body); color: var(--u-ink, #0B1B4D); } .hn-l small { font: 600 11.500px/1.2 var(--f-body); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hn-pick { display: flex; align-items: center; gap: 6px; padding: 3px 10px 3px 3px; border-radius: 99px; background: #fff; box-shadow: 0 0 0 1.500px var(--u-ink, #0B1B4D); } .hn-pick > .ava, .hn-pick > .prem { width: 28px; height: 28px; font-size: 12px; } .hn-pick > .prem > .ava { width: 100%; height: 100%; } .hn-pick .cash, .hn-pick .prem-ic { display: none !important; } .hn-pick b { font: 800 13px/1 var(--f-body); color: var(--u-ink, #0B1B4D); }
+.hn-none { font: 800 11.500px/1 var(--f-body); color: var(--muted); padding: 6px 10px; border-radius: 99px; border: 1.500px dashed #C6CEE0; }
+.hn-row { display: flex; gap: 8px; overflow-x: auto; margin: 0 -10px; padding: 6px 10px 2px; scrollbar-width: none; } .hn-row::-webkit-scrollbar { display: none; }
+.hn-p { flex: none; width: 58px; display: grid; justify-items: center; gap: 4px; padding: 0; color: var(--u-ink, #0B1B4D); }
+.hn-p .hc-a { width: 44px; height: 44px; border-radius: 50%; } .hn-p small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 10.500px/1.1 var(--f-body); }
+.hn-p.on .hc-a { box-shadow: 0 0 0 3px #fff, 0 0 0 5.500px var(--hk, #0B1B4D); } .hn-p.on small { font-weight: 800; }
+.k-maf { --hk: #0B1B4D; } .k-doc { --hk: #16A34A; } .k-man { --hk: #7B3FE4; } .k-kur { --hk: #E5243B; }
+/* the morning result */
+.hn-sum { display: grid; gap: 10px; padding: 14px; border-radius: 22px; color: #fff; background: linear-gradient(135deg, #16A34A, #22C55E); box-shadow: 0 14px 26px -18px rgba(22,163,74,.9); }
+.hn-sum.bad { background: linear-gradient(135deg, #B3132A, #E5243B); box-shadow: 0 14px 26px -18px rgba(229,36,59,.9); }
+.hn-sum-h { display: grid; gap: 4px; } .hn-sum-h small { font: 800 11.500px/1 var(--f-body); letter-spacing: .06em; text-transform: uppercase; opacity: .85; } .hn-sum-h b { font: 800 20px/1.15 var(--f-display); letter-spacing: -.01em; }
+.hn-v { display: grid; gap: 8px; }
+.hn-vp { display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; border-radius: 16px; background: rgba(255,255,255,.16); } .hn-vp > .ava, .hn-vp > .prem { width: 38px; height: 38px; font-size: 15px; } .hn-vp > .prem > .ava { width: 100%; height: 100%; } .hn-vp .cash, .hn-vp .prem-ic { display: none !important; }
+.hn-vp span { display: grid; gap: 2px; } .hn-vp b { font: 800 14px/1.1 var(--f-body); } .hn-vp small { font: 700 11.500px/1.1 var(--f-body); opacity: .85; }
+.hn-lines { margin: 0; padding-left: 18px; display: grid; gap: 4px; font: 700 13px/1.35 var(--f-body); }
+/* day: nominations and the ballot */
+.hd-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.hd-t { position: relative; min-width: 0; }
+.hd-b { width: 100%; display: grid; justify-items: center; gap: 4px; padding: 10px 2px 8px; border-radius: 16px; background: #F5F7FB; color: var(--u-ink, #0B1B4D); }
+.hd-b .hc-a { width: 42px; height: 42px; } .hd-b small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 10.500px/1.1 var(--f-body); }
+.hd-c { font: 800 10.500px/1 var(--f-body); font-style: normal; color: var(--muted); }
+.hd-t.half .hd-b { background: #FFF4D6; } .hd-t.half .hd-c { color: #B07A00; }
+.hd-t.on .hd-b { background: #0B1B4D; color: #fff; } .hd-t.on .hd-c { color: #FFC533; font-size: 9.500px; }
+.hd-x { position: absolute; right: -4px; top: -4px; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: #0B1B4D; font: 800 14px/1 var(--f-body); box-shadow: 0 2px 6px rgba(11,27,77,.3); }
+.hv-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 8px 8px 8px 8px; border-radius: 16px; background: #F5F7FB; }
+.hv-row .hc-a { width: 44px; height: 44px; }
+.hv-row.lead { background: #FDE7EA; box-shadow: inset 0 0 0 2px #E5243B; }
+.hv-t { display: grid; gap: 4px; min-width: 0; justify-items: start; } .hv-t b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 13.500px/1.1 var(--f-body); color: var(--u-ink, #0B1B4D); }
+.hv-c { display: flex; align-items: center; gap: 6px; } .hv-c b { min-width: 22px; text-align: center; font: 800 20px/1 var(--f-display); color: var(--u-ink, #0B1B4D); }
+.hv-pm { width: 34px; height: 34px; border-radius: 50%; background: #fff; color: #0B1B4D; font: 800 18px/1 var(--f-body); box-shadow: 0 0 0 1.500px #DCE1EC; }
+.hv-out { min-height: 34px; padding: 0 12px; border-radius: 99px; background: #E5243B; color: #fff; font: 800 12px/1 var(--f-body); }
+.hv-none { justify-self: center; padding: 8px 14px; border-radius: 99px; color: var(--muted); font: 800 12.500px/1 var(--f-body); }
+.hc-log { padding: 12px 14px; border-radius: 18px; background: #fff; box-shadow: var(--sh); font: 600 12.500px/1.45 var(--f-body); color: var(--muted); } .hc-log summary { cursor: pointer; font: 800 13.500px/1.2 var(--f-body); color: var(--u-ink, #0B1B4D); }
+/* the player's card */
+.hp-sheet { gap: 14px; }
+.hp-h { display: flex; align-items: center; gap: 14px; padding-right: 40px; } .hp-t { display: grid; gap: 6px; justify-items: start; min-width: 0; } .hp-t b { font: 800 20px/1.1 var(--f-display); color: var(--u-ink, #0B1B4D); } .hp-t small { font: 600 12.500px/1.25 var(--f-body); color: var(--muted); }
+.hp-f { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 18px; background: #F5F7FB; }
+.hp-fl { display: flex; align-items: center; gap: 10px; } .hp-fl b { font: 800 15px/1 var(--f-body); color: var(--u-ink, #0B1B4D); } .hp-fl small { font: 700 12px/1 var(--f-body); color: var(--muted); } .hp-fl .hc-f i { width: 12px; height: 12px; }
+.hp-fb { display: flex; align-items: center; gap: 8px; } .hp-fb .pill { margin: 0; }
+.hp-acts { display: flex; flex-wrap: wrap; gap: 8px; } .hp-acts .pill { margin: 0; }
+
+#vLive.hc-on > .ticket:first-child { display: none; }
+.hc-ph-b .linkish { margin-left: auto; }
+
+.hc-ph-b .linkish { opacity: 1 !important; padding: 10px 14px !important; border-radius: 99px; background: rgba(255,255,255,.16) !important; color: #fff !important; font: 800 12.500px/1 var(--f-body) !important; text-decoration: none; box-shadow: none !important; }
+.hc-ph.day .hc-ph-b .linkish { background: rgba(11,27,77,.1) !important; color: #0B1B4D !important; }
 </style>
 </head>
 <body>
@@ -5221,7 +5307,7 @@ html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261114105332"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261114110419"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -6489,17 +6575,8 @@ html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground 
     $("liveLead").textContent = seen === ss.length ? "Можно начинать первую ночь. Город засыпает." : `Посмотрели ${seen} из ${ss.length}. Как только каждый откроет свою карту, здесь появится отметка.`;
     $("liveBar").style.width = `${ss.length ? (seen / ss.length) * 100 : 0}%`;
     $("liveRolesBtn").textContent = live.showRoles ? "скрыть роли" : "показать роли";
-    $("liveSeats").innerHTML = ss.map((s) => {
-      const r = seatRole(s);
-      const status = s.user_id
-        ? `<span class="tag ${s.seen_at ? "ok" : ""}">${s.seen_at ? "посмотрел" : "ждёт"}</span>`
-        : `<button class="tag btn" data-guest="${s.id}">${s.seen_at ? "ещё раз" : "показать"}</button>`;
-      const sub = s.seen_at ? "" : `<button class="tag btn sub-btn" type="button" data-subst="${s.id}">заменить</button>`;
-      return `<div class="srow"><span class="seat">${pad(s.seat)}</span>
-        <div style="min-width:0"><div class="nm ${isPremium({ id: s.user_id }) ? "prem-name" : ""}">${esc(seatName(s))}</div>
-        <div class="sub">${s.user_id ? (s.profiles?.tg_username ? esc("@" + s.profiles.tg_username) + " · " : "") : "гость · "}${live.showRoles ? `<span class="dot team-${r.team}" style="width:9px;height:9px;border-radius:50%;display:inline-block"></span>${esc(r.name)}` : "роль скрыта"}</div></div>
-        <span class="srow-acts">${status}${sub}</span></div>`;
-    }).join("");
+    $("liveSeats").innerHTML = "";
+    $("liveRolesBtn").textContent = live.hideRoles ? "показать роли" : "скрыть роли";
     const maf = ss.filter((s) => s.team === "mafia").length;
     $("liveStub").textContent = `${ss.length} мест · ${maf} ${plural(maf, "мафия", "мафии", "мафии")}`;
     drawConsole(); drawGameOn();
@@ -6639,54 +6716,92 @@ html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground 
     document.addEventListener("visibilitychange", () => { if (!document.hidden && T.total && !T.paused && !T.done) { wake(true); tick(); } });
     return { html, paint, click, stop, alarm, start };
   })();
+  // pieces of the console
+  const hcAva = (s) => (s.user_id ? avaP({ ...personOf(s.user_id), id: s.user_id }) : `<span class="ava guest">${esc([...(s.guest_name || "?")][0] || "?")}</span>`);
+  const hcShort = (s) => { const t = String(seatName(s)).trim(); return t.length > 9 ? t.slice(0, 8) + "…" : t; };
+  const hcFouls = (s) => `<span class="hc-f" aria-label="Фолы: ${s.fouls || 0} из 3">${[1, 2, 3].map((i) => `<i class="${i <= (s.fouls || 0) ? "on" : ""}"></i>`).join("")}</span>`;
+  const hcDied = (s) => (s.died_how === "vote" ? "выгнан" : s.died_how === "night" ? "убит ночью" : s.died_how === "fouls" ? "3 фола" : "выбыл");
+  const hcRole = (s) => `<span class="hc-role t-${s.team}">${esc(s.role_name)}</span>`;
+  const HN_IC = {
+    maf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7.500"/><circle cx="12" cy="12" r="2.200" fill="currentColor"/><path d="M12 1.500v4M12 18.500v4M1.500 12h4M18.500 12h4"/></svg>',
+    doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.500h6v5.500h5.500v6H15v5.500H9V15H3.500V9H9z"/></svg>',
+    man: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.500 3.500 20.500 9.500 9 21H3v-6z"/><path d="m12 6 6 6"/></svg>',
+    kur: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.500S3.500 15.300 3.500 9.300A4.600 4.600 0 0 1 12 6.700a4.600 4.600 0 0 1 8.500 2.600c0 6-8.500 11.200-8.500 11.200z"/></svg>',
+  };
   const drawConsole = () => {
     const box = $("console"); if (!box || !live.game) return;
     const g = live.game, f = flow(), a = alive();
     const ph = g.phase || "setup", r = g.round || 0;
-    const head = `<div class="t-body" style="padding-bottom:12px"><div class="eyebrow">Пульт ведущего</div>
-      <div class="cons-head"><div class="cons-phase">${ph === "night" ? `🌙 Ночь ${r}` : ph === "day" ? `☀️ День ${r}` : "🎲 Перед первой ночью"}</div>
-      <div class="row-btns" style="justify-content:flex-end">${ph === "night"
-        ? `<button class="pill sm" data-flow="day">наступает день</button>`
-        : `<button class="pill sm dark" data-flow="night">${ph === "setup" ? "начать первую ночь" : "наступает ночь"}</button>${ph === "setup" ? `<button class="pill sm ghost" data-flow="day">начать с дня</button>` : ""}`}</div></div>
-      <p class="lead">${ph === "night" ? "Отметь, кого выбрал каждый. Итог ночи внизу считается сразу." : ph === "day" ? "Выставление: два голоса за игрока — и он на голосовании. Потом отметь голоса и выгони одного или никого." : "Объяви, что город засыпает, и начни ночь."}</p></div>`;
+    $("vLive")?.classList.toggle("hc-on", ph !== "setup");   // once the game is on, the deal card above is not needed
+    const head = `<div class="hc-ph ${ph}"><span class="hc-ph-ic">${ph === "night" ? IC_MOON : ph === "day" ? IC_SUN : IC_CARD}</span>
+        <span class="hc-ph-t"><small>${ph === "night" ? "город спит" : ph === "day" ? "город проснулся" : "карты розданы"}</small><b>${ph === "night" ? `Ночь ${r}` : ph === "day" ? `День ${r}` : "Перед первой ночью"}</b></span>
+        <span class="hc-ph-b">${ph === "night" ? `<button class="pill sm" type="button" data-flow="day">наступает день</button>`
+          : `<button class="pill sm" type="button" data-flow="night">${ph === "setup" ? "начать ночь" : "наступает ночь"}</button>${ph === "setup" ? `<button class="linkish" type="button" data-flow="day">или начать с дня</button>` : ""}`}${ph !== "setup" ? `<button class="linkish" type="button" data-hnotes>мои записи</button>` : ""}</span></div>`;
     if (ph !== "day") dayTimer.stop();
     let body = "";
     if (ph === "night") {
-      body = NIGHT.map((act) => {
-        const actors = a.filter(act.who);
-        if (!actors.length) return "";
-        const pick = f.night[act.k];
-        return `<div class="act"><div class="act-h"><span>${act.label} <span class="act-off">· ${actors.map((x) => pad(x.seat)).join(", ")}</span></span></div>
-          <div class="chipset">${a.map((s) => chip(s, pick === s.seat, `data-night="${act.k}" data-seat="${s.seat}"`)).join("")}</div></div>`;
+      const rows = NIGHT.map((act) => {
+        const actors = a.filter(act.who); if (!actors.length) return "";
+        const pick = f.night[act.k], t = pick ? seatBy(pick) : null, lbl = act.k === "kur" ? `${actors[0].role_name} идёт к` : act.label;
+        return `<div class="hn-act k-${act.k}"><div class="hn-h"><span class="hn-ic">${HN_IC[act.k]}</span><span class="hn-l"><b>${esc(lbl)}</b><small>${actors.map((x) => `${pad(x.seat)} ${esc(hcShort(x))}`).join(" · ")}</small></span>
+            ${t ? `<span class="hn-pick">${hcAva(t)}<b>${pad(t.seat)}</b></span>` : `<span class="hn-none">выбери</span>`}</div>
+          <div class="hn-row">${a.map((x) => `<button class="hn-p ${pick === x.seat ? "on" : ""}" type="button" data-night="${act.k}" data-seat="${x.seat}" aria-pressed="${pick === x.seat}" aria-label="${pad(x.seat)} ${esc(seatName(x))}"><span class="hc-a">${hcAva(x)}<i class="hc-n">${x.seat}</i></span><small>${esc(hcShort(x))}</small></button>`).join("")}</div></div>`;
       }).join("");
       const o = nightOutcome(), k = o.victims.length;
-      body += `<div class="night-sum ${k ? "bad" : ""}"><small>Итог ночи</small>
-        <b>${k} ${plural(k, "смерть", "смерти", "смертей")}</b>
-        ${k ? o.victims.map((v) => `<div class="ns-who"><span class="seat">${pad(v.seat)}</span>${esc(seatName(seatBy(v.seat)))} <em>${v.by}</em></div>`).join("") : `<div class="ns-who">все живы</div>`}
-        ${o.lines.length ? `<div class="ns-note">${o.lines.map(esc).join(" · ")}</div>` : ""}</div>`;
+      body = `<div class="hc-sec"><div class="hc-sh">Ночные ходы</div>${rows || `<p class="hc-empty">Ночных ролей не осталось — сразу наступает день.</p>`}</div>
+        <div class="hn-sum ${k ? "bad" : "ok"}"><div class="hn-sum-h"><small>утром зачитать</small><b>${k ? `${k === 1 ? "Не проснулся" : "Не проснулись"} ${k} ${plural(k, "игрок", "игрока", "игроков")}` : "Все проснулись"}</b></div>
+          ${k ? `<div class="hn-v">${o.victims.map((v) => { const x = seatBy(v.seat); return `<span class="hn-vp">${hcAva(x)}<span><b>${pad(x.seat)} ${esc(seatName(x))}</b><small>${esc(v.by)} · ${esc(x.role_name)}</small></span></span>`; }).join("")}</div>` : ""}
+          ${o.lines.length ? `<ul class="hn-lines">${o.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}</div>`;
     } else if (ph === "day") {
-      const noms = f.noms, ballot = a.filter((s) => (noms[s.seat] || 0) >= 2);
-      body = a.map((s) => `<div class="prow2"><span class="seat">${pad(s.seat)}</span><div style="min-width:0"><div class="nm">${esc(seatName(s))}</div><div class="rl">${roleTag(s)}</div></div>
-          <div class="btns">${(noms[s.seat] || 0) >= 2 ? `<span class="tag ok">на голосовании</span>` : `<button class="tag btn" type="button" data-nom="${s.seat}">выставить ${noms[s.seat] || 0}/2</button>`}${noms[s.seat] ? `<button class="x-btn" type="button" data-unnom="${s.seat}">×</button>` : ""}</div></div>`).join("");
-      if (ballot.length) body += `<div class="sec-label eyebrow">Голосование</div>` + ballot.map((s) => `<div class="prow2 ballot"><span class="seat">${pad(s.seat)}</span><div style="min-width:0"><div class="nm">${esc(seatName(s))}</div><div class="rl">${roleTag(s)}</div></div>
-          <div class="btns"><button class="round sm" type="button" data-vote="${s.seat}" data-d="-1">−</button><span class="vote-n">${f.votes[s.seat] || 0}</span><button class="round sm" type="button" data-vote="${s.seat}" data-d="1">+</button><button class="pill sm red" type="button" data-out="${s.seat}" style="margin:4px">выгнать</button></div></div>`).join("")
-        + `<div class="row-btns" style="padding:8px 16px 12px;justify-content:flex-start"><button class="linkish" type="button" data-nobody>никого не выгоняем</button></div>`;
+      const noms = f.noms, ballot = a.filter((x) => (noms[x.seat] || 0) >= 2), top = Math.max(0, ...ballot.map((x) => f.votes[x.seat] || 0));
+      const ln = f.lastNight && f.lastNight.round === r ? f.lastNight : null;
+      body = (ln ? `<div class="hn-sum ${ln.victims.length ? "bad" : "ok"} day"><div class="hn-sum-h"><small>итог ночи ${r} · зачитай</small><b>${ln.victims.length ? ln.victims.map((v) => `${pad(v.seat)} ${esc(seatName(seatBy(v.seat)) || "")}`).join(", ") + (ln.victims.length > 1 ? " не проснулись" : " не проснулся") : "Этой ночью никто не погиб"}</b></div>
+          ${ln.lines.length ? `<ul class="hn-lines">${ln.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}</div>` : "")
+        + `<div class="hc-sec"><div class="hc-sh">Выставление <small>два голоса — и игрок на голосовании</small></div>
+          <div class="hd-grid">${a.map((x) => { const n = noms[x.seat] || 0; return `<div class="hd-t ${n >= 2 ? "on" : n ? "half" : ""}"><button class="hd-b" type="button" data-nom="${x.seat}" ${n >= 2 ? "disabled" : ""}><span class="hc-a">${hcAva(x)}<i class="hc-n">${x.seat}</i></span><small>${esc(hcShort(x))}</small><i class="hd-c">${n >= 2 ? "на голосовании" : `${n}/2`}</i></button>${n ? `<button class="hd-x" type="button" data-unnom="${x.seat}" aria-label="Снять выставление">×</button>` : ""}</div>`; }).join("")}</div></div>`
+        + (ballot.length ? `<div class="hc-sec hv"><div class="hc-sh">Голосование</div>${ballot.map((x) => { const v = f.votes[x.seat] || 0; return `<div class="hv-row ${v && v === top ? "lead" : ""}"><span class="hc-a">${hcAva(x)}<i class="hc-n">${x.seat}</i></span><span class="hv-t"><b>${esc(seatName(x))}</b>${hcRole(x)}</span>
+              <span class="hv-c"><button class="hv-pm" type="button" data-vote="${x.seat}" data-d="-1" aria-label="Минус голос">−</button><b>${v}</b><button class="hv-pm" type="button" data-vote="${x.seat}" data-d="1" aria-label="Плюс голос">+</button></span>
+              <button class="hv-out" type="button" data-out="${x.seat}">выгнать</button></div>`; }).join("")}
+            <button class="hv-none" type="button" data-nobody>никого не выгоняем</button></div>` : "");
     }
-    const dead = live.seats.filter((s) => s.alive === false);
-    const all = `<div class="sec-label eyebrow">Игроки · в игре ${a.length} из ${live.seats.length}</div>` + live.seats.map((s) => `<div class="prow2 ${s.alive === false ? "dead" : ""}"><span class="seat">${pad(s.seat)}</span>
-        <div style="min-width:0"><div class="nm">${esc(seatName(s))}</div><div class="rl">${roleTag(s)}${s.alive === false ? ` · ${s.died_how === "vote" ? "выгнан" : s.died_how === "night" ? "убит ночью" : s.died_how === "fouls" ? "3 фола" : "выбыл"} (${s.died_round})` : ""}</div></div>
-        <div class="btns">${s.alive === false ? "" : `<button class="foul ${s.fouls ? "on" : ""}" type="button" data-foul="${s.seat}" aria-label="Фол: ${s.fouls || 0} из 3"><span>фол</span>${[1, 2, 3].map((i) => `<i class="${i <= (s.fouls || 0) ? "x" : ""}"></i>`).join("")}</button>${s.fouls ? `<button class="x-btn" type="button" data-unfoul="${s.seat}" aria-label="Снять фол">−</button>` : ""}`}<button class="x-btn" type="button" data-toggle="${s.seat}">${s.alive === false ? "вернуть" : "выбыл"}</button></div></div>`).join("");
+    const tiles = live.seats.map((x) => `<button class="hc-t t-${x.team} ${x.alive === false ? "dead" : ""}" type="button" data-hp="${x.seat}" aria-label="${pad(x.seat)} ${esc(seatName(x))}">
+        <span class="hc-a">${hcAva(x)}<i class="hc-n">${x.seat}</i></span><b>${esc(hcShort(x))}</b>${hcRole(x)}
+        ${x.alive === false ? `<small class="hc-st">${hcDied(x)}${x.died_round ? ` · ${x.died_round}` : ""}</small>` : ph === "setup" ? `<small class="hc-st ${x.seen_at ? "ok" : ""}">${x.seen_at ? "посмотрел" : x.user_id ? "не открыл" : "гость"}</small>` : hcFouls(x)}</button>`).join("");
+    const players = `<div class="hc-sec"><div class="hc-sh">Игроки <small>в игре ${a.length} из ${live.seats.length}</small><button class="linkish" type="button" data-hide>${live.hideRoles ? "показать роли" : "скрыть роли"}</button></div>
+      <div class="hc-grid ${live.hideRoles ? "hide" : ""}">${tiles}</div><p class="hc-tip">нажми на игрока — фол, выбыл, замена</p></div>`;
     const w = winHint();
     const win = w ? `<div class="win-hint"><span>${w.text}</span><button class="pill sm" type="button" data-win="${w.team}" style="margin:4px">${TEAM[w.team].won.toLowerCase()}</button></div>` : "";
-    const log = f.log.length ? `<div class="logl"><small>Журнал</small>${f.log.map((l) => `<div>${l.phase === "night" ? "🌙" : "☀️"} ${l.round}: ${esc(l.text)}</div>`).join("")}</div>` : "";
-    box.innerHTML = `<div class="ticket"><div class="ticket-in">${head}${ph === "day" ? dayTimer.html() : ""}${win}${body}${all}${log}</div></div>`;
+    const log = f.log.length ? `<details class="hc-log"><summary>Журнал игры · ${f.log.length}</summary>${f.log.map((l) => `<div>${l.phase === "night" ? "ночь" : "день"} ${l.round}: ${esc(l.text)}</div>`).join("")}</details>` : "";
+    box.innerHTML = `<div class="hc">${head}${ph === "day" ? dayTimer.html() : ""}${win}${body}${players}${log}</div>`;
     dayTimer.paint();
-    void dead;
   };
-  $("console").addEventListener("click", async (e) => {
-    const b = e.target.closest("button"); if (!b || !live.game) return;
+  // a player's card for the host: fouls, out / back, a guest's card, a replacement
+  const openHostPlayer = (n) => {
+    const x = seatBy(n); if (!x) return; const out = x.alive === false;
+    const v = document.createElement("div"); v.className = "veil bank-veil";
+    v.innerHTML = `<div class="bank hp-sheet" role="dialog" aria-modal="true" aria-label="${esc(seatName(x))}">
+        <div class="hp-h"><span class="hc-a big">${hcAva(x)}<i class="hc-n">${x.seat}</i></span><span class="hp-t"><b>${esc(seatName(x))}</b>${hcRole(x)}<small>${x.user_id ? (x.profiles?.tg_username ? "@" + esc(x.profiles.tg_username) : "дачник") : "гость"} · ${out ? hcDied(x) : x.seen_at ? "карту посмотрел" : "карту ещё не открыл"}</small></span></div>
+        ${out ? "" : `<div class="hp-f"><span class="hp-fl"><b>Фолы</b>${hcFouls(x)}<small>${x.fouls || 0} из 3</small></span><span class="hp-fb">${x.fouls ? `<button class="hv-pm" type="button" data-unfoul="${x.seat}" aria-label="Снять фол">−</button>` : ""}<button class="pill sm" type="button" data-foul="${x.seat}">+ фол</button></span></div>`}
+        <div class="hp-acts">${!x.user_id ? `<button class="pill sm ghost" type="button" data-pguest>показать карту гостю</button>` : ""}${!x.seen_at && !out ? `<button class="pill sm ghost" type="button" data-psubst>заменить игрока</button>` : ""}
+          <button class="pill sm ${out ? "" : "red"}" type="button" data-toggle="${x.seat}">${out ? "вернуть в игру" : "выбыл из игры"}</button></div>
+        <button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`;
+    v.addEventListener("click", (e) => {
+      if (e.target === v || e.target.closest("[data-close]")) return v.remove();
+      const b = e.target.closest("button"); if (!b) return;
+      v.remove();
+      if (b.hasAttribute("data-pguest")) return showGuestCard(x);
+      if (b.hasAttribute("data-psubst")) return openSubst(x);
+      consoleAct(b);
+    });
+    document.body.append(v);
+  };
+  const consoleAct = async (b) => {
+    if (!b || !live.game) return;
     if (dayTimer.click(b)) return;
     const f = flow(), g = live.game;
+    if (b.dataset.hp) { haptic("tap"); return openHostPlayer(+b.dataset.hp); }
+    if (b.hasAttribute("data-hide")) { live.hideRoles = !live.hideRoles; haptic("tap"); return drawLive(); }
+    if (b.hasAttribute("data-hnotes")) { haptic("tap"); return go("notes"); }
     if (b.dataset.night) { const k = b.dataset.night, n = +b.dataset.seat; f.night[k] = f.night[k] === n ? undefined : n; haptic("tap"); save(); return drawConsole(); }
     if (b.dataset.nom) { f.noms[b.dataset.nom] = Math.min(2, (f.noms[b.dataset.nom] || 0) + 1); haptic("tap"); save(); return drawConsole(); }
     if (b.dataset.unnom) { delete f.noms[b.dataset.unnom]; delete f.votes[b.dataset.unnom]; save(); return drawConsole(); }
@@ -6705,7 +6820,7 @@ html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground 
         options: [{ label: "подтвердить и начать день", run: async () => {
           if (!(await killSeats(o.victims, "night"))) return;
           if (!(await setPhaseDb("day", g.round))) return;
-          f.noms = {}; f.votes = {}; logIt(text); toast(o.victims.length ? "Наступает день. Ночью есть жертвы" : "Наступает день. Все живы"); drawLive();
+          f.noms = {}; f.votes = {}; f.lastNight = { round: g.round, victims: o.victims, lines: o.lines }; logIt(text); toast(o.victims.length ? "Наступает день. Ночью есть жертвы" : "Наступает день. Все живы"); drawLive();
         } }] });
     }
     if (b.dataset.out) {
@@ -6739,8 +6854,9 @@ html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground 
       await setPhaseDb(g.phase || "setup", g.round || 0);
       logIt(back ? `${pad(s.seat)} ${seatName(s)} вернулся в игру` : `${pad(s.seat)} ${seatName(s)} выбыл`); drawLive();
     }
-  });
-  $("liveRolesBtn").onclick = () => { live.showRoles = !live.showRoles; drawLive(); };
+  };
+  $("console").addEventListener("click", (e) => consoleAct(e.target.closest("button")));
+  $("liveRolesBtn").onclick = () => { live.hideRoles = !live.hideRoles; drawLive(); };
   // someone did not come in: another person takes the same seat with the same card
   const openSubst = (s) => {
     const taken = new Set(live.seats.map((x) => x.user_id).filter(Boolean));
