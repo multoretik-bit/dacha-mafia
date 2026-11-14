@@ -4792,6 +4792,36 @@ html[data-v="host"] .toast, html[data-v="host"] .inv-pop { bottom: calc(112px + 
 
 .hc-ph-b .linkish { opacity: 1 !important; padding: 10px 14px !important; border-radius: 99px; background: rgba(255,255,255,.16) !important; color: #fff !important; font: 800 12.500px/1 var(--f-body) !important; text-decoration: none; box-shadow: none !important; }
 .hc-ph.day .hc-ph-b .linkish { background: rgba(11,27,77,.1) !important; color: #0B1B4D !important; }
+
+/* ---------- every notification comes from the right and leaves to the right ---------- */
+.toast { left: auto; right: 12px; transform: none; touch-action: pan-y; animation: popSide .4s cubic-bezier(.2,.9,.3,1.12) both; transition: transform .3s cubic-bezier(.3,.8,.3,1), opacity .3s; }
+.toast.out { opacity: 0; transform: translateX(115%); }
+.go-pill { touch-action: pan-y; transition: transform .3s cubic-bezier(.3,.8,.3,1); }
+/* ---------- dachas: buy in the bot, «где кто» ---------- */
+.dx-sl-bs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; } .dx-sl-bs .dx-sl-b { margin: 0; }
+.dx-sl-m { min-height: 40px; padding: 0 14px; border-radius: 14px; background: rgba(255,255,255,.6); color: var(--u-ink, #0B1B4D); font: 800 13px/1 var(--f-body); }
+.dx-where { position: absolute; left: 50%; bottom: 4px; z-index: 3; transform: translateX(-50%); padding: 4px 9px; border-radius: 99px; background: rgba(255,255,255,.94); color: var(--u-ink, #0B1B4D); font: 800 10.500px/1 var(--f-body); white-space: nowrap; box-shadow: 0 6px 12px -8px rgba(11,27,77,.6); }
+.dx-sl-p { position: relative; }
+.dx-map { position: fixed; inset: 0; z-index: 70; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: #fff; animation: fade .2s; }
+.dx-map-h { display: flex; align-items: center; gap: 12px; padding: calc(env(safe-area-inset-top, 0px) + 12px) 14px 10px; color: var(--u-ink, #0B1B4D); }
+.dx-map-x { width: 40px; height: 40px; border-radius: 50%; background: #F1F3F8; font: 800 22px/1 var(--f-body); color: inherit; }
+.dx-map-h span { display: grid; gap: 2px; flex: 1; min-width: 0; } .dx-map-h small { font: 700 11.500px/1 var(--f-body); color: var(--muted); } .dx-map-h b { font: 800 19px/1.1 var(--f-display); }
+.dx-map-h em { padding: 7px 11px; border-radius: 99px; background: #EEF2FB; font: 800 12px/1 var(--f-body); font-style: normal; color: #0A3BFF; }
+.dx-map-m { min-height: 0; }
+.dx-map-note { padding: 12px 16px calc(env(safe-area-inset-bottom, 0px) + 14px); font: 600 13px/1.4 var(--f-body); color: var(--muted); text-align: center; }
+.dx-mk { width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 6px 14px -6px rgba(11,27,77,.6); }
+.dx-mk > .ava, .dx-mk > .prem { width: 100%; height: 100%; font-size: 16px; } .dx-mk > .prem > .ava { width: 100%; height: 100%; } .dx-mk .cash, .dx-mk .prem-ic { display: none !important; }
+
+.c-danang { --dc: #0A3BFF; }
+
+body:has(.inv-pop) .toast { bottom: calc(180px + env(safe-area-inset-bottom, 0px)); }
+html.gp-on body:has(.inv-pop) .toast { bottom: calc(236px + env(safe-area-inset-bottom, 0px)); }
+.toast.bad::before { background: #E5243B; box-shadow: 0 0 0 4px #FDECEE; }
+
+/* 8. a tall ticket on a short screen scrolls instead of being cut at the top */
+.dx-open { align-content: safe center; }
+/* 9. iOS zooms into fields smaller than 16px: the fields people type in are 16px */
+.ce2 .field, .ce-link .field, #pickQ, #crewQ, .sub-q, .pick-sheet [data-q], .ts-sheet [data-q], #gcIn { font-size: 16px; }
 </style>
 </head>
 <body>
@@ -5307,7 +5337,7 @@ html[data-v="host"] .toast, html[data-v="host"] .inv-pop { bottom: calc(112px + 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261114110419"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261114112839"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -5612,10 +5642,17 @@ html[data-v="host"] .toast, html[data-v="host"] .inv-pop { bottom: calc(112px + 
   let toastT;
   const toast = (msg, action) => {
     document.querySelector(".toast")?.remove();
-    const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status");
+    const t = document.createElement("div"); t.className = /^(Не получилось|Нет связи|Ошибка)/.test(String(msg)) ? "toast bad" : "toast"; t.setAttribute("role", "status");
     t.innerHTML = `<span>${esc(msg)}</span>${action ? `<button>${esc(action.label)}</button>` : ""}`;
     if (action) t.querySelector("button").onclick = () => { t.remove(); action.run(); };
-    document.body.append(t); clearTimeout(toastT); toastT = setTimeout(() => t.remove(), action ? 6000 : 2200);
+    // it slides in from the right; a swipe to the right sends it away
+    let x0 = null, dx = 0;
+    const away = () => { t.classList.add("out"); setTimeout(() => t.remove(), 360); };
+    t.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) return; x0 = e.clientX; dx = 0; t.style.transition = "none"; });
+    t.addEventListener("pointermove", (e) => { if (x0 == null) return; dx = e.clientX - x0; t.style.transform = dx > 0 ? `translateX(${dx}px)` : ""; });
+    const up = () => { if (x0 == null) return; x0 = null; t.style.transition = ""; t.style.transform = ""; if (dx > 60) away(); };
+    t.addEventListener("pointerup", up); t.addEventListener("pointercancel", up);
+    document.body.append(t); clearTimeout(toastT); toastT = setTimeout(away, action ? 6000 : 2600);
   };
   const choose = ({ eyebrow, title, text, options }) => {
     const v = document.createElement("div"); v.className = "veil";
@@ -5842,7 +5879,16 @@ html[data-v="host"] .toast, html[data-v="host"] .inv-pop { bottom: calc(112px + 
     if (!g || !me) { if (el) el.hidden = true; R.classList.remove("gp-on"); return; }
     if (!el) { el = document.createElement("button"); el.id = "goPill"; el.type = "button";
       el.onclick = () => { haptic("tap"); go(canHost() && S.on.gameId ? "host" : my.seat && !my.seat.seen_at ? "card" : "player"); }; document.body.append(el); }
-    const host = canHost() && S.on.gameId, fresh = !host && my.seat && !my.seat.seen_at;
+    const host = canHost() && S.on.gameId, fresh = !host && my.seat && !my.seat.seen_at, key = `${g.id || ""}|${ph}|${g.round || 0}|${fresh ? 1 : 0}`;
+    if (!el.dataset.sw) { el.dataset.sw = "1"; let x0 = null, dx = 0;
+      el.addEventListener("pointerdown", (e) => { x0 = e.clientX; dx = 0; el.style.transition = "none"; });
+      el.addEventListener("pointermove", (e) => { if (x0 == null) return; dx = e.clientX - x0; el.style.transform = dx > 0 ? `translateX(${dx}px)` : ""; });
+      const up = () => { if (x0 == null) return; x0 = null; el.style.transition = ""; el.style.transform = "";
+        if (dx > 60) { drawGoPill.gone = el.dataset.key; el.hidden = true; R.classList.remove("gp-on"); } };
+      el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+      el.addEventListener("click", (e) => { if (Math.abs(dx) > 8) { e.stopImmediatePropagation(); e.preventDefault(); } }, true); }
+    el.dataset.key = key;
+    if (drawGoPill.gone === key) { el.hidden = true; R.classList.remove("gp-on"); return; }
     el.hidden = false; R.classList.add("gp-on"); el.className = `go-pill ${fresh ? "fresh" : ph}`;
     el.setAttribute("aria-label", fresh ? "Пришла твоя карта — открыть" : "Игра идёт — открыть");
     el.innerHTML = `<span class="gp-ic">${fresh || ph === "setup" ? IC_CARD : ph === "night" ? IC_MOON : IC_SUN}</span><span class="gp-t"><b>${fresh ? "Пришла твоя карта" : host ? "Ты ведёшь игру" : "Игра идёт"}</b><small>${fresh ? "нажми, чтобы открыть" : esc(phaseText(ph, g.round || 0))}</small></span><em aria-hidden="true">›</em>`;
@@ -6772,7 +6818,12 @@ html[data-v="host"] .toast, html[data-v="host"] .inv-pop { bottom: calc(112px + 
     const w = winHint();
     const win = w ? `<div class="win-hint"><span>${w.text}</span><button class="pill sm" type="button" data-win="${w.team}" style="margin:4px">${TEAM[w.team].won.toLowerCase()}</button></div>` : "";
     const log = f.log.length ? `<details class="hc-log"><summary>Журнал игры · ${f.log.length}</summary>${f.log.map((l) => `<div>${l.phase === "night" ? "ночь" : "день"} ${l.round}: ${esc(l.text)}</div>`).join("")}</details>` : "";
+    const keepX = {}; box.querySelectorAll(".hn-act").forEach((el) => { const k0 = [...el.classList].find((c) => c.startsWith("k-")); if (k0) keepX[k0] = el.querySelector(".hn-row")?.scrollLeft || 0; });
+    const keepLog = !!box.querySelector(".hc-log[open]"), keepY = window.scrollY;
     box.innerHTML = `<div class="hc">${head}${ph === "day" ? dayTimer.html() : ""}${win}${body}${players}${log}</div>`;
+    box.querySelectorAll(".hn-act").forEach((el) => { const k0 = [...el.classList].find((c) => c.startsWith("k-")), row = el.querySelector(".hn-row"); if (row && keepX[k0]) row.scrollLeft = keepX[k0]; });
+    if (keepLog) box.querySelector(".hc-log")?.setAttribute("open", "");
+    if (Math.abs(window.scrollY - keepY) > 2) window.scrollTo(0, keepY);
     dayTimer.paint();
   };
   // a player's card for the host: fouls, out / back, a guest's card, a replacement
@@ -8026,18 +8077,24 @@ html[data-v="host"] .toast, html[data-v="host"] .inv-pop { bottom: calc(112px + 
      Everything lives on this phone (localStorage): nothing is written to the database and no money moves. ---------- */
   const DX_LIST = [
     { k: "phuket", code: "HKT", tag: "PHUKET", fl: ["#D8232F", "#fff", "#27348B", "#27348B", "#fff", "#D8232F"], name: "Дача Пхукет", to: "Дачу Пхукет", at: "Даче Пхукет", short: "Пхукет", where: "Пхукет, Таиланд", pin: [98.335, 7.83] },
-    { k: "bali", code: "DPS", tag: "BALI", fl: ["#D8232F", "#fff"], name: "Дача Бали", to: "Дачу Бали", at: "Даче Бали", short: "Бали", where: "Бали, Индонезия", price: 500, n: 48, pin: [115.13, -8.65] },
-    { k: "moscow", code: "MOW", tag: "MOSCOW", fl: ["#fff", "#2A47B8", "#D8232F"], name: "Дача Москва", to: "Дачу Москва", at: "Даче Москва", short: "Москва", where: "Москва", soon: true },
-    { k: "spb", code: "LED", tag: "PITER", fl: ["#fff", "#2A47B8", "#D8232F"], name: "Дача Петербург", to: "Дачу Петербург", at: "Даче Петербург", short: "Петербург", where: "Санкт-Петербург", soon: true },
+    { k: "bali", code: "DPS", tag: "BALI", fl: ["#D8232F", "#fff"], name: "Дача Бали", to: "Дачу Бали", at: "Даче Бали", short: "Бали", where: "Бали, Индонезия", pin: [115.13, -8.65], in: "на Бали" },
+    { k: "danang", code: "DAD", tag: "DANANG", fl: ["#DA251D"], star: true, name: "Дача Дананг", to: "Дачу Дананг", at: "Даче Дананг", short: "Дананг", where: "Дананг, Вьетнам", in: "в Дананге" },
+    { k: "moscow", code: "MOW", tag: "MOSCOW", fl: ["#fff", "#2A47B8", "#D8232F"], name: "Дача Москва", to: "Дачу Москва", at: "Даче Москва", short: "Москва", where: "Москва", in: "в Москве" },
+    { k: "spb", code: "LED", tag: "PITER", fl: ["#fff", "#2A47B8", "#D8232F"], name: "Дача Петербург", to: "Дачу Петербург", at: "Даче Петербург", short: "Петербург", where: "Санкт-Петербург", in: "в Петербурге" },
   ];
   const DX_BALI = [[114.432, -8.17], [114.5, -8.095], [114.58, -8.125], [114.65, -8.14], [114.8, -8.175], [114.92, -8.19], [115.03, -8.16], [115.09, -8.11], [115.18, -8.07], [115.33, -8.125], [115.5, -8.21], [115.59, -8.27], [115.66, -8.33], [115.71, -8.39],
     [115.65, -8.46], [115.57, -8.51], [115.51, -8.535], [115.44, -8.56], [115.36, -8.6], [115.29, -8.65], [115.26, -8.69], [115.225, -8.75], [115.235, -8.8], [115.19, -8.84], [115.13, -8.845], [115.085, -8.83], [115.12, -8.79], [115.16, -8.775], [115.165, -8.72],
     [115.15, -8.685], [115.13, -8.66], [115.087, -8.62], [114.99, -8.54], [114.95, -8.5], [114.81, -8.42], [114.63, -8.39], [114.52, -8.33], [114.45, -8.25]];
   const dxGet = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
   const dxSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-  const dxOn = () => canGrant && dxGet("dachaBeta", 1) !== 0;
+  const dxOn = () => !!me && dxGet("dachaBeta", 1) !== 0;   // 15.11: on for everybody (the owner can switch it off for himself in «тест игр»)
   const dxOf = (k) => DX_LIST.find((d) => d.k === k);
-  const dxPaid = (k) => k === "phuket" || dxGet("dachaPaid", []).includes(k);
+  // 15.11: nobody has access to another dacha yet; a ticket is bought in the community bot
+  const dxPaid = (k) => k === "phuket";
+  const DX_BOT = "https://t.me/dacha_community_bot";
+  const dxBot = () => { haptic("tap"); try { tg?.openTelegramLink ? tg.openTelegramLink(DX_BOT) : window.open(DX_BOT, "_blank"); } catch { window.open(DX_BOT, "_blank"); } };
+  // where each dacha's map looks: [lng, lat, zoom]
+  const DX_GEO = { phuket: [98.335, 7.93, 9.6], bali: [115.15, -8.5, 8.6], danang: [108.21, 16.04, 11], moscow: [37.62, 55.75, 9.2], spb: [30.32, 59.94, 9.4] };
   const dxCity = () => { const c = dxGet("dachaCity", "phuket"); return dxOn() && dxOf(c) && dxPaid(c) ? c : "phuket"; };
   // a coast line (lon/lat) fitted into a 100×100 box
   const dxShape = (pts) => {
@@ -8050,22 +8107,22 @@ html[data-v="host"] .toast, html[data-v="host"] .inv-pop { bottom: calc(112px + 
   const dxEmb = (k) => { const g = dxGeo(k);
     return `<span class="dx-emb"><svg viewBox="0 0 100 100" aria-hidden="true">${g ? `<path d="${g.d}" fill="currentColor"/>` : k === "moscow"
       ? `<circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="50" cy="50" r="21" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="50" cy="50" r="6" fill="currentColor"/>`
+      : k === "danang" ? `<circle cx="50" cy="42" r="17" fill="currentColor"/><path d="M8 70c7-7 14-7 21 0s14 7 21 0 14-7 21 0 14 7 21 0M8 86c7-7 14-7 21 0s14 7 21 0 14-7 21 0 14 7 21 0" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>`
       : `<path d="M8 66h84M16 66 44 36M84 66 56 36M8 84c7-7 14-7 21 0s14 7 21 0 14-7 21 0 14 7 21 0" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`}</svg></span>`; };
-  const dxState = (d, n) => (dxPaid(d.k) ? "твоя" : d.soon ? "скоро" : `вход ${d.price} ฿`);
+  const dxState = (d) => (dxPaid(d.k) ? "твоя" : "в боте");
   const dxApply = () => { const on = dxOn(), c = dxCity(), h = document.documentElement;
     h.classList.toggle("dx-away", on && c !== "phuket"); if (on) h.dataset.dx = c; else delete h.dataset.dx; };
   // the stub is off — the app is simply open in that dacha (the owner asked for no flight in between)
   const DX_SEEN = 2;   // raise it to show the entrance once more to those who have already chosen
   const dxGo = (k) => { dxSet("dachaCity", k); dxSet("dachaSeen", DX_SEEN);
     const gate = document.querySelector(".dx-gate"); if (gate) { gate.classList.add("out"); setTimeout(() => gate.remove(), 320); }
-    dxApply(); S.view === "hub" ? renderHub() : go("hub"); window.scrollTo(0, 0); };
+    dxApply(); if (S.view === "hub") { renderHub(); window.scrollTo(0, 0); } else go(S.view, S.view === "profile" ? profileId : S.view === "game" ? gameId : undefined); };
   // a ticket: the big pass that opens when you pick a dacha. Yours — «Лететь»; not yours — a test purchase (nothing is charged), a stamp, then the flight
   const dxBars = (k) => { let x = 0; const sd = [...(k + "dacha")].map((ch) => ch.charCodeAt(0));
     return `<svg class="dx-bars" viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true">${Array.from({ length: 40 }, (_, i) => { const w = 1 + ((sd[i % sd.length] * (i + 3)) % 3), g = 1 + ((sd[(i + 2) % sd.length] + i) % 2), r = x + w <= 120 ? `<rect x="${x}" y="0" width="${w}" height="30"/>` : ""; x += w + g; return r; }).join("")}</svg>`; };
-  const dxCount = (d) => (d.k === "phuket" ? people.filter((q) => !lockedIds.has(q.id)).length : d.n) || 0;
+  const dxCount = (d) => (d.k === "phuket" ? people.filter((q) => !lockedIds.has(q.id)).length : 0);
   const dxTicket = (k) => {
     const d = dxOf(k); if (!d) return; document.querySelector(".dx-open")?.remove();
-    if (d.soon) return toast(`${d.name} откроется позже`);
     let mine = dxPaid(k); const n = dxCount(d), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const v = document.createElement("div"); v.className = `dx-open v3 c-${k}${mine ? " ready" : ""}`; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", `Билет в ${d.to}`);
     v.innerHTML = `<button class="dx-open-x" type="button" data-close aria-label="Закрыть">×</button>
@@ -8074,14 +8131,14 @@ html[data-v="host"] .toast, html[data-v="host"] .inv-pop { bottom: calc(112px + 
           <div class="dx-tk-top"><span>билет в дачу</span><b>${d.code}</b></div>
           <div class="dx-tk-art">${dxEmb(k)}</div>
           <h2>${d.name}</h2><p>${d.where}</p>
-          <div class="dx-tk-f"><span><small>дачников</small><b>${n || "—"}</b></span><span><small>вход</small><b data-dxin>${mine ? "твой билет" : `${d.price} ฿ / мес`}</b></span></div>
+          <div class="dx-tk-f"><span><small>дачников</small><b>${n || "—"}</b></span><span><small>вход</small><b data-dxin>${mine ? "твой билет" : "в боте"}</b></span></div>
           <i class="dx-stamp" hidden>оплачено</i>
         </div>
         <button class="dx-tk-stub" type="button" data-dxstub aria-label="Оторвать корешок и лететь">
           <span class="dx-pull"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.500 12.500 12 19l6.500-6.500"/></svg>потяни вниз и оторви</span>
           ${dxBars(k)}<small>${d.code} · DACHA · ${new Date().getFullYear()}</small></button>
       </div>
-      ${mine ? "" : `<button class="dx-fly-btn" type="button" data-dxbuy>Купить билет · ${d.price} ฿</button><small class="dx-test">Тестовая покупка: деньги не списываются</small>`}`;
+      ${mine ? "" : `<button class="dx-fly-btn" type="button" data-dxbuy>Купить билет в боте</button><small class="dx-test">Откроется @dacha_community_bot: там цены и оплата</small>`}`;
     const stub = v.querySelector("[data-dxstub]"), main = v.querySelector(".dx-tk-main");
     let busy = false, gone = false, drag = null;
     const fly = (dx = 0) => { if (gone) return; gone = true; haptic("card"); stub.style.animation = "none";
@@ -8105,10 +8162,7 @@ html[data-v="host"] .toast, html[data-v="host"] .inv-pop { bottom: calc(112px + 
       if (busy || gone) return;
       if (e.target === v || e.target.closest("[data-close]")) return v.remove();
       const b = e.target.closest("[data-dxbuy]"); if (!b || b.disabled) return;
-      busy = true; b.disabled = true; b.textContent = "Оплата…"; haptic("tap");
-      setTimeout(() => { dxSet("dachaPaid", [...new Set([...dxGet("dachaPaid", []), k])]); mine = true; busy = false;
-        v.querySelector(".dx-stamp").hidden = false; v.querySelector("[data-dxin]").textContent = "твой билет"; haptic("card");
-        b.remove(); v.querySelector(".dx-test")?.remove(); v.classList.add("ready"); }, 750);
+      v.remove(); dxBot();
     });
     document.body.append(v);
   };
@@ -8119,14 +8173,13 @@ html[data-v="host"] .toast, html[data-v="host"] .inv-pop { bottom: calc(112px + 
     const v = document.createElement("div"); v.className = "veil bank-veil";
     v.innerHTML = `<div class="bank dx-pay" role="dialog" aria-modal="true" aria-label="Как попасть в Дачу">
         <div><div class="eyebrow">ты пока не в даче</div><h2 class="h2">Как попасть в Дачу</h2></div>
-        <p class="lead" style="margin:0">Дача — закрытое сообщество, в каждом городе своё. Попасть можно по приглашению дачника или купив билет.</p>
-        <div class="dx-cards">${DX_LIST.map((d, i) => `<button class="dx-card ${d.soon ? "off" : ""} c-${d.k}" type="button" data-dxj="${d.k}" style="--i:${i}">${dxEmb(d.k)}<span class="dx-t"><b>${d.name}</b><small>${d.where}</small></span><em>${d.soon ? "скоро" : d.price ? `билет ${d.price} ฿` : "по приглашению"}</em></button>`).join("")}</div>
+        <p class="lead" style="margin:0">Дача — закрытое сообщество, в каждом городе своё. Попасть можно по приглашению дачника или купив билет в боте @dacha_community_bot.</p>
+        <div class="dx-cards">${DX_LIST.map((d, i) => `<button class="dx-card ${d.soon ? "off" : ""} c-${d.k}" type="button" data-dxj="${d.k}" style="--i:${i}">${dxEmb(d.k)}<span class="dx-t"><b>${d.name}</b><small>${d.where}</small></span><em>${d.k === "phuket" ? "по приглашению" : "в боте"}</em></button>`).join("")}</div>
         <button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`;
     v.addEventListener("click", (e) => {
       if (e.target === v || e.target.closest("[data-close]")) return v.remove();
       const b = e.target.closest("[data-dxj]"); if (!b) return; const d = dxOf(b.dataset.dxj); haptic("tap");
-      if (d.soon) return toast(`${d.name} откроется позже`);
-      if (!d.price) return toast("Здесь будет заявка: её увидят ведущие Дачи Пхукет");
+      if (d.k === "phuket") return toast("В Дачу Пхукет зовут дачники: попроси приглашение у знакомого");
       v.remove(); dxTicket(d.k);
     });
     document.body.append(v);
@@ -8138,16 +8191,16 @@ html[data-v="host"] .toast, html[data-v="host"] .inv-pop { bottom: calc(112px + 
       <path d="M204 6h21a19 19 0 0 1 19 19v100a19 19 0 0 1-19 19h-21z" fill="#111"/>${[18, 31, 44, 57, 70, 83, 96, 109, 122, 135].map((y) => `<circle cx="204" cy="${y}" r="2.700" fill="#fff"/>`).join("")}
       <text transform="translate(230.500 75) rotate(90)" text-anchor="middle" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" letter-spacing="1.500">${d.tag}</text>
       <path transform="translate(118 30) scale(.9)" d="M0-2.500h11L18-13h4l-3.500 10.500H25c2.500 0 4.500 1.100 4.500 2.500S27.500 2.500 25 2.500h-6.500L22 13h-4L11 2.500H0L-2.500 7h-3L-4 0l-1.500-7h3z" fill="#111"/>
-      <g stroke="#111" stroke-width="1.200">${d.fl.map((c, i) => `<rect x="156" y="${(18 + (i * 24) / d.fl.length).toFixed(2)}" width="38" height="${(24 / d.fl.length).toFixed(2)}" fill="${grey ? (c === "#fff" ? "#fff" : i % 2 ? "#9AA3B5" : "#6E7890") : c}" stroke="none"/>`).join("")}<rect x="156" y="18" width="38" height="24" fill="none"/></g>
+      <g stroke="#111" stroke-width="1.200">${d.fl.map((c, i) => `<rect x="156" y="${(18 + (i * 24) / d.fl.length).toFixed(2)}" width="38" height="${(24 / d.fl.length).toFixed(2)}" fill="${grey ? (c === "#fff" ? "#fff" : i % 2 ? "#9AA3B5" : "#6E7890") : c}" stroke="none"/>`).join("")}<rect x="156" y="18" width="38" height="24" fill="none"/></g>${d.star ? `<polygon points="175.0,21.5 177.1,27.2 183.1,27.4 178.3,31.1 180.0,36.9 175.0,33.5 170.0,36.9 171.7,31.1 166.9,27.4 172.9,27.2" fill="#FFDA1A"/>` : ""}
       <text x="20" y="111" fill="#111" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="80" font-weight="900" textLength="172" lengthAdjust="spacingAndGlyphs">${d.code}</text>
       <text x="21" y="134" fill="#111" font-family="Menlo,Consolas,monospace" font-size="10.500" font-weight="700" textLength="170" lengthAdjust="spacingAndGlyphs">${d.tag} INTERNATIONAL DACHA</text></svg>`;
   const DX_LOCK = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2.800" fill="currentColor"/><path d="M8.200 10.500V7.900a3.800 3.800 0 0 1 7.600 0v2.600" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round"/></svg>`;
   const dxPlanets = (host, { cur, onFocus, onPick, hero }) => {
     const order = [dxOf(cur), ...DX_LIST.filter((d) => d.k !== cur)];
     host.innerHTML = `<div class="dx-pl-row">${order.map((d) => { const mine = dxPaid(d.k);
-        return `<button class="dx-pl ${mine ? "mine" : "lock"} c-${d.k}" type="button" data-dxp="${d.k}" aria-label="${d.name}${mine ? "" : d.soon ? ": скоро" : ": закрыта"}">
+        return `<button class="dx-pl ${mine ? "mine" : "lock"} c-${d.k}" type="button" data-dxp="${d.k}" aria-label="${d.name}${mine ? "" : ": закрыта"}">
           <span class="dx-pl-g">${hero && d.k === cur ? `<span class="dx-orb" aria-hidden="true"><i><svg viewBox="-13 -10 26 20"><path d="M11 0-9-8-4 0-9 8Z"/></svg></i></span>` : ""}<img src="logo-dacha-hub.webp?v=2" alt="" draggable="false" decoding="async">${dxTag(d, false)}${mine ? "" : `<i class="dx-lock">${DX_LOCK}</i>`}</span>
-          ${hero && d.k === cur ? "" : `<span class="dx-pl-n"><b>${d.name}</b><small>${d.k === cur ? "ты здесь" : mine ? "твой билет — лететь" : d.soon ? "скоро откроется" : `закрыта · ${d.price} ฿`}</small></span>`}</button>`; }).join("")}</div>
+          ${hero && d.k === cur ? "" : `<span class="dx-pl-n"><b>${d.name}</b><small>${d.k === cur ? "ты здесь" : mine ? "твой билет — лететь" : "закрыта · билет в боте"}</small></span>`}</button>`; }).join("")}</div>
       <div class="dx-dots" aria-hidden="true">${order.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>`;
     const row = host.querySelector(".dx-pl-row"), items = [...row.children], dots = [...host.querySelectorAll(".dx-dots i")]; let focus = 0, raf = 0, geo = [];
     const measure = () => { geo = items.map((el) => [el.offsetLeft, el.offsetWidth]); };   // sizes are read once, not on every frame of the swipe
@@ -8166,7 +8219,7 @@ html[data-v="host"] .toast, html[data-v="host"] .inv-pop { bottom: calc(112px + 
   const dxTix = (d) => { const n = dxCount(d), mine = dxPaid(d.k);
     return `<button class="dx-tix1 ${mine ? "mine" : "off"} c-${d.k}" type="button" data-dxt="${d.k}" style="--i:0"><span class="tx-code">${d.code}</span>
       <span class="tx-t"><b>${d.name}</b><small>${d.where}${n ? ` · ${n} ${plural(n, "дачник", "дачника", "дачников")}` : ""}</small></span>
-      <span class="tx-stub">${dxEmb(d.k)}<em>${mine ? "открыть" : d.soon ? "скоро" : `${d.price} ฿`}</em></span></button>`; };
+      <span class="tx-stub">${dxEmb(d.k)}<em>${mine ? "открыть" : "в боте"}</em></span></button>`; };
   // the entrance: swipe the planets, the ticket of the one in the middle lies under it
   const dxWelcome = () => {
     if (!dxOn() || document.querySelector(".dx-gate")) return;
@@ -8206,13 +8259,36 @@ html[data-v="host"] .toast, html[data-v="host"] .inv-pop { bottom: calc(112px + 
         if (!i) return `<section class="dx-sl cur c-${d.k}"><div class="dx-sl-t">
             <button class="dx-hello" type="button" data-dxme>${avaP(me)}<span>Привет,<b>${esc(nm)}</b></span></button>
             <div id="dxMini"></div></div>
-          <button class="dx-sl-p" type="button" data-dxp="${d.k}" aria-label="${d.name}">${dxPlanet(d, true, true)}</button></section>`;
+          <button class="dx-sl-p" type="button" data-dxmap="${d.k}" aria-label="Карта: ${d.name}">${dxPlanet(d, true, true)}<span class="dx-where">где кто</span></button></section>`;
         return `<section class="dx-sl ${mine ? "mine" : "lock"} c-${d.k}"><div class="dx-sl-t">
-            <span class="dx-sl-k">${mine ? "твой билет" : d.soon ? "скоро откроется" : "закрытая дача"}</span>
-            <h2>${d.name}</h2><small>${d.where}${n ? ` · ${n} ${plural(n, "дачник", "дачника", "дачников")}` : ""}</small>
-            ${d.soon ? "" : `<button class="dx-sl-b" type="button" data-dxp="${d.k}">${mine ? "Перелететь" : `Купить билет · ${d.price} ฿`}</button>`}</div>
-          <button class="dx-sl-p" type="button" data-dxp="${d.k}" aria-label="${d.name}">${dxPlanet(d, mine, false)}</button></section>`; }).join("")}</div>
+            <span class="dx-sl-k">${mine ? "твой билет" : "закрытая дача"}</span>
+            <h2>${d.name}</h2><small>${d.where} · ${n ? `${n} ${plural(n, "дачник", "дачника", "дачников")}` : "пока пусто"}</small>
+            <span class="dx-sl-bs"><button class="dx-sl-b" type="button" data-dxp="${d.k}">${mine ? "Перелететь" : "Купить в боте"}</button><button class="dx-sl-m" type="button" data-dxmap="${d.k}">где кто</button></span></div>
+          <button class="dx-sl-p" type="button" data-dxmap="${d.k}" aria-label="Карта: ${d.name}">${dxPlanet(d, mine, false)}</button></section>`; }).join("")}</div>
       <div class="dx-dots" aria-hidden="true">${order.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>`;
+  };
+  const dxMap = async (k) => {
+    const d = dxOf(k); if (!d) return;
+    if (k === "phuket") { crewTab = "map"; return go("crew"); }
+    const [lng, lat, z] = DX_GEO[k] || DX_GEO.phuket;
+    const v = document.createElement("div"); v.className = "dx-map";
+    v.innerHTML = `<div class="dx-map-h"><button class="dx-map-x" type="button" data-close aria-label="Закрыть">×</button><span><small>карта</small><b>${d.name}</b></span><em data-n>…</em></div><div class="dx-map-m" id="dxMapM"></div>
+      <div class="dx-map-note" data-note>Ищу дачников…</div>`;
+    v.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) { try { v._map?.remove(); } catch {} v.remove(); } });
+    document.body.append(v);
+    try { await loadLeaflet(); } catch {}
+    if (!v.isConnected) return;
+    if (!window.maplibregl) { v.querySelector("[data-note]").textContent = "Карта не загрузилась. Проверь интернет"; return; }
+    const m = (v._map = new maplibregl.Map({ container: v.querySelector("#dxMapM"), style: "https://tiles.openfreemap.org/styles/liberty", center: [lng, lat], zoom: z, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, touchPitch: false }));
+    m.touchZoomRotate.disableRotation();
+    m.on("load", () => { try { m.getStyle().layers.forEach((l) => { if (l.type === "symbol" && l.layout?.["text-field"]) m.setLayoutProperty(l.id, "text-field", ["coalesce", ["get", "name:ru"], ["get", "name:en"], ["get", "name"]]); }); } catch {} });
+    const near = (x) => x.visible !== false && x.lat != null && Math.abs(x.lat - lat) < 1.4 && Math.abs(x.lng - lng) < 1.6;
+    let pres = [];
+    try { const since = new Date(Date.now() - 24 * 3600e3).toISOString(); const { data } = await sb.from("world_presence").select("user_id, lat, lng, visible, updated_at").gte("updated_at", since); pres = (data || []).filter(near); } catch {}
+    if (!v.isConnected) return;
+    pres.forEach((x) => { const el = document.createElement("div"); el.className = "dx-mk"; el.innerHTML = avaP({ ...personOf(x.user_id), id: x.user_id }); new maplibregl.Marker({ element: el }).setLngLat([x.lng, x.lat]).addTo(m); });
+    v.querySelector("[data-n]").textContent = pres.length ? `${pres.length} ${plural(pres.length, "дачник", "дачника", "дачников")}` : "пока никого";
+    v.querySelector("[data-note]").textContent = pres.length ? "Здесь видны те, кто показывает себя на карте" : `Пока здесь никого. Как только дачник окажется ${d.in || "здесь"} и включит себя на карте, он появится тут`;
   };
   const dxPagerBind = (pg) => {
     const row = pg.querySelector(".dx-pg-row"), dots = [...pg.querySelectorAll(".dx-dots i")]; let at = 0, raf = 0;
@@ -8226,6 +8302,7 @@ html[data-v="host"] .toast, html[data-v="host"] .inv-pop { bottom: calc(112px + 
     if (!pg) { pg = document.createElement("div"); pg.id = "dxBar"; pg.className = "dx-pg";
       pg.addEventListener("click", (e) => {
         if (e.target.closest("[data-dxme]")) { haptic("tap"); return go("profile", me.id); }
+        const mp = e.target.closest("[data-dxmap]"); if (mp) { haptic("tap"); return dxMap(mp.dataset.dxmap); }
         const b = e.target.closest("[data-dxp]"); if (b) { if (b.dataset.dxp !== dxCity()) dxPick(b.dataset.dxp); return; }
         if (e.target.closest("[data-kind]")) return dxEvClick(e);
       }); }
@@ -8288,7 +8365,7 @@ html[data-v="host"] .toast, html[data-v="host"] .inv-pop { bottom: calc(112px + 
       bt.hidden = !list.length;
       bt.innerHTML = list.map((x) => { const pp = personOf(x.id); return `<button class="dx-bdt" type="button" data-bd="${x.id}">${avaP({ ...pp, id: x.id })}<span><small>сегодня день рождения</small><b>${esc(pp.nick)}</b></span><em>поздравить</em></button>`; }).join(""); }
   };
-  setInterval(() => { if (canGrant && S.view === "hub" && !document.hidden && $("dxMini")) { try { dxEvDraw(); } catch {} } }, 60000);   // the countdown  setInterval(() => { if (canGrant && S.view === "hub" && !document.hidden && $("dxMine")) { try { dxEvDraw(); } catch {} } }, 60000);   // the countdown
+  setInterval(() => { if (dxOn() && S.view === "hub" && !document.hidden && $("dxMini")) { try { dxEvDraw(); } catch {} } }, 60000);   // the countdown  setInterval(() => { if (canGrant && S.view === "hub" && !document.hidden && $("dxMine")) { try { dxEvDraw(); } catch {} } }, 60000);   // the countdown
   // the tab «Ивенты» (the old «Игры»): the offline games, then the online ones, then the events of dachniki. The blocks are the home page's own, moved (and moved back when the beta is off)
   // the tab «Ивенты» (beta): a signed block «Ивенты» — mafia, sport, Бункерные and the events of dachniki — then a separate block «Игры». Without the beta everything goes back
   const dxGamesTab = () => {
@@ -8316,7 +8393,7 @@ html[data-v="host"] .toast, html[data-v="host"] .inv-pop { bottom: calc(112px + 
       if (!dxOn()) return;
       if (S.view === "hub") { const b0 = $("dxBar"); if (b0) b0.dataset.key = ""; try { dxHub(); } catch {} }
       if (dxGet("dachaSeen", 0) === DX_SEEN) return;                                                            // the dacha is chosen once, on the first entry
-      if (S.on.gameId || my.seat || S.view === "game" || document.querySelector(".veil")) return;   // never over a game that is on
+      if (S.on.gameId || my.seat || S.view !== "hub" || document.querySelector(".veil, .inv-pop, .dx-open")) return;   // only over the home page: never over a game, a card or a screen opened from a link
       dxWelcome();
     });
   };
@@ -8339,7 +8416,7 @@ html[data-v="host"] .toast, html[data-v="host"] .inv-pop { bottom: calc(112px + 
     if (!people.length) need.push(loadPeople());
     if (need.length) Promise.all(need).then(() => { if (S.view === "hub") { drawCrewBtn(); drawWeek(); drawHubGames(); } }).catch(() => {});
     loadBdays().then(() => { if (S.view === "hub") drawHubBdays(); }).catch(() => {});
-    loadCevents().then(() => { if (S.view === "hub") { drawWeek(); drawHubCev(); } }).catch(() => {});
+    loadCevents().then(() => { if (S.view === "hub") { drawWeek(); drawHubCev(); } if (S.view === "online") drawHubCev(); }).catch(() => {});
     subscribeCevents();
     drawHubCev();
     drawHubBdays();
@@ -9952,7 +10029,7 @@ html[data-v="host"] .toast, html[data-v="host"] .inv-pop { bottom: calc(112px + 
   const subscribeCevents = () => {
     if (ce.chan || !sb || !me) return;
     let t = 0;
-    const again = () => { clearTimeout(t); t = setTimeout(async () => { try { await loadCevents(); } catch { return; } if (S.view === "hub") { drawWeek(); drawHubCev(); } if (S.view === "cevent") drawCev(); if (S.view === "requests") renderReq(); }, 600); };
+    const again = () => { clearTimeout(t); t = setTimeout(async () => { try { await loadCevents(); } catch { return; } if (S.view === "hub") { drawWeek(); drawHubCev(); } if (S.view === "online") { drawHubCev(); drawHubGames(); } if (S.view === "cevent") drawCev(); if (S.view === "requests") renderReq(); }, 600); };
     ce.chan = sb.channel("cevents").on("postgres_changes", { event: "*", schema: "public", table: "cevents" }, again).on("postgres_changes", { event: "*", schema: "public", table: "csignups" }, again).on("postgres_changes", { event: "*", schema: "public", table: "ctrip" }, again).subscribe();
   };
   const ceJoin = async (e, day, on) => {
@@ -10106,7 +10183,7 @@ html[data-v="host"] .toast, html[data-v="host"] .inv-pop { bottom: calc(112px + 
       v.querySelector(".ce-days .wd[aria-selected=\"true\"]")?.scrollIntoView({ block: "nearest", inline: "center" });
     };
     draw();
-    v.addEventListener("input", pv); v.addEventListener("change", () => setTimeout(pv, 0));
+    v.addEventListener("input", pv); v.addEventListener("change", (e) => { if (e.target.name === "dd" && e.target.value) v.querySelectorAll("[data-ced]").forEach((x) => x.setAttribute("aria-selected", "false")); setTimeout(pv, 0); });
     v.addEventListener("click", async (e) => {
       if (e.target === v || e.target.closest("[data-close]")) return v.remove();
       const b = e.target.closest("button"); if (!b) return;
@@ -10126,11 +10203,11 @@ html[data-v="host"] .toast, html[data-v="host"] .inv-pop { bottom: calc(112px + 
           if (!f.elements.ti.value.trim()) { f.elements.ti.focus(); throw new Error("Напиши название"); }
           let place_id = f.elements.plid.value || null, place = null, mapLink = [];
           if (place_id === "new") { place_id = null; place = f.elements.pln.value.trim(); if (!place) throw new Error("Напиши название локации"); const mu = ceUrl(f.elements.plu.value); if (mu) mapLink = [{ label: "Локация на карте", url: mu }]; }
-          const { data: id, error } = await sb.rpc("create_cevent", { kind, title: f.elements.ti.value, emoji, description: f.elements.de.value, day: f.elements.dd?.value || day, start_time: f.elements.tm.value || "19:00", weekly: kind === "trip" ? false : weekly, place_id, place, price: parseInt(f.elements.pr.value, 10) || 0, links: [...mapLink, ...links.map((l) => ({ label: l.label.trim(), url: ceUrl(l.url) })).filter((l) => l.url)] });
+          const { data: id, error } = await sb.rpc("create_cevent", { kind, title: f.elements.ti.value, emoji, description: f.elements.de.value, day: f.elements.dd?.value || day, start_time: f.elements.tm.value || "19:00", weekly: kind === "trip" ? false : weekly, place_id, place, price: Math.min(10000, Math.max(0, parseInt(f.elements.pr.value, 10) || 0)), links: [...mapLink, ...links.map((l) => ({ label: l.label.trim(), url: ceUrl(l.url) })).filter((l) => l.url)] });
           if (error) throw error;
           sb.functions.invoke("tg", { body: { action: "cevent_submitted", id } }).catch(() => {});
           haptic("card"); toast("Отправлено на проверку ✓ Бот напишет, когда одобрят"); v.remove();
-          await loadCevents(); if (S.view === "hub") drawHubCev();
+          await loadCevents(); if (S.view === "hub" || S.view === "online") drawHubCev();
         } catch (x) { err.textContent = String(x?.message || x).replace(/^check:\s*/, "Проверка бота: "); err.scrollIntoView({ block: "center", behavior: "smooth" }); }
         finally { busy = false; }
       }
@@ -12823,7 +12900,7 @@ html[data-v="host"] .toast, html[data-v="host"] .inv-pop { bottom: calc(112px + 
     b.addEventListener("pointermove", (e) => { if (x0 == null) return; dx = e.clientX - x0; b.style.transform = dx > 0 ? `translateX(${dx}px)` : ""; });
     const up = () => { if (x0 == null) return; x0 = null; b.style.transition = ""; b.style.transform = ""; if (dx > 70) away(); };
     b.addEventListener("pointerup", up); b.addEventListener("pointercancel", up);
-    b.onclick = () => { if (Math.abs(dx) > 8 || gone) return; gone = true; b.remove(); onClick?.(); };
+    b.onclick = () => { if (Math.abs(dx) > 8 || gone) return; gone = true; b.remove(); document.querySelector(".dx-gate")?.remove(); onClick?.(); };
     document.body.append(b);
     try { navigator.vibrate?.([40, 60, 40]); } catch {} haptic("card");
     setTimeout(away, ms);
