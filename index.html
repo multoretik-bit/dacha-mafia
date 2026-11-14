@@ -4822,6 +4822,37 @@ html.gp-on body:has(.inv-pop) .toast { bottom: calc(236px + env(safe-area-inset-
 .dx-open { align-content: safe center; }
 /* 9. iOS zooms into fields smaller than 16px: the fields people type in are 16px */
 .ce2 .field, .ce-link .field, #pickQ, #crewQ, .sub-q, .pick-sheet [data-q], .ts-sheet [data-q], #gcIn { font-size: 16px; }
+
+/* my next event: the same luggage tag as the one on the planet */
+.dx-mini.tk > button { --px: 0; grid-template-columns: minmax(0, 1fr) 92px; min-height: 66px; border-radius: 14px; background: #fff; color: #111; -webkit-mask: none; mask: none; box-shadow: inset 0 0 0 2.500px #111, 0 12px 20px -14px rgba(11,27,77,.55); overflow: hidden; }
+.dx-tk-l { gap: 3px; padding: 9px 8px 9px 13px; }
+.dx-tk-l small { display: flex; align-items: center; gap: 5px; font: 700 9.500px/1 Menlo, Consolas, monospace; letter-spacing: .06em; text-transform: uppercase; color: #6B7392; }
+.dx-tk-l small i { width: 7px; height: 7px; border-radius: 50%; background: var(--gc, #0A3BFF); }
+.dx-tk-l b { color: #111; font-size: 17px; }
+.dx-tk-l em { color: #3A4256; opacity: 1; font: 700 11.500px/1 Menlo, Consolas, monospace; }
+.dx-tk-r { position: relative; margin: 2.500px 2.500px 2.500px 0; border-radius: 0 11.500px 11.500px 0; border-left: 0; background: #111; color: #fff; padding-left: 8px; }
+.dx-tk-r::before { content: ""; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 3px; background: radial-gradient(circle, #fff 1.300px, transparent 1.600px) 0 0 / 3px 8px repeat-y; }
+.dx-tk-r small { font: 700 9.500px/1 Menlo, Consolas, monospace; letter-spacing: .04em; text-transform: uppercase; opacity: .8; }
+.dx-tk-r b { font-size: 16px; }
+/* the dachnik's passport */
+.dx-pass { margin: 0 14px 14px; padding: 14px; border-radius: 20px; color: #fff; background: radial-gradient(110% 120% at 100% 0%, rgba(255,255,255,.14), transparent 55%), linear-gradient(140deg, #0B1B4D, #1B2A6B); box-shadow: 0 14px 26px -18px rgba(11,27,77,.85); }
+.dx-pass-h { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.dx-pass-ic { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: rgba(255,197,51,.16); color: #FFC533; } .dx-pass-ic svg { width: 24px; height: 24px; }
+.dx-pass-h span:last-child { display: grid; gap: 3px; } .dx-pass-h small { font: 800 10.500px/1 var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: #FFC533; } .dx-pass-h b { font: 800 18px/1.1 var(--f-display); }
+.dx-pass-row { display: flex; gap: 10px; overflow-x: auto; margin: 0 -14px; padding: 2px 14px 4px; scrollbar-width: none; } .dx-pass-row::-webkit-scrollbar { display: none; }
+.dx-visa { flex: none; width: 128px; display: grid; gap: 6px; justify-items: center; }
+.dx-visa .dx-tag { position: static; width: 128px; height: auto; transform: rotate(-4deg); filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
+.dx-visa small { font: 700 11px/1.2 var(--f-body); color: rgba(255,255,255,.8); text-align: center; }
+.dx-visa.add { align-content: center; min-height: 100px; border-radius: 14px; border: 2px dashed rgba(255,255,255,.35); color: #fff; padding: 8px; box-sizing: border-box; }
+.dx-visa.add span { font: 800 26px/1 var(--f-body); color: #FFC533; }
+
+.dx-mini.tk > button { grid-template-columns: minmax(0, 1fr) 84px; }
+.dx-tk-l b { font-size: 15px; }
+.dx-tk-r b { font-size: 15px; }
+
+.dx-mini.tk > button { align-items: stretch; }
+.dx-tk-l { align-self: center; }
+.dx-tk-r { align-self: stretch; }
 </style>
 </head>
 <body>
@@ -5337,7 +5368,7 @@ html.gp-on body:has(.inv-pop) .toast { bottom: calc(236px + env(safe-area-inset-
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261114112839"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261114113952"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -5989,6 +6020,7 @@ html.gp-on body:has(.inv-pop) .toast { bottom: calc(236px + env(safe-area-inset-
     const rate = row.games ? Math.round((row.wins / row.games) * 100) : 0;
     $("profStats").innerHTML = `<div><b>${row.games}</b><small>${plural(row.games, "игра", "игры", "игр")}</small></div><div><b>${row.wins}</b><small>${plural(row.wins, "победа", "победы", "побед")}</small></div>${row.games >= 5 ? `<div><b>${rate}%</b><small>побед</small></div>` : `<div><b>—</b><small>% побед с 5 игр</small></div>`}`;
     try { ui2Profile(id, isMe, row, 1); } catch {}
+    try { dxPassport(id, extra); } catch {}
     $("profRoles").innerHTML = (stats || []).length
       ? stats.map((s) => {
           const art = ART[s.role_id];
@@ -8259,11 +8291,11 @@ html.gp-on body:has(.inv-pop) .toast { bottom: calc(236px + env(safe-area-inset-
         if (!i) return `<section class="dx-sl cur c-${d.k}"><div class="dx-sl-t">
             <button class="dx-hello" type="button" data-dxme>${avaP(me)}<span>Привет,<b>${esc(nm)}</b></span></button>
             <div id="dxMini"></div></div>
-          <button class="dx-sl-p" type="button" data-dxmap="${d.k}" aria-label="Карта: ${d.name}">${dxPlanet(d, true, true)}<span class="dx-where">где кто</span></button></section>`;
+          <button class="dx-sl-p" type="button" data-dxmap="${d.k}" aria-label="Карта: ${d.name}">${dxPlanet(d, true, true)}</button></section>`;
         return `<section class="dx-sl ${mine ? "mine" : "lock"} c-${d.k}"><div class="dx-sl-t">
             <span class="dx-sl-k">${mine ? "твой билет" : "закрытая дача"}</span>
             <h2>${d.name}</h2><small>${d.where} · ${n ? `${n} ${plural(n, "дачник", "дачника", "дачников")}` : "пока пусто"}</small>
-            <span class="dx-sl-bs"><button class="dx-sl-b" type="button" data-dxp="${d.k}">${mine ? "Перелететь" : "Купить в боте"}</button><button class="dx-sl-m" type="button" data-dxmap="${d.k}">где кто</button></span></div>
+            <span class="dx-sl-bs"><button class="dx-sl-b" type="button" data-dxp="${d.k}">${mine ? "Перелететь" : "Купить в боте"}</button></span></div>
           <button class="dx-sl-p" type="button" data-dxmap="${d.k}" aria-label="Карта: ${d.name}">${dxPlanet(d, mine, false)}</button></section>`; }).join("")}</div>
       <div class="dx-dots" aria-hidden="true">${order.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>`;
   };
@@ -8323,6 +8355,19 @@ html.gp-on body:has(.inv-pop) .toast { bottom: calc(236px + env(safe-area-inset-
     if (pg.nextElementSibling !== box) pg.after(box);
     box.innerHTML = dxCityHTML(c);
   };
+  // the dachnik's passport in the profile: a stamp (the dacha's tag) for every dacha the person is in, with the date they joined
+  const DX_PASS_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.500" y="2.500" width="15" height="19" rx="2.500"/><circle cx="12" cy="10.500" r="3.600"/><path d="M8.400 10.500h7.200M12 6.900c-1.300 1.100-1.300 6.100 0 7.200M12 6.900c1.300 1.100 1.300 6.100 0 7.200M9 17.500h6"/></svg>';
+  const dxPassport = (id, extra) => {
+    let el = $("dxPass"); const host = document.getElementById("ui2Lvl") || $("profStats");
+    if (!dxOn() || !host) { el?.remove(); return; }
+    if (!el) { el = document.createElement("div"); el.id = "dxPass"; el.className = "dx-pass"; el.onclick = (e) => { if (e.target.closest("[data-dxbot]")) dxBot(); }; }
+    if (host.nextElementSibling !== el) host.after(el);
+    const isMe = id === me?.id, since = extra?.created_at ? new Date(extra.created_at) : null;
+    const mine = DX_LIST.filter((d) => dxPaid(d.k));   // for now everybody is in Дача Пхукет
+    el.innerHTML = `<div class="dx-pass-h"><span class="dx-pass-ic">${DX_PASS_IC}</span><span><small>паспорт дачника</small><b>${mine.length} ${plural(mine.length, "дача", "дачи", "дач")}</b></span></div>
+      <div class="dx-pass-row">${mine.map((d) => `<div class="dx-visa">${dxTag(d, false)}<small>${since ? `с ${since.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" })}` : d.short}</small></div>`).join("")}
+        ${isMe ? `<button class="dx-visa add" type="button" data-dxbot><span aria-hidden="true">+</span><small>новая дача — в боте</small></button>` : ""}</div>`;
+  };
   // «Дачники» (beta): the birthdays of the month, above the list
   const dxCrewBd = () => {
     let el = $("dxCrewBd"); const cn = $("ui2CrewN");
@@ -8357,7 +8402,7 @@ html.gp-on body:has(.inv-pop) .toast { bottom: calc(236px + env(safe-area-inset-
         const g = (com ? ceGoing(e, x.day) : e.signups || []).filter((y) => y.user_id !== me.id);
         // a small ticket: the event and how long until it starts, ticking
         mini.innerHTML = `<div class="dx-mini tk" data-kind="${x.kind}" data-id="${e.id}" data-day="${x.day}" style="--gc:${com ? CE_COLOR : meta(x.kind).color}"><button type="button" data-wopen>
-            <span class="dx-tk-l"><b>${com ? esc(e.title) : meta(x.kind).name}</b><em>${x.day === t ? "сегодня" : x.day === addDays(t, 1) ? "завтра" : `${DOW[w]}, ${d}`} · ${x.time}</em></span>
+            <span class="dx-tk-l"><small><i></i>твой ивент</small><b>${com ? esc(e.title) : meta(x.kind).name}</b><em>${x.day === t ? "сегодня" : x.day === addDays(t, 1) ? "завтра" : `${DOW[w]}, ${d}`} · ${x.time}</em></span>
             <span class="dx-tk-r"><small>${DX_TILL[x.kind] || "до начала"}</small><b data-cd="${t0}">${dxCd(t0 - now)}</b></span></button></div>`; }
       else if (c === "phuket") mini.innerHTML = `<div class="dx-mini none"><span class="dx-mini-l"><small>твой ближайший ивент</small><b>Пока никуда не записан</b><em>выбери день в календаре ниже</em></span></div>`;
       else { const n = dxCount(dxOf(c)); mini.innerHTML = `<div class="dx-mini none"><span class="dx-mini-l"><small>${dxOf(c).where}</small><b>${n} ${plural(n, "дачник", "дачника", "дачников")}</b></span></div>`; } }
