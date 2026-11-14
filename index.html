@@ -4072,6 +4072,9 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
 .rl-g em { font: 700 12px/1 var(--f-body); font-style: normal; color: var(--muted); }
 .rl-p { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 3px 11px 3px 4px; border-radius: 99px; background: var(--soft, #EEF0F5); color: var(--navy-ink); } .rl-p .rs-a { width: 28px; height: 28px; } .rl-p .rs-a > .ava, .rl-p .rs-a > .prem { font-size: 12px; } .rl-p b { font: 800 12.5px/1 var(--f-body); }
 .rl-tip { text-align: center; color: var(--muted); font: 700 11.5px/1.2 var(--f-body); }
+
+/* Бункерные: a table left without its leader */
+.shr-ph.take { background: #2A1B12; box-shadow: inset 0 0 0 1.5px #FF9A3D; }
 </style>
 </head>
 <body>
@@ -4586,7 +4589,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261114074210"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261114074946"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -9954,10 +9957,15 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     return `<svg class="gl scn sc-scene" viewBox="0 0 320 180" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="320" height="180" style="fill:url(#${k});stroke:none"/>${S0.art}</svg>`; };
   const shVeil = (html, onClick) => { const v = document.createElement("div"); v.className = "shr-veil"; v.innerHTML = `<div class="shr-view">${html}</div>`;
     v.addEventListener("click", (e) => { if (e.target === v || e.target.closest("[data-close]")) return v.remove(); onClick?.(e, v); }); document.body.append(v); return v; };
-  const shErr = (e) => { const m = e?.message || ""; const k = ["not your game", "bad card", "no access", "not your turn", "not now", "already open", "already used", "already", "bad target", "no vote this round", "profession first", "need four", "table full", "no table", "too many", "host only", "one per round", "muted", "you are out", "not voting", "no offer", "not active", "not a leader", "not in camp", "camp used", "almost open"].find((x) => m.includes(x));
-    return { "not your game": "Карты уже раздали — этот стол играет без тебя", "bad card": "Эта карта уже открыта", "no access": "Нет доступа к игре", "not in camp": "Это могут только изгнанные", "camp used": "Лагерь уже действовал в этом раунде", "almost open": "У этого игрока почти всё открыто", "not your turn": "Сейчас не твой ход", "not now": "Сейчас так нельзя", "already open": "Эта карта уже открыта", "already used": "Козырь уже разыгран", already: "Ты уже открыл карту", "bad target": "Этого игрока выбрать нельзя", "no vote this round": "В этом раунде голосования нет", "profession first": "В первом раунде открывают профессию", "need four": "Нужно минимум 4 человека", "table full": "За столом уже 16 человек", "no table": "Стола с таким кодом нет", "too many": "Слишком много столов — подожди немного", "host only": "Это может только ведущий", "one per round": "Обмен можно предложить один раз за раунд", muted: "В этом голосовании у тебя нет голоса", "you are out": "Ты уже не в игре", "not voting": "Голосование уже закончилось", "no offer": "Предложение уже неактуально", "not active": "Партия уже закончилась", "not a leader": "Столы собирает только ведущий" }[k] || "Не получилось: " + humanErr(e); };
+  const shErr = (e) => { const m = e?.message || ""; const k = ["not your game", "bad card", "no access", "not your turn", "not now", "already open", "already used", "already", "bad target", "no vote this round", "profession first", "need four", "table full", "no table", "too many", "leader is here", "host only", "one per round", "muted", "you are out", "not voting", "no offer", "not active", "not a leader", "not in camp", "camp used", "almost open"].find((x) => m.includes(x));
+    return { "leader is here": "Ведущий на связи", "not your game": "Карты уже раздали — этот стол играет без тебя", "bad card": "Эта карта уже открыта", "no access": "Нет доступа к игре", "not in camp": "Это могут только изгнанные", "camp used": "Лагерь уже действовал в этом раунде", "almost open": "У этого игрока почти всё открыто", "not your turn": "Сейчас не твой ход", "not now": "Сейчас так нельзя", "already open": "Эта карта уже открыта", "already used": "Козырь уже разыгран", already: "Ты уже открыл карту", "bad target": "Этого игрока выбрать нельзя", "no vote this round": "В этом раунде голосования нет", "profession first": "В первом раунде открывают профессию", "need four": "Нужно минимум 4 человека", "table full": "За столом уже 16 человек", "no table": "Стола с таким кодом нет", "too many": "Слишком много столов — подожди немного", "host only": "Это может только ведущий", "one per round": "Обмен можно предложить один раз за раунд", muted: "В этом голосовании у тебя нет голоса", "you are out": "Ты уже не в игре", "not voting": "Голосование уже закончилось", "no offer": "Предложение уже неактуально", "not active": "Партия уже закончилась", "not a leader": "Столы собирает только ведущий" }[k] || "Не получилось: " + humanErr(e); };
   const shAct = async (fn, args) => { if (SH.busy) return null; SH.busy = true; const guard = setTimeout(() => { SH.busy = false; }, 12000); try { const res = await sb.rpc(fn, args); clearTimeout(guard); if (res.error) { toast(shErr(res.error)); return null; } await refreshGame(); return res; } finally { SH.busy = false; } };
   const shLead = () => !!me && (canGrant || SH.hosts.has(me.id));
+  // what the leader is looking at — the same line the server builds (sh_stamp): his «дальше» is for this step only
+  const shStamp = (r) => { const st = r.state || {}; return [st.phase, r.turn, st.round, st.ex, st.rv, st.rev, (st.out || []).length].join("|"); };
+  // the leader's phone is gone: another leader may take the table after 3 quiet minutes, any player after 10
+  const shTakeMin = () => (shLead() ? 3 : 10);
+  const shCanTake = (r) => r?.kind === "shron" && r.status === "active" && !shIsHost(r) && r.lobby?.[me.id] === "in" && !(r.state.left || []).includes(me.id) && Date.now() - new Date(r.updated_at).getTime() > shTakeMin() * 60e3;
   const shIsHost = (r) => (r.state.host || r.a) === me.id;
   const shBot = (u) => G.row?.state?.bots?.[u] || null;
   const shPers = (u) => { const b = shBot(u); return b ? { id: u, nick: b.nick, bot: true } : personOf(u); };
@@ -10202,6 +10210,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     if (e.k === "deal") return `${nm(e.u)} и ${nm(e.t)} обменялись: ${cn(e.c)}`;
     if (e.k === "nodeal") return `${nm(e.t)} отказывается меняться`;
     if (e.k === "left") return `${nm(e.u)} покидает стол`;
+    if (e.k === "lead") return `<span class="ev-tr">${nm(e.u)} теперь ведёт игру</span>`;
     if (e.k === "camp") return e.a === "dig" ? `<span class="ev-tr">Лагерь изгнанных (${nm(e.u)}) вскрывает карту: ${nm(e.t)} — ${cn(e.c)}: ${esc(shGet(e.c, e.id)?.t || "")}</span>`
       : `<span class="ev-tr">Лагерь изгнанных (${nm(e.u)}) заступается за ${nm(e.t)}: минус один голос</span>`;
     return "";
@@ -10295,7 +10304,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
       <button class="shr-cat" type="button" data-shcat>${shScene(cat)}<span><small>Катастрофа</small><b>${esc(cat.name)}</b></span></button>
       <div class="shr-sec"><span>Комнаты бункера</span><small>${+st.shOpen || 0} из 5</small></div>
       <div class="shr-rooms">${(st.sh || []).map((id, i) => i < (+st.shOpen || 0) ? `<button type="button" data-shroom="${id}" aria-label="${esc(SH.rooms[id].t)}">${shRoom(id)}</button>` : `<button type="button" disabled aria-label="Закрыта">${shBack(null, "")}</button>`).join("")}</div>
-      ${offers}${evNow}${clockHTML}${phaseHTML}${voteHTML}${campHTML}`;
+      ${offers}${evNow}${clockHTML}${phaseHTML}${voteHTML}${campHTML}${shCanTake(r) ? `<div class="shr-ph take"><div class="tt"><div><h3>Ведущий не отвечает</h3><p>Стол стоит уже ${Math.floor((Date.now() - new Date(r.updated_at).getTime()) / 60e3)} мин. Если ведущий пропал, игру можно вести самому.</p></div></div><div class="acts"><button class="shr-btn sm dark" type="button" data-shtake>Вести игру самому</button></div></div>` : ""}`;
     const handSec = h.prof ? `<div class="shr-sec"><span>Мои карты</span><span class="shr-arr"><button type="button" data-shscroll="-1" aria-label="Назад">‹</button><button type="button" data-shscroll="1" aria-label="Вперёд">›</button></span></div><div class="shr-hand">${hand}</div>` : "";
     const rest_ = `<div class="shr-sec"><span>За столом</span><small>нажми на игрока</small></div><div class="shr-ppl">${players}</div>
       ${feed ? `<div class="shr-sec"><span>Что было</span></div><div class="shr-feed">${feed}</div>` : ""}
@@ -10455,7 +10464,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
   const shAgain = () => { const r = G.row, st = r.state; SH.preset = ({ mode: st.mode, mission: st.mission, trumps: st.trumps, narrator: st.narrator === me.id, timer: st.tsec || 0, events: !!st.evOn, players: gPlayers(r).filter((u) => u !== me.id && r.lobby?.[u] === "in" && !shBot(u)) }); go("shron", "host"); };
   $("gameBox").addEventListener("click", async (e) => {
     const r = G.row; if (r?.kind !== "shron" || !SH.D) return;
-    const b = e.target.closest("[data-shcamp],[data-shcard],[data-shcat],[data-shroom],[data-shp],[data-shnext],[data-shpass],[data-shvote],[data-shdeal],[data-shinv],[data-shstart],[data-shans],[data-shleave],[data-shhome],[data-shagain],[data-shsnd],[data-shbot],[data-shbotx],[data-shscroll],[data-shclock]"); if (!b) return;
+    const b = e.target.closest("[data-shcamp],[data-shcard],[data-shcat],[data-shroom],[data-shp],[data-shnext],[data-shtake],[data-shpass],[data-shvote],[data-shdeal],[data-shinv],[data-shstart],[data-shans],[data-shleave],[data-shhome],[data-shagain],[data-shsnd],[data-shbot],[data-shbotx],[data-shscroll],[data-shclock]"); if (!b) return;
     const st = r.state;
     if (b.hasAttribute("data-shcamp")) { haptic("tap"); const act = b.dataset.shcamp, inside = st.alive || [];
       return shPick(act === "dig" ? inside.filter((u) => shCloses(st, u).length >= 2) : inside, act === "dig" ? "Чью карту вскрыть?" : "За кого заступиться?",
@@ -10466,7 +10475,29 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
     if (b.hasAttribute("data-shroom")) return shVeil(`${shRoom(b.dataset.shroom, "big")}<button class="shr-btn dark" type="button" data-close style="width:100%">Закрыть</button>`);
     if (b.hasAttribute("data-shp")) return shPlayerSheet(b.dataset.shp);
     if (b.hasAttribute("data-shclock")) { haptic("tap"); const [act, v0] = b.dataset.shclock.split(":"); const AUTO = [0, 30, 60, 90, 120]; const secs = act === "auto" ? AUTO[(AUTO.indexOf(+r.state.tsec || 0) + 1) % AUTO.length] : +v0; return shAct("sh_clock", { g: r.id, act, secs }); }
-    if (b.hasAttribute("data-shnext")) { haptic("tap"); return shAct("sh_next", { g: r.id }); }
+    if (b.hasAttribute("data-shnext")) { haptic("tap");
+      const run = async () => {
+        if (SH.busy) return; SH.busy = true; const guard = setTimeout(() => { SH.busy = false; }, 12000);
+        try {
+          const exp = shStamp(r); let res = await sb.rpc("sh_next", { g: r.id, exp });
+          if (res.error && /PGRST202|could not find the function/i.test(`${res.error.code || ""} ${res.error.message || ""}`)) res = await sb.rpc("sh_next", { g: r.id });   // a database that does not know the guarded call yet
+          if (res.error) return toast(shErr(res.error));
+          await refreshGame();
+          if (res.data === false) {
+            // the table moved on while the leader was tapping: nothing was done. (If it looks the same to this phone, the plain call goes instead.)
+            if (G.row?.id === r.id && shStamp(G.row) === exp) { const r2 = await sb.rpc("sh_next", { g: r.id }); if (r2.error) toast(shErr(r2.error)); await refreshGame(); }
+            else toast("Стол уже сдвинулся — посмотри, что сейчас, и нажми ещё раз");
+          }
+        } finally { clearTimeout(guard); SH.busy = false; }
+      };
+      if (st.phase === "vote") { const vs = gPlayers(r).filter((u) => r.lobby?.[u] === "in" && !(st.left || []).includes(u) && !(st.mods?.mute || []).includes(u) && u !== st.narrator), miss = vs.filter((u) => !(st.voted || []).includes(u));
+        if (miss.length) return sheet({ eyebrow: "Голосование", title: `Ещё не проголосовали: ${miss.length}`, text: `${miss.map((u) => shPers(u).nick).join(", ")}. Если закрыть сейчас, их голоса не посчитаются.`, ok: "закрыть голосование", okClass: "red", onOk: run }); }
+      return run(); }
+    if (b.hasAttribute("data-shtake")) { haptic("tap");
+      return sheet({ eyebrow: "Бункерные", title: "Вести игру самому?", text: "Ведущий давно не отвечает. Кнопки ведущего перейдут к тебе, игра продолжится с того же места.", ok: "да, веду я", onOk: async () => {
+        const { error } = await sb.rpc("sh_takeover", { g: r.id });
+        if (error) return toast(/leader is here/.test(error.message || "") ? "Ведущий на связи — стол только что сдвинулся" : /PGRST202|could not find the function/i.test(`${error.code || ""} ${error.message || ""}`) ? "Перехват стола ещё не включён — напиши @tivishka" : shErr(error));
+        await refreshGame(); if (S.view === "game" && G.row?.id === r.id) drawGame(); toast("Теперь игру ведёшь ты"); } }); }
     if (b.hasAttribute("data-shpass")) { haptic("tap"); return shAct("sh_pass", { g: r.id }); }
     if (b.hasAttribute("data-shvote")) { const key = `${r.id}:${st.round}:${st.ex}:${st.rv ? 1 : 0}:${(st.feed || []).filter((x) => x.k === "out").length}`, was = SH.vote;
       if (SH.busy) return toast("Секунду — отправляю прошлое нажатие");
@@ -10499,7 +10530,7 @@ html.ui2 #hubPrem:not([hidden])::after { content: ""; position: absolute; inset:
       if (!W.chan) W.chan = sb.channel("world").on("postgres_changes", { event: "*", schema: "public", table: "world_games" }, worldAgain).subscribe();
       if (!people.length) await loadPeople(); }
     G.sel = null; drawGame();
-    clearInterval(G.poll); G.poll = setInterval(() => { if (S.view !== "game" || !G.row) return clearInterval(G.poll); if (!document.hidden && ["invite", "active"].includes(G.row.status)) refreshGame(); }, 3000);
+    clearInterval(G.poll); G.poll = setInterval(() => { if (S.view !== "game" || !G.row) return clearInterval(G.poll); if (!document.hidden && ["invite", "active"].includes(G.row.status)) refreshGame().then(() => { if (S.view === "game" && G.row && shCanTake(G.row) && !document.querySelector("[data-shtake]") && !document.querySelector(".veil, .shr-veil") && G.takeShown !== G.row.id + ":" + G.row.ver) { G.takeShown = G.row.id + ":" + G.row.ver; drawGame(); } }); }, 3000);
   };
   const CH_GLYPH = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" }, CH_LINE = { k: "♔", q: "♕", r: "♖", b: "♗", n: "♘", p: "♙" };
   // ---------- durak ----------
