@@ -4424,6 +4424,106 @@ html[data-dx] #vHub .wk-foot { position: relative; margin-top: 8px; padding-top:
 html[data-dx] #vHub .wk-foot::before, html[data-dx] #vHub .wk-foot::after { content: ""; position: absolute; top: -10px; width: 18px; height: 18px; border-radius: 50%; background: var(--bg, #F3F5FA); }
 html[data-dx] #vHub .wk-foot::before { left: -9px; } html[data-dx] #vHub .wk-foot::after { right: -9px; }
 html[data-dx] #vHub .week-empty { background: #fff; }
+
+/* ---------- «Свой ивент»: a live card on top, the steps in white cards, the button always at hand ---------- */
+.ce-sheet.ce2 { max-height: none; overflow: visible; gap: 0; padding-bottom: 0; }
+.ce2 form { display: grid; gap: 12px; }
+.ce-pv { --a: #8C52FF; --b: #5B2BC9; --c: #3A1A8C; display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 24px; color: #fff; background: radial-gradient(90% 120% at 100% 0%, rgba(255,255,255,.18), transparent 60%), linear-gradient(150deg, var(--a), var(--b) 60%, var(--c)); box-shadow: 0 16px 28px -18px rgba(58,26,140,.85); }
+.ce2.trip .ce-pv { --a: #0B7A8C; --b: #0FA3A3; --c: #28C08F; box-shadow: 0 16px 28px -18px rgba(11,122,140,.85); }
+.ce-pv-em { flex: none; width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; background: rgba(255,255,255,.2); font-size: 31px; }
+.ce-pv-tx { display: grid; gap: 4px; min-width: 0; }
+.ce-pv-k { font: 800 11.500px/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.82); }
+.ce-pv-t { font: 800 19px/1.12 var(--f-display); letter-spacing: -.01em; overflow-wrap: anywhere; } .ce-pv-t.ph { opacity: .62; }
+.ce-pv-m { font: 700 13px/1.3 var(--f-body); font-style: normal; color: rgba(255,255,255,.9); }
+.ce2 .ce-kind { margin: 0; }
+.ce-sec { display: grid; gap: 10px; padding: 14px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px rgba(11,27,77,.05), 0 10px 22px -20px rgba(11,27,77,.5); }
+.ce-sec h3 { display: flex; align-items: baseline; gap: 8px; margin: 0; font: 800 15px/1.1 var(--f-display); color: var(--u-ink, #0B1B4D); } .ce-sec h3 small { font: 700 12px/1 var(--f-body); color: var(--muted); }
+.ce2 .ce-emojis { display: flex; gap: 6px; overflow-x: auto; margin: 0 -14px; padding: 2px 14px 4px; scrollbar-width: none; } .ce2 .ce-emojis::-webkit-scrollbar { display: none; }
+.ce2 .ce-emojis button { flex: none; width: 46px; height: 46px; border-radius: 14px; background: #F3F5FA; box-shadow: none; font-size: 23px; }
+.ce2 .ce-emojis button[aria-pressed="true"] { background: #F1EAFE; box-shadow: inset 0 0 0 2.500px #7B3FE4; }
+.ce2.trip .ce-emojis button[aria-pressed="true"] { background: #E3F7F4; box-shadow: inset 0 0 0 2.500px #0FA3A3; }
+.ce2 textarea { min-height: 84px; resize: vertical; font-weight: 600; }
+.ce-days { display: flex; gap: 6px; overflow-x: auto; margin: 0 -14px; padding: 2px 14px 4px; scrollbar-width: none; scroll-snap-type: x proximity; } .ce-days::-webkit-scrollbar { display: none; }
+.ce-days .wd { flex: 0 0 50px; scroll-snap-align: start; padding: 9px 0 8px; border-radius: 15px; background: #F3F5FA; }
+.ce-days .wd[aria-selected="true"] { background: #7B3FE4; color: #fff; box-shadow: 0 10px 18px -12px rgba(123,63,228,.9); } .ce-days .wd[aria-selected="true"] small { color: rgba(255,255,255,.85); }
+.ce2.trip .ce-days .wd[aria-selected="true"] { background: #0FA3A3; box-shadow: 0 10px 18px -12px rgba(15,163,163,.9); }
+.ce-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ce-f { display: grid; gap: 5px; font: 800 12px/1 var(--f-body); color: var(--muted); } .ce-f .field { min-height: 46px; width: 100%; box-sizing: border-box; }
+.ce2 .ce-wk { min-height: 46px; } .ce2 .ce-wk[aria-pressed="true"] { background: #F1EAFE; border-color: #7B3FE4; color: #5B2BC9; }
+.ce-prices { display: flex; flex-wrap: wrap; gap: 6px; }
+.ce-prices button { min-height: 40px; padding: 0 14px; border-radius: 99px; background: #F3F5FA; color: var(--u-ink, #0B1B4D); font: 800 13.500px/1 var(--f-body); }
+.ce-prices button[aria-pressed="true"] { background: var(--u-ink, #0B1B4D); color: #fff; }
+.ce2 .ce-sec select.field { min-height: 46px; }
+.ce2 .ce-addl { justify-self: stretch; text-align: center; }
+.ce-note { margin: 2px 4px 0; font: 600 12.500px/1.4 var(--f-body); color: var(--muted); }
+.ce2 .err:empty { display: none; }
+.ce-go { position: sticky; bottom: 0; margin: 0 -16px; padding: 10px 16px calc(14px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(rgba(243,245,250,0), var(--bg, #F3F5FA) 28%); }
+/* the organizer's settings of an event */
+.ce-set { display: grid; margin-top: 12px; border-radius: 22px; background: #fff; box-shadow: var(--sh); overflow: hidden; }
+.ce-set-h { padding: 14px 16px 6px; font: 800 15px/1.1 var(--f-display); color: var(--u-ink, #0B1B4D); }
+.ce-set-r { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; padding: 12px 16px; border-top: 1px solid var(--hair); text-align: left; color: var(--u-ink, #0B1B4D); }
+.ce-set-h + .ce-set-r { border-top: 0; }
+.ce-set-r:active { background: var(--soft, #EEF0F5); }
+.ce-set-ic { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; background: #EEF2FB; color: #0A3BFF; }
+.ce-set-r span:nth-child(2) { display: grid; gap: 3px; } .ce-set-r b { font: 800 15px/1.15 var(--f-body); } .ce-set-r small { font: 600 12.500px/1.25 var(--f-body); color: var(--muted); }
+.ce-set-r em { font: 800 20px/1 var(--f-body); font-style: normal; color: #AEB6C8; }
+.ce-set-r.bad b { color: #E5243B; } .ce-set-r.bad .ce-set-ic { background: #FDECEE; color: #E5243B; }
+.ce-set .ce-move { display: grid; gap: 10px; padding: 8px 16px 16px; }
+.ce-set-l { font: 800 12.500px/1 var(--f-body); color: var(--muted); }
+/* no sound buttons anywhere: the app is silent */
+[data-shsnd], .g-snd { display: none !important; }
+
+/* ---------- beta 15.11: a compact top — the name on the left, the planet on the right; a plane circles it ---------- */
+.dx-hero { display: grid; grid-template-columns: minmax(0, 1fr) 168px; align-items: center; gap: 4px; margin: -2px 0 8px; }
+.dx-hero-t { display: grid; gap: 4px; min-width: 0; color: var(--u-ink, #0B1B4D); }
+.dx-hero-t small { font: 700 14px/1 var(--f-body); opacity: .7; }
+.dx-hero-t b { font: 800 27px/1.04 var(--f-display); letter-spacing: -.02em; text-wrap: balance; }
+.dx-hero-t span { margin-top: 2px; font: 700 13px/1.2 var(--f-body); opacity: .75; }
+.dx-swipe { margin-top: 8px; justify-self: start; padding: 6px 10px; border-radius: 99px; background: rgba(11,27,77,.1); font: 800 11px/1 var(--f-body); font-style: normal; }
+.dx-hero .dx-plh { margin: 0; min-width: 0; }
+.dx-hero .dx-pl-row { padding: 10px 0 4px; }
+.dx-hero .dx-pl-row::before, .dx-hero .dx-pl-row::after { flex-basis: 0; }
+.dx-hero .dx-pl { flex: 0 0 100%; position: relative; gap: 0; }
+.dx-hero .dx-pl-g { width: 148px; }
+.dx-hero .dx-pl-n { position: absolute; left: 50%; bottom: -2px; z-index: 3; transform: translateX(-50%); display: grid; gap: 2px; padding: 6px 10px; border-radius: 12px; background: rgba(255,255,255,.94); color: var(--u-ink, #0B1B4D); white-space: nowrap; box-shadow: 0 8px 16px -10px rgba(11,27,77,.6); }
+.dx-hero .dx-pl-n b { font: 800 12.500px/1.1 var(--f-body); letter-spacing: 0; } .dx-hero .dx-pl-n small { font: 700 10.500px/1.1 var(--f-body); opacity: .75; }
+.dx-hero .dx-dots { margin-top: 6px; color: var(--u-ink, #0B1B4D); }
+.dx-hero .dx-lock { top: 42%; width: 44px; height: 44px; margin: -22px 0 0 -22px; } .dx-hero .dx-lock svg { width: 22px; height: 22px; }
+html.ui2[data-dx][data-v="hub"] .ground, html.ui2.dx-away[data-v="hub"] .ground { height: 312px; }
+/* the plane and the gentle float: two transforms, nothing is repainted */
+.dx-orb { position: absolute; inset: -9%; z-index: 2; pointer-events: none; border-radius: 50%; animation: dxOrbit 9s linear infinite; will-change: transform; }
+.dx-orb::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.500px dashed rgba(11,27,77,.22); }
+.dx-orb i { position: absolute; left: 50%; top: -11px; width: 26px; height: 22px; margin-left: -13px; }
+.dx-orb svg { width: 100%; height: 100%; display: block; } .dx-orb path { fill: #fff; stroke: #0B1B4D; stroke-width: 1.400; stroke-linejoin: round; }
+@keyframes dxOrbit { to { transform: rotate(360deg); } }
+.dx-hero .dx-pl:first-child .dx-pl-g > img { animation: dxFloat 5s ease-in-out infinite; will-change: transform; }
+@keyframes dxFloat { 50% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { .dx-orb, .dx-hero .dx-pl:first-child .dx-pl-g > img { animation: none; } }
+/* the pass and who goes with me: one block */
+.dx-mt { display: grid; gap: 8px; }
+/* ---------- beta: the calendar's events as trip cards ---------- */
+html[data-dx] #vHub .wk { --gc2: color-mix(in srgb, var(--gc) 72%, #0B1B4D); --gc3: color-mix(in srgb, var(--gc) 70%, #fff); border-radius: 24px; color: #fff; background: radial-gradient(90% 130% at 100% 0%, rgba(255,255,255,.22), transparent 60%), linear-gradient(135deg, var(--gc2) 0%, var(--gc) 55%, var(--gc3) 100%); box-shadow: 0 14px 26px -16px var(--gc2); overflow: visible; }
+html[data-dx] #vHub .wk::before { display: none; }
+html[data-dx] #vHub .wk-main { padding: 15px 15px 8px; color: #fff; }
+html[data-dx] #vHub .wk-ic { width: 54px; height: 54px; border-radius: 16px; font-size: 29px; background: rgba(255,255,255,.2); }
+html[data-dx] #vHub .wk-txt b { color: #fff; font: 800 18px/1.15 var(--f-display); } html[data-dx] #vHub .wk-txt small { color: rgba(255,255,255,.9); font-weight: 700; }
+html[data-dx] #vHub .wk-go { color: #fff; }
+html[data-dx] #vHub .wk-place { padding: 0 15px 4px; } html[data-dx] #vHub .wk-place .place-chip { background: rgba(255,255,255,.18); color: #fff; box-shadow: none; } html[data-dx] #vHub .wk-place .pc-n { color: #fff; text-decoration-color: rgba(255,255,255,.6); }
+html[data-dx] #vHub .wk-foot { padding: 12px 15px 12px; margin-top: 8px; border-top: 2px dashed rgba(255,255,255,.4); }
+html[data-dx] #vHub .wk-n { color: rgba(255,255,255,.92); font-weight: 800; }
+html[data-dx] #vHub .wk-faces .ava, html[data-dx] #vHub .wk-faces .prem { box-shadow: 0 0 0 2px var(--gc) !important; }
+html[data-dx] #vHub .wk .pill { background: rgba(255,255,255,.22); color: #fff; box-shadow: none; }
+html[data-dx] #vHub .wk .wk-joins .pill:last-child { background: #fff; color: #0B1B4D; }
+html[data-dx] #vHub .wk .tag.ok.mine { background: #fff; color: #0B1B4D; }
+html[data-dx] #vHub .wk .wk-leave, html[data-dx] #vHub .wk .linkish { color: rgba(255,255,255,.92); }
+html[data-dx] #vHub .wk .plus-chip, html[data-dx] #vHub .wk [data-wplus] { background: rgba(255,255,255,.2); color: #fff; box-shadow: none; }
+html[data-dx] #vHub .wk-pay { padding: 0 15px 15px; } html[data-dx] #vHub .wk .pay-btn { background: #fff; color: #0B1B4D; box-shadow: none; } html[data-dx] #vHub .wk .pay-btn b { background: #0B1B4D; color: #fff; }
+html[data-dx] #vHub .wk .tag { background: rgba(255,255,255,.22); color: #fff; }
+
+html[data-dx] #vHub .wk .wk-leave, html[data-dx] #vHub .wk .pill { background: rgba(255,255,255,.24) !important; color: #fff !important; box-shadow: none !important; }
+html[data-dx] #vHub .wk .wk-joins .pill:last-child { background: #fff !important; color: #0B1B4D !important; }
+.dx-swipe { white-space: nowrap; }
+.dx-hero .dx-pl.lock .dx-pl-g img, .dx-hero .dx-pl.lock .dx-tag { opacity: 1; }
 </style>
 </head>
 <body>
@@ -4939,7 +5039,7 @@ html[data-dx] #vHub .week-empty { background: #fff; }
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261114095328"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261114101040"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -6711,142 +6811,9 @@ html[data-dx] #vHub .week-empty { background: #fff; }
   });
 
   /* ---------- sponsor promos before the deal: each one plays once per game day ---------- */
-  const PROMO_IMG = "ads/ruslan.webp";
-  const PROMOS = {
-    ruslan: { title: "Руслан — лучший мужчина дачи", img: "ads/ruslan.webp", cls: "", song: "ads/ruslan-theme.mp3", html: () => {
-      const hearts = [[18, 52, 3.4], [26, 60, 3.7], [12, 64, 4.0], [22, 48, 4.4], [80, 52, 5.8], [72, 60, 6.1], [86, 64, 6.4], [76, 48, 6.8]]
-        .map(([x, y, d]) => `<i style="left:${x}%;top:${y}%;animation-delay:${d}s">♥</i>`).join("");
-      return `<div class="pr-shake"><img class="pr-cover" src="ads/ruslan.webp" alt=""></div>
-        <div class="pr-hearts">${hearts}</div>
-        <div class="pr-final"><div class="pr-rays"></div><img src="ads/ruslan.webp" alt="Руслан — лучший мужчина дачи"><b>Реклама одобрена бицепсом</b></div>
-        <div class="pr-flash"></div>
-        <span class="pr-stamp">Реклама</span>
-        <p class="pr-cap pr-c1">Это не он качается.<br><em>Это дача качается</em> от него</p>
-        <p class="pr-cap pr-c2">Мангал поднимает <em>одной левой</em></p>
-        <p class="pr-cap pr-c3">Кабачки растут быстрее, <em>когда он рядом</em></p>`;
-    } },
-    boss: { title: "Когда ты глава Мафий", img: "ads/boss.webp", cls: "boss", song: "ads/boss-theme.mp3", html: () => {
-      const smoke = `<span class="bs-smoke" style="--sx:27.5%;--sy:61.5%"><i></i><i></i><i></i><i></i></span>`;
-      const glints = `<span class="bs-glint" style="--gx:37%;--gy:40%"></span><span class="bs-glint" style="--gx:67%;--gy:39%;animation-delay:1.3s"></span>`;
-      return `<div class="bs-hit"><div class="bs-cam"><img src="ads/boss.webp" alt="">${smoke}</div></div>
-        <div class="bs-vig"></div><div class="bs-red"></div>
-        <div class="bs-final"><div class="bs-poster"><img src="ads/boss.webp" alt="Когда ты глава Мафий">${smoke}${glints}</div><b>Одобрено Доном</b></div>
-        <div class="bs-bars"></div>
-        <div class="bs-intro"><span style="animation-delay:.2s">Суббота.</span><span style="animation-delay:.55s">Дача.</span><span style="animation-delay:.9s;color:#FF3B3B">Он уже здесь.</span></div>
-        <span class="pr-stamp" style="animation-delay:8.2s">Реклама</span>
-        <p class="bs-cap bs-c1">Он не играет в мафию.</p>
-        <p class="bs-cap bs-c2"><em>Мафия играет в него</em></p>
-        <p class="bs-cap bs-c3">Комиссар проверил его один раз.<br>Больше комиссара <em>никто не видел</em></p>`;
-    } },
-    beach: { title: "Summer Squad под Tigran Champion", img: "ads/beach.jpg", cls: "beach", music: true, song: "ads/tigran-champion.mp3", html: () =>
-      `<video class="bc-video" src="ads/beach.mp4" poster="ads/beach.jpg" muted playsinline webkit-playsinline preload="auto"></video>
-        <span class="pr-stamp">Реклама</span>
-        <span class="bc-note"><i>♪</i><i>♫</i> Tigran Champion</span>
-        <span class="bc-bar"></span>` },
-  };
-  // promo songs are unlocked on the first tap so they can start later without one (iOS needs this)
-  const SONGS = {};
-  const songFor = (src) => SONGS[src] || (SONGS[src] = Object.assign(new Audio(src), { preload: "auto" }));
-  Object.values(PROMOS).forEach((pr) => pr.song && songFor(pr.song));
-  let promoSong = null, songUnlocked = false;
-  document.addEventListener("pointerdown", () => {
-    if (songUnlocked) return;
-    songUnlocked = true;
-    Object.values(SONGS).forEach((a) => {
-      a.muted = true;
-      a.play().then(() => { a.pause(); a.currentTime = 0; a.muted = false; }).catch(() => { a.muted = false; songUnlocked = false; });
-    });
-  }, { passive: true });
-  let promoEl = null, promoT = 0, promoDone = null;
-  const closePromo = () => {
-    clearTimeout(promoT);
-    if (!promoEl) return;
-    const el = promoEl, done = promoDone; promoEl = null; promoDone = null;
-    try { if (promoSong) { promoSong.pause(); promoSong.currentTime = 0; promoSong.onended = null; } } catch {}
-    el.querySelector("video")?.pause();
-    el.classList.add("out"); setTimeout(() => el.remove(), 460);
-    if (done) setTimeout(done, 300);
-  };
-  const playPromo = (kind = "ruslan", onDone = null) => {
-    const pr = PROMOS[kind] || PROMOS.ruslan;
-    if (promoEl) return;
-    hideAd();
-    promoDone = onDone;
-    promoEl = document.createElement("div");
-    promoEl.className = "promo " + pr.cls; promoEl.setAttribute("role", "dialog"); promoEl.setAttribute("aria-label", "Реклама: " + pr.title);
-    promoEl.innerHTML = pr.html() + `<button class="pr-x" type="button">закрыть</button>`;
-    promoEl.querySelector(".pr-x").onclick = closePromo;
-    document.body.append(promoEl);
-    try { navigator.vibrate?.([60, 80, 60, 80, 60]); } catch {}
-    haptic("card");
-    promoSong = pr.song ? songFor(pr.song) : null;
-    if (!pr.music) {
-      promoT = setTimeout(closePromo, 12500);
-      if (!promoSong) return;
-      const el = promoEl, song = promoSong;
-      song.currentTime = 0;
-      song.play().catch(() => {
-        // sound blocked: a small button turns it on, the animation keeps going
-        el.insertAdjacentHTML("beforeend", `<button class="bc-play bc-play-sm" type="button">🔊 включить звук</button>`);
-        el.querySelector(".bc-play").onclick = () => song.play().then(() => el.querySelector(".bc-play")?.remove()).catch(() => {});
-      });
-      return;
-    }
-    const vid = promoEl.querySelector("video"), bar = promoEl.querySelector(".bc-bar"), el = promoEl;
-    vid.play().catch(() => {});
-    const start = () => {
-      promoSong.currentTime = 0;
-      return promoSong.play().then(() => {
-        el.querySelector(".bc-play")?.remove();
-        vid.currentTime = 0; vid.play().catch(() => {});
-        const len = (isFinite(promoSong.duration) && promoSong.duration) || 15;
-        bar.style.transition = `width ${len}s linear`; requestAnimationFrame(() => (bar.style.width = "100%"));
-        clearTimeout(promoT); promoT = setTimeout(closePromo, len * 1000 + 600);
-      });
-    };
-    promoSong.onended = () => { if (promoEl === el) closePromo(); };
-    start().catch(() => {
-      // autoplay with sound was blocked: one tap starts it
-      el.insertAdjacentHTML("beforeend", `<button class="bc-play" type="button">▶ включить звук</button>`);
-      el.querySelector(".bc-play").onclick = () => start().catch(() => {});
-      promoT = setTimeout(closePromo, 30000);
-    });
-  };
-  // which promos were already played today (the server refuses a second time)
-  let promoUsed = new Set(), promoUsedDay = "";
-  const loadPromoUsed = async () => {
-    if (!sb || !me || !canHost()) return;
-    const { data } = await sb.from("promos").select("kind").gte("created_at", `${bkkToday()}T00:00:00+07:00`);
-    promoUsed = new Set((data || []).map((r) => r.kind)); promoUsedDay = bkkToday();
-  };
-  const renderPromoBox = () => {
-    const box = $("promoBox");
-    box.hidden = true; return; // 06.11: old promo ads retired, not offered in the deal any more
-    if (promoUsedDay !== bkkToday()) { promoUsedDay = bkkToday(); loadPromoUsed().then(() => !$("vRoles").hidden && renderPromoBox()); }
-    box.innerHTML = Object.entries(PROMOS).map(([k, pr]) => promoUsed.has(k)
-      ? `<button class="pill wide ghost sm" type="button" disabled>${esc(pr.title)} · показана ✓</button>`
-      : `<button class="pill wide ghost sm" type="button" data-promo="${k}">показать рекламу: ${esc(pr.title)}</button>`).join("");
-  };
-  // host: send a promo to everyone picked for this deal (and play it here too)
-  $("promoBox").onclick = (e) => {
-    const b = e.target.closest("[data-promo]"); if (!b || !sb || !me || !canHost()) return;
-    const kind = b.dataset.promo;
-    sheet({ eyebrow: "Реклама перед раздачей", title: `Показать «${PROMOS[kind].title}»?`, text: "Она запустится на телефонах всех отмеченных игроков. Сегодня повторить её будет нельзя.", ok: "показать всем",
-      onOk: async () => {
-        const targets = S.on.lineup.filter((x) => x.u).map((x) => x.u);
-        const { error } = await sb.from("promos").insert({ created_by: me.id, kind, targets });
-        if (error) { await loadPromoUsed(); renderPromoBox(); return toast(/row-level/i.test(error.message) ? "Эта реклама сегодня уже была" : "Не получилось: " + humanErr(error)); }
-        promoUsed.add(kind); renderPromoBox();
-        toast("Реклама полетела на телефоны");
-        playPromo(kind);
-      } });
-  };
-  const onPromo = (row) => {
-    if (!row || !me || row.created_by === me.id) return;
-    if (row.targets?.length && !row.targets.includes(me.id)) return;
-    if (Date.now() - new Date(row.created_at).getTime() > 120000) return;
-    playPromo(row.kind);
-  };
+  // 15.11: the old promo ads with songs before the deal are gone (the owner asked to delete the old mafia songs)
+  const playPromo = () => {}, closePromo = () => {}, onPromo = () => {};
+  const renderPromoBox = () => { const b = $("promoBox"); if (b) b.hidden = true; };
   // a finished game leaves nothing behind: no card, no notes
   const forgetGame = (gid) => {
     if (my.seat && (!gid || my.seat.game_id === gid)) {
@@ -7364,7 +7331,7 @@ html[data-dx] #vHub .week-empty { background: #fff; }
     const tab = view === "hub" ? 0 : view === "crew" ? 1 : view === "online" ? 2 : view === "ratings" ? 3 : view === "profile" && profileId === me?.id ? 4 : -1;
     bar.classList.toggle("none", tab < 0); if (tab >= 0) bar.style.setProperty("--i", tab);
     bar.querySelectorAll("[data-t]").forEach((b, i) => (i === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
-    const T = { crew: "дачники", online: dxOn() ? "ивенты" : "игры", ratings: "рейтинг" }; if (T[view] && $("topTitle")) $("topTitle").textContent = T[view];
+    const T = { crew: "дачники", online: "игры", ratings: "рейтинг" }; if (T[view] && $("topTitle")) $("topTitle").textContent = T[view];
     const key = view + ":" + (view === "profile" ? profileId : "");
     if (U.v !== key) { U.v = key; const sec = [...document.querySelectorAll(".app > section")].find((x) => !x.hidden);
       if (sec) { sec.classList.remove("u2-in"); void sec.offsetWidth; sec.classList.add("u2-in"); } }
@@ -7802,7 +7769,7 @@ html[data-dx] #vHub .week-empty { background: #fff; }
       ${mine ? "" : `<button class="dx-fly-btn" type="button" data-dxbuy>Купить билет · ${d.price} ฿</button><small class="dx-test">Тестовая покупка: деньги не списываются</small>`}`;
     const stub = v.querySelector("[data-dxstub]"), main = v.querySelector(".dx-tk-main");
     let busy = false, gone = false, drag = null;
-    const fly = (dx = 0) => { if (gone) return; gone = true; haptic("card"); try { sfx("flip"); } catch {} stub.style.animation = "none";
+    const fly = (dx = 0) => { if (gone) return; gone = true; haptic("card"); stub.style.animation = "none";
       stub.style.transition = "transform .6s cubic-bezier(.35,0,.9,.5), opacity .5s"; stub.style.transform = `translate(${dx * 1.4}px, 72vh) rotate(${dx >= 0 ? 26 : -26}deg)`; stub.style.opacity = "0";
       v.classList.add("tear"); dxGo(k); setTimeout(() => v.remove(), calm ? 200 : 650); };
     // the stub follows the finger; past the line it comes off, before it — springs back
@@ -7864,8 +7831,8 @@ html[data-dx] #vHub .week-empty { background: #fff; }
     const order = [dxOf(cur), ...DX_LIST.filter((d) => d.k !== cur)];
     host.innerHTML = `<div class="dx-pl-row">${order.map((d) => { const mine = dxPaid(d.k);
         return `<button class="dx-pl ${mine ? "mine" : "lock"} c-${d.k}" type="button" data-dxp="${d.k}" aria-label="${d.name}${mine ? "" : d.soon ? ": скоро" : ": закрыта"}">
-          <span class="dx-pl-g"><img src="logo-dacha-hub.webp?v=2" alt="" draggable="false" decoding="async">${dxTag(d, false)}${mine ? "" : `<i class="dx-lock">${DX_LOCK}</i>`}</span>
-          <span class="dx-pl-n">${hero && d.k === cur ? "" : `<b>${d.name}</b>`}<small>${d.k === cur ? (hero ? "листни вбок — другие дачи" : "ты здесь") : mine ? "твой билет — лететь" : d.soon ? "скоро откроется" : `закрыта · билет ${d.price} ฿`}</small></span></button>`; }).join("")}</div>
+          <span class="dx-pl-g">${hero && d.k === cur ? `<span class="dx-orb" aria-hidden="true"><i><svg viewBox="-13 -10 26 20"><path d="M11 0-9-8-4 0-9 8Z"/></svg></i></span>` : ""}<img src="logo-dacha-hub.webp?v=2" alt="" draggable="false" decoding="async">${dxTag(d, false)}${mine ? "" : `<i class="dx-lock">${DX_LOCK}</i>`}</span>
+          ${hero && d.k === cur ? "" : `<span class="dx-pl-n"><b>${d.name}</b><small>${d.k === cur ? "ты здесь" : mine ? "твой билет — лететь" : d.soon ? "скоро откроется" : `закрыта · ${d.price} ฿`}</small></span>`}</button>`; }).join("")}</div>
       <div class="dx-dots" aria-hidden="true">${order.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>`;
     const row = host.querySelector(".dx-pl-row"), items = [...row.children], dots = [...host.querySelectorAll(".dx-dots i")]; let focus = 0, raf = 0, geo = [];
     const measure = () => { geo = items.map((el) => [el.offsetLeft, el.offsetWidth]); };   // sizes are read once, not on every frame of the swipe
@@ -7924,7 +7891,8 @@ html[data-dx] #vHub .week-empty { background: #fff; }
     if (!bar) { bar = document.createElement("div"); bar.id = "dxBar"; bar.className = "dx-hero"; }
     if (top.nextElementSibling !== bar) top.after(bar);
     if (bar.dataset.key !== key) { bar.dataset.key = key;
-      bar.innerHTML = `<h2 class="dx-hero-h">Вы в&nbsp;<b>${cur.at}</b></h2><div class="dx-plh"></div>`;
+      const n0 = dxCount(cur);
+      bar.innerHTML = `<div class="dx-hero-t"><small>вы в</small><b>${cur.at}</b>${n0 ? `<span>${n0} ${plural(n0, "дачник", "дачника", "дачников")}</span>` : ""}<i class="dx-swipe" aria-hidden="true">листай — другие дачи</i></div><div class="dx-plh"></div>`;
       dxPlanets(bar.querySelector(".dx-plh"), { cur: c, hero: true, onPick: (k) => { if (k !== dxCity()) dxPick(k); } }); }
     { const wk = hub.querySelector(".ticket.week"); let nx = $("dxNext"), bd = $("dxBdays");
       if (c !== "phuket") { nx?.remove(); bd?.remove(); $("dxMine")?.remove(); }
@@ -7957,13 +7925,13 @@ html[data-dx] #vHub .week-empty { background: #fff; }
     const mine = $("dxMine"), bd = $("dxBdays");
     if (mine) { const now = Date.now(), t = bkkToday();
       const x = dxUpcoming(21).find((y) => (y.kind === "community" ? ceMine(y.e, y.day) : isMine(y.e)) && dxWhen(y.day, y.time) > now - 2 * 3600e3);
-      const today = [...new Map(weekItems(t).flatMap((y) => (y.kind === "community" ? ceGoing(y.e, t) : y.e.signups || [])).map((g) => [g.user_id, g])).values()];
-      const who = today.length ? `<button class="dx-today" type="button" data-dxcrew><span class="dx-tf">${faceList(today, 6)}</span><b>Сегодня играют ${today.length} ${plural(today.length, "дачник", "дачника", "дачников")}</b><em aria-hidden="true">›</em></button>` : "";
       if (x) { const com = x.kind === "community", e = x.e, pl = placeOf(e)?.name || e.place || "", t0 = dxWhen(x.day, x.time);
+        const g = (com ? ceGoing(e, x.day) : e.signups || []).filter((y) => y.user_id !== me.id);
         mine.innerHTML = `<div class="dx-mt" data-kind="${x.kind}" data-id="${e.id}" data-day="${x.day}"><button class="dx-mt-b" type="button" data-wopen>
             <span class="dx-mt-main"><small>твой ближайший ивент</small><b>${com ? esc(e.title) : meta(x.kind).name}</b><span>${esc(dxDayLabel(x.day) + (pl ? " · " + pl : ""))}</span></span>
-            <span class="dx-mt-stub"><b>${x.time}</b><small>${t0 <= now ? "идёт сейчас" : dxLeft(t0 - now)}</small></span></button></div>${who}`; }
-      else mine.innerHTML = `<div class="dx-mt none"><span class="dx-mt-main"><small>твой ближайший ивент</small><b>Ты пока никуда не записан</b><span>Выбери день в календаре и нажми «я буду»</span></span></div>${who}`; }
+            <span class="dx-mt-stub"><b>${x.time}</b><small>${t0 <= now ? "идёт сейчас" : dxLeft(t0 - now)}</small></span></button>
+          <button class="dx-today" type="button" data-wopen>${g.length ? `<span class="dx-tf">${faceList(g, 6)}</span><b>С тобой идут ${g.length} ${plural(g.length, "дачник", "дачника", "дачников")}</b>` : `<b>Пока идёшь только ты — позови кого-нибудь</b>`}<em aria-hidden="true">›</em></button></div>`; }
+      else mine.innerHTML = `<div class="dx-mt none"><span class="dx-mt-main"><small>твой ближайший ивент</small><b>Ты пока никуда не записан</b><span>Выбери день в календаре и нажми «я буду»</span></span></div>`; }
     if (bd) { const list = [...bdays.entries()].map(([id, b]) => ({ id, b, n: bdayIn(b) })).filter((x) => x.n <= 30 && people.some((q) => q.id === x.id)).sort((a, b) => a.n - b.n).slice(0, 6);
       bd.hidden = !list.length;
       bd.innerHTML = `<div class="dx-sec"><span>Дни рождения</span><small>ближайший месяц</small></div>
@@ -7971,13 +7939,13 @@ html[data-dx] #vHub .week-empty { background: #fff; }
   };
   setInterval(() => { if (canGrant && S.view === "hub" && !document.hidden && $("dxMine")) { try { dxEvDraw(); } catch {} } }, 60000);   // the countdown
   // the tab «Ивенты» (the old «Игры»): the offline games, then the online ones, then the events of dachniki. The blocks are the home page's own, moved (and moved back when the beta is off)
+  // 15.11: the offline events (mafia, sport, Бункерные) and the events of dachniki are on the home page; the tab is «Игры» with the online games only
   const dxGamesTab = () => {
     const vo = $("vOnline"), hg = $("hubGames"), ct = $("ceTitle"), hc = $("hubCev"); if (!vo || !hg || !ct || !hc) return;
-    const st = (dxGamesTab.st ||= hg.previousElementSibling), on = dxOn() && dxCity() === "phuket";
+    const st = (dxGamesTab.st ||= hg.previousElementSibling);
     $("dxAll")?.remove();
-    { const i = U2_TABS.findIndex((x) => x[0] === "online"), b = document.querySelector(`#ui2Tab [data-t="${i}"]`), nm = dxOn() ? "Ивенты" : "Игры"; if (b) { b.setAttribute("aria-label", nm); const sm = b.querySelector("small"); if (sm && sm.textContent !== nm) sm.textContent = nm; } }
-    if (!on) { if (hg.parentNode === vo) { st.textContent = "Ивенты"; $("goOnline").before(st, hg); $("hubPrem").before(ct, hc); } return; }
-    if (hg.parentNode !== vo) { st.textContent = "Офлайн-игры"; vo.prepend(st, hg); vo.append(ct, hc); }
+    { const i0 = U2_TABS.findIndex((x) => x[0] === "online"), b = document.querySelector(`#ui2Tab [data-t="${i0}"]`); if (b) { b.setAttribute("aria-label", "Игры"); const sm = b.querySelector("small"); if (sm && sm.textContent !== "Игры") sm.textContent = "Игры"; } }
+    if (hg.parentNode === vo) { st.textContent = "Ивенты"; $("goOnline").before(st, hg); $("hubPrem").before(ct, hc); }
   };
   // in the model of another dacha only the home page exists
   document.addEventListener("click", (e) => {
@@ -9673,9 +9641,11 @@ html[data-dx] #vHub .week-empty { background: #fff; }
       </div>
       ${g.map((x) => { const pp = personOf(x.user_id); return `<div class="sl-row"><span class="so-who">${avaP(pp)}<b>${esc(pp.nick)}${x.user_id === me.id ? " · ты" : ""}</b>${isTrip(e) && tripHowTag(e, ceDay, x.user_id) ? `<small class="tr-tag">${tripHowTag(e, ceDay, x.user_id)}</small>` : ""}</span>${mineOrg && x.user_id !== me.id ? `<button class="x-rm" type="button" data-cerm="${x.user_id}" aria-label="Убрать">×</button>` : ""}</div>`; }).join("")}
       ${ok && isTrip(e) ? (() => { const no = (e.ctrip || []).filter((x) => x.day === ceDay && !x.going); return `<div class="t-body" style="padding-top:12px;gap:10px">${tripCtl(e, ceDay)}${no.length ? `<p class="bio-meta" style="margin:0">Не едут: ${no.map((x) => esc(personOf(x.user_id).nick)).join(", ")}</p>` : ""}</div>`; })() : `<div class="ev-act" style="padding-top:12px">${ok ? (going ? `<span class="tag ok mine">ты идёшь ✓</span><button class="linkish" type="button" data-leave>не смогу</button>` : `<button class="pill sm" type="button" data-cejoin>я буду</button>`) : ""}</div>`}
-      ${canMove && ceEdit ? `<div class="t-body ce-move"><span class="eyebrow">${e.weekly ? "Следующая дата серии" : "Новая дата"}</span><div class="ce-move-f"><label>дата<input class="field" id="ceMvD" type="date" min="${t}" max="${addDays(t, 90)}" value="${mvD}"></label><label>время<input class="field" id="ceMvT" type="time" value="${mvT}"></label></div>${g.length ? `<p class="bio-meta" style="margin:0">Записавшиеся перейдут на новую дату</p>` : ""}<div class="ce-move-b"><button class="pill sm" type="button" data-cesave>сохранить</button><button class="pill sm ghost" type="button" data-cemove>отмена</button></div></div>` : ""}
-      ${mineOrg || canGrant ? `<div class="t-body ce-org-a">${canMove && !ceEdit ? `<button class="pill sm ghost" type="button" data-cemove>изменить дату</button>` : ""}<button class="linkish" type="button" data-cecancel style="color:var(--red)">отменить ивент</button></div>` : ""}
-      </div></div>`;
+      </div></div>
+      ${mineOrg || canGrant ? `<div class="ce-set"><div class="ce-set-h">Настройки ивента</div>
+      ${canMove && ceEdit ? `<div class="ce-move"><span class="ce-set-l">${e.weekly ? "Следующая дата серии" : "Новая дата и время"}</span><div class="ce-move-f"><label>дата<input class="field" id="ceMvD" type="date" min="${t}" max="${addDays(t, 90)}" value="${mvD}"></label><label>время<input class="field" id="ceMvT" type="time" value="${mvT}"></label></div>${g.length ? `<p class="bio-meta" style="margin:0">Записавшиеся перейдут на новую дату</p>` : ""}<div class="ce-move-b"><button class="pill sm" type="button" data-cesave>сохранить</button><button class="pill sm ghost" type="button" data-cemove>отмена</button></div></div>`
+        : canMove ? `<button class="ce-set-r" type="button" data-cemove><span class="ce-set-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 3v4M16 3v4M10 14.500h4"/></svg></span><span><b>Перенести</b><small>${e.weekly ? "следующую дату серии" : "другой день или время"}</small></span><em aria-hidden="true">›</em></button>` : ""}
+        <button class="ce-set-r bad" type="button" data-cecancel><span class="ce-set-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="m9 9 6 6M15 9l-6 6"/></svg></span><span><b>Отменить ивент</b><small>пропадёт из календаря у всех</small></span><em aria-hidden="true">›</em></button></div>` : ""}`;
   };
   $("cevBody").addEventListener("click", async (ev2) => {
     const e = ce.list.find((x) => x.id === ceId); if (!e) return;
@@ -9691,52 +9661,75 @@ html[data-dx] #vHub .week-empty { background: #fff; }
     if (b.hasAttribute("data-cecancel")) return sheet({ eyebrow: "Ивент", title: "Отменить ивент?", text: "Он пропадёт из календаря у всех.", ok: "отменить", okClass: "red", onOk: async () => { const { error } = await sb.rpc("remove_cevent", { e: e.id }); if (error) return toast("Не получилось: " + humanErr(error)); toast("Ивент отменён"); await loadCevents(); go("hub"); } });
   });
   // create
+  const CE_PRICES = [0, 100, 200, 300, 500];
   const openCevCreate = () => {
     if (!me) return go("auth");
-    const t = bkkToday(), days = Array.from({ length: 14 }, (_, i) => addDays(t, i));
+    const t = bkkToday(), days = Array.from({ length: 21 }, (_, i) => addDays(t, i));
     let emoji = "✨", day = t, weekly = false, busy = false, links = [], kind = "event";
     const v = document.createElement("div"); v.className = "veil bank-veil";
     const syncLinks = () => { links = [...v.querySelectorAll(".ce-link")].map((r) => ({ label: r.querySelector("[name=ll]").value, url: r.querySelector("[name=lu]").value })); };
+    // the card on top shows the event the way the others will see it, while you fill it in
+    const pv = () => {
+      const f = v.querySelector("form"); if (!f) return; const trip = kind === "trip";
+      const d0 = f.elements.dd?.value || day, ti = f.elements.ti.value.trim(), tm = f.elements.tm.value || "19:00", pr = Math.max(0, parseInt(f.elements.pr.value, 10) || 0);
+      const sel = f.elements.plid, pl = sel.value === "new" ? f.elements.pln.value.trim() : sel.value ? sel.options[sel.selectedIndex].text : "";
+      v.querySelector(".ce-pv-em").textContent = emoji;
+      v.querySelector(".ce-pv-k").textContent = (trip ? "Поездка" : "Ивент дачников") + (weekly && !trip ? " · каждую неделю" : "");
+      const tt = v.querySelector(".ce-pv-t"); tt.textContent = ti || (trip ? "Куда едем?" : "Название ивента"); tt.classList.toggle("ph", !ti);
+      v.querySelector(".ce-pv-m").textContent = [`${dayLabel(d0)} · ${tm}`, pr ? `${pr} ฿` : "бесплатно", pl].filter(Boolean).join(" · ");
+      v.querySelectorAll("[data-cpr]").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.cpr === pr));
+    };
     const draw = (linksReady) => {
       if (!linksReady) syncLinks();
       const f0 = v.querySelector("form"), keepNew = f0 ? [f0.elements.pln.value, f0.elements.plu.value] : ["", ""], keep = f0 ? Object.fromEntries(["ti", "de", "tm", "pr"].map((k) => [k, f0.elements[k].value])) : { ti: "", de: "", tm: "19:00", pr: "0" };
-      const keepPl = f0?.elements.plid?.value || "", keepDd = f0?.elements.dd?.value || "", trip = kind === "trip";
-      v.innerHTML = `<div class="bank ce-sheet" role="dialog" aria-modal="true" aria-label="Свой ивент"><form id="ceForm" onsubmit="return false">
-        <div class="ps-h"><div class="eyebrow">Свой ивент · пройдёт проверку</div><h2 class="h2">${trip ? "Куда едем?" : "Организуй что-нибудь"}</h2></div>
+      const keepPl = f0?.elements.plid?.value || "", keepDd = f0?.elements.dd?.value || "", trip = kind === "trip", sc = v.scrollTop;
+      v.innerHTML = `<div class="bank ce-sheet ce2${trip ? " trip" : ""}" role="dialog" aria-modal="true" aria-label="${trip ? "Своя поездка" : "Свой ивент"}"><form id="ceForm" onsubmit="return false">
+        <div class="ce-pv" aria-hidden="true"><span class="ce-pv-em"></span><span class="ce-pv-tx"><small class="ce-pv-k"></small><b class="ce-pv-t"></b><em class="ce-pv-m"></em></span></div>
         <div class="fm-tabs ce-kind" role="tablist" aria-label="Тип"><button type="button" role="tab" data-cekind="event" aria-selected="${!trip}">Ивент</button><button type="button" role="tab" data-cekind="trip" aria-selected="${trip}">Поездка</button></div>
-        <div class="ce-emojis">${[...new Set([emoji, ...CE_EMOJI])].map((x) => `<button type="button" data-cee="${x}" aria-pressed="${x === emoji}">${x}</button>`).join("")}</div>
-        <input class="field" name="ti" maxlength="60" placeholder="${trip ? "Например, поездка на Пхи-Пхи" : "Тема: например, Чайная церемония"}" value="${esc(keep.ti)}" required>
-        <textarea class="field" name="de" maxlength="600" placeholder="Что будет, что взять с собой. Можно писать адрес, ссылки и @контакты">${esc(keep.de)}</textarea>
-        <span class="eyebrow">${trip ? "Когда выезжаем" : "Когда"}</span>
-        <div class="an-days">${days.map((d) => { const q = dayParts(d); return `<button type="button" class="wd${d === t ? " today" : ""}" data-ced="${d}" aria-selected="${d === day}"><small>${d === t ? "сег" : DOW[q.w]}</small><b>${q.d}</b><span class="wd-dots"></span></button>`; }).join("")}</div>
-        ${trip ? `<label class="ce-dd">или другая дата<input class="field" type="date" name="dd" min="${t}" max="${addDays(t, 90)}" value="${keepDd}"></label>` : ""}
-        <div class="an-fields"><label>${trip ? "выезд" : "начало"}<input class="field" type="time" name="tm" value="${keep.tm}" required></label><label>цена, ฿<input class="field" type="number" name="pr" min="0" max="10000" step="1" value="${keep.pr}"></label>
-          ${trip ? "" : `<label>повтор<button class="field ce-wk" type="button" data-cewk aria-pressed="${weekly}">${weekly ? "каждую неделю" : "один раз"}</button></label>`}
-          <label class="wide">${trip ? "куда или место сбора" : "локация"}${placeSelect(keepPl)}</label></div>
-        <span class="eyebrow">Ссылки</span>
-        ${links.map((l) => `<div class="ce-link"><input class="field" name="ll" maxlength="40" placeholder="Подпись" aria-label="Подпись к ссылке" value="${esc(l.label)}"><input class="field" name="lu" maxlength="500" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="Ссылка или @контакт" aria-label="Ссылка" value="${esc(l.url)}"><button type="button" data-cerl aria-label="Убрать ссылку">×</button></div>`).join("")}
-        ${links.length < 5 ? `<button class="ce-addl" type="button" data-cealn>+ добавить ссылку</button>` : ""}
-        <p class="bio-meta" style="margin:0">Бот проверит, что это нормальный ивент, и отправит @tivishka. После одобрения его увидят все, кто подписан на ивенты дачников.</p>
+        <section class="ce-sec"><h3>${trip ? "Куда едем" : "Что за ивент"}</h3>
+          <div class="ce-emojis" role="group" aria-label="Значок">${[...new Set([emoji, ...CE_EMOJI])].map((x) => `<button type="button" data-cee="${x}" aria-pressed="${x === emoji}">${x}</button>`).join("")}</div>
+          <input class="field" name="ti" maxlength="60" placeholder="${trip ? "Например, поездка на Пхи-Пхи" : "Например, Чайная церемония"}" value="${esc(keep.ti)}" required aria-label="Название">
+          <textarea class="field" name="de" maxlength="600" placeholder="Что будет, что взять с собой. Можно адрес, ссылки и @контакты" aria-label="Описание">${esc(keep.de)}</textarea></section>
+        <section class="ce-sec"><h3>${trip ? "Когда выезжаем" : "Когда"}</h3>
+          <div class="ce-days" role="group" aria-label="День">${days.map((d) => { const q = dayParts(d); return `<button type="button" class="wd${d === t ? " today" : ""}" data-ced="${d}" aria-selected="${d === day && !keepDd}"><small>${d === t ? "сег" : DOW[q.w]}</small><b>${q.d}</b><span class="wd-dots"></span></button>`; }).join("")}</div>
+          ${trip ? `<label class="ce-f">или другая дата<input class="field" type="date" name="dd" min="${t}" max="${addDays(t, 90)}" value="${keepDd}"></label>` : ""}
+          <div class="ce-row"><label class="ce-f">${trip ? "выезд" : "начало"}<input class="field" type="time" name="tm" value="${keep.tm}" required></label>
+            ${trip ? "" : `<label class="ce-f">повтор<button class="field ce-wk" type="button" data-cewk aria-pressed="${weekly}">${weekly ? "каждую неделю" : "один раз"}</button></label>`}</div></section>
+        <section class="ce-sec"><h3>${trip ? "Куда или место сбора" : "Где"}</h3>${placeSelect(keepPl)}</section>
+        <section class="ce-sec"><h3>Цена</h3>
+          <div class="ce-prices" role="group" aria-label="Цена">${CE_PRICES.map((x) => `<button type="button" data-cpr="${x}">${x ? `${x} ฿` : "бесплатно"}</button>`).join("")}</div>
+          <label class="ce-f">своя цена, ฿<input class="field" type="number" name="pr" min="0" max="10000" step="1" inputmode="numeric" value="${keep.pr}"></label></section>
+        <section class="ce-sec"><h3>Ссылки <small>чат, карта, @контакт</small></h3>
+          ${links.map((l) => `<div class="ce-link"><input class="field" name="ll" maxlength="40" placeholder="Подпись" aria-label="Подпись к ссылке" value="${esc(l.label)}"><input class="field" name="lu" maxlength="500" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="Ссылка или @контакт" aria-label="Ссылка" value="${esc(l.url)}"><button type="button" data-cerl aria-label="Убрать ссылку">×</button></div>`).join("")}
+          ${links.length < 5 ? `<button class="ce-addl" type="button" data-cealn>+ добавить ссылку</button>` : ""}</section>
+        <p class="ce-note">Бот проверит ивент и отправит @tivishka. После одобрения его увидят все, кто подписан на ивенты дачников.</p>
         <p class="err" id="ceErr" role="alert"></p>
-        <button class="pill wide" type="button" data-cesend>отправить на проверку</button></form>
+        <div class="ce-go"><button class="pill wide" type="button" data-cesend>отправить на проверку</button></div></form>
         <button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`;
       // a new place being typed survives a redraw
       const f1 = v.querySelector("form"); f1.elements.plid.value = keepPl; if (keepPl === "new") { f1.querySelector(".new-place").hidden = false; f1.elements.pln.value = keepNew[0]; f1.elements.plu.value = keepNew[1]; }
+      v.scrollTop = sc; pv();
+      v.querySelector(".ce-days .wd[aria-selected=\"true\"]")?.scrollIntoView({ block: "nearest", inline: "center" });
     };
     draw();
+    v.addEventListener("input", pv); v.addEventListener("change", () => setTimeout(pv, 0));
     v.addEventListener("click", async (e) => {
       if (e.target === v || e.target.closest("[data-close]")) return v.remove();
       const b = e.target.closest("button"); if (!b) return;
+      const f = v.querySelector("form");
       if (b.hasAttribute("data-cealn")) { syncLinks(); links = [...links, { label: "", url: "" }]; draw(true); const r0 = v.querySelectorAll(".ce-link"); r0[r0.length - 1]?.querySelector("[name=lu]").focus(); return; }
       if (b.hasAttribute("data-cerl")) { syncLinks(); const i0 = [...v.querySelectorAll("[data-cerl]")].indexOf(b); links = links.filter((_, k) => k !== i0); return draw(true); }
-      if (b.dataset.cekind) { kind = b.dataset.cekind; if (kind === "trip") { weekly = false; if (emoji === "✨") emoji = "🏝️"; } else if (emoji === "🏝️") emoji = "✨"; return draw(); }
-      if (b.dataset.cee) { emoji = b.dataset.cee; return draw(); }
-      if (b.dataset.ced) { day = b.dataset.ced; const dd = v.querySelector("[name=dd]"); if (dd) dd.value = ""; return draw(); }
-      if (b.hasAttribute("data-cewk")) { weekly = !weekly; return draw(); }
+      if (b.dataset.cekind) { if (kind === b.dataset.cekind) return; kind = b.dataset.cekind; if (kind === "trip") { weekly = false; if (emoji === "✨") emoji = "🏝️"; } else if (emoji === "🏝️") emoji = "✨"; haptic("tap"); return draw(); }
+      // the small choices change in place: the sheet does not jump to the top
+      if (b.dataset.cee) { emoji = b.dataset.cee; v.querySelectorAll("[data-cee]").forEach((x) => x.setAttribute("aria-pressed", x === b)); haptic("tap"); return pv(); }
+      if (b.dataset.ced) { day = b.dataset.ced; if (f.elements.dd) f.elements.dd.value = ""; v.querySelectorAll("[data-ced]").forEach((x) => x.setAttribute("aria-selected", x === b)); haptic("tap"); return pv(); }
+      if (b.hasAttribute("data-cewk")) { weekly = !weekly; b.setAttribute("aria-pressed", weekly); b.textContent = weekly ? "каждую неделю" : "один раз"; haptic("tap"); return pv(); }
+      if (b.dataset.cpr != null) { f.elements.pr.value = b.dataset.cpr; haptic("tap"); return pv(); }
       if (b.hasAttribute("data-cesend")) {
-        if (busy) return; busy = true; const f = v.querySelector("form"), err = v.querySelector("#ceErr"); err.textContent = "";
+        if (busy) return; busy = true; const err = v.querySelector("#ceErr"); err.textContent = "";
         try {
           syncLinks();
+          if (!f.elements.ti.value.trim()) { f.elements.ti.focus(); throw new Error("Напиши название"); }
           let place_id = f.elements.plid.value || null, place = null, mapLink = [];
           if (place_id === "new") { place_id = null; place = f.elements.pln.value.trim(); if (!place) throw new Error("Напиши название локации"); const mu = ceUrl(f.elements.plu.value); if (mu) mapLink = [{ label: "Локация на карте", url: mu }]; }
           const { data: id, error } = await sb.rpc("create_cevent", { kind, title: f.elements.ti.value, emoji, description: f.elements.de.value, day: f.elements.dd?.value || day, start_time: f.elements.tm.value || "19:00", weekly: kind === "trip" ? false : weekly, place_id, place, price: parseInt(f.elements.pr.value, 10) || 0, links: [...mapLink, ...links.map((l) => ({ label: l.label.trim(), url: ceUrl(l.url) })).filter((l) => l.url)] });
@@ -9744,13 +9737,12 @@ html[data-dx] #vHub .week-empty { background: #fff; }
           sb.functions.invoke("tg", { body: { action: "cevent_submitted", id } }).catch(() => {});
           haptic("card"); toast("Отправлено на проверку ✓ Бот напишет, когда одобрят"); v.remove();
           await loadCevents(); if (S.view === "hub") drawHubCev();
-        } catch (x) { err.textContent = String(x?.message || x).replace(/^check:\s*/, "Проверка бота: "); }
+        } catch (x) { err.textContent = String(x?.message || x).replace(/^check:\s*/, "Проверка бота: "); err.scrollIntoView({ block: "center", behavior: "smooth" }); }
         finally { busy = false; }
       }
     });
     document.body.append(v);
   };
-
 
   /* =================== DACHA WORLD: the dacha on a real map, your mini character, care, rating =================== */
   let worldMember = null;
@@ -11531,7 +11523,7 @@ html[data-dx] #vHub .week-empty { background: #fff; }
     haptic(act === "fold" ? "tap" : "card"); await refreshGame();
   };
   // ---------- what is happening at the table: sounds, banners, bubbles over the seats, chips flying to the pot ----------
-  const SND = { ctx: null, on: (() => { try { return localStorage.getItem("gameSnd") !== "0"; } catch { return true; } })() };
+  const SND = { ctx: null, on: false };
   const sndCtx = () => { if (!SND.ctx) { const C = window.AudioContext || window.webkitAudioContext; if (C) SND.ctx = new C(); } if (SND.ctx?.state === "suspended") SND.ctx.resume().catch(() => {}); return SND.ctx; };
   document.addEventListener("pointerdown", () => { if (S.view === "game" && SND.on) sndCtx(); }, { passive: true });
   const fxTone = (ac, t, f, d, type = "sine", v = 0.18, f2 = 0) => {
@@ -11579,7 +11571,7 @@ html[data-dx] #vHub .week-empty { background: #fff; }
     bonus: (ac, t) => [784, 988, 1175, 1568].forEach((f, i) => fxTone(ac, t + i * 0.07, f, i === 3 ? 0.3 : 0.1, "triangle", 0.12)),
     start: (ac, t) => { [523, 659, 784].forEach((f, i) => fxTone(ac, t + i * 0.1, f, 0.16, "triangle", 0.16)); fxTone(ac, t + 0.32, 1047, 0.45, "triangle", 0.16); fxTone(ac, t + 0.32, 1568, 0.3, "sine", 0.05); },
   };
-  const sfx = (name, delay = 0) => { if (!SND.on || document.hidden) return; const ac = sndCtx(); if (!ac || ac.state !== "running") return; try { SFX[name]?.(ac, ac.currentTime + 0.01 + delay); } catch {} };
+  const sfx = () => {};   // 15.11: no sounds in the app (the owner's word); haptics stay
   const SAY_MS = 2300, FLASH_MS = 1500;
   const fxCard = (c) => (c ? `${DK_SHOW[c[0]] || c[0]}${DK_SUIT[c[1]]}` : "");
   const fxPaint = () => {
@@ -11657,7 +11649,7 @@ html[data-dx] #vHub .week-empty { background: #fff; }
   const fxRun = (ops) => { (ops || []).forEach((f) => { try { f(); } catch {} }); G.dkFx = null; G.pkFresh = null; G.pkDealt = false; };
   const fxAfterDraw = () => {
     const t = document.querySelector("#gameBox .g-title");
-    if (t && !t.querySelector(".g-snd")) t.insertAdjacentHTML("beforeend", `<button class="g-snd ${SND.on ? "" : "off"}" type="button" data-gsnd aria-label="${SND.on ? "Выключить звук" : "Включить звук"}" aria-pressed="${SND.on}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/>${SND.on ? `<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>` : `<path d="m22 9-6 6"/><path d="m16 9 6 6"/>`}</svg></button>`);
+    if (false && t && !t.querySelector(".g-snd")) t.insertAdjacentHTML("beforeend", `<button class="g-snd ${SND.on ? "" : "off"}" type="button" data-gsnd aria-label="${SND.on ? "Выключить звук" : "Включить звук"}" aria-pressed="${SND.on}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/>${SND.on ? `<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>` : `<path d="m22 9-6 6"/><path d="m16 9 6 6"/>`}</svg></button>`);
     fxPaint();
     try { ui2Game(); } catch {}
   };
