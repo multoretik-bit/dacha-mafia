@@ -4393,6 +4393,37 @@ html[data-dx] #vHub > #hubBdays, html[data-dx] #vHub > #goOnline { display: none
 .dx-dayh { margin: 8px 2px 0; font: 800 13.500px/1.1 var(--f-body); color: var(--u-ink, #0B1B4D); }
 .dx-wl { display: grid; gap: 10px; }
 #vOnline > .games { margin-bottom: 8px; }
+
+/* ---------- beta: my next event — a boarding pass with a countdown; who plays today ---------- */
+.dx-mine { display: grid; gap: 10px; }
+.dx-mt-b, .dx-mt.none { --px: calc(100% - 112px); display: grid; grid-template-columns: minmax(0, 1fr) 112px; width: 100%; min-height: 98px; box-sizing: border-box; border-radius: 22px; background: #0A3BFF; color: #fff; text-align: left;
+  -webkit-mask: radial-gradient(circle 10px at var(--px) 0, #0000 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 10px at var(--px) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle 10px at var(--px) 0, #0000 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 10px at var(--px) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat; }
+.dx-mt.none { grid-template-columns: minmax(0, 1fr); -webkit-mask: none; mask: none; background: rgba(10,59,255,.1); color: #0B1B4D; }
+.dx-mt-main { display: grid; align-content: center; gap: 6px; min-width: 0; padding: 14px 12px 14px 18px; }
+.dx-mt-main small { font: 700 12px/1 var(--f-body); opacity: .78; } .dx-mt-main b { font: 800 21px/1.08 var(--f-display); letter-spacing: -.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dx-mt-main span { font: 600 13px/1.3 var(--f-body); opacity: .88; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dx-mt.none .dx-mt-main b { font-size: 17px; white-space: normal; } .dx-mt.none .dx-mt-main span { white-space: normal; }
+.dx-mt-stub { display: grid; align-content: center; justify-items: center; gap: 6px; background: #fff; color: #0B1B4D; border-left: 2px dashed rgba(11,27,77,.22); }
+.dx-mt-stub b { font: 800 24px/1 var(--f-display); letter-spacing: -.01em; } .dx-mt-stub small { font: 800 11.500px/1.15 var(--f-body); color: #0A3BFF; text-align: center; padding: 0 6px; }
+.dx-mt-b:active { transform: scale(.985); }
+.dx-today { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; box-sizing: border-box; padding: 10px 14px 10px 12px; border-radius: 18px; background: #fff; color: #0B1B4D; text-align: left; box-shadow: var(--sh); }
+.dx-tf { display: flex; } .dx-tf > * { width: 30px !important; height: 30px !important; font-size: 12px; box-shadow: 0 0 0 2px #fff; } .dx-tf > * + * { margin-left: -9px; } .dx-tf .prem > .ava { width: 100% !important; height: 100% !important; } .dx-tf .cash, .dx-tf .prem-ic { display: none !important; }
+.dx-today b { font: 800 13.500px/1.2 var(--f-body); } .dx-today em { font: 800 20px/1 var(--f-body); font-style: normal; color: #AEB6C8; }
+/* ---------- beta: the calendar in the ticket style ---------- */
+html[data-dx] #vHub .ticket.week { background: none; box-shadow: none; }
+html[data-dx] #vHub .ticket.week .ticket-in { overflow: visible; }
+html[data-dx] #vHub .week-h { padding: 4px 2px 0; } html[data-dx] #vHub #weekTitle { font: 800 20px/1.1 var(--f-display); letter-spacing: -.02em; }
+html[data-dx] #vHub .week-days { padding: 10px 0 12px; gap: 6px; }
+html[data-dx] #vHub .wd { padding: 10px 0 8px; border-radius: 16px; background: #fff; box-shadow: 0 10px 18px -16px rgba(11,27,77,.6); }
+html[data-dx] #vHub .wd[aria-selected="true"] { background: #0A3BFF; color: #fff; box-shadow: 0 12px 20px -12px rgba(10,59,255,.95); }
+html[data-dx] #vHub .wd[aria-selected="true"] small { color: rgba(255,255,255,.82); } html[data-dx] #vHub .wd[aria-selected="true"] .wd-dots i { box-shadow: 0 0 0 1.500px #0A3BFF; }
+html[data-dx] #vHub .week-list { padding: 0; gap: 12px; }
+html[data-dx] #vHub .wk { border-radius: 22px; box-shadow: 0 16px 28px -24px rgba(11,27,77,.6); }
+html[data-dx] #vHub .wk-foot { position: relative; margin-top: 8px; padding-top: 12px; border-top: 2px dashed #D3DAEA; }
+html[data-dx] #vHub .wk-foot::before, html[data-dx] #vHub .wk-foot::after { content: ""; position: absolute; top: -10px; width: 18px; height: 18px; border-radius: 50%; background: var(--bg, #F3F5FA); }
+html[data-dx] #vHub .wk-foot::before { left: -9px; } html[data-dx] #vHub .wk-foot::after { right: -9px; }
+html[data-dx] #vHub .week-empty { background: #fff; }
 </style>
 </head>
 <body>
@@ -4908,7 +4939,7 @@ html[data-dx] #vHub > #hubBdays, html[data-dx] #vHub > #goOnline { display: none
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261114094634"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261114095328"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -7333,7 +7364,7 @@ html[data-dx] #vHub > #hubBdays, html[data-dx] #vHub > #goOnline { display: none
     const tab = view === "hub" ? 0 : view === "crew" ? 1 : view === "online" ? 2 : view === "ratings" ? 3 : view === "profile" && profileId === me?.id ? 4 : -1;
     bar.classList.toggle("none", tab < 0); if (tab >= 0) bar.style.setProperty("--i", tab);
     bar.querySelectorAll("[data-t]").forEach((b, i) => (i === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
-    const T = { crew: "дачники", online: "игры", ratings: "рейтинг" }; if (T[view] && $("topTitle")) $("topTitle").textContent = T[view];
+    const T = { crew: "дачники", online: dxOn() ? "ивенты" : "игры", ratings: "рейтинг" }; if (T[view] && $("topTitle")) $("topTitle").textContent = T[view];
     const key = view + ":" + (view === "profile" ? profileId : "");
     if (U.v !== key) { U.v = key; const sec = [...document.querySelectorAll(".app > section")].find((x) => !x.hidden);
       if (sec) { sec.classList.remove("u2-in"); void sec.offsetWidth; sec.classList.add("u2-in"); } }
@@ -7742,7 +7773,8 @@ html[data-dx] #vHub > #hubBdays, html[data-dx] #vHub > #goOnline { display: none
   const dxApply = () => { const on = dxOn(), c = dxCity(), h = document.documentElement;
     h.classList.toggle("dx-away", on && c !== "phuket"); if (on) h.dataset.dx = c; else delete h.dataset.dx; };
   // the stub is off — the app is simply open in that dacha (the owner asked for no flight in between)
-  const dxGo = (k) => { dxSet("dachaCity", k); dxSet("dachaSeen", 1);
+  const DX_SEEN = 2;   // raise it to show the entrance once more to those who have already chosen
+  const dxGo = (k) => { dxSet("dachaCity", k); dxSet("dachaSeen", DX_SEEN);
     const gate = document.querySelector(".dx-gate"); if (gate) { gate.classList.add("out"); setTimeout(() => gate.remove(), 320); }
     dxApply(); S.view === "hub" ? renderHub() : go("hub"); window.scrollTo(0, 0); };
   // a ticket: the big pass that opens when you pick a dacha. Yours — «Лететь»; not yours — a test purchase (nothing is charged), a stamp, then the flight
@@ -7887,7 +7919,7 @@ html[data-dx] #vHub > #hubBdays, html[data-dx] #vHub > #goOnline { display: none
   const dxHub = () => {
     const hub = $("vHub"), top = hub?.querySelector(".hub-top"); let bar = $("dxBar"), box = $("dxCityBox");
     dxApply();
-    if (!dxOn() || !me || !top) { bar?.remove(); box?.remove(); $("dxNext")?.remove(); $("dxBdays")?.remove(); try { dxGamesTab(); } catch {} return; }
+    if (!dxOn() || !me || !top) { bar?.remove(); box?.remove(); $("dxNext")?.remove(); $("dxMine")?.remove(); $("dxBdays")?.remove(); try { dxGamesTab(); } catch {} return; }
     const c = dxCity(), cur = dxOf(c), key = c + "|" + DX_LIST.filter((d) => dxPaid(d.k)).map((d) => d.k).join(",");
     if (!bar) { bar = document.createElement("div"); bar.id = "dxBar"; bar.className = "dx-hero"; }
     if (top.nextElementSibling !== bar) top.after(bar);
@@ -7895,11 +7927,12 @@ html[data-dx] #vHub > #hubBdays, html[data-dx] #vHub > #goOnline { display: none
       bar.innerHTML = `<h2 class="dx-hero-h">Вы в&nbsp;<b>${cur.at}</b></h2><div class="dx-plh"></div>`;
       dxPlanets(bar.querySelector(".dx-plh"), { cur: c, hero: true, onPick: (k) => { if (k !== dxCity()) dxPick(k); } }); }
     { const wk = hub.querySelector(".ticket.week"); let nx = $("dxNext"), bd = $("dxBdays");
-      if (c !== "phuket") { nx?.remove(); bd?.remove(); }
+      if (c !== "phuket") { nx?.remove(); bd?.remove(); $("dxMine")?.remove(); }
       else if (wk) {
-        if (!nx) { nx = document.createElement("div"); nx.id = "dxNext"; nx.className = "dx-sheet dx-next"; nx.onclick = dxEvClick; }
+        nx?.remove();   // the calendar below already shows what is near: no separate «ближайшие ивенты» block (the owner's remark, 15.11)
+        let mt = $("dxMine"); if (!mt) { mt = document.createElement("div"); mt.id = "dxMine"; mt.className = "dx-mine"; mt.onclick = dxEvClick; }
+        if (wk.previousElementSibling !== mt) wk.before(mt);
         if (!bd) { bd = document.createElement("div"); bd.id = "dxBdays"; bd.className = "dx-sheet"; bd.onclick = (e) => { const b = e.target.closest("[data-bd]"); if (b) { haptic("tap"); go("profile", b.dataset.bd); } }; }
-        if (wk.previousElementSibling !== nx) wk.before(nx);
         if (wk.nextElementSibling !== bd) wk.after(bd);
         loadBdays().then(() => { try { dxEvDraw(); } catch {} }); } }
     try { dxGamesTab(); dxEvDraw(); } catch {}
@@ -7910,36 +7943,41 @@ html[data-dx] #vHub > #hubBdays, html[data-dx] #vHub > #goOnline { display: none
     if (bar.nextElementSibling !== box) bar.after(box);
     box.innerHTML = dxCityHTML(c);
   };
-  // what is near: the next few events from every calendar (mafia, sport, events of dachniki), each on one line
+  // what is near for me: the next event I am signed up for — a boarding pass with a countdown — and who plays today
   const dxUpcoming = (days) => { const t = bkkToday(), out = [];
     for (let i = 0; i < days; i++) { const day = addDays(t, i); weekItems(day).forEach((x) => { if (x.kind === "community" || x.e.status !== "done") out.push({ ...x, day }); }); }
     return out; };
-  const dxDayLabel = (day) => { const t = bkkToday(), { d, m, w } = dayParts(day); return `${day === t ? "Сегодня" : day === addDays(t, 1) ? "Завтра" : DOW_FULL[w]}, ${d} ${MON_FULL[m - 1]}`; };
-  const dxNextRow = (x) => { const com = x.kind === "community", e = x.e, { d, w } = dayParts(x.day), going = com ? ceGoing(e, x.day) : e.signups || [], mine = com ? ceMine(e, x.day) : isMine(e), pl = placeOf(e)?.name || e.place || "";
-    return `<div class="dx-nx" data-kind="${x.kind}" data-id="${e.id}" data-day="${x.day}"><button class="dx-nx-b" type="button" data-wopen><span class="dx-day"><b>${d}</b><small>${x.day === bkkToday() ? "сег" : DOW[w]}</small></span>
-      <span class="dx-nx-t"><b>${com ? esc(e.title) : meta(x.kind).name} · ${x.time}</b><small>${esc([pl, going.length ? `${going.length} ${plural(going.length, "идёт", "идут", "идут")}` : "пока никого"].filter(Boolean).join(" · "))}</small></span>${mine ? `<i class="dx-in">иду</i>` : ""}<em aria-hidden="true">›</em></button></div>`; };
-  // the cards are the same as in the calendar, so the same taps work (open, «я буду», «не смогу»); the lists are redrawn after them
-  const dxEvClick = async (e) => { if (e.target.closest("[data-dxall]")) { haptic("tap"); return go("online"); }
+  const dxDayLabel = (day) => { const t = bkkToday(), { d, m, w } = dayParts(day); return `${day === t ? "сегодня" : day === addDays(t, 1) ? "завтра" : DOW_FULL[w].toLowerCase()}, ${d} ${MON_FULL[m - 1]}`; };
+  const dxWhen = (day, time) => Date.parse(`${day}T${time || "00:00"}:00+07:00`);
+  const dxLeft = (ms) => { const m = Math.max(1, Math.round(ms / 60000)), dd = Math.round(m / 1440);
+    return m < 60 ? `через ${m} мин` : m < 36 * 60 ? `через ${Math.floor(m / 60)} ч${m % 60 ? ` ${m % 60} мин` : ""}` : `через ${dd} ${plural(dd, "день", "дня", "дней")}`; };
+  const dxEvClick = async (e) => { if (e.target.closest("[data-dxcrew]")) { haptic("tap"); return go("crew"); }
     try { await $("weekList").onclick(e); } catch {} [0, 1500, 4000].forEach((ms) => setTimeout(() => { try { dxEvDraw(); } catch {} }, ms)); };
   const dxEvDraw = () => {
-    const nx = $("dxNext"), bd = $("dxBdays"), all = $("dxAll");
-    if (nx) { const up = dxUpcoming(21).slice(0, 4);
-      nx.innerHTML = `<div class="dx-sec"><span>Ближайшие ивенты</span><button class="linkish" type="button" data-dxall>все ивенты</button></div>
-        ${up.length ? up.map(dxNextRow).join("") : `<div class="week-empty">Пока ничего не запланировано</div>`}`; }
+    const mine = $("dxMine"), bd = $("dxBdays");
+    if (mine) { const now = Date.now(), t = bkkToday();
+      const x = dxUpcoming(21).find((y) => (y.kind === "community" ? ceMine(y.e, y.day) : isMine(y.e)) && dxWhen(y.day, y.time) > now - 2 * 3600e3);
+      const today = [...new Map(weekItems(t).flatMap((y) => (y.kind === "community" ? ceGoing(y.e, t) : y.e.signups || [])).map((g) => [g.user_id, g])).values()];
+      const who = today.length ? `<button class="dx-today" type="button" data-dxcrew><span class="dx-tf">${faceList(today, 6)}</span><b>Сегодня играют ${today.length} ${plural(today.length, "дачник", "дачника", "дачников")}</b><em aria-hidden="true">›</em></button>` : "";
+      if (x) { const com = x.kind === "community", e = x.e, pl = placeOf(e)?.name || e.place || "", t0 = dxWhen(x.day, x.time);
+        mine.innerHTML = `<div class="dx-mt" data-kind="${x.kind}" data-id="${e.id}" data-day="${x.day}"><button class="dx-mt-b" type="button" data-wopen>
+            <span class="dx-mt-main"><small>твой ближайший ивент</small><b>${com ? esc(e.title) : meta(x.kind).name}</b><span>${esc(dxDayLabel(x.day) + (pl ? " · " + pl : ""))}</span></span>
+            <span class="dx-mt-stub"><b>${x.time}</b><small>${t0 <= now ? "идёт сейчас" : dxLeft(t0 - now)}</small></span></button></div>${who}`; }
+      else mine.innerHTML = `<div class="dx-mt none"><span class="dx-mt-main"><small>твой ближайший ивент</small><b>Ты пока никуда не записан</b><span>Выбери день в календаре и нажми «я буду»</span></span></div>${who}`; }
     if (bd) { const list = [...bdays.entries()].map(([id, b]) => ({ id, b, n: bdayIn(b) })).filter((x) => x.n <= 30 && people.some((q) => q.id === x.id)).sort((a, b) => a.n - b.n).slice(0, 6);
       bd.hidden = !list.length;
       bd.innerHTML = `<div class="dx-sec"><span>Дни рождения</span><small>ближайший месяц</small></div>
         <div class="dx-bds">${list.map((x) => { const pp = personOf(x.id); return `<button class="dx-bd ${x.n === 0 ? "today" : ""}" type="button" data-bd="${x.id}">${avaP({ ...pp, id: x.id })}<b>${esc(pp.nick)}</b><small>${x.n === 0 ? "сегодня" : x.n === 1 ? "завтра" : `${x.b.d} ${MON[x.b.m - 1]}`}</small></button>`; }).join("")}</div>`; }
-    if (all) { const up = dxUpcoming(30), by = new Map(); up.forEach((x) => { if (!by.has(x.day)) by.set(x.day, []); by.get(x.day).push(x); });
-      all.innerHTML = `<div class="sec-title" style="margin:2px 2px 10px">Ивенты</div>${by.size ? [...by.entries()].map(([day, items]) => `<div class="dx-dayh">${dxDayLabel(day)}</div><div class="dx-wl">${items.map(weekCard).join("")}</div>`).join("") : `<div class="week-empty">Ивентов пока нет</div>`}`; }
   };
-  // «Игры»: all events, events of dachniki, offline games, then the online ones. The blocks are the home page's own blocks, moved (and moved back when the beta is off)
+  setInterval(() => { if (canGrant && S.view === "hub" && !document.hidden && $("dxMine")) { try { dxEvDraw(); } catch {} } }, 60000);   // the countdown
+  // the tab «Ивенты» (the old «Игры»): the offline games, then the online ones, then the events of dachniki. The blocks are the home page's own, moved (and moved back when the beta is off)
   const dxGamesTab = () => {
     const vo = $("vOnline"), hg = $("hubGames"), ct = $("ceTitle"), hc = $("hubCev"); if (!vo || !hg || !ct || !hc) return;
-    const st = (dxGamesTab.st ||= hg.previousElementSibling), on = dxOn() && dxCity() === "phuket"; let all = $("dxAll");
-    if (!on) { if (hg.parentNode === vo) { st.textContent = "Ивенты"; $("goOnline").before(st, hg); $("hubPrem").before(ct, hc); } all?.remove(); return; }
-    if (!all) { all = document.createElement("div"); all.id = "dxAll"; all.className = "dx-all"; all.onclick = dxEvClick; }
-    if (hg.parentNode !== vo || all.parentNode !== vo) { st.textContent = "Офлайн-игры"; vo.prepend(all, ct, hc, st, hg); }
+    const st = (dxGamesTab.st ||= hg.previousElementSibling), on = dxOn() && dxCity() === "phuket";
+    $("dxAll")?.remove();
+    { const i = U2_TABS.findIndex((x) => x[0] === "online"), b = document.querySelector(`#ui2Tab [data-t="${i}"]`), nm = dxOn() ? "Ивенты" : "Игры"; if (b) { b.setAttribute("aria-label", nm); const sm = b.querySelector("small"); if (sm && sm.textContent !== nm) sm.textContent = nm; } }
+    if (!on) { if (hg.parentNode === vo) { st.textContent = "Ивенты"; $("goOnline").before(st, hg); $("hubPrem").before(ct, hc); } return; }
+    if (hg.parentNode !== vo) { st.textContent = "Офлайн-игры"; vo.prepend(st, hg); vo.append(ct, hc); }
   };
   // in the model of another dacha only the home page exists
   document.addEventListener("click", (e) => {
@@ -7955,7 +7993,7 @@ html[data-dx] #vHub > #hubBdays, html[data-dx] #vHub > #goOnline { display: none
     dxPrep().then(() => {
       if (!dxOn()) return;
       if (S.view === "hub") { const b0 = $("dxBar"); if (b0) b0.dataset.key = ""; try { dxHub(); } catch {} }
-      if (dxGet("dachaSeen", 0)) return;                                                            // the dacha is chosen once, on the first entry
+      if (dxGet("dachaSeen", 0) === DX_SEEN) return;                                                            // the dacha is chosen once, on the first entry
       if (S.on.gameId || my.seat || S.view === "game" || document.querySelector(".veil")) return;   // never over a game that is on
       dxWelcome();
     });
