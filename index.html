@@ -4900,6 +4900,24 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 
 .dx-pp-v { padding-bottom: 26px; }
 .dx-pp-st { right: 4px; bottom: 0; }
+
+/* Ривер, fair play: my cards lie face down and open while the finger holds them */
+.pk-me.pk-guard { touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; cursor: pointer; }
+.pk-me.pk-guard .pm-cards { position: relative; }
+.pk-me.pk-guard:not(.peek) .pm-cards > .dk-card, .pk-me.pk-guard:not(.peek) .pm-hn { visibility: hidden; }
+.pm-cover { position: absolute; inset: 0; display: flex; gap: 6px; justify-content: center; align-items: center; pointer-events: none; }
+.dk-back.pk-hole { --cw: 56px; } .pm-cover .dk-back:first-child { transform: rotate(-4deg); } .pm-cover .dk-back + .dk-back { transform: rotate(4deg); }
+.pm-cover em { position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%); padding: 3px 8px; border-radius: 99px; background: #071B4D; color: #fff; font: 800 10.5px/1 var(--f-body); font-style: normal; white-space: nowrap; box-shadow: 0 2px 6px rgba(7,27,77,.3); }
+.pk-me.pk-guard.peek .pm-cover { visibility: hidden; }
+.pk-me.pk-guard.peek .pm-cards { transform: translateY(-4px); transition: transform .12s; }
+/* the seats of those who left the app */
+.pk-seat[data-ac] { opacity: .6; }
+.pk-seat[data-ac]::after { content: attr(data-ac); position: absolute; left: 50%; top: -12px; transform: translateX(-50%); padding: 3px 7px; border-radius: 99px; background: #fff; color: #B42318; font: 800 10px/1 var(--f-body); white-space: nowrap; box-shadow: 0 2px 6px rgba(7,27,77,.25); z-index: 3; }
+
+.pk-fair { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 10px; align-items: center; margin: 2px 0 0; padding: 10px 12px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1.5px rgba(7,27,77,.08); }
+.pk-fair .pf-ic { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: #E8F7EE; color: #128050; } .pk-fair .pf-ic svg { width: 20px; height: 20px; }
+.pk-fair p { margin: 0; font: 600 12.5px/1.35 var(--f-body); color: #3A4256; } .pk-fair p b { display: block; font: 800 13.5px/1.2 var(--f-body); color: #071B4D; margin-bottom: 2px; }
+.pk-fair button { padding: 8px 12px; border-radius: 99px; background: #071B4D; color: #fff; font: 800 12px/1 var(--f-body); }
 </style>
 </head>
 <body>
@@ -5415,7 +5433,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261115085854"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261115145318"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -5791,6 +5809,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
   const FP_BAR = ["hub", "fm", "home", "sport", "sportrate", "sportlist", "profile", "crew", "ratings", "people", "inbox", "events"];
   const fpBar = (view) => { if (FP.list.length) fpSave(true); const show = !!FP.list.length && FP_BAR.includes(view); $("fmMini").hidden = !show; document.body.classList.toggle("fm-mini-on", show); };
   const go = (view, arg) => {
+    if (view !== "game") { try { tg?.disableClosingConfirmation?.(); } catch {} }
     // whatever screen DACHA opens on, the map point of those who share it gets refreshed
     if (me && !window.__geoBoot) { window.__geoBoot = 1; setTimeout(() => autoHere(), 2500); setTimeout(() => { try { geoInvite(); } catch {} }, 6000); setTimeout(() => { startInvites().then(() => startDM()).catch(() => startDM()); }, 800); }
     if (view !== "profile") { setPdark(false); try { const U0 = ui2St(); U0.setOpen = null; U0.dark = null; } catch {} }
@@ -12036,6 +12055,42 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     rec(0, []); return best; };
   const pkName = (s) => { const c = Math.floor(s / 759375); return c === 8 ? (s % 759375 === 14 ? "Роял-флеш" : "Стрит-флеш") : ["Старшая карта", "Пара", "Две пары", "Сет", "Стрит", "Флеш", "Фулл-хаус", "Каре"][c]; };
   const pkMyHand = (hand, board) => { if (hand.length < 2) return ""; if (board.length < 3) return hand[0][0] === hand[1][0] ? "Пара" : "Старшая карта"; return pkName(pkBest([...hand, ...board])); };
+  // ---------- fair play at Ривер: cards open while held; leaving the app during the deal burns the hand; the table sees who is away ----------
+  const IC_FAIR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.300 7 10 4-1.700 7-5.500 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>';
+  const AC = { at: 0, hand: null, foldHand: null, folding: false, tries: {}, chan: null, gid: null, away: {}, gone: {} };
+  const pkPeek = (on) => { if (!!G.pkPeek === on) return; G.pkPeek = on; document.querySelectorAll(".pk-me.pk-guard").forEach((x) => x.classList.toggle("peek", on)); };
+  document.addEventListener("pointerdown", (e) => { if (e.target.closest?.(".pk-me.pk-guard")) { pkPeek(true); haptic("tap"); } }, true);
+  ["pointerup", "pointercancel", "blur"].forEach((ev) => addEventListener(ev, () => pkPeek(false), true));
+  document.addEventListener("contextmenu", (e) => { if (e.target.closest?.(".pk-me.pk-guard")) e.preventDefault(); });
+  document.addEventListener("click", (e) => { const b = e.target.closest?.("[data-pkfair]"); if (b) { dxSet("dachaMafia.pkFair", 1); b.closest(".pk-fair")?.remove(); } });
+  document.addEventListener("keydown", (e) => { if (e.key === "PrintScreen" || (e.metaKey && e.shiftKey)) pkPeek(false); });
+  // the deal I hold cards in (null when there is nothing to protect)
+  const acLive = () => { const r = G.row, st = r?.state || {};
+    return me && r?.kind === "poker" && r.status === "active" && !["result", "wait"].includes(st.street) && (st.live || []).includes(me.id) && (G.hand || []).length ? st.hand || 1 : null; };
+  const acTrack = (away) => { try { AC.chan?.track({ away: !!away }); } catch {} };
+  const acHide = () => { pkPeek(false); if (AC.at) return; AC.at = Date.now(); AC.hand = acLive(); acTrack(true); };
+  const acShow = () => { if (!AC.at) return; const gone = Date.now() - AC.at, h = AC.hand; AC.at = 0; AC.hand = null; acTrack(false);
+    if (h == null || gone < 1200 || acLive() !== h || AC.foldHand === h) return;
+    AC.foldHand = h;
+    toast("Ты сворачивал приложение во время раздачи — карты этой раздачи сброшены");
+    if (S.view === "game" && G.row?.kind === "poker") drawGame(); };
+  document.addEventListener("visibilitychange", () => (document.hidden ? acHide() : acShow()));
+  try { tg?.onEvent?.("deactivated", acHide); tg?.onEvent?.("activated", acShow); } catch {}
+  // who of the table is in the app right now: Realtime presence on the table's own channel
+  const acChan = () => { const r = G.row;
+    if (!sb || !me || r?.kind !== "poker" || r.status !== "active" || G.demo) { if (AC.chan && r?.id !== AC.gid) { try { sb.removeChannel(AC.chan); } catch {} AC.chan = null; AC.gid = null; } return; }
+    if (AC.chan && AC.gid === r.id) return;
+    if (AC.chan) { try { sb.removeChannel(AC.chan); } catch {} }
+    AC.gid = r.id; AC.away = {}; AC.gone = {};
+    const ch = AC.chan = sb.channel("rvr-" + r.id, { config: { presence: { key: me.id } } });
+    ch.on("presence", { event: "sync" }, () => { const ps = ch.presenceState(); AC.away = {};
+        Object.entries(ps).forEach(([k, arr]) => { AC.gone[k] = false; AC.away[k] = arr.length > 0 && arr.every((x) => x.away); }); acPaint(); })
+      .on("presence", { event: "leave" }, ({ key }) => { if (!(ch.presenceState()[key] || []).length) { AC.gone[key] = true; acPaint(); } })
+      .subscribe((stt) => { if (stt === "SUBSCRIBED") acTrack(!!AC.at || document.hidden); });
+  };
+  const acPaint = () => { const r = G.row, live = r?.state?.live || [];
+    document.querySelectorAll(".pk-seat[data-u]").forEach((el) => { const u = el.dataset.u, t = AC.away[u] ? "свернул" : AC.gone[u] && live.includes(u) ? "вышел" : "";
+      if (t) el.dataset.ac = t; else delete el.dataset.ac; }); };
   const drawPoker = () => {
     const box = $("gameBox"), r = G.row, st = r.state || {}, lb = r.lobby || {}, ps = gPlayers(r).filter((u) => lb[u] !== "declined"), act = r.status === "active", res = st.street === "result" || st.street === "wait" || !act;
     const iWait = lb[me.id] === "invited", iNext = act && lb[me.id] === "in" && !(st.seats || []).includes(me.id) && !(st.out || []).includes(me.id) && (+(st.chips || {})[me.id] || 0) > 0;
@@ -12050,6 +12105,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     const myTurn = act && !res && r.turn === me.id, hand = G.hand || [];
     const myBet = +bet[me.id] || 0, myChips = +chips[me.id] || 0, cur = +st.cur || 0, minr = +st.minr || +st.bb || 1, need = Math.max(0, cur - myBet);
     const wins = res && last ? last.wins || [] : [];
+    const guard = act && !res && !shown[me.id] && hand.length > 0, burnt = guard && AC.foldHand === (st.hand || 1);   // the hand is private while the deal goes on
     const opps = seatOrder(ps);
     const blindTag = (u) => (act && !res && st.sbp === u ? `<i class="pk-bl">SB</i>` : act && !res && st.bbp === u ? `<i class="pk-bl bb">BB</i>` : "");
     const netOf = (w) => w.amt - (+(st.contrib || {})[w.u] || 0);
@@ -12074,6 +12130,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     else if (iNext) line = "Ты за столом — карты придут со следующей раздачи";
     else if (out.includes(me.id)) line = goBack ? `Ты вышел — твои ${myCh} фишек за тобой. Можно вернуться с ними` : canRebuy ? "Ты вышел из-за стола — можно вернуться с новым стеком" : noRb ? "Додепы закончились — можно досмотреть стол" : "Ты выбыл — можно досмотреть стол";
     else if (broke) line = canRebuy ? "Фишки кончились — докупись, и сядешь со следующей раздачи" : "Фишки кончились — за этим столом без докупки";
+    else if (burnt && live.includes(me.id)) line = "Ты сворачивал приложение во время раздачи — карты этой раздачи сбрасываются";
     else if (myTurn) line = need ? `Твой ход · чтобы остаться, нужно ${Math.min(need, myChips)}` : "Твой ход · можно чек";
     else if (!live.includes(me.id)) line = `Ты сбросил · ходит <b>${esc(personOf(r.turn).nick)}</b>`;
     else line = `Ходит <b>${esc(personOf(r.turn).nick)}</b>`;
@@ -12092,12 +12149,13 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
         </div>
         ${+bet[me.id] && act && !res ? `<span class="pk-bet mine" style="left:50%;top:86%">${chipSvg()}<b>${bet[me.id]}</b></span>` : ""}
       </div>
-      <div data-u="${me.id}" class="pk-me ${myTurn ? "act" : ""} ${act && !res && !live.includes(me.id) ? "fold" : ""}">
+      <div data-u="${me.id}" class="pk-me ${myTurn ? "act" : ""} ${act && !res && !live.includes(me.id) ? "fold" : ""} ${guard ? `pk-guard${G.pkPeek ? " peek" : ""}` : ""}">
         <span class="pm-av">${avaP(me)}${st.dealer === me.id && act ? `<i class="pk-d">D</i>` : ""}${blindTag(me.id)}</span>
-        <span class="pm-cards">${(shown[me.id] || hand).length ? (shown[me.id] || hand).map((c) => dkCard(c, `pk-hole ${G.pkDealt ? "fresh" : ""}`)).join("") : `<span class="pm-wait">${act ? "ждём раздачу" : ""}</span>`}</span>
-        <span class="pm-t"><b>${chipSvg("xs")}${myChips}</b>${act && !res && +(st.contrib || {})[me.id] ? `<small class="pm-inpot">в банке ${st.contrib[me.id]}</small>` : ""}<small>${hand.length && act ? esc(pkMyHand(shown[me.id] || hand, board)) : out.includes(me.id) ? (+chips[me.id] ? "ты вышел — фишки твои" : "выбыл") : ""}</small></span>
+        <span class="pm-cards" ${guard ? `aria-label="Твои карты: зажми, чтобы посмотреть"` : ""}>${(shown[me.id] || hand).length ? (shown[me.id] || hand).map((c) => dkCard(c, `pk-hole ${G.pkDealt ? "fresh" : ""}`)).join("") : `<span class="pm-wait">${act ? "ждём раздачу" : ""}</span>`}${guard ? `<span class="pm-cover" aria-hidden="true">${dkBack("pk-hole")}${dkBack("pk-hole")}<em>${burnt ? "сброшены" : "зажми"}</em></span>` : ""}</span>
+        <span class="pm-t"><b>${chipSvg("xs")}${myChips}</b>${act && !res && +(st.contrib || {})[me.id] ? `<small class="pm-inpot">в банке ${st.contrib[me.id]}</small>` : ""}<small class="${guard ? "pm-hn" : ""}">${hand.length && act ? esc(pkMyHand(shown[me.id] || hand, board)) : out.includes(me.id) ? (+chips[me.id] ? "ты вышел — фишки твои" : "выбыл") : ""}</small></span>
       </div>
       <div class="g-line ${myTurn ? "mine" : ""}">${line}</div>
+      ${guard && !dxGet("dachaMafia.pkFair", 0) ? `<div class="pk-fair"><span class="pf-ic">${IC_FAIR}</span><p><b>Честная игра</b>Карты видны, пока держишь их пальцем. Свернёшь приложение во время раздачи — карты сбросятся, и стол это увидит.</p><button type="button" data-pkfair>ясно</button></div>` : ""}
       ${act && !res ? `<div class="g-clock" id="gClock"></div>` : ""}
       ${myTurn ? `<div class="pk-acts">
           <button class="pk-b fold" type="button" data-pk="fold">Сбросить</button>
@@ -12113,6 +12171,9 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
         ${act && !iWait ? `<button class="pill sm ghost" type="button" data-gresign>выйти из-за стола</button>` : rmBtn(r)}<button class="pill sm ghost" type="button" data-gworld>к играм</button></div>
       ${pkLedger(r, st, ps, res)}
     </div>`;
+    acChan(); acPaint();
+    try { act && lb[me.id] === "in" && !iOut ? tg?.enableClosingConfirmation?.() : tg?.disableClosingConfirmation?.(); } catch {}
+    if (burnt && myTurn && live.includes(me.id) && !AC.folding && !G.demo && (AC.tries[st.hand || 1] = (AC.tries[st.hand || 1] || 0) + 1) <= 3) { AC.folding = true; setTimeout(() => { if (G.row?.id === r.id && G.row.turn === me.id) pkPlay("fold").finally(() => { AC.folding = false; }); else AC.folding = false; }, 400); }
     clearTimeout(G.pkNext);
     // the next deal: asked again every 3 s until the table really moves on (a refused or lost request used to leave it waiting for ever)
     const pkNextTry = async (n) => { if (G.row?.id !== r.id || S.view !== "game") return; const v0 = G.row.ver;
