@@ -4918,6 +4918,26 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 .pk-fair .pf-ic { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: #E8F7EE; color: #128050; } .pk-fair .pf-ic svg { width: 20px; height: 20px; }
 .pk-fair p { margin: 0; font: 600 12.5px/1.35 var(--f-body); color: #3A4256; } .pk-fair p b { display: block; font: 800 13.5px/1.2 var(--f-body); color: #071B4D; margin-bottom: 2px; }
 .pk-fair button { padding: 8px 12px; border-radius: 99px; background: #071B4D; color: #fff; font: 800 12px/1 var(--f-body); }
+
+/* «Ривер» gathered in advance */
+.ts-stack.ts-when { grid-template-columns: 1fr 1fr; } .ts-when button b { font-size: 14px; }
+.ts-at { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 6px; margin-top: 8px; align-items: center; }
+.ts-at button { padding: 11px 13px; border-radius: 14px; background: #F1F3F8; color: #071B4D; font: 800 13px/1 var(--f-body); }
+.ts-at button[aria-pressed="true"] { background: #071B4D; color: #fff; box-shadow: 0 0 0 2px #FFC83D; }
+.ts-at input[type="time"] { margin: 0; min-height: 40px; padding: 8px 12px; font: 800 16px/1 var(--f-body); text-align: center; }
+.lob-when { display: flex; flex-wrap: wrap; gap: 6px; } .lob-when i { font-style: normal; padding: 5px 9px; border-radius: 99px; background: rgba(255,255,255,.18); font: 800 12px/1 var(--f-body); }
+.lob-when .lob-cd { background: #FFC83D; color: #071B4D; }
+.lob-chat { display: grid; gap: 8px; width: 100%; padding: 12px 14px; border-radius: 20px; background: #fff; color: #071B4D; text-align: left; box-shadow: var(--sh); }
+.lob-chat:active { transform: scale(.99); }
+.lc-h { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.lc-ic { width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; background: #0A3BFF; color: #fff; }
+.lc-h b { display: block; font: 800 14.5px/1.15 var(--f-body); } .lc-h small { font: 600 11.5px/1.2 var(--f-body); color: var(--muted); }
+.lc-n { font-style: normal; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; display: grid; place-items: center; background: #E5243B; color: #fff; font: 800 11.5px/1 var(--f-body); }
+.lc-m { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; align-items: center; } .lc-m .ava, .lc-m .prem { width: 26px; height: 26px; font-size: 12px; }
+.lc-m > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 13px/1.3 var(--f-body); color: #3A4256; } .lc-m b { font-weight: 800; color: #071B4D; margin-right: 6px; }
+.lc-e { font: 600 12.5px/1.35 var(--f-body); color: var(--muted); }
+.lc-go { justify-self: start; padding: 8px 12px; border-radius: 99px; background: #EEF2FB; color: #0A3BFF; font: 800 12px/1 var(--f-body); }
+.lob-time { display: grid; gap: 14px; padding: 22px 18px calc(20px + env(safe-area-inset-bottom, 0px)); } .lob-time .ts-at { margin: 0; }
 </style>
 </head>
 <body>
@@ -5433,7 +5453,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261115145318"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261116124634"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -10688,7 +10708,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
       ${mine.length ? `<div class="ticket" style="margin-top:12px"><div class="ticket-in"><div class="t-body" style="padding-bottom:6px"><div class="eyebrow">Мои партии</div></div>
         ${mine.map((g) => { const multi = gMulti(g) || g.kind === "shron", ps = gPlayers(g), opp = gOpp(g), pp = personOf(opp), myTurn = g.status === "active" && (g.turn === me.id || seaMustPlace(g)), inv = gInv(g);
           const inN = multi ? ps.filter((u) => g.lobby?.[u] === "in").length : 0;
-          const st = inv && g.status === "active" ? "зовут за стол · игра уже идёт" : g.status === "invite" ? (inv ? (g.a === me.id ? "зовёт тебя" : `${esc(personOf(g.a).nick)} зовёт за стол`) : multi ? `собираем стол · ${inN} из ${ps.length}` : "ждём, пока примет")
+          const st = g.status === "invite" && g.kind === "poker" && g.opts?.plan ? `стол ${g.opts.at ? pkWhen(g.opts.at) : ""} · придут ${inN} из ${ps.length}${inv ? " · ответь" : ""}` : inv && g.status === "active" ? "зовут за стол · игра уже идёт" : g.status === "invite" ? (inv ? (g.a === me.id ? "зовёт тебя" : `${esc(personOf(g.a).nick)} зовёт за стол`) : multi ? `собираем стол · ${inN} из ${ps.length}` : "ждём, пока примет")
             : g.kind === "sea" && g.state?.phase === "place" ? (g.state?.ready?.[me.id] ? "ждём, пока расставит флот" : "расставь флот") : myTurn ? "твой ход" : g.kind === "poker" && g.state?.street === "result" ? "вскрытие" : g.turn ? (ps.length > 2 ? `ходит ${esc(personOf(g.turn).nick)}` : "ход соперника") : "идёт игра";
           const faces = multi && ps.length > 2 ? `<span class="wg-faces">${ps.filter((u) => u !== me.id).slice(0, 3).map((u) => avaP({ ...personOf(u), id: u })).join("")}</span>` : avaP({ ...pp, id: opp });
           return `<button class="w-grow ${inv || myTurn ? "hot" : ""}" type="button" data-gopen="${g.id}">${faces}<span class="wg-t"><b>${gTitle(g)}</b><small>${st}</small></span><em>›</em></button>`; }).join("")}</div></div>` : ""}<div id="gRate"></div>`;
@@ -11898,17 +11918,27 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     if (r.opts?.mode === "tour") return `Турнир · стек ${stack} · ${bl}, растут каждые 10 раздач · ${+r.opts.rebuys || 3} додепа · до последнего`;
     return `Стек ${stack} фишек у каждого · ${bl}${r.opts?.grow === false ? " всю игру" : ", растут каждые 10 раздач"} · ${r.opts?.rebuy === false ? "без докупки" : "вылетел — можно докупиться"}`; };
 
+  // a table gathered in advance: «сегодня в 21:00», «через 1 ч 20 мин»
+  const pkWhen = (at) => { const d = new Date(at), t0 = new Date(); t0.setHours(0, 0, 0, 0); const d0 = new Date(d); d0.setHours(0, 0, 0, 0); const dd = Math.round((d0 - t0) / 864e5);
+    return `${dd === 0 ? "сегодня" : dd === 1 ? "завтра" : d.toLocaleDateString("ru-RU", { day: "numeric", month: "long" })} в ${d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })}`; };
+  const pkLeft = (at) => { const ms = new Date(at) - Date.now(); if (!(ms > 0)) return "пора начинать"; const m = Math.ceil(ms / 60000); if (m < 60) return `через ${m} мин`; const h = Math.floor(m / 60), r = m % 60; return `через ${h} ч${r ? ` ${r} мин` : ""}`; };
+  const pkAt = (day, tm) => { const [hh, mm] = String(tm || "").split(":").map(Number); if (!Number.isFinite(hh)) return null; const d = new Date(); d.setDate(d.getDate() + day); d.setHours(hh, mm || 0, 0, 0); return d.getTime() < Date.now() - 60000 ? null : d; };
+  const pkDefTime = () => { const d = new Date(); return `${String(Math.min(23, d.getHours() + 2)).padStart(2, "0")}:00`; };
+  const pkAtBox = (day, tm) => `<div class="ts-at"><button type="button" data-tday="0" aria-pressed="${day === 0}">сегодня</button><button type="button" data-tday="1" aria-pressed="${day === 1}">завтра</button><input type="time" class="field" data-ttime value="${tm}" aria-label="Во сколько"></div>`;
   // who to call: several friends at once (+ the stack for «Ривер»)
   const openTableSetup = async (k, pre) => {
     if (!me) return go("auth");
     if (!people.length) await loadPeople();
-    const sel = new Set(pre ? [pre] : []); let stack = 500, mins = 0, grow = true, rebuy = true, mode = "cash", cheat = false; const maxF = k === "magnat" ? 5 : 7;
+    const sel = new Set(pre ? [pre] : []); let stack = 500, mins = 0, grow = true, rebuy = true, mode = "cash", cheat = false, when = "now", day = 0, tm = pkDefTime(); const maxF = k === "magnat" ? 5 : 7;
     const list = people.filter((p) => p.id !== me.id && !lockedIds.has(p.id)).sort((a, b) => a.nick.localeCompare(b.nick));
     const v = document.createElement("div"); v.className = "veil bank-veil";
+    const goTxt = () => (!sel.size ? "выбери, кого позвать" : k === "poker" && when === "plan" ? `позвать ${sel.size} · стол ${day ? "завтра" : "сегодня"} в ${tm}` : `позвать ${sel.size} · сесть за стол`);
     const head = () => `<div class="ts-head"><span class="ts-art">${gameArt(k)}</span><div><div class="eyebrow">${k === "magnat" ? "Дачный магнат · участки, домики, сделки" : k === "poker" ? "Ривер · 2 карты в руке, 5 на столе" : "Дурак · подкидной · 52 карты"}</div>
         <h2 class="h2">Кого зовём за стол?</h2><small>до ${maxF} друзей · ${sel.size ? `выбрано ${sel.size}` : "выбери хотя бы одного"}</small></div></div>
       ${k === "durak" ? `<div class="ts-stack ts-mode" role="group" aria-label="Режим">${[[false, "🃏 Честно", "по правилам"], [true, "🕵️ Мухлёж", "бей чем хочешь"]].map(([c, t, d]) => `<button type="button" data-tcheat="${c ? 1 : 0}" aria-pressed="${c === cheat}"><b>${t}</b><small>${d}</small></button>`).join("")}</div>` : ""}
       ${k === "poker" ? `<div class="ts-stack ts-mode" role="group" aria-label="Режим">${PK_MODES.map(([m, t, d]) => `<button type="button" data-tmode="${m}" aria-pressed="${m === mode}"><b>${t}</b><small>${d}</small></button>`).join("")}</div>
+        <div class="ts-stack ts-when" role="group" aria-label="Когда играем"><button type="button" data-twhen="now" aria-pressed="${when === "now"}"><b>Сразу</b><small>начнём, как сядет второй</small></button><button type="button" data-twhen="plan" aria-pressed="${when === "plan"}"><b>Собрать заранее</b><small>на время · чат до раздачи</small></button></div>
+        ${when === "plan" ? pkAtBox(day, tm) : ""}
         <div class="ts-stack" role="group" aria-label="Стек">${PK_STACKS.map((s) => `<button type="button" data-tstack="${s}" aria-pressed="${s === stack}">${chipSvg()}<b>${s}</b><small>блайнды ${s / 100}/${s / 50}</small></button>`).join("")}</div>
         <div class="ts-stack ts-opts" role="group" aria-label="Правила стола" ${mode === "own" ? "" : "hidden"}><button type="button" data-topt="grow" aria-pressed="${grow}"><b>📈 ${grow ? "Блайнды растут" : "Блайнды не растут"}</b><small>${grow ? "вдвое каждые 10 раздач" : "всю игру одинаковые"}</small></button><button type="button" data-topt="rebuy" aria-pressed="${rebuy}"><b>💸 ${rebuy ? "Докупка есть" : "Без докупки"}</b><small>${rebuy ? "вылетел — можно докупиться" : "вылетел — выбыл"}</small></button></div>` : ""}
       ${k === "magnat" ? `<div class="ts-stack" role="group" aria-label="Сколько играем">${[[0, "до конца", "пока не останется один"], [30, "30 минут", "потом побеждает богатейший"], [45, "45 минут", "потом побеждает богатейший"], [60, "час", "потом побеждает богатейший"]].map(([m, t, d]) => `<button type="button" data-tmins="${m}" aria-pressed="${m === mins}"><b>${t}</b><small>${d}</small></button>`).join("")}</div>` : ""}`;
@@ -11916,15 +11946,18 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
         <div class="ts-top">${head()}</div>
         <input class="field" type="search" placeholder="Найти по имени или @нику" data-q autocomplete="off" enterkeyhint="search" aria-label="Найти дачника">
         <div class="ps-list pk-grid">${list.map((p) => pkTile(p, `data-tpick="${p.id}" aria-pressed="${sel.has(p.id)}"`)).join("")}<div class="pk-none" hidden></div></div>
-        <button class="pill wide ts-go" type="button" data-tgo ${sel.size ? "" : "disabled"}>${sel.size ? `позвать ${sel.size} · сесть за стол` : "выбери, кого позвать"}</button>
+        <button class="pill wide ts-go" type="button" data-tgo ${sel.size ? "" : "disabled"}>${goTxt()}</button>
         <button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`;
-    const sync = () => { v.querySelector(".ts-top").innerHTML = head(); const g0 = v.querySelector("[data-tgo]"); g0.disabled = !sel.size; g0.textContent = sel.size ? `позвать ${sel.size} · сесть за стол` : "выбери, кого позвать"; };
+    const sync = () => { v.querySelector(".ts-top").innerHTML = head(); const g0 = v.querySelector("[data-tgo]"); g0.disabled = !sel.size; g0.textContent = goTxt(); };
+    v.addEventListener("input", (e) => { if (e.target.matches?.("[data-ttime]")) { tm = e.target.value; v.querySelector("[data-tgo]").textContent = goTxt(); } });
     const find = tsFind(v);
     v.addEventListener("click", async (e) => {
       if (e.target === v || e.target.closest("[data-close]")) return v.remove();
       const sb0 = e.target.closest("[data-tstack]"); if (sb0) { stack = +sb0.dataset.tstack; haptic("tap"); return sync(); }
       const mb0 = e.target.closest("[data-tmins]"); if (mb0) { mins = +mb0.dataset.tmins; haptic("tap"); return sync(); }
       const md0 = e.target.closest("[data-tmode]"); if (md0) { mode = md0.dataset.tmode; haptic("tap"); return sync(); }
+      const wh0 = e.target.closest("[data-twhen]"); if (wh0) { when = wh0.dataset.twhen; haptic("tap"); return sync(); }
+      const dy0 = e.target.closest("[data-tday]"); if (dy0) { day = +dy0.dataset.tday; haptic("tap"); return sync(); }
       const ch0 = e.target.closest("[data-tcheat]"); if (ch0) { cheat = ch0.dataset.tcheat === "1"; haptic("tap"); return sync(); }
       const ob0 = e.target.closest("[data-topt]"); if (ob0) { if (ob0.dataset.topt === "grow") grow = !grow; else rebuy = !rebuy; haptic("tap"); return sync(); }
       const r0 = e.target.closest("[data-tpick]");
@@ -11932,12 +11965,16 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
         r0.setAttribute("aria-pressed", sel.has(id)); haptic("tap"); find.picked(); return sync(); }
       if (e.target.closest("[data-tgo]") && sel.size) {
         if (v.dataset.busy) return; v.dataset.busy = "1";
-        const ids = [...sel];
+        const ids = [...sel], planAt = k === "poker" && when === "plan" ? pkAt(day, tm) : null;
+        if (k === "poker" && when === "plan" && !planAt) { delete v.dataset.busy; return toast("Это время уже прошло — выбери позже"); }
         const { data: id, error } = await sb.rpc("game_create", { k, opps: ids, o: k === "durak" ? { cheat } : k === "poker" && mode !== "own" ? { stack, mode, grow: mode === "tour", rebuy: true } : { stack, mins, grow, rebuy } });
         if (error) { delete v.dataset.busy; return toast(/too many/.test(error.message) ? "Слишком много приглашений — подожди немного" : "Не получилось: " + humanErr(error)); }
-        const what = k === "magnat" ? "сыграть в Дачного магната" : k === "poker" ? "сыграть в Ривер" : `сыграть в дурака${ids.length > 1 ? " компанией" : ""}${cheat ? " с мухлежом 🕵️" : ""}`;
+        // a table in advance: marked before anybody is told, so it does not start when the second one sits down
+        if (planAt) { const { error: pe } = await sb.rpc("poker_plan", { g: id, at_: planAt.toISOString() });
+          if (pe) { await sb.rpc("game_resign", { g: id }).catch(() => {}); delete v.dataset.busy; return toast("Не получилось: " + humanErr(pe)); } }
+        const what = k === "magnat" ? "сыграть в Дачного магната" : k === "poker" ? (planAt ? `сыграть в Ривер ${pkWhen(planAt)}` : "сыграть в Ривер") : `сыграть в дурака${ids.length > 1 ? " компанией" : ""}${cheat ? " с мухлежом 🕵️" : ""}`;
         ids.forEach((to) => sb.functions.invoke("tg", { body: { action: "world_invite", to, what, game: id } }).catch(() => {}));
-        haptic("card"); v.remove(); toast(ids.length > 1 ? `Позвал ${ids.length} человек — как сядут, начнёте` : `Позвал ${personOf(ids[0]).nick} — как примет, начнёте`);
+        haptic("card"); v.remove(); toast(planAt ? `Стол ${pkWhen(planAt)} — позвал ${ids.length}. Чат стола уже открыт` : ids.length > 1 ? `Позвал ${ids.length} человек — как сядут, начнёте` : `Позвал ${personOf(ids[0]).nick} — как примет, начнёте`);
         go("game", id);
       }
     });
@@ -11948,21 +11985,50 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
   const drawLobby = () => {
     const box = $("gameBox"), r = G.row, lb = r.lobby || {}, host = r.a === me.id, mine = lb[me.id], ps = gPlayers(r);
     const inN = ps.filter((u) => lb[u] === "in").length, stack = +r.opts?.stack || 500, dead = r.status === "declined";
+    const plan = r.kind === "poker" && !!r.opts?.plan, at = r.opts?.at ? new Date(r.opts.at) : null, hostNick = esc(personOf(r.a).nick);
     const tag = { in: ["за столом", "✓"], invited: ["ждём ответа…", "⏳"], declined: ["не сможет", "✕"] };
     box.innerHTML = `<div class="g-wrap g-lobby">
       <div class="g-title"><span class="gt-code">${GAMES_W[r.kind].code} · ${r.kind === "poker" ? "стол на компанию" : r.kind === "magnat" ? "2–6 дачников" : "подкидной"}</span><b>${GAMES_W[r.kind].name}</b></div>
       <div class="lob-felt felt2"><span class="lob-art">${gameArt(r.kind)}</span>
-        <div class="lob-info"><b>${dead ? "Стол не собрался" : `За столом ${inN} из ${ps.length}`}</b>
+        <div class="lob-info"><b>${dead ? "Стол не собрался" : plan ? `Стол ${at ? pkWhen(at) : "собирается"}` : `За столом ${inN} из ${ps.length}`}</b>
+          ${plan && !dead ? `<span class="lob-when">${at ? `<i class="lob-cd" data-at="${esc(r.opts.at)}">${pkLeft(at)}</i>` : ""}<i>придут ${inN} из ${ps.length}</i></span>` : ""}
           <small>${r.kind === "magnat" ? `У всех по 1500 · участки, домики и сделки · ${+r.opts?.mins ? `игра на ${r.opts.mins} минут, побеждает самый богатый` : "до последнего, кто не обанкротится"}` : r.kind === "poker" ? pkRules(r) : r.opts?.cheat ? "С мухлежом: бей и подкидывай чем хочешь · увидел мухлёж — жми на пару · поймали — берёшь" : "52 карты · по 6 в руку · подкидывают все · последний с картами — дурак"}</small></div></div>
       <div class="lob-list">${ps.map((u) => { const p = personOf(u), s = lb[u] || "invited";
-        return `<div class="lob-row ${s}">${avaP({ ...p, id: u })}<span class="nm"><b>${esc(p.nick)}${u === me.id ? " · ты" : ""}</b><small>${u === r.a ? "собрал стол · " : ""}${tag[s][0]}</small></span>${host && !dead && s !== "in" && u !== r.a ? `<button class="lob-sw" type="button" data-lbsw="${u}">заменить</button>` : `<i>${tag[s][1]}</i>`}</div>`; }).join("")}</div>
-      <p class="lob-note">${dead ? "Никто не сел — можно собрать новый стол." : host ? (inN >= 2 ? "Можно начинать, остальные подтянутся в следующий раз. Или подожди всех — игра начнётся сама." : r.kind === "poker" ? "Как только сядет хотя бы один — сразу начнём, остальные подсядут позже." : "Ждём, пока кто-нибудь сядет за стол.") : mine === "invited" ? `${esc(personOf(r.a).nick)} зовёт тебя за стол.` : "Ты за столом. Начнём, когда все ответят или хозяин нажмёт «начать»."}</p>
+        return `<div class="lob-row ${s}">${avaP({ ...p, id: u })}<span class="nm"><b>${esc(p.nick)}${u === me.id ? " · ты" : ""}</b><small>${u === r.a ? "собрал стол · " : ""}${plan && s === "in" && u !== r.a ? "придёт" : plan && s === "declined" ? "не сможет прийти" : tag[s][0]}</small></span>${host && !dead && s !== "in" && u !== r.a ? `<button class="lob-sw" type="button" data-lbsw="${u}">заменить</button>` : `<i>${tag[s][1]}</i>`}</div>`; }).join("")}</div>
+      ${r.kind === "poker" && !dead && gcOthers(r).length ? `<button class="lob-chat" type="button" data-lbchat id="lobChat"></button>` : ""}
+      <p class="lob-note">${dead ? "Никто не сел — можно собрать новый стол." : plan ? (host ? (inN >= 2 ? `${at ? `${pkWhen(at)[0].toUpperCase() + pkWhen(at).slice(1)} раздача начнётся сама, пока стол открыт у тебя. ` : ""}Можно начать и раньше.` : "Ждём ответов — раздачу можно начать, когда придут хотя бы двое.") : `Раздачу начнёт ${hostNick}${at ? ` ${pkWhen(at)}` : ""}. До этого договаривайтесь в чате стола.`) : host ? (inN >= 2 ? "Можно начинать, остальные подтянутся в следующий раз. Или подожди всех — игра начнётся сама." : r.kind === "poker" ? "Как только сядет хотя бы один — сразу начнём, остальные подсядут позже." : "Ждём, пока кто-нибудь сядет за стол.") : mine === "invited" ? `${esc(personOf(r.a).nick)} зовёт тебя за стол.` : "Ты за столом. Начнём, когда все ответят или хозяин нажмёт «начать»."}</p>
       <div class="g-acts">${dead ? `<button class="pill" type="button" data-gnew2="${r.kind}">собрать новый стол</button>`
-        : host ? `<button class="pill" type="button" data-lbstart ${inN >= 2 ? "" : "disabled"}>начать · ${inN} ${plural(inN, "игрок", "игрока", "игроков")}</button>${ps.length < gMaxP(r) || gNoShow(r).length ? `<button class="pill ghost" type="button" data-lbadd>${gNoShow(r).length ? "позвать / заменить" : "позвать ещё"}</button>` : ""}`
+        : host ? `<button class="pill" type="button" data-lbstart ${inN >= 2 ? "" : "disabled"}>${plan ? "начать раздачу" : "начать"} · ${inN} ${plural(inN, "игрок", "игрока", "игроков")}</button>${plan ? `<button class="pill ghost" type="button" data-lbtime>изменить время</button>` : ""}${ps.length < gMaxP(r) || gNoShow(r).length ? `<button class="pill ghost" type="button" data-lbadd>${gNoShow(r).length ? "позвать / заменить" : "позвать ещё"}</button>` : ""}`
+        : plan ? (mine === "in" ? `<button class="pill ghost" type="button" data-lbrsvp="0">не смогу прийти</button>` : mine === "declined" ? `<button class="pill" type="button" data-lbrsvp="1">всё-таки приду</button>` : `<button class="pill" type="button" data-lbrsvp="1">приду</button><button class="pill ghost" type="button" data-lbrsvp="0">не смогу</button>`)
         : mine === "invited" ? `<button class="pill" type="button" data-gaccept>сесть за стол</button><button class="pill ghost" type="button" data-gdecline>не могу</button>` : ""}
-        ${!dead ? `<button class="pill sm ghost" type="button" data-gresign>${host ? "отменить стол" : mine === "in" ? "выйти" : "закрыть"}</button>` : ""}<button class="pill sm ghost" type="button" data-gworld>к играм</button></div>
+        ${!dead && !(plan && !host) ? `<button class="pill sm ghost" type="button" data-gresign>${host ? "отменить стол" : mine === "in" ? "выйти" : "закрыть"}</button>` : ""}<button class="pill sm ghost" type="button" data-gworld>к играм</button></div>
     </div>`;
   };
+  const lobChat = () => { const el = document.getElementById("lobChat"), r = G.row; if (!el || !r) return;
+    const ms = GC.gid === r.id ? GC.msgs.slice(-2) : [], n = gcOthers(r).length + 1;
+    el.innerHTML = `<span class="lc-h"><span class="lc-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/></svg></span><span><b>Чат стола</b><small>${n} ${plural(n, "человек", "человека", "человек")} · видят все, кого позвали</small></span>${GC.unread ? `<i class="lc-n">${GC.unread > 9 ? "9+" : GC.unread}</i>` : ""}</span>
+      ${ms.length ? ms.map((m) => `<span class="lc-m">${avaP({ ...personOf(m.from_id), id: m.from_id })}<span><b>${m.from_id === me.id ? "ты" : esc(personOf(m.from_id).nick)}</b>${esc(m.body)}</span></span>`).join("") : `<span class="lc-e">Пока тихо — напиши, во сколько и на что играете</span>`}
+      <span class="lc-go">открыть чат</span>`; };
+  const lobTime = () => { const r = G.row, a0 = r.opts?.at ? new Date(r.opts.at) : null; let tm = a0 ? a0.toTimeString().slice(0, 5) : pkDefTime(), day = 0;
+    if (a0) { const t0 = new Date(); t0.setHours(0, 0, 0, 0); const d0 = new Date(a0); d0.setHours(0, 0, 0, 0); day = Math.max(0, Math.min(1, Math.round((d0 - t0) / 864e5))); }
+    const v = document.createElement("div"); v.className = "veil bank-veil";
+    const draw = () => { v.innerHTML = `<div class="bank lob-time" role="dialog" aria-modal="true" aria-label="Время стола"><h2 class="h2">Во сколько играем?</h2>${pkAtBox(day, tm)}
+      <button class="pill wide" type="button" data-tsave>сохранить</button><button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`; };
+    draw();
+    v.addEventListener("input", (e) => { if (e.target.matches?.("[data-ttime]")) tm = e.target.value; });
+    v.addEventListener("click", async (e) => {
+      if (e.target === v || e.target.closest("[data-close]")) return v.remove();
+      const d0 = e.target.closest("[data-tday]"); if (d0) { day = +d0.dataset.tday; haptic("tap"); return draw(); }
+      if (!e.target.closest("[data-tsave]")) return;
+      const at = pkAt(day, tm); if (!at) return toast("Это время уже прошло — выбери позже");
+      const { error } = await sb.rpc("poker_plan", { g: r.id, at_: at.toISOString() }); if (error) return toast("Не получилось: " + humanErr(error));
+      v.remove(); haptic("card"); toast(`Стол перенесён: ${pkWhen(at)}`); refreshGame(); });
+    document.body.append(v); };
+  // the countdown of a planned table; at its time the host's open app deals by itself
+  setInterval(() => { document.querySelectorAll(".lob-cd[data-at]").forEach((el) => { el.textContent = pkLeft(el.dataset.at); });
+    const r = G.row; if (!me || S.view !== "game" || document.hidden || !r || r.kind !== "poker" || r.status !== "invite" || !r.opts?.plan || !r.opts.at || r.a !== me.id) return;
+    const inN = Object.values(r.lobby || {}).filter((x) => x === "in").length;
+    if (Date.now() >= new Date(r.opts.at).getTime() && inN >= 2 && G.autoGo !== r.id) { G.autoGo = r.id; sb.rpc("game_start", { g: r.id }).then(({ error }) => { if (!error) { haptic("card"); refreshGame(); } }); } }, 20000);
   // who was invited but never sat down: the host may call someone else instead
   const gMaxP = (r) => (r.kind === "magnat" ? 6 : 8);
   const gNoShow = (r) => { const lb = r.lobby || {}; return Object.keys(lb).length ? gPlayers(r).filter((u) => u !== r.a && u !== me.id && (lb[u] === "invited" || lb[u] === "declined")) : []; };
@@ -12713,7 +12779,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     const box = $("gameBox"); if (!box || S.view !== "game") return;
     if (G.row?.kind === "shron") return drawShron();
     if (gKind() === "sea") return drawSea();
-    if (gMulti(G.row)) { if (["invite", "declined"].includes(G.row.status)) drawLobby(); else if (G.row.kind === "durak") drawDurak(); else if (G.row.kind === "magnat") drawMagnat(); else drawPoker(); mountGameChat(); return dkAfter(); }
+    if (gMulti(G.row)) { if (["invite", "declined"].includes(G.row.status)) { drawLobby(); lobChat(); } else if (G.row.kind === "durak") drawDurak(); else if (G.row.kind === "magnat") drawMagnat(); else drawPoker(); mountGameChat(); return dkAfter(); }
     const k = gKind(), st = gState(), flip = !G.local && myColor() === "b";
     let squares = [], status = "", over = null, targets = [], last = st.last || [], took = null;
     if (k === "chess") {
@@ -12898,6 +12964,9 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     if (b.dataset.pkset) { G.pkRaise = +b.dataset.pkset; haptic("tap"); drawPoker(); return moveClock(); }
     if (b.hasAttribute("data-lbstart")) { const { error } = await sb.rpc("game_start", { g: G.row.id }); if (error) return toast("Не получилось: " + humanErr(error)); haptic("card"); return refreshGame(); }
     if (b.hasAttribute("data-lbadd")) return lobbyAdd();
+    if (b.dataset.lbrsvp) { b.disabled = true; const { error } = await sb.rpc("poker_rsvp", { g: G.row.id, ok: b.dataset.lbrsvp === "1" }); if (error) { b.disabled = false; return toast("Не получилось: " + humanErr(error)); } haptic("card"); return refreshGame(); }
+    if (b.hasAttribute("data-lbchat")) { haptic("tap"); return gcOpen(); }
+    if (b.hasAttribute("data-lbtime")) return lobTime();
     if (b.dataset.lbsw) return lobbyPick(b.dataset.lbsw);
     if (b.hasAttribute("data-pkrebuy")) { b.disabled = true; const { error } = await sb.rpc("poker_rebuy", { g: G.row.id }); b.disabled = false;
       if (error) return toast(/in hand/.test(error.message) ? "Дождись конца раздачи" : /no rebuy/.test(error.message) ? "За этим столом без докупки" : /still has/.test(error.message) ? "У тебя ещё есть фишки" : /no rebuys left/.test(error.message) ? "Додепы закончились" : "Не получилось: " + humanErr(error));
@@ -13134,7 +13203,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
   const drawGcFab = () => {
     const f = $("gcFab"), n = $("gcFabN"); if (!f) return;
     f.classList.toggle("hide", GC.seen); n.hidden = !GC.unread; n.textContent = GC.unread > 9 ? "9+" : GC.unread;
-    f.classList.toggle("ping", GC.unread > 0);
+    f.classList.toggle("ping", GC.unread > 0); lobChat();
   };
   const gcSync = async (first = false) => {
     const gid = GC.gid; if (!gid || !sb || G.demo || GC.syncing === gid || (GC.sending > 0 && !first)) return;
@@ -13161,7 +13230,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
       return `<div class="gc2-row ${mine ? "me" : ""} ${first ? "first" : ""}">${mine ? "" : `<span class="gc2-av">${first ? avaP({ ...personOf(m.from_id), id: m.from_id }) : ""}</span>`}
         <div class="ch-msg ${mine ? "me" : ""} ${m._new ? "new" : ""}">${!mine && first && many ? `<b class="gc2-nm">${esc(personOf(m.from_id).nick)}</b>` : ""}${esc(m.body)}<i>${new Date(m.created_at).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })}${m.via_tg ? " · из Telegram" : ""}</i></div></div>`;
     }).join("") : `<div class="gc-empty">${many ? "Пиши всем за столом — сообщения видят все игроки" : "Напиши сопернику — он увидит сообщение в приложении"}</div>`;
-    GC.msgs.forEach((m) => delete m._new); box.scrollTop = box.scrollHeight;
+    GC.msgs.forEach((m) => delete m._new); box.scrollTop = box.scrollHeight; lobChat();
   };
   // somebody wrote while the chat is closed: the line drops in at the top of the screen and leaves by itself; the button counts what was missed
   const gcIncoming = (m) => {
