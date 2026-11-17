@@ -4938,6 +4938,14 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 .lc-e { font: 600 12.5px/1.35 var(--f-body); color: var(--muted); }
 .lc-go { justify-self: start; padding: 8px 12px; border-radius: 99px; background: #EEF2FB; color: #0A3BFF; font: 800 12px/1 var(--f-body); }
 .lob-time { display: grid; gap: 14px; padding: 22px 18px calc(20px + env(safe-area-inset-bottom, 0px)); } .lob-time .ts-at { margin: 0; }
+
+/* the owner gives tomatoes */
+.tm-grant .t-body { gap: 10px; } .tm-grant .h2 b { color: #E5243B; }
+.tmg-q { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.tmg-q button { padding: 11px 4px; border-radius: 14px; background: #FFE9E6; color: #B4231B; font: 900 15px/1 var(--f-body); }
+.tmg-q button:active { transform: scale(.96); }
+.tmg-own { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; align-items: center; }
+.tmg-own .field { margin: 0; min-height: 40px; font-size: 16px; }
 </style>
 </head>
 <body>
@@ -5453,7 +5461,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261116124634"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261117140010"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -6198,6 +6206,12 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
           <button type="button" data-prem="inf"><b>∞</b><small>навсегда</small></button>
           ${active ? `<button type="button" data-prem="off" class="off"><b>✕</b><small>снять</small></button>` : ""}
         </div></div>
+      <div class="ticket tm-grant" style="width:100%"><div class="ticket-in"><div class="t-body">
+        <div class="eyebrow">Помидоры · выдаёшь ты</div>
+        <h2 class="h2">Помидоров сейчас: <b id="tmHas">…</b></h2>
+        <div class="tmg-q"><button type="button" data-tmg="5">+5</button><button type="button" data-tmg="10">+10</button><button type="button" data-tmg="50">+50</button><button type="button" data-tmg="100">+100</button></div>
+        <div class="tmg-own"><input class="field" id="tmN" type="number" inputmode="numeric" min="1" max="1000" placeholder="сколько" aria-label="Сколько помидоров"><button class="pill sm" type="button" data-tmg="give">выдать</button><button class="pill sm ghost" type="button" data-tmg="take">забрать</button></div>
+      </div></div></div>
       <div class="ticket" style="width:100%"><div class="ticket-in"><div class="t-body" style="gap:8px;padding-bottom:6px">
         <div class="eyebrow">Ведущий · назначаешь только ты</div>
         <h2 class="h2">${hostLine}</h2>
@@ -6213,6 +6227,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
       ${canGrant && !isMe ? `<button class="pill sm red" type="button" data-lock>🔒 заблокировать профиль</button>` : ""}
       <button class="pill ghost sm" data-p="people">все дачники</button>${isMe && !inTG ? `<button class="pill dark sm" data-p="out">выйти</button>` : ""}`;
     try { ui2Profile(id, isMe, row, 2); } catch {}
+    if (canGrant && $("tmHas")) sb.rpc("give_tomatoes", { u: id, n: 0 }).then(({ data, error }) => { const el = $("tmHas"); if (el && !error) el.textContent = data; });
     $("profBtns").onchange = async (e) => {
       if (e.target.id !== "myQrFile" || !e.target.files[0]) return;
       const f = e.target.files[0];
@@ -6265,6 +6280,15 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
         };
         if (on) return run();
         return sheet({ eyebrow: "Ведущий", title: `Убрать ${row.nick} из ведущих?`, text: "Раздача карт, игры и отметки оплаты станут ему недоступны. Сыгранные игры и статистика останутся.", ok: "убрать", okClass: "red", onOk: run });
+      }
+      const tq = e.target.closest("[data-tmg]");
+      if (tq && canGrant) {
+        let n = tq.dataset.tmg;
+        if (n === "give" || n === "take") { const v = Math.floor(+($("tmN")?.value || 0)); if (!(v >= 1 && v <= 1000)) return toast("Впиши, сколько помидоров: от 1 до 1000"); n = n === "take" ? -v : v; } else n = +n;
+        tq.disabled = true; const { data, error } = await sb.rpc("give_tomatoes", { u: id, n }); tq.disabled = false;
+        if (error) return toast("Не получилось: " + humanErr(error));
+        haptic("card"); if ($("tmHas")) $("tmHas").textContent = data; if ($("tmN")) $("tmN").value = ""; if (id === me.id) myTomatoes = data;
+        return toast(n > 0 ? `${isMe ? "Себе" : row.nick}: +${n} помидоров, теперь ${data}` : `Забрал ${-n} — теперь ${data}`);
       }
       const pb = e.target.closest("[data-prem]");
       if (pb && canGrant) {
@@ -8010,6 +8034,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
       : el.querySelector("[data-nall]") ? ["notify", "bell", "Уведомления в боте", el.querySelector("[data-nall] small")?.textContent || ""]
       : el.querySelector("[data-picon]") ? ["icon", "face", "Иконка на аватарке", "видна во всех списках"]
       : el.classList.contains("qr-one") || el.querySelector("[data-qlabel], [data-qr]") ? ["qr", "qr", "Сканы для оплаты", "QR, по которому тебе переводят"]
+      : el.classList.contains("tm-grant") ? ["tmgrant", "tomato", "Выдать помидоры", "себе или любому дачнику"]
       : el.querySelector("[data-prem], .pm-grant, [data-grant]") || /выдаёшь/i.test(el.textContent.slice(0, 80)) ? ["grant", "prem", "Выдать PREMIUM", "только ты"]
       : el.querySelector(".host-row") ? ["host", "host", "Что я веду", (el.querySelector(".h2, h2")?.textContent || "").replace(/^Ведёт:\s*/, "") || "мафия, спорт, бункерные"]
       : ["more" + Math.random().toString(36).slice(2, 6), "more", (el.querySelector(".eyebrow")?.textContent || "Ещё").trim(), ""];
