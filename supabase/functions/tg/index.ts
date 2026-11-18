@@ -44,6 +44,8 @@ const wState = (st: Record<string, unknown>) => { let j = JSON.stringify(st); if
 const sendWidget = (chat: number, html: string, state: Record<string, unknown>, caption: string, markup?: unknown) =>
   tgApi("sendWidget", { chat_id: chat, html, chat_data: wState(state), allow_queries: true, caption: cut(caption, 1024) || undefined, reply_markup: markup });
 // the widget did not go through for a reason that is not "this person blocked the bot" -> fall back to a plain message
+// 18.11: виджеты в анонсах выключены (у людей перестали работать) — пост с кнопкой «✋ Я буду»
+const WIDGETS_ON = false;
 const widgetRefused = (r: any) => !r?.ok && r?.error_code !== 403 && r?.error_code !== 429;
 const W_KIND: Record<string, string> = { mafia: "m", volley: "v", foot: "f", bunker: "b" };
 const W_GAME: Record<string, string> = { m: "mafia", v: "volley", f: "foot", b: "bunker" };
@@ -269,8 +271,9 @@ async function broadcast(req: Request, body: any) {
     eventId = ev?.id || null;
   }
   const joinBtn = eventId ? [{ text: "✋ Я буду", callback_data: `j:${game}:${eventId}` }] : null;
-  const markup = body.button ? { inline_keyboard: [...(joinBtn ? [joinBtn] : []), [{ text: joinBtn ? "Открыть в приложении" : btn[0], web_app: { url: APP + btn[1] } }]] } : undefined;
-  const groupMarkup = body.button ? { inline_keyboard: [...(joinBtn ? [joinBtn] : []), [game === "fm" ? { text: "🎧 Слушать альбом", url: "https://t.me/dacha_play_game?startapp=fm" } : { text: "Открыть DACHA", url: "https://t.me/dacha_play_game" }]] } : undefined;
+  // 18.11 (владелец): без виджетов — под постом только «✋ Я буду» (нет даты — кнопка приложения)
+  const markup = joinBtn ? { inline_keyboard: [joinBtn] } : { inline_keyboard: [[{ text: btn[0], web_app: { url: APP + btn[1] } }]] };
+  const groupMarkup = joinBtn ? { inline_keyboard: [joinBtn] } : body.button ? { inline_keyboard: [...(joinBtn ? [joinBtn] : []), [game === "fm" ? { text: "🎧 Слушать альбом", url: "https://t.me/dacha_play_game?startapp=fm" } : { text: "Открыть DACHA", url: "https://t.me/dacha_play_game" }]] } : undefined;
   let chats: number[];
   const uidOf = new Map<number, string>([[me!.tg_id, user.id]]);
   if (body.test) chats = [me!.tg_id];
@@ -281,11 +284,11 @@ async function broadcast(req: Request, body: any) {
     (data || []).forEach((r: any) => uidOf.set(r.tg_id, r.id));
   }
   // the date as a card: day, place, price, who goes — and "Я буду" right inside the message
-  const wBase0 = eventId && body.widget && game !== "fm" ? await eventBase(game, eventId) : null;
+  const wBase0 = WIDGETS_ON && eventId && body.widget && game !== "fm" ? await eventBase(game, eventId) : null;
   let wBase: any = wBase0 && !(wBase0.st as any).x ? wBase0 : null;   // no card for a date that is closed or gone
   // "отправить себе" before the date exists: the same card from what is typed in the form, without the sign-up
   const pv = body.preview;
-  if (!wBase && body.test && body.widget && game !== "fm" && pv && /^\d{4}-\d\d-\d\d$/.test(String(pv.day || "")))
+  if (WIDGETS_ON && !wBase && body.test && body.widget && game !== "fm" && pv && /^\d{4}-\d\d-\d\d$/.test(String(pv.day || "")))
     wBase = { g: game, id: "", day: pv.day, st: { q: "e:p:0", k: W_KIND[game], t: W_TITLE[game], d: ruDay(pv.day), h: hhmm(pv.start), c: baht(parseInt(pv.price, 10) || 0),
       p: cut([String(pv.place || ""), game === "mafia" && pv.gather && hhmm(pv.gather) !== hhmm(pv.start) ? `сбор ${hhmm(pv.gather)}` : ""].filter(Boolean).join(" · "), 44), x: "Так карточка придёт дачникам. Запись откроется после рассылки." } };
   const wGoing = wBase?.id ? await eventGoing(wBase) : [];
@@ -727,7 +730,7 @@ async function decideCevent(id: string, ok: boolean) {
     const day = nextDay(ev);
     const { data: people } = await admin.from("profiles").select("id,tg_id").not("tg_id", "is", null).or("notify_all.eq.true,notify_kinds.cs.{community}");
     const { data: bl } = await admin.rpc("blocked_ids"); const blocked = new Set((bl || []).map((x: any) => typeof x === "string" ? x : x.blocked_ids));
-    const wBase = await eventBase("community", id, day), wGoing = wBase ? await eventGoing(wBase) : [];
+    const wBase = WIDGETS_ON ? await eventBase("community", id, day) : null, wGoing = wBase ? await eventGoing(wBase) : [];
     for (const r of people || []) {
       if (blocked.has(r.id)) continue;
       if (r.tg_id >= 990000000 && r.tg_id <= 990000099) continue;

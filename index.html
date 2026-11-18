@@ -5461,7 +5461,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261117140010"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261118075657"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -7364,7 +7364,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
   const openAnnounce = (preset) => {
     if (!isAnyHost()) return;
     const games = [canGrant || canHost() ? "mafia" : null, ...Object.keys(SPORTS).filter((k) => isSportHost(k))].filter(Boolean);
-    let file = null, uploaded = "", withBtn = true, asWidget = true, busy = false, game = games.includes(preset) ? preset : games[0], annEv = null, annDay = null, annKey = "";
+    let file = null, uploaded = "", withBtn = true, asWidget = false, busy = false, game = games.includes(preset) ? preset : games[0], annEv = null, annDay = null, annKey = "";
     const datesOf = (g) => g === "mafia" ? ev.list.filter((x) => x.status === "open" && x.day >= bkkToday()) : sp.events.filter((x) => x.sport === g && x.status === "open" && x.day >= bkkToday());
     const v = document.createElement("div");
     v.className = "veil full dim";
@@ -7381,8 +7381,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
       <img id="anPrev" alt="Картинка анонса" hidden style="max-width:100%;border-radius:12px;box-shadow:0 0 0 2px var(--ink)">
       <video id="anVid" controls playsinline preload="metadata" hidden style="max-width:100%;max-height:340px;border-radius:12px;box-shadow:0 0 0 2px var(--ink);background:#000"></video>
       <small id="anHint" style="color:var(--muted);font-weight:700">Картинка до 8 МБ, видео до 20 МБ (mp4, mov, webm)</small>
-      <button class="toggle-row" type="button" data-an="wid" role="switch" aria-checked="true" style="border:1.5px solid var(--hair);border-radius:14px"><div><b>Карточка с записью</b><span>после текста придёт блок: дата, место, цена, кто идёт и кнопка «Я играю» прямо в сообщении. Только в личку, в группу — обычный пост</span></div><i class="switch on"></i></button>
-      <button class="toggle-row" type="button" data-an="btn" role="switch" aria-checked="true" style="border:1.5px solid var(--hair);border-radius:14px"><div><b>Кнопки под текстом</b><span>«Открыть в приложении», а без карточки ещё и «✋ Я буду»</span></div><i class="switch on"></i></button>
+      <p class="bio-meta" style="margin:0">Под постом будет кнопка «✋ Я буду» — по ней дачник сразу записывается на эту дату.</p>
       <p class="err" id="anErr" role="alert"></p>
       <div class="row-btns" style="justify-content:flex-start"><button class="pill sm ghost" type="button" data-an="test">отправить себе</button><button class="pill sm" type="button" data-an="all">разослать всем</button><button class="linkish" type="button" data-an="close">закрыть</button></div>
     </div></div></div>`;
