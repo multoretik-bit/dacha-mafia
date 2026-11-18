@@ -4946,6 +4946,19 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 .tmg-q button:active { transform: scale(.96); }
 .tmg-own { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; align-items: center; }
 .tmg-own .field { margin: 0; min-height: 40px; font-size: 16px; }
+
+/* the announce sheet: the host of the date, the sent announcements, editing one */
+.an-host { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 12px; border-radius: 16px; background: var(--u-mist, #EEF2FB); }
+.an-host > .eyebrow { flex-basis: 100%; margin: 0; }
+.an-host-who { display: inline-flex; align-items: center; gap: 8px; min-width: 0; flex: 1; } .an-host-who .ava, .an-host-who .prem { width: 30px; height: 30px; font-size: 13px; }
+.an-host-who b { font: 800 14.5px/1.2 var(--f-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .an-host-no { color: var(--muted); font-weight: 700 !important; }
+.an-editbar { display: grid; gap: 3px; padding: 11px 13px; border-radius: 14px; background: #FFF4D6; box-shadow: inset 0 0 0 1.5px #F2C230; }
+.an-editbar b { font: 800 14px/1.2 var(--f-body); } .an-editbar span { font: 600 12.5px/1.35 var(--f-body); color: #5B4A12; }
+.an-sent { display: grid; gap: 6px; margin-top: 4px; }
+.an-sent-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; padding: 10px 12px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--hair); text-align: left; }
+.an-sent-row span { display: grid; gap: 2px; min-width: 0; } .an-sent-row b { font: 800 13px/1.2 var(--f-body); } .an-sent-row small { font: 600 12.5px/1.3 var(--f-body); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.an-sent-row em { font-style: normal; font: 800 12px/1 var(--f-body); color: var(--u-blue, #0A3BFF); }
+.ev-host-pick { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .ev-host-pick > span { font: 700 12px/1 var(--f-body); color: var(--muted); } .ev-host-pick b { flex: 1; font: 800 14px/1.2 var(--f-body); }
 </style>
 </head>
 <body>
@@ -5461,7 +5474,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261118075657"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261118102116"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -7373,7 +7386,9 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
       <h2 class="h1">Сделать анонс</h2>
       <div class="an-games" role="group" aria-label="По какой игре">${games.map((k) => `<button type="button" data-game="${k}" aria-pressed="${k === game}">${meta(k).emoji} ${meta(k).name}</button>`).join("")}</div>
       <div class="an-dates" id="anDates"></div>
+      <div class="an-host" id="anHost"></div>
       ${canGrant ? `<p class="bio-meta" style="margin:0">Твой анонс уйдёт всем в бот и ещё в группу DACHA.</p>` : ""}
+      <div class="an-editbar" id="anEditBar" hidden></div>
       <textarea class="field" id="anText" maxlength="4000" placeholder="Текст анонса: дата, время, место, ведущий…" style="min-height:190px;resize:vertical;font-weight:600"></textarea>
       <input type="file" id="anFile" accept="image/png,image/jpeg,image/webp,video/mp4,video/quicktime,video/webm" hidden>
       <button class="an-drop" type="button" data-an="pic" id="anDrop"><span>📷</span><b>Добавить картинку или видео</b><small>нажми, перетащи файл или вставь из буфера</small></button>
@@ -7383,7 +7398,9 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
       <small id="anHint" style="color:var(--muted);font-weight:700">Картинка до 8 МБ, видео до 20 МБ (mp4, mov, webm)</small>
       <p class="bio-meta" style="margin:0">Под постом будет кнопка «✋ Я буду» — по ней дачник сразу записывается на эту дату.</p>
       <p class="err" id="anErr" role="alert"></p>
-      <div class="row-btns" style="justify-content:flex-start"><button class="pill sm ghost" type="button" data-an="test">отправить себе</button><button class="pill sm" type="button" data-an="all">разослать всем</button><button class="linkish" type="button" data-an="close">закрыть</button></div>
+      <div class="row-btns an-send" style="justify-content:flex-start"><button class="pill sm ghost" type="button" data-an="test">отправить себе</button><button class="pill sm" type="button" data-an="all">разослать всем</button><button class="pill sm ghost" type="button" data-an="save">сохранить без рассылки</button><button class="linkish" type="button" data-an="close">закрыть</button></div>
+      <div class="row-btns an-upd" style="justify-content:flex-start" hidden><button class="pill sm" type="button" data-an="upd">обновить у всех</button><button class="linkish" type="button" data-an="noedit">не править</button></div>
+      <div id="anSent"></div>
     </div></div></div>`;
     document.body.append(v);
     void annEv; void datesOf;
@@ -7394,6 +7411,15 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
       if (g === "mafia") return { start: "20:00", gather: "19:30", price: 100, place: sp.places.find((x) => /ali/i.test(x.name))?.id || "" };
       const ser = sp.series.find((x) => x.sport === g && x.active);
       return { start: ser ? hm(ser.start_time) : "19:00", gather: "", price: ser ? ser.price : 0, place: ser?.place_id || "" };
+    };
+    // the host of the date: the one already marked on that day, or chosen here
+    let annHost = null, annHostKey = "";
+    const drawHost = () => {
+      const box = v.querySelector("#anHost"); if (!box) return;
+      const key = game + annDay;
+      if (annHostKey !== key) { annHostKey = key; annHost = (evOn(game, annDay)?.hosts || [])[0]?.user_id || null; }
+      box.innerHTML = `<span class="eyebrow">Ведущий</span><span class="an-host-who">${annHost ? `${avaP({ ...personOf(annHost), id: annHost })}<b>${esc(personOf(annHost).nick)}</b>` : `<b class="an-host-no">не выбран</b>`}</span>
+        <button class="pill sm ghost" type="button" data-an="host">${annHost ? "сменить" : "выбрать"}</button>${annHost !== me.id ? `<button class="linkish" type="button" data-an="hostme">я веду</button>` : ""}`;
     };
     const drawDates = () => {
       const t = bkkToday(), days = Array.from({ length: 14 }, (_, i) => addDays(t, i));
@@ -7413,11 +7439,45 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
           <label class="wide">место${placeSelect(cur.place)}</label>
         </form>
         <p class="bio-meta" style="margin:0">${ex ? "В этот день игра уже есть — при рассылке обновим её время, цену и место." : "Новая игра появится в календаре, когда разошлёшь анонс."} Кнопка «✋ Я буду» сразу запишет на неё.</p>`;
+      drawHost();
     };
     drawDates();
     const ta = v.querySelector("#anText");
     try { ta.value = localStorage.getItem(AN_DRAFT) || ""; } catch {}
-    ta.addEventListener("input", () => { try { localStorage.setItem(AN_DRAFT, ta.value); } catch {} });
+    ta.addEventListener("input", () => { if (annEdit) return; try { localStorage.setItem(AN_DRAFT, ta.value); } catch {} });
+    // the sent announcements of this game: a new text goes to everybody who got it
+    let annEdit = null, sentList = [];
+    const fmtAt = (x) => new Date(x).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    const drawSent = () => {
+      const box = v.querySelector("#anSent"); if (!box) return;
+      box.innerHTML = sentList.length ? `<div class="an-sent"><span class="eyebrow">Уже разосланные · можно поправить текст</span>${sentList.map((a) => `<button type="button" class="an-sent-row" data-anedit="${a.id}"><span><b>${esc(fmtAt(a.created_at))}${a.day ? ` · игра ${esc(dayLabel(a.day))}` : ""}${a.edited_at ? " · исправлен" : ""}</b><small>${esc(String(a.text || "").split("\n")[0].slice(0, 90) || "без текста")}</small></span><em>изменить</em></button>`).join("")}</div>` : "";
+    };
+    const loadSent = async () => { try { const { data } = await sb.functions.invoke("tg", { body: { action: "announce_list", game } }); sentList = data?.list || []; } catch { sentList = []; } drawSent(); };
+    const setEdit = (a) => {
+      annEdit = a || null; const on = !!annEdit;
+      ["#anDates", "#anHost", "#anHint", ".an-games", "#anSent", ".an-send"].forEach((q) => { const el = v.querySelector(q); if (el) el.hidden = on; });
+      v.querySelector("#anDrop").hidden = on || !!file;
+      v.querySelector(".an-upd").hidden = !on;
+      const bar = v.querySelector("#anEditBar"); bar.hidden = !on;
+      if (on) {
+        bar.innerHTML = `<b>Правишь анонс от ${esc(fmtAt(a.created_at))}</b><span>Новый текст заменит старый у всех, кто его получил (${a.n}). Картинку поменять нельзя${a.media ? ", а текст под картинкой — до 1024 знаков" : ""}.</span>`;
+        ta.dataset.draft = ta.value; ta.value = a.text || "";
+      } else ta.value = ta.dataset.draft || "";
+      v.querySelector("#anErr").textContent = ""; ta.focus();
+    };
+    const updateSent = async () => {
+      if (busy || !annEdit) return;
+      const text = ta.value.trim(), err = v.querySelector("#anErr"), b = v.querySelector('[data-an="upd"]');
+      if (!text) { err.textContent = "Текст не может быть пустым"; return; }
+      busy = true; b.disabled = true; b.textContent = "обновляю…"; err.textContent = "";
+      try {
+        const { data, error } = await sb.functions.invoke("tg", { body: { action: "announce_edit", id: annEdit.id, text } });
+        if (error || data?.error) throw new Error(data?.error || error.message);
+        toast(`Анонс обновлён: ${data.edited} из ${data.total}`); setEdit(null); loadSent();
+      } catch (x) { err.textContent = "Не получилось: " + humanErr(x); }
+      finally { busy = false; b.disabled = false; b.textContent = "обновить у всех"; }
+    };
+    loadSent();
     const takeFile = async (f0) => {
       if (!f0) return;
       const f = await shrinkImage(f0);
@@ -7436,6 +7496,33 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     v.addEventListener("dragover", (e) => { e.preventDefault(); v.querySelector("#anDrop").classList.add("over"); });
     v.addEventListener("dragleave", () => v.querySelector("#anDrop").classList.remove("over"));
     v.addEventListener("drop", (e) => { e.preventDefault(); v.querySelector("#anDrop").classList.remove("over"); takeFile(e.dataTransfer?.files?.[0]); });
+    // the date itself: created or updated (time, price, place) and its host
+    const saveDate = async () => {
+      let eventId = null;
+      const f = v.querySelector("#anForm");
+      if (!f.elements.as.value) throw new Error("Укажи время начала");
+      const place_id = await placeFromForm(f);
+      const vals = { start_time: f.elements.as.value, price: Math.max(0, parseInt(f.elements.ap.value, 10) || 0), place_id };
+      if (game === "mafia") {
+        const { data: row, error: e1 } = await sb.from("events").upsert({ day: annDay, ...vals, gather_time: f.elements.ag.value || f.elements.as.value, status: "open" }, { onConflict: "day" }).select("id").single();
+        if (e1) throw e1; eventId = row.id; ev.loaded = false; loadEvents().catch(() => {});
+      } else {
+        const ex = evOn(game, annDay), place = sp.places.find((x) => x.id === place_id)?.name || null;
+        const r1 = ex ? await sb.from("sport_events").update({ ...vals, place, status: ex.status === "done" ? "done" : "open" }).eq("id", ex.id).select("id").single()
+          : await sb.from("sport_events").insert({ sport: game, day: annDay, ...vals, place, created_by: me.id }).select("id").single();
+        if (r1.error) throw r1.error; eventId = r1.data.id; loadSports().catch(() => {});
+      }
+      if (annHost) { const { error: eh } = await sb.rpc("set_date_host", { g: game, e: eventId, u: annHost }); if (eh) throw eh; if (game === "mafia") { ev.loaded = false; loadEvents().catch(() => {}); } else loadSports().catch(() => {}); }
+      return eventId;
+    };
+    const saveOnly = async () => {
+      if (busy) return;
+      const err = v.querySelector("#anErr"), b = v.querySelector('[data-an="save"]'), had = !!evOn(game, annDay);
+      busy = true; b.disabled = true; err.textContent = "";
+      try { await saveDate(); haptic("card"); toast(had ? "Игра обновлена" : "Игра создана — она уже в календаре"); v.remove(); }
+      catch (x) { err.textContent = "Не получилось: " + humanErr(x); }
+      finally { busy = false; b.disabled = false; }
+    };
     const send = async (test) => {
       if (busy) return;
       const text = ta.value.trim(), err = v.querySelector("#anErr");
@@ -7446,26 +7533,12 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
       try {
         // the date: create it or update the one that day (real sending only)
         let eventId = null, preview = null;
-        if (test && asWidget) {   // a look at the card: the real one if the date exists, otherwise drawn from the form
+        if (test) {   // a look at the post: with «Я буду» if the date exists: the real one if the date exists, otherwise drawn from the form
           const f = v.querySelector("#anForm"), ex = evOn(game, annDay);
           if (ex) eventId = ex.id;
           else preview = { day: annDay, start: f.elements.as.value, gather: f.elements.ag?.value || "", price: f.elements.ap.value, place: sp.places.find((x) => x.id === f.elements.plid.value)?.name || "" };
         }
-        if (!test) {
-          const f = v.querySelector("#anForm");
-          if (!f.elements.as.value) throw new Error("Укажи время начала");
-          const place_id = await placeFromForm(f);
-          const vals = { start_time: f.elements.as.value, price: Math.max(0, parseInt(f.elements.ap.value, 10) || 0), place_id };
-          if (game === "mafia") {
-            const { data: row, error: e1 } = await sb.from("events").upsert({ day: annDay, ...vals, gather_time: f.elements.ag.value || f.elements.as.value, status: "open" }, { onConflict: "day" }).select("id").single();
-            if (e1) throw e1; eventId = row.id; ev.loaded = false; loadEvents().catch(() => {});
-          } else {
-            const ex = evOn(game, annDay), place = sp.places.find((x) => x.id === place_id)?.name || null;
-            const r1 = ex ? await sb.from("sport_events").update({ ...vals, place, status: ex.status === "done" ? "done" : "open" }).eq("id", ex.id).select("id").single()
-              : await sb.from("sport_events").insert({ sport: game, day: annDay, ...vals, place, created_by: me.id }).select("id").single();
-            if (r1.error) throw r1.error; eventId = r1.data.id; loadSports().catch(() => {});
-          }
-        }
+        if (!test) eventId = await saveDate();
         if (file && !uploaded) {
           const ext = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "video/mp4": "mp4", "video/quicktime": "mov", "video/webm": "webm" }[file.type] || "bin";
           if (file.type.startsWith("video/")) btn.textContent = "загружаю видео…";
@@ -7485,7 +7558,9 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     };
     v.addEventListener("click", (e) => {
       const gb = e.target.closest("[data-game]");
-      if (gb) { game = gb.dataset.game; v.querySelectorAll(".an-games [data-game]").forEach((x) => x.setAttribute("aria-pressed", x === gb)); drawDates(); return; }
+      if (gb) { game = gb.dataset.game; v.querySelectorAll(".an-games [data-game]").forEach((x) => x.setAttribute("aria-pressed", x === gb)); drawDates(); loadSent(); return; }
+      const ae = e.target.closest("[data-anedit]");
+      if (ae) { haptic("tap"); return setEdit(sentList.find((x) => x.id === ae.dataset.anedit)); }
       const dd = e.target.closest("[data-anday]");
       if (dd) { annDay = dd.dataset.anday; haptic("tap"); drawDates(); return; }
       const b = e.target.closest("[data-an]"); if (!b) return;
@@ -7495,6 +7570,11 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
       else if (k === "btn") { withBtn = !withBtn; b.setAttribute("aria-checked", withBtn); b.querySelector(".switch").classList.toggle("on", withBtn); }
       else if (k === "wid") { asWidget = !asWidget; b.setAttribute("aria-checked", asWidget); b.querySelector(".switch").classList.toggle("on", asWidget); }
       else if (k === "close") v.remove();
+      else if (k === "save") saveOnly();
+      else if (k === "host") pickPerson({ title: "Кто ведёт эту игру?", sub: "станет ведущим этой даты", exclude: [], onPick: (u) => { annHost = u; drawHost(); } });
+      else if (k === "hostme") { annHost = me.id; haptic("tap"); drawHost(); }
+      else if (k === "noedit") setEdit(null);
+      else if (k === "upd") sheet({ eyebrow: "Анонс", title: "Обновить анонс у всех?", text: "Текст поменяется у каждого, кто получил этот анонс, и в группе.", ok: "обновить", onOk: () => updateSent() });
       else if (k === "test") send(true);
       else if (k === "all") sheet({ eyebrow: "Анонс", title: "Разослать всем дачникам?", text: "Пост придёт в Telegram каждому, кто открывал бота. Отменить рассылку будет нельзя.", ok: "разослать", onOk: () => send(false) });
     });
@@ -13605,6 +13685,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
         <label>начало<input class="field" type="time" name="s" value="${hm(e.start_time)}" required></label>
         <label>цена, бат<input class="field" type="number" name="p" min="0" step="10" value="${e.price}" required></label>
         <label class="wide">место${placeSelect(e.place_id)}</label>
+        <div class="wide ev-host-pick"><span>ведущий</span><b>${(e.hosts || []).length ? e.hosts.map((x) => esc((x.profiles || personOf(x.user_id)).nick)).join(", ") : "не выбран"}</b><button class="pill sm ghost" type="button" data-evhost>сменить</button></div>
         <label class="wide">заметка для всех<input class="field" name="n" maxlength="200" value="${esc(e.note || "")}" placeholder="Например: берём настолку, адрес тот же"></label>
         <div class="row-btns wide" style="justify-content:flex-start"><button class="pill sm" type="submit">сохранить</button>
         <button class="pill sm ${e.status === "open" ? "red" : "ghost"}" type="button" data-evstatus>${e.status === "open" ? "отменить игру" : "вернуть игру"}</button>
@@ -13831,6 +13912,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
         return { error: null };
       });
     }
+    else if (b.hasAttribute("data-evhost")) pickPerson({ title: "Кто ведёт эту игру?", sub: "станет ведущим этой даты", exclude: [], onPick: (u) => evAction(() => sb.rpc("set_date_host", { g: "mafia", e: id, u }), `Ведёт: ${personOf(u).nick}`) });
     else if (b.hasAttribute("data-edit")) { ev.editing = ev.editing === id ? null : id; drawEvents(); }
     else if (b.hasAttribute("data-evremove")) sheet({ eyebrow: "Дата", title: "Убрать эту дату?", text: "Игра пропадёт из расписания у всех. Записи останутся в базе.", ok: "убрать", okClass: "red",
       onOk: () => { ev.editing = null; ev.sel = null; return evAction(() => sb.rpc("remove_event", { e: id }), "Дата убрана"); } });

@@ -244,6 +244,66 @@ async function notify(req: Request, gameId: string) {
 }
 
 // announcement from @tivishka: plain text, optional photo OR video URL, optional "sign up" button; test = only to the sender
+// who may announce (and edit announcements) for a game: @tivishka for any game, a host for the game he hosts
+async function annAllowed(user: any, game: string) {
+  const { data: me } = await admin.from("profiles").select("tg_username").eq("id", user.id).maybeSingle();
+  const uname = (me?.tg_username || "").toLowerCase();
+  if (uname === "tivishka") return true;
+  if (game === "mafia" && uname) { const { data: h } = await admin.from("host_allowlist").select("tg_username").eq("tg_username", uname).maybeSingle(); if (h) return true; }
+  if (game !== "mafia") { const { data: h } = await admin.from("sport_hosts").select("user_id").eq("user_id", user.id).eq("sport", game).maybeSingle(); if (h) return true; }
+  return false;
+}
+// the buttons under an announcement: «✋ Я буду» with how many go (no date — the app)
+async function annMarkup(game: string, eventId: string | null) {
+  if (!eventId) return undefined;
+  const table = game === "mafia" ? "signups" : "sport_signups";
+  const { data: rows } = await admin.from(table).select("plus").eq("event_id", eventId).eq("role", "player");
+  const n = (rows || []).reduce((a: number, r: any) => a + 1 + (r.plus || 0), 0);
+  return { inline_keyboard: [[{ text: n ? `✋ Я буду · ${n}` : "✋ Я буду", callback_data: `j:${game}:${eventId}` }]] };
+}
+// the sent announcements of a game (last 30 days)
+async function announceList(req: Request, body: any) {
+  const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+  const { data: { user } } = await admin.auth.getUser(jwt);
+  if (!user) return json({ error: "Нужно войти" }, 401);
+  const game = ["mafia", "volley", "foot", "bunker", "fm"].includes(body.game) ? body.game : "mafia";
+  if (!(await annAllowed(user, game))) return json({ list: [] });
+  const since = new Date(Date.now() - 30 * 86400_000).toISOString();
+  const { data } = await admin.from("announces").select("id,text,event_id,has_media,created_at,edited_at,announce_msgs(count)").eq("game", game).gte("created_at", since).order("created_at", { ascending: false }).limit(10);
+  const ids = (data || []).map((a: any) => a.event_id).filter(Boolean);
+  const { data: evs } = ids.length ? await admin.from(game === "mafia" ? "events" : "sport_events").select("id,day").in("id", ids) : { data: [] };
+  const dayOf = new Map((evs || []).map((e: any) => [e.id, e.day]));
+  return json({ list: (data || []).map((a: any) => ({ id: a.id, text: a.text, media: a.has_media, created_at: a.created_at, edited_at: a.edited_at, day: dayOf.get(a.event_id) || null, n: a.announce_msgs?.[0]?.count || 0 })) });
+}
+// a new text for a sent announcement: every message it went to is edited
+async function announceEdit(req: Request, body: any) {
+  const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+  const { data: { user } } = await admin.auth.getUser(jwt);
+  if (!user) return json({ error: "Нужно войти" }, 401);
+  const { data: an } = await admin.from("announces").select("*").eq("id", String(body.id || "")).maybeSingle();
+  if (!an) return json({ error: "Анонс не найден" }, 404);
+  if (!(await annAllowed(user, an.game))) return json({ error: "Анонсы по этой игре правит её ведущий" }, 403);
+  const text = String(body.text || "").trim().slice(0, 4000);
+  if (!text) return json({ error: "Текст не может быть пустым" }, 400);
+  const { data: msgs } = await admin.from("announce_msgs").select("chat_id,message_id,caption").eq("announce_id", an.id);
+  if ((msgs || []).some((m: any) => m.caption) && text.length > 1024) return json({ error: "У анонса с картинкой текст до 1024 знаков" }, 400);
+  const markup = await annMarkup(an.game, an.event_id);
+  let edited = 0;
+  const failed: Record<string, number> = {};
+  for (const m of msgs || []) {
+    const call = () => m.caption
+      ? tgApi("editMessageCaption", { chat_id: m.chat_id, message_id: m.message_id, caption: text, ...(markup ? { reply_markup: markup } : {}) })
+      : tgApi("editMessageText", { chat_id: m.chat_id, message_id: m.message_id, text, link_preview_options: { is_disabled: false }, ...(markup ? { reply_markup: markup } : {}) });
+    let r: any = await call();
+    if (!r.ok && r.error_code === 429) { await new Promise((res) => setTimeout(res, (r.parameters?.retry_after || 2) * 1000)); r = await call(); }
+    if (r.ok || /not modified/.test(r.description || "")) edited++;
+    else { const why = r.description || "error"; failed[why] = (failed[why] || 0) + 1; }
+    await new Promise((res) => setTimeout(res, 40));
+  }
+  await admin.from("announces").update({ text, edited_at: new Date().toISOString() }).eq("id", an.id);
+  return json({ edited, total: (msgs || []).length, failed });
+}
+
 async function broadcast(req: Request, body: any) {
   const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
   const { data: { user } } = await admin.auth.getUser(jwt);
@@ -297,6 +357,7 @@ async function broadcast(req: Request, body: any) {
   let sent = 0;
   const failed: Record<string, number> = {};
   let fileId: string | null = null;
+  const sentMsgs: { chat_id: number; message_id: number; caption: boolean }[] = [];   // to edit the announcement later
   for (const chat of chats) {
     let r: any;
     // Telegram скачивает файл по ссылке один раз, дальше шлём по file_id
@@ -321,7 +382,7 @@ async function broadcast(req: Request, body: any) {
       if (widgetRefused(wr) && joinBtn) wr = await tgApi("sendMessage", { chat_id: chat, text: wShort, reply_markup: { inline_keyboard: [joinBtn] } });
       if (!text && !media) r = wr;
     }
-    if (r.ok) sent++;
+    if (r.ok) { sent++; if (r.result?.message_id && !body.test) sentMsgs.push({ chat_id: chat, message_id: r.result.message_id, caption: !!media && text.length <= 1024 }); }
     else {
       const why = r.description || "error"; failed[why] = (failed[why] || 0) + 1;
       if (r.error_code === 429) await new Promise((res) => setTimeout(res, (r.parameters?.retry_after || 2) * 1000));
@@ -343,7 +404,12 @@ async function broadcast(req: Request, body: any) {
       if (gm && text.length <= 1024) r = await gm({ caption: text || undefined, reply_markup: groupMarkup });
       else { if (gm) await gm({}); r = await tgApi("sendMessage", { chat_id: target, text, reply_markup: groupMarkup, ...thread }); }
       group = r.ok ? "ok" : r.description || "ошибка";
+      if (r.ok && r.result?.message_id) sentMsgs.push({ chat_id: target, message_id: r.result.message_id, caption: !!gm && text.length <= 1024 });
     }
+  }
+  if (!body.test && text && sentMsgs.length) {
+    const { data: an } = await admin.from("announces").insert({ game, event_id: eventId, text, has_media: !!(photo || video), created_by: user.id }).select("id").single();
+    for (let i = 0; an && i < sentMsgs.length; i += 500) await admin.from("announce_msgs").insert(sentMsgs.slice(i, i + 500).map((m) => ({ ...m, announce_id: an.id })));
   }
   return json({ sent, total: chats.length, failed, group });
 }
@@ -911,6 +977,8 @@ Deno.serve(async (req) => {
   if (body.action === "auth") return auth(body.initData);
   if (body.action === "notify") return notify(req, body.game_id);
   if (body.action === "broadcast") return broadcast(req, body);
+  if (body.action === "announce_list") return announceList(req, body);
+  if (body.action === "announce_edit") return announceEdit(req, body);
   if (body.action === "premium_notify") return premiumNotify(req, body);
   if (body.action === "fund_notify") return fundNotify(req, body);
   if (body.action === "cevent_submitted") return ceventSubmitted(req, body);
