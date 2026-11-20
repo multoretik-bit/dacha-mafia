@@ -5474,7 +5474,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261118102116"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261120110932"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -13068,7 +13068,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     if (b.dataset.pkset) { G.pkRaise = +b.dataset.pkset; haptic("tap"); drawPoker(); return moveClock(); }
     if (b.hasAttribute("data-lbstart")) { const { error } = await sb.rpc("game_start", { g: G.row.id }); if (error) return toast("Не получилось: " + humanErr(error)); haptic("card"); return refreshGame(); }
     if (b.hasAttribute("data-lbadd")) return lobbyAdd();
-    if (b.dataset.lbrsvp) { b.disabled = true; const { error } = await sb.rpc("poker_rsvp", { g: G.row.id, ok: b.dataset.lbrsvp === "1" }); if (error) { b.disabled = false; return toast("Не получилось: " + humanErr(error)); } haptic("card"); return refreshGame(); }
+    if (b.dataset.lbrsvp) { b.disabled = true; const { error } = await sb.rpc("poker_rsvp", { g: G.row.id, ok: b.dataset.lbrsvp === "1" }); if (error) { b.disabled = false; return toast("Не получилось: " + humanErr(error)); } haptic("card"); if (b.dataset.lbrsvp === "1") sb.functions.invoke("tg", { body: { action: "game_answered", game: G.row.id } }).catch(() => {}); return refreshGame(); }
     if (b.hasAttribute("data-lbchat")) { haptic("tap"); return gcOpen(); }
     if (b.hasAttribute("data-lbtime")) return lobTime();
     if (b.dataset.lbsw) return lobbyPick(b.dataset.lbsw);
@@ -13088,7 +13088,9 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     if (b.hasAttribute("data-grestart")) { G.local = null; return renderGame(); }
     if (b.hasAttribute("data-gaccept") || b.hasAttribute("data-gdecline")) {
       const { error } = await sb.rpc("game_answer", { g: G.row.id, ok: b.hasAttribute("data-gaccept") });
-      if (error) return toast("Не получилось: " + humanErr(error)); haptic("card"); return refreshGame();
+      if (error) return toast("Не получилось: " + humanErr(error)); haptic("card");
+      if (b.hasAttribute("data-gaccept")) sb.functions.invoke("tg", { body: { action: "game_answered", game: G.row.id } }).catch(() => {});   // the one who invited gets a message in the bot
+      return refreshGame();
     }
     if (b.hasAttribute("data-gresign")) return sheet({ eyebrow: GAMES_W[G.row.kind].name,
       title: G.row.status === "invite" ? (gMulti(G.row) && G.row.a !== me.id ? "Выйти из-за стола?" : gMulti(G.row) ? "Отменить стол?" : "Отменить приглашение?") : G.row.kind === "poker" ? "Выйти из-за стола?" : "Сдаться?",

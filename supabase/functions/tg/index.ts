@@ -661,6 +661,37 @@ async function inviteNotifyFrom(inv: any) {
   await tgApi("sendMessage", { chat_id: from.tg_id, text: `🌍 ${to?.nick || "Дачник"} ${INV_TXT[inv.status] || ""} — ${inv.what}${inv.reply ? `\n💬 «${inv.reply}»` : ""}`,
     reply_markup: { inline_keyboard: [[{ text: "Открыть DACHA", web_app: { url: APP + "?v=invite&i=" + inv.id } }], ...(to?.tg_username ? [[{ text: "Написать в Telegram", url: "https://t.me/" + to.tg_username }]] : [])] } });
 }
+// somebody accepted my game invitation (sat at the table / «приду» / took the duel): the bot tells the one who invited, once
+const GAME_NAMES: Record<string, string> = { chess: "Шахматы", checkers: "Шашки", durak: "Дурак", poker: "Ривер", sea: "Морской бой", magnat: "Дачный магнат" };
+async function gameAnswered(req: Request, body: any) {
+  const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+  const { data: { user } } = await admin.auth.getUser(jwt);
+  if (!user || typeof body.game !== "string") return json({ error: "Нужно войти" }, 401);
+  const { data: g } = await admin.from("world_games").select("id,kind,a,b,players,lobby,status,opts").eq("id", body.game).maybeSingle();
+  if (!g || g.a === user.id || !GAME_NAMES[g.kind]) return json({ ok: false });
+  const lb = g.lobby || {}, multi = Object.keys(lb).length > 0;
+  const accepted = multi ? lb[user.id] === "in" : g.b === user.id && g.status === "active";
+  if (!accepted) return json({ ok: false });
+  const { error: dup } = await admin.from("game_answer_notes").insert({ game_id: g.id, user_id: user.id });
+  if (dup) return json({ ok: true, sent: 0 });   // already told
+  const [{ data: me }, { data: host }] = await Promise.all([
+    admin.from("profiles").select("nick").eq("id", user.id).maybeSingle(),
+    admin.from("profiles").select("tg_id").eq("id", g.a).maybeSingle(),
+  ]);
+  if (!host?.tg_id) return json({ ok: true, sent: 0 });
+  const nick = cut(me?.nick || "Дачник", 32);
+  const ps = ((g.players?.length ? g.players : [g.a, g.b]) as string[]).filter((u) => u && lb[u] !== "declined");
+  const ins = multi ? ps.filter((u) => lb[u] === "in").length : 2;
+  const at = g.kind === "poker" && g.opts?.plan && g.opts?.at
+    ? new Date(g.opts.at).toLocaleString("ru-RU", { timeZone: "Asia/Bangkok", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : "";
+  const text = g.kind === "poker" && g.opts?.plan
+    ? `✅ ${nick} придёт на твой стол «Ривер»${at ? ` (${at})` : ""}
+Собирается ${ins} из ${ps.length}.`
+    : `✅ ${nick} в игре! Принято твоё приглашение: ${GAME_NAMES[g.kind]}${multi ? `
+За столом ${ins} из ${ps.length}.` : ""}`;
+  const r: any = await tgApi("sendMessage", { chat_id: host.tg_id, text, reply_markup: { inline_keyboard: [[{ text: "Открыть игру", web_app: { url: APP + "?v=game&g=" + g.id } }]] } });
+  return json({ ok: true, sent: r.ok ? 1 : 0 });
+}
 async function inviteAnswered(req: Request, body: any) {
   const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
   const { data: { user } } = await admin.auth.getUser(jwt);
@@ -987,6 +1018,7 @@ Deno.serve(async (req) => {
   if (body.action === "tomato_notify") return tomatoNotify(req, body);
   if (body.action === "world_invite") return worldInvite(req, body);
   if (body.action === "invite_answered") return inviteAnswered(req, body);
+  if (body.action === "game_answered") return gameAnswered(req, body);
   if (body.action === "dm_notify") return dmNotify(req, body);
   if (body.action === "chat_notify") return chatNotify(req, body);
   if (body.action === "live_hint") {
