@@ -662,7 +662,7 @@ async function inviteNotifyFrom(inv: any) {
     reply_markup: { inline_keyboard: [[{ text: "Открыть DACHA", web_app: { url: APP + "?v=invite&i=" + inv.id } }], ...(to?.tg_username ? [[{ text: "Написать в Telegram", url: "https://t.me/" + to.tg_username }]] : [])] } });
 }
 // somebody accepted my game invitation (sat at the table / «приду» / took the duel): the bot tells the one who invited, once
-const GAME_NAMES: Record<string, string> = { chess: "Шахматы", checkers: "Шашки", durak: "Дурак", poker: "Ривер", sea: "Морской бой", magnat: "Дачный магнат" };
+const GAME_NAMES: Record<string, string> = { chess: "Шахматы", checkers: "Шашки", durak: "Дурак", poker: "Ривер", sea: "Морской бой", sea2: "Морской бой 2 на 2", magnat: "Дачный магнат" };
 async function gameAnswered(req: Request, body: any) {
   const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
   const { data: { user } } = await admin.auth.getUser(jwt);

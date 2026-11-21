@@ -3212,6 +3212,20 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 .sea-flash small { font: 700 12.5px/1.2 var(--f-body); opacity: .9; }
 .sea-flash.k { background: #E3263A; } .sea-flash.start { animation-delay: 0s; animation-duration: 2.3s; font-size: 28px; }
 @keyframes seaPop { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.5); } 15% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } 25% { transform: translate(-50%, -50%) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -64%); } }
+.sea-frame.n14 .sea-let { grid-template-columns: repeat(14, 1fr); } .sea-frame.n14 .sea-num { grid-template-rows: repeat(14, 1fr); }
+.sea-frame.n14 .sea-cells { grid-template-columns: repeat(14, minmax(0, 1fr)); grid-template-rows: repeat(14, minmax(0, 1fr)); }
+.sea-frame.n14 .sea-let span, .sea-frame.n14 .sea-num span { font-size: 9px; } .sea-frame.n14.sm { max-width: 290px; } .sea-frame.n14.sm span { font-size: 7px; }
+.sea-frame.n14 .sea-ship, html.ui2 .sea-frame.n14 .sea-ship { padding: .75%; }
+.sea-ship.mate i { opacity: .55; filter: saturate(.55); } .sea-ship.mate.sunk i { opacity: .9; filter: none; }
+.s2-team { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 12px; border-radius: 16px; background: #F3F6FD; color: var(--navy-ink); }
+.s2-team.act { background: #FFF6D6; box-shadow: inset 0 0 0 2px #FFC83D; }
+.s2-th { flex: 1 0 100%; display: flex; justify-content: space-between; gap: 8px; } .s2-th b { font: 800 13px/1.2 var(--f-body); } .s2-th small { font: 600 12px/1.2 var(--f-body); color: var(--muted); }
+.s2-p { display: flex; align-items: center; gap: 8px; min-width: 0; } .s2-p > span:last-child { display: grid; gap: 1px; min-width: 0; }
+.s2-p b { font: 800 14px/1.2 var(--f-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .s2-p small { font: 600 11.5px/1.2 var(--f-body); color: var(--muted); }
+.s2-p.now b { color: #0A3BFF; } .s2-team .s2-tally { flex: 1 0 100%; justify-content: flex-start; max-width: none; }
+.ts-mate { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .ts-mate .ts-lab { flex: 1 0 100%; font: 700 13px/1.3 var(--f-body); color: var(--navy-ink); }
+.ts-mate button { display: flex; align-items: center; gap: 7px; padding: 4px 12px 4px 4px; border: 0; border-radius: 99px; background: #F3F6FD; font: 700 13px/1 var(--f-body); color: var(--navy-ink); cursor: pointer; }
+.ts-mate button[aria-pressed="true"] { background: #0A3BFF; color: #fff; }
 .sea-mine { display: grid; justify-items: center; gap: 6px; } .sea-cap { font: 600 11px/1 var(--f-code); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .sea-frame.sm { max-width: 250px; grid-template-columns: 12px minmax(0, 1fr); grid-template-rows: 12px auto; gap: 3px; }
 .sea-frame.sm span { font-size: 8.5px; } .sea-frame.sm .sea-grid { border-radius: 10px; box-shadow: 0 0 0 2px #FFC83D, 0 12px 22px -14px rgba(7,27,77,.8); }
@@ -3625,7 +3639,7 @@ html.ui2 body.pdark .topbar { background: linear-gradient(#0A0D16, rgba(10,13,22
 html.ui2 .top-title { color: var(--sky-ink); }
 html.ui2[data-v="game"][data-g="chess"] { --sky1: #22368A; --sky2: #0E1B4F; --sky-ink: #fff; }
 html.ui2[data-v="game"][data-g="checkers"] { --sky1: #E2384C; --sky2: #B3172B; --sky-ink: #fff; }
-html.ui2[data-v="game"][data-g="sea"] { --sky1: #1E7BE0; --sky2: #0C55B4; --sky-ink: #fff; }
+html.ui2[data-v="game"][data-g="sea"], html.ui2[data-v="game"][data-g="sea2"] { --sky1: #1E7BE0; --sky2: #0C55B4; --sky-ink: #fff; }
 html.ui2[data-v="game"][data-g="durak"] { --sky1: #2A58E6; --sky2: #1537A6; --sky-ink: #fff; }
 html.ui2[data-v="game"][data-g="poker"] { --sky1: #1FA36A; --sky2: #10734A; --sky-ink: #fff; }
 html.ui2[data-v="game"][data-g="magnat"] { --sky1: #FF9A3D; --sky2: #F2701C; --sky-ink: #fff; }
@@ -5477,7 +5491,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261121073140"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261121074938"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -10601,7 +10615,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     });
     document.body.append(v);
   };
-  const GAMES_W = { chess: { name: "Шахматы", code: "CHS" }, checkers: { name: "Шашки", code: "CHK" }, durak: { name: "Дурак", code: "CRD" }, poker: { name: "Ривер", code: "RVR" }, sea: { name: "Морской бой", code: "SEA" }, magnat: { name: "Дачный магнат", code: "MGN" }, shron: { name: "Бункерные", code: "BNK" } };
+  const GAMES_W = { chess: { name: "Шахматы", code: "CHS" }, checkers: { name: "Шашки", code: "CHK" }, durak: { name: "Дурак", code: "CRD" }, poker: { name: "Ривер", code: "RVR" }, sea: { name: "Морской бой", code: "SEA" }, sea2: { name: "Морской бой 2×2", code: "SEA2" }, magnat: { name: "Дачный магнат", code: "MGN" }, shron: { name: "Бункерные", code: "BNK" } };
 
   const renderWorld = async () => {
     const box = $("worldBox");
@@ -10769,8 +10783,8 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     C: '<circle cx="12" cy="6.8" r="4.4"/><circle cx="6.8" cy="13.6" r="4.4"/><circle cx="17.2" cy="13.6" r="4.4"/><path d="M12 11c0 4.6-1.2 8.6-3 11.2h6c-1.8-2.6-3-6.6-3-11.2z"/>',
   };
   const suitSvg = (x, cls = "") => `<svg class="sv ${cls}" viewBox="0 0 24 24" aria-hidden="true">${SUIT_SVG[x]}</svg>`;
-  const SEA_LET = "АБВГДЕЖЗИК", SEA_SIZES = [4, 3, 3, 2, 2, 2, 1, 1, 1, 1], SEA_PLACE_MS = 3 * 60 * 1000;
-  const seaMustPlace = (g) => g.kind === "sea" && g.status === "active" && g.state?.phase === "place" && !g.state?.ready?.[me?.id];
+  const SEA_LET = "АБВГДЕЖЗИК", SEA_SIZES = [4, 3, 3, 2, 2, 2, 1, 1, 1, 1], SEA_PLACE_MS = 3 * 60 * 1000, SEA2_PLACE_MS = 4 * 60 * 1000;
+  const seaMustPlace = (g) => (g.kind === "sea" || g.kind === "sea2") && g.status === "active" && g.state?.phase === "place" && !g.state?.ready?.[me?.id];
   const SEA_ART = `<span class="gg-art sea2"><svg viewBox="0 0 200 130" aria-hidden="true">
     <g class="sa-ret"><circle cx="156" cy="44" r="21" fill="none" stroke="#FFC83D" stroke-width="3.5"/><circle cx="156" cy="44" r="4.5" fill="#FFC83D"/><path d="M156 14v13M156 61v13M126 44h13M173 44h13" stroke="#FFC83D" stroke-width="3.5" stroke-linecap="round"/></g>
     <g class="sa-spl"><circle cx="170" cy="96" r="4" fill="#DCEBFF"/><circle cx="182" cy="90" r="2.6" fill="#DCEBFF"/><circle cx="160" cy="88" r="2.2" fill="#DCEBFF"/></g>
@@ -10800,7 +10814,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     const { data } = await q();
     W.games = data || [];
     // a game where somebody sat on his move for 5 minutes is over
-    const late = W.games.filter((g) => g.kind !== "shron" && g.status === "active" && (g.turn ? Date.now() - new Date(g.updated_at).getTime() > MOVE_MS : g.kind === "sea" && g.state?.phase === "place" && Date.now() - new Date(g.updated_at).getTime() > SEA_PLACE_MS));
+    const late = W.games.filter((g) => g.kind !== "shron" && g.status === "active" && (g.turn ? Date.now() - new Date(g.updated_at).getTime() > MOVE_MS : (g.kind === "sea" || g.kind === "sea2") && g.state?.phase === "place" && Date.now() - new Date(g.updated_at).getTime() > (g.kind === "sea2" ? SEA2_PLACE_MS : SEA_PLACE_MS)));
     W.games.filter((g) => g.kind === "poker" && g.status === "active" && g.state?.street === "wait" && Date.now() - new Date(g.updated_at).getTime() > 61000).forEach((g) => sb.rpc("poker_next", { g: g.id }).then(() => {}));
     if (late.length) { await Promise.all(late.map((g) => sb.rpc("game_timeout", { g: g.id }))); const { data: d2 } = await q(); W.games = d2 || []; }
   };
@@ -10840,12 +10854,12 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     const mine = me ? W.games.filter((g) => g.a === me.id || g.b === me.id || gPlayers(g).includes(me.id)) : [];
     box.innerHTML = `
       <div class="w-gtiles">${["sea", "chess", "checkers", "durak", "poker", "magnat"].map((k) => `<div class="w-gtile g-${k}">${gameArt(k)}${k === "sea" || k === "magnat" ? `<em class="gt-new">новинка</em>` : ""}<span class="gt-code">${GAMES_W[k].code}</span><b class="gt-name">${GAMES_W[k].name}</b>
-        ${gMulti({ kind: k }) ? `<small class="gt-next">${k === "magnat" ? "участки Пхукета, домики и сделки · 2–6 игроков" : `${k === "poker" ? "фишки" : "подкидной"} · 2–8 игроков`}</small><div class="w-gacts"><button type="button" data-gnew="${k}">собрать стол</button></div>` : `${k === "sea" ? `<small class="gt-next">10×10 · попал — стреляй ещё</small>` : ""}<div class="w-gacts"><button type="button" data-gnew="${k}">позвать</button><button type="button" data-glocal="${k}">с ботом</button></div>`}</div>`).join("")}</div>
+        ${gMulti({ kind: k }) ? `<small class="gt-next">${k === "magnat" ? "участки Пхукета, домики и сделки · 2–6 игроков" : `${k === "poker" ? "фишки" : "подкидной"} · 2–8 игроков`}</small><div class="w-gacts"><button type="button" data-gnew="${k}">собрать стол</button></div>` : `${k === "sea" ? `<small class="gt-next">10×10 · попал — стреляй ещё · или командами 2 на 2</small>` : ""}<div class="w-gacts"><button type="button" data-gnew="${k}">позвать</button><button type="button" data-glocal="${k}">с ботом</button>${k === "sea" ? `<button type="button" data-gnew="sea2">2 на 2</button>` : ""}</div>`}</div>`).join("")}</div>
       ${mine.length ? `<div class="ticket" style="margin-top:12px"><div class="ticket-in"><div class="t-body" style="padding-bottom:6px"><div class="eyebrow">Мои партии</div></div>
         ${mine.map((g) => { const multi = gMulti(g) || g.kind === "shron", ps = gPlayers(g), opp = gOpp(g), pp = personOf(opp), myTurn = g.status === "active" && (g.turn === me.id || seaMustPlace(g)), inv = gInv(g);
           const inN = multi ? ps.filter((u) => g.lobby?.[u] === "in").length : 0;
           const st = g.status === "invite" && g.kind === "poker" && g.opts?.plan ? `стол ${g.opts.at ? pkWhen(g.opts.at) : ""} · придут ${inN} из ${ps.length}${inv ? " · ответь" : ""}` : inv && g.status === "active" ? "зовут за стол · игра уже идёт" : g.status === "invite" ? (inv ? (g.a === me.id ? "зовёт тебя" : `${esc(personOf(g.a).nick)} зовёт за стол`) : multi ? `собираем стол · ${inN} из ${ps.length}` : "ждём, пока примет")
-            : g.kind === "sea" && g.state?.phase === "place" ? (g.state?.ready?.[me.id] ? "ждём, пока расставит флот" : "расставь флот") : myTurn ? "твой ход" : g.kind === "poker" && g.state?.street === "result" ? "вскрытие" : g.turn ? (ps.length > 2 ? `ходит ${esc(personOf(g.turn).nick)}` : "ход соперника") : "идёт игра";
+            : (g.kind === "sea" || g.kind === "sea2") && g.state?.phase === "place" ? (g.state?.ready?.[me.id] ? (g.kind === "sea2" ? "ждём, пока расставят флоты" : "ждём, пока расставит флот") : "расставь флот") : myTurn ? "твой ход" : g.kind === "poker" && g.state?.street === "result" ? "вскрытие" : g.turn ? (ps.length > 2 ? `ходит ${esc(personOf(g.turn).nick)}` : "ход соперника") : "идёт игра";
           const faces = multi && ps.length > 2 ? `<span class="wg-faces">${ps.filter((u) => u !== me.id).slice(0, 3).map((u) => avaP({ ...personOf(u), id: u })).join("")}</span>` : avaP({ ...pp, id: opp });
           return `<button class="w-grow ${inv || myTurn ? "hot" : ""}" type="button" data-gopen="${g.id}">${faces}<span class="wg-t"><b>${gTitle(g)}</b><small>${st}</small></span><em>›</em></button>`; }).join("")}</div></div>` : ""}<div id="gRate"></div>`;
     try { ui2Games(); } catch {}
@@ -10878,7 +10892,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     if (S.view === "people") renderPeople(); else if (S.view === "month") drawMonth(); else if (S.view === "ratings") renderRat(); else if (isSportView()) drawSportBoard();
     drawGamesRating(); });
 
-  const GR_K = [["all", "Все игры"], ["sea", "Морской бой"], ["magnat", "Магнат"], ["chess", "Шахматы"], ["checkers", "Шашки"], ["durak", "Дурак"], ["poker", "Ривер"]];
+  const GR_K = [["all", "Все игры"], ["sea", "Морской бой"], ["sea2", "Морской бой 2×2"], ["magnat", "Магнат"], ["chess", "Шахматы"], ["checkers", "Шашки"], ["durak", "Дурак"], ["poker", "Ривер"]];
   const loadGamesRating = async () => { if (!sb || !me) return; const { data, error } = await sb.rpc("games_rating"); if (error) return; W.grate = data || []; drawGamesRating(); };
   const grList = (k) => { const agg = new Map();
     (W.grate || []).filter((x) => k === "all" || x.kind === k).forEach((x) => { const a = agg.get(x.user_id) || { u: x.user_id, p: 0, w: 0, by: {} }; a.p += x.played; a.w += x.wins; a.by[x.kind] = (a.by[x.kind] || 0) + x.played; agg.set(x.user_id, a); });
@@ -11062,7 +11076,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     } finally { G.rmBusy = false; }
   };
   const newGame = async (k, uid) => {
-    if (k === "durak" || k === "poker" || k === "magnat") return openTableSetup(k, uid);
+    if (k === "durak" || k === "poker" || k === "magnat" || k === "sea2") return openTableSetup(k, uid);
     const start = async (u) => {
       const { data: id, error } = await sb.rpc("game_invite", { k, opp: u });
       if (error) return toast("Не получилось: " + humanErr(error));
@@ -11297,9 +11311,12 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     G.row = data;
     if (data.kind === "shron" && data.status !== "invite") { const { data: h, error: he } = await sb.from("shron_hands").select("cards").eq("game_id", data.id).eq("user_id", me.id).maybeSingle();
       if (!he) { const nh = h?.cards || {}; handCh = JSON.stringify(nh) !== JSON.stringify(G.shHand || {}); G.shHand = nh; } }
-    if (gMulti(data) && data.kind !== "magnat" && data.status !== "invite") { const { data: h, error: he } = await sb.from("durak_hands").select("cards").eq("game_id", data.id).eq("user_id", me.id).maybeSingle(); if (!he) G.hand = h?.cards || []; }
+    if (gMulti(data) && data.kind !== "magnat" && data.kind !== "sea2" && data.status !== "invite") { const { data: h, error: he } = await sb.from("durak_hands").select("cards").eq("game_id", data.id).eq("user_id", me.id).maybeSingle(); if (!he) G.hand = h?.cards || []; }
     if (data.kind === "sea" && data.status !== "invite" && (G.seaFleetFor !== data.id || !G.seaFleet)) { const { data: f } = await sb.from("sea_fleet").select("ships").eq("game_id", data.id).eq("user_id", me.id).maybeSingle(); if (f?.ships) { G.seaFleet = f.ships; G.seaFleetFor = data.id; } }
     if (data.kind === "sea" && before && changed) seaDiff(before, data);
+    // 2 на 2: флоты своей команды (мой и напарника); пока идёт расстановка — свежие при каждом обновлении
+    if (data.kind === "sea2" && ["active", "done"].includes(data.status) && (G.s2For !== data.id || !G.s2Ours || data.state?.phase === "place")) { const { data: f, error: fe } = await sb.rpc("sea2_ours", { g: data.id }); if (!fe) { G.s2Ours = f || {}; G.s2For = data.id; } }
+    if (data.kind === "sea2" && before && changed) s2Diff(before, data);
     if (data.kind === "magnat" && before && changed) mgDiff(before, data);
     if (before && before.status === "invite" && data.status === "active") sfx("start");
     const fr = changed && before && data.kind === "durak" ? dkFreeze(before, data) : null;
@@ -11310,7 +11327,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
       G.dkHoldT = setTimeout(() => { if (G.row !== fr) return; G.row = data; G.hand = realHand; const ops = fxDiff(fr, data); drawGame(); fxRun(ops); }, 1600);
       return;
     }
-    if (changed) { G.sel = null; const ops = before && gMulti(data) && data.kind !== "magnat" ? fxDiff(before, data) : []; drawGame(); fxRun(ops); }
+    if (changed) { G.sel = null; const ops = before && gMulti(data) && data.kind !== "magnat" && data.kind !== "sea2" ? fxDiff(before, data) : []; drawGame(); fxRun(ops); }
     else if (handCh && S.view === "game") drawGame();
     if (rmOk(data)) rmCheck(data);
   };
@@ -12041,7 +12058,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
   };
   // ---------- tables for a company: lobby, «Дурак» на 2–8, «Ривер» (2 карты + 5 на столе, фишки) ----------
   const gPlayers = (g) => (g?.players?.length ? g.players : [g?.a, g?.b].filter(Boolean));
-  const gMulti = (g) => ["durak", "poker", "magnat"].includes(g?.kind);
+  const gMulti = (g) => ["durak", "poker", "magnat", "sea2"].includes(g?.kind);
   const gInv = (g) => !!me && (g.status === "invite" || (g.status === "active" && g.kind === "poker")) && (g.lobby && Object.keys(g.lobby).length ? g.lobby[me.id] === "invited" : g.status === "invite" && g.b === me.id);
   const gOpp = (g) => (g.a === me.id ? g.b || gPlayers(g).find((x) => x !== me.id) : g.a);
   const gTitle = (g) => g.kind === "shron" ? `Бункерные · ${gPlayers(g).length} ${plural(gPlayers(g).length, "игрок", "игрока", "игроков")}` : `${GAMES_W[g.kind].name}${gMulti(g) && gPlayers(g).length > 2 ? ` · ${gPlayers(g).length} ${plural(gPlayers(g).length, "игрок", "игрока", "игроков")}` : ` · ${esc(personOf(gOpp(g)).nick)}`}`;
@@ -12065,12 +12082,13 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
   const openTableSetup = async (k, pre) => {
     if (!me) return go("auth");
     if (!people.length) await loadPeople();
-    const sel = new Set(pre ? [pre] : []); let stack = 500, mins = 0, grow = true, rebuy = true, mode = "cash", cheat = false, when = "now", day = 0, tm = pkDefTime(); const maxF = k === "magnat" ? 5 : 7;
+    const sel = new Set(pre ? [pre] : []); let stack = 500, mins = 0, grow = true, rebuy = true, mode = "cash", cheat = false, when = "now", day = 0, tm = pkDefTime(); const maxF = k === "magnat" ? 5 : k === "sea2" ? 3 : 7; let mate = pre || null;
     const list = people.filter((p) => p.id !== me.id && !lockedIds.has(p.id)).sort((a, b) => a.nick.localeCompare(b.nick));
     const v = document.createElement("div"); v.className = "veil bank-veil";
-    const goTxt = () => (!sel.size ? "выбери, кого позвать" : k === "poker" && when === "plan" ? `позвать ${sel.size} · стол ${day ? "завтра" : "сегодня"} в ${tm}` : `позвать ${sel.size} · сесть за стол`);
-    const head = () => `<div class="ts-head"><span class="ts-art">${gameArt(k)}</span><div><div class="eyebrow">${k === "magnat" ? "Дачный магнат · участки, домики, сделки" : k === "poker" ? "Ривер · 2 карты в руке, 5 на столе" : "Дурак · подкидной · 52 карты"}</div>
-        <h2 class="h2">Кого зовём за стол?</h2><small>до ${maxF} друзей · ${sel.size ? `выбрано ${sel.size}` : "выбери хотя бы одного"}</small></div></div>
+    const goTxt = () => (k === "sea2" ? (sel.size < 3 ? `выбери ещё ${3 - sel.size}` : `позвать троих · ${personOf(mate).nick} с тобой`) : !sel.size ? "выбери, кого позвать" : k === "poker" && when === "plan" ? `позвать ${sel.size} · стол ${day ? "завтра" : "сегодня"} в ${tm}` : `позвать ${sel.size} · сесть за стол`);
+    const head = () => `<div class="ts-head"><span class="ts-art">${gameArt(k)}</span><div><div class="eyebrow">${k === "sea2" ? "Морской бой 2 на 2 · поле 14×14, по 20 кораблей" : k === "magnat" ? "Дачный магнат · участки, домики, сделки" : k === "poker" ? "Ривер · 2 карты в руке, 5 на столе" : "Дурак · подкидной · 52 карты"}</div>
+        <h2 class="h2">${k === "sea2" ? "Кого зовём в бой?" : "Кого зовём за стол?"}</h2><small>${k === "sea2" ? `напарник и двое соперников · ${sel.size ? `выбрано ${sel.size} из 3` : "выбери троих"}` : `до ${maxF} друзей · ${sel.size ? `выбрано ${sel.size}` : "выбери хотя бы одного"}`}</small></div></div>
+      ${k === "sea2" && sel.size ? `<div class="ts-mate" role="group" aria-label="Напарник"><span class="ts-lab">Кто с тобой в команде?</span>${[...sel].map((id) => `<button type="button" data-tmate="${id}" aria-pressed="${id === mate}">${avaP({ ...personOf(id), id })}<b>${esc(personOf(id).nick)}</b></button>`).join("")}</div>` : ""}
       ${k === "durak" ? `<div class="ts-stack ts-mode" role="group" aria-label="Режим">${[[false, "🃏 Честно", "по правилам"], [true, "🕵️ Мухлёж", "бей чем хочешь"]].map(([c, t, d]) => `<button type="button" data-tcheat="${c ? 1 : 0}" aria-pressed="${c === cheat}"><b>${t}</b><small>${d}</small></button>`).join("")}</div>` : ""}
       ${k === "poker" ? `<div class="ts-stack ts-mode" role="group" aria-label="Режим">${PK_MODES.map(([m, t, d]) => `<button type="button" data-tmode="${m}" aria-pressed="${m === mode}"><b>${t}</b><small>${d}</small></button>`).join("")}</div>
         <div class="ts-stack ts-when" role="group" aria-label="Когда играем"><button type="button" data-twhen="now" aria-pressed="${when === "now"}"><b>Сразу</b><small>начнём, как сядет второй</small></button><button type="button" data-twhen="plan" aria-pressed="${when === "plan"}"><b>Собрать заранее</b><small>на время · чат до раздачи</small></button></div>
@@ -12082,9 +12100,9 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
         <div class="ts-top">${head()}</div>
         <input class="field" type="search" placeholder="Найти по имени или @нику" data-q autocomplete="off" enterkeyhint="search" aria-label="Найти дачника">
         <div class="ps-list pk-grid">${list.map((p) => pkTile(p, `data-tpick="${p.id}" aria-pressed="${sel.has(p.id)}"`)).join("")}<div class="pk-none" hidden></div></div>
-        <button class="pill wide ts-go" type="button" data-tgo ${sel.size ? "" : "disabled"}>${goTxt()}</button>
+        <button class="pill wide ts-go" type="button" data-tgo ${(k === "sea2" ? sel.size === 3 : sel.size) ? "" : "disabled"}>${goTxt()}</button>
         <button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`;
-    const sync = () => { v.querySelector(".ts-top").innerHTML = head(); const g0 = v.querySelector("[data-tgo]"); g0.disabled = !sel.size; g0.textContent = goTxt(); };
+    const sync = () => { v.querySelector(".ts-top").innerHTML = head(); const g0 = v.querySelector("[data-tgo]"); g0.disabled = !(k === "sea2" ? sel.size === 3 && mate : sel.size); g0.textContent = goTxt(); };
     v.addEventListener("input", (e) => { if (e.target.matches?.("[data-ttime]")) { tm = e.target.value; v.querySelector("[data-tgo]").textContent = goTxt(); } });
     const find = tsFind(v);
     v.addEventListener("click", async (e) => {
@@ -12094,21 +12112,24 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
       const md0 = e.target.closest("[data-tmode]"); if (md0) { mode = md0.dataset.tmode; haptic("tap"); return sync(); }
       const wh0 = e.target.closest("[data-twhen]"); if (wh0) { when = wh0.dataset.twhen; haptic("tap"); return sync(); }
       const dy0 = e.target.closest("[data-tday]"); if (dy0) { day = +dy0.dataset.tday; haptic("tap"); return sync(); }
+      const mt0 = e.target.closest("[data-tmate]"); if (mt0) { mate = mt0.dataset.tmate; haptic("tap"); return sync(); }
       const ch0 = e.target.closest("[data-tcheat]"); if (ch0) { cheat = ch0.dataset.tcheat === "1"; haptic("tap"); return sync(); }
       const ob0 = e.target.closest("[data-topt]"); if (ob0) { if (ob0.dataset.topt === "grow") grow = !grow; else rebuy = !rebuy; haptic("tap"); return sync(); }
       const r0 = e.target.closest("[data-tpick]");
-      if (r0) { const id = r0.dataset.tpick; if (sel.has(id)) sel.delete(id); else { if (sel.size >= maxF) return toast(k === "magnat" ? "В магната играют до 6 человек" : "За столом максимум 8 человек"); sel.add(id); }
+      if (r0) { const id = r0.dataset.tpick; if (sel.has(id)) sel.delete(id); else { if (sel.size >= maxF) return toast(k === "sea2" ? "В 2 на 2 зовут троих: напарника и двоих соперников" : k === "magnat" ? "В магната играют до 6 человек" : "За столом максимум 8 человек"); sel.add(id); }
+        if (k === "sea2" && !sel.has(mate)) mate = [...sel][0] || null;
         r0.setAttribute("aria-pressed", sel.has(id)); haptic("tap"); find.picked(); return sync(); }
       if (e.target.closest("[data-tgo]") && sel.size) {
+        if (k === "sea2" && (sel.size !== 3 || !mate)) { return toast("Позови троих и выбери напарника"); }
         if (v.dataset.busy) return; v.dataset.busy = "1";
         const ids = [...sel], planAt = k === "poker" && when === "plan" ? pkAt(day, tm) : null;
         if (k === "poker" && when === "plan" && !planAt) { delete v.dataset.busy; return toast("Это время уже прошло — выбери позже"); }
-        const { data: id, error } = await sb.rpc("game_create", { k, opps: ids, o: k === "durak" ? { cheat } : k === "poker" && mode !== "own" ? { stack, mode, grow: mode === "tour", rebuy: true } : { stack, mins, grow, rebuy } });
+        const { data: id, error } = await sb.rpc("game_create", { k, opps: ids, o: k === "sea2" ? { mate } : k === "durak" ? { cheat } : k === "poker" && mode !== "own" ? { stack, mode, grow: mode === "tour", rebuy: true } : { stack, mins, grow, rebuy } });
         if (error) { delete v.dataset.busy; return toast(/too many/.test(error.message) ? "Слишком много приглашений — подожди немного" : "Не получилось: " + humanErr(error)); }
         // a table in advance: marked before anybody is told, so it does not start when the second one sits down
         if (planAt) { const { error: pe } = await sb.rpc("poker_plan", { g: id, at_: planAt.toISOString() });
           if (pe) { await sb.rpc("game_resign", { g: id }).catch(() => {}); delete v.dataset.busy; return toast("Не получилось: " + humanErr(pe)); } }
-        const what = k === "magnat" ? "сыграть в Дачного магната" : k === "poker" ? (planAt ? `сыграть в Ривер ${pkWhen(planAt)}` : "сыграть в Ривер") : `сыграть в дурака${ids.length > 1 ? " компанией" : ""}${cheat ? " с мухлежом 🕵️" : ""}`;
+        const what = k === "sea2" ? "сыграть в морской бой 2 на 2" : k === "magnat" ? "сыграть в Дачного магната" : k === "poker" ? (planAt ? `сыграть в Ривер ${pkWhen(planAt)}` : "сыграть в Ривер") : `сыграть в дурака${ids.length > 1 ? " компанией" : ""}${cheat ? " с мухлежом 🕵️" : ""}`;
         ids.forEach((to) => sb.functions.invoke("tg", { body: { action: "world_invite", to, what, game: id } }).catch(() => {}));
         haptic("card"); v.remove(); toast(planAt ? `Стол ${pkWhen(planAt)} — позвал ${ids.length}. Чат стола уже открыт` : ids.length > 1 ? `Позвал ${ids.length} человек — как сядут, начнёте` : `Позвал ${personOf(ids[0]).nick} — как примет, начнёте`);
         go("game", id);
@@ -12124,17 +12145,17 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     const plan = r.kind === "poker" && !!r.opts?.plan, at = r.opts?.at ? new Date(r.opts.at) : null, hostNick = esc(personOf(r.a).nick);
     const tag = { in: ["за столом", "✓"], invited: ["ждём ответа…", "⏳"], declined: ["не сможет", "✕"] };
     box.innerHTML = `<div class="g-wrap g-lobby">
-      <div class="g-title"><span class="gt-code">${GAMES_W[r.kind].code} · ${r.kind === "poker" ? "стол на компанию" : r.kind === "magnat" ? "2–6 дачников" : "подкидной"}</span><b>${GAMES_W[r.kind].name}</b></div>
+      <div class="g-title"><span class="gt-code">${GAMES_W[r.kind].code} · ${r.kind === "sea2" ? "2 на 2" : r.kind === "poker" ? "стол на компанию" : r.kind === "magnat" ? "2–6 дачников" : "подкидной"}</span><b>${GAMES_W[r.kind].name}</b></div>
       <div class="lob-felt felt2"><span class="lob-art">${gameArt(r.kind)}</span>
         <div class="lob-info"><b>${dead ? "Стол не собрался" : plan ? `Стол ${at ? pkWhen(at) : "собирается"}` : `За столом ${inN} из ${ps.length}`}</b>
           ${plan && !dead ? `<span class="lob-when">${at ? `<i class="lob-cd" data-at="${esc(r.opts.at)}">${pkLeft(at)}</i>` : ""}<i>придут ${inN} из ${ps.length}</i></span>` : ""}
-          <small>${r.kind === "magnat" ? `У всех по 1500 · участки, домики и сделки · ${+r.opts?.mins ? `игра на ${r.opts.mins} минут, побеждает самый богатый` : "до последнего, кто не обанкротится"}` : r.kind === "poker" ? pkRules(r) : r.opts?.cheat ? "С мухлежом: бей и подкидывай чем хочешь · увидел мухлёж — жми на пару · поймали — берёшь" : "52 карты · по 6 в руку · подкидывают все · последний с картами — дурак"}</small></div></div>
+          <small>${r.kind === "sea2" ? "Две команды по двое · у команды поле 14×14 и 20 кораблей · стреляют двое одной команды, потом двое другой · попал — стреляй ещё" : r.kind === "magnat" ? `У всех по 1500 · участки, домики и сделки · ${+r.opts?.mins ? `игра на ${r.opts.mins} минут, побеждает самый богатый` : "до последнего, кто не обанкротится"}` : r.kind === "poker" ? pkRules(r) : r.opts?.cheat ? "С мухлежом: бей и подкидывай чем хочешь · увидел мухлёж — жми на пару · поймали — берёшь" : "52 карты · по 6 в руку · подкидывают все · последний с картами — дурак"}</small></div></div>
       <div class="lob-list">${ps.map((u) => { const p = personOf(u), s = lb[u] || "invited";
-        return `<div class="lob-row ${s}">${avaP({ ...p, id: u })}<span class="nm"><b>${esc(p.nick)}${u === me.id ? " · ты" : ""}</b><small>${u === r.a ? "собрал стол · " : ""}${plan && s === "in" && u !== r.a ? "придёт" : plan && s === "declined" ? "не сможет прийти" : tag[s][0]}</small></span>${host && !dead && s !== "in" && u !== r.a ? `<button class="lob-sw" type="button" data-lbsw="${u}">заменить</button>` : `<i>${tag[s][1]}</i>`}</div>`; }).join("")}</div>
+        return `<div class="lob-row ${s}">${avaP({ ...p, id: u })}<span class="nm"><b>${esc(p.nick)}${u === me.id ? " · ты" : ""}</b><small>${r.kind === "sea2" ? (ps.indexOf(u) < 2 ? `команда ${hostNick} · ` : "соперники · ") : ""}${u === r.a ? "собрал стол · " : ""}${plan && s === "in" && u !== r.a ? "придёт" : plan && s === "declined" ? "не сможет прийти" : tag[s][0]}</small></span>${host && !dead && s !== "in" && u !== r.a ? `<button class="lob-sw" type="button" data-lbsw="${u}">заменить</button>` : `<i>${tag[s][1]}</i>`}</div>`; }).join("")}</div>
       ${r.kind === "poker" && !dead && gcOthers(r).length ? `<button class="lob-chat" type="button" data-lbchat id="lobChat"></button>` : ""}
-      <p class="lob-note">${dead ? "Никто не сел — можно собрать новый стол." : plan ? (host ? (inN >= 2 ? `${at ? `${pkWhen(at)[0].toUpperCase() + pkWhen(at).slice(1)} раздача начнётся сама, пока стол открыт у тебя. ` : ""}Можно начать и раньше.` : "Ждём ответов — раздачу можно начать, когда придут хотя бы двое.") : `Раздачу начнёт ${hostNick}${at ? ` ${pkWhen(at)}` : ""}. До этого договаривайтесь в чате стола.`) : host ? (inN >= 2 ? "Можно начинать, остальные подтянутся в следующий раз. Или подожди всех — игра начнётся сама." : r.kind === "poker" ? "Как только сядет хотя бы один — сразу начнём, остальные подсядут позже." : "Ждём, пока кто-нибудь сядет за стол.") : mine === "invited" ? `${esc(personOf(r.a).nick)} зовёт тебя за стол.` : "Ты за столом. Начнём, когда все ответят или хозяин нажмёт «начать»."}</p>
+      <p class="lob-note">${r.kind === "sea2" && !dead ? `Бой начнётся сам, когда сядут все четверо${inN < 4 ? ` · ждём ${4 - inN}` : ""}.${host && gNoShow(r).length ? " Кто не может — замени его, команда останется той же." : ""}` : dead ? "Никто не сел — можно собрать новый стол." : plan ? (host ? (inN >= 2 ? `${at ? `${pkWhen(at)[0].toUpperCase() + pkWhen(at).slice(1)} раздача начнётся сама, пока стол открыт у тебя. ` : ""}Можно начать и раньше.` : "Ждём ответов — раздачу можно начать, когда придут хотя бы двое.") : `Раздачу начнёт ${hostNick}${at ? ` ${pkWhen(at)}` : ""}. До этого договаривайтесь в чате стола.`) : host ? (inN >= 2 ? "Можно начинать, остальные подтянутся в следующий раз. Или подожди всех — игра начнётся сама." : r.kind === "poker" ? "Как только сядет хотя бы один — сразу начнём, остальные подсядут позже." : "Ждём, пока кто-нибудь сядет за стол.") : mine === "invited" ? `${esc(personOf(r.a).nick)} зовёт тебя за стол.` : "Ты за столом. Начнём, когда все ответят или хозяин нажмёт «начать»."}</p>
       <div class="g-acts">${dead ? `<button class="pill" type="button" data-gnew2="${r.kind}">собрать новый стол</button>`
-        : host ? `<button class="pill" type="button" data-lbstart ${inN >= 2 ? "" : "disabled"}>${plan ? "начать раздачу" : "начать"} · ${inN} ${plural(inN, "игрок", "игрока", "игроков")}</button>${plan ? `<button class="pill ghost" type="button" data-lbtime>изменить время</button>` : ""}${ps.length < gMaxP(r) || gNoShow(r).length ? `<button class="pill ghost" type="button" data-lbadd>${gNoShow(r).length ? "позвать / заменить" : "позвать ещё"}</button>` : ""}`
+        : host ? `${r.kind === "sea2" ? "" : `<button class="pill" type="button" data-lbstart ${inN >= 2 ? "" : "disabled"}>${plan ? "начать раздачу" : "начать"} · ${inN} ${plural(inN, "игрок", "игрока", "игроков")}</button>`}${plan ? `<button class="pill ghost" type="button" data-lbtime>изменить время</button>` : ""}${ps.length < gMaxP(r) || gNoShow(r).length ? `<button class="pill ghost" type="button" data-lbadd>${gNoShow(r).length ? "позвать / заменить" : "позвать ещё"}</button>` : ""}`
         : plan ? (mine === "in" ? `<button class="pill ghost" type="button" data-lbrsvp="0">не смогу прийти</button>` : mine === "declined" ? `<button class="pill" type="button" data-lbrsvp="1">всё-таки приду</button>` : `<button class="pill" type="button" data-lbrsvp="1">приду</button><button class="pill ghost" type="button" data-lbrsvp="0">не смогу</button>`)
         : mine === "invited" ? `<button class="pill" type="button" data-gaccept>сесть за стол</button><button class="pill ghost" type="button" data-gdecline>не могу</button>` : ""}
         ${!dead && !(plan && !host) ? `<button class="pill sm ghost" type="button" data-gresign>${host ? "отменить стол" : mine === "in" ? "выйти" : "закрыть"}</button>` : ""}<button class="pill sm ghost" type="button" data-gworld>к играм</button></div>
@@ -12166,7 +12187,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     const inN = Object.values(r.lobby || {}).filter((x) => x === "in").length;
     if (Date.now() >= new Date(r.opts.at).getTime() && inN >= 2 && G.autoGo !== r.id) { G.autoGo = r.id; sb.rpc("game_start", { g: r.id }).then(({ error }) => { if (!error) { haptic("card"); refreshGame(); } }); } }, 20000);
   // who was invited but never sat down: the host may call someone else instead
-  const gMaxP = (r) => (r.kind === "magnat" ? 6 : 8);
+  const gMaxP = (r) => (r.kind === "magnat" ? 6 : r.kind === "sea2" ? 4 : 8);
   const gNoShow = (r) => { const lb = r.lobby || {}; return Object.keys(lb).length ? gPlayers(r).filter((u) => u !== r.a && u !== me.id && (lb[u] === "invited" || lb[u] === "declined")) : []; };
   const gCanAdd = (r) => r.a === me.id || (r.kind === "poker" && r.lobby?.[me.id] === "in");
   const lobbyAdd = () => {
@@ -12181,7 +12202,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     pickPerson({ title: out ? `Кто вместо ${personOf(out).nick}?` : "Кого ещё позвать?", sub: out ? "сядет на его место" : `за столом максимум ${gMaxP(r)}`, exclude: gPlayers(r).filter((u) => u !== out), onPick: async (u) => {
       const { error } = out ? await sb.rpc("game_swap", { g: r.id, out_: out, in_: u }) : await sb.rpc("game_add", { g: r.id, opps: [u] });
       if (error) return toast(/too many/.test(error.message) ? `За столом максимум ${gMaxP(r)} человек` : /already seated/.test(error.message) ? `${personOf(out).nick} уже сел за стол` : "Не получилось: " + humanErr(error));
-      sb.functions.invoke("tg", { body: { action: "world_invite", to: u, what: r.kind === "magnat" ? "сыграть в Дачного магната" : r.kind === "poker" ? "сыграть в Ривер" : "сыграть в дурака компанией", game: r.id } }).catch(() => {});
+      sb.functions.invoke("tg", { body: { action: "world_invite", to: u, what: r.kind === "sea2" ? "сыграть в морской бой 2 на 2" : r.kind === "magnat" ? "сыграть в Дачного магната" : r.kind === "poker" ? "сыграть в Ривер" : "сыграть в дурака компанией", game: r.id } }).catch(() => {});
       haptic("card"); toast(out ? `Позвал ${personOf(u).nick} вместо ${personOf(out).nick}` : `Позвал ${personOf(u).nick}`); refreshGame();
     } });
   };
@@ -12676,13 +12697,14 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
   };
   const seaPlaceClock = () => { clearInterval(G.seaTick); const el = $("seaClock"), r = G.row; if (!el || !r || r.status !== "active") return;
     const upd = () => { if (!document.getElementById("seaClock")) return clearInterval(G.seaTick);
-      const left = SEA_PLACE_MS - (Date.now() - new Date(r.updated_at).getTime()), sec = Math.max(0, Math.ceil(left / 1000)), mine = !r.state?.ready?.[me.id];
+      const PM = r.kind === "sea2" ? SEA2_PLACE_MS : SEA_PLACE_MS, left = PM - (Date.now() - new Date(r.updated_at).getTime()), sec = Math.max(0, Math.ceil(left / 1000)), mine = !r.state?.ready?.[me.id];
       el.className = "g-clock " + (mine ? "mine " : "") + (sec <= 30 ? "low" : "");
-      el.innerHTML = `<i style="width:${Math.max(0, Math.min(100, (left / SEA_PLACE_MS) * 100))}%"></i><span>На расстановку · ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}</span>`;
+      el.innerHTML = `<i style="width:${Math.max(0, Math.min(100, (left / PM) * 100))}%"></i><span>На расстановку · ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}</span>`;
       if (left <= 0 && Date.now() - (G.toAt || 0) > 3000) { G.toAt = Date.now(); sb.rpc("game_timeout", { g: r.id }).then(() => refreshGame()); } };
     upd(); G.seaTick = setInterval(upd, 1000);
   };
   const seaTap = (b, c) => {
+    if (gKind() === "sea2") return s2Tap(b, c);
     const L = G.local, st = L || G.row?.state || {}, phase = L ? L.phase : G.row?.status === "active" ? st.phase : null;
     if (b === "e") return phase === "fire" ? seaFire(c) : null;
     if (b !== "m" || phase !== "place" || (L ? L.ready.me : st.ready?.[me.id]) || !G.seaDraft) return;
@@ -12722,6 +12744,124 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     drawSea();
   };
   const seaBotTurn = () => { clearTimeout(G.seaBotT); G.seaBotT = setTimeout(() => { const L = G.local; if (!L || L.kind !== "sea" || L.turn !== "bot" || L.over || S.view !== "game") return; seaLocalShot("bot", seaBotPick(L.shots.bot, L.sunk.bot)); }, 950 + Math.random() * 650); };
+  /* ---------- «Морской бой 2 на 2»: у команды одно поле 14×14 и два флота; стреляют двое одной команды, потом двое другой ---------- */
+  const S2N = 14, S2_LET = "АБВГДЕЖЗИКЛМНО";
+  const s2Near = (a, b) => Math.abs(Math.floor(a / S2N) - Math.floor(b / S2N)) <= 1 && Math.abs((a % S2N) - (b % S2N)) <= 1;
+  const s2Vert = (s) => s.length > 1 && s[1] - s[0] === S2N;
+  const s2Ship = (head, len, v) => { const r = Math.floor(head / S2N), c = head % S2N; if (head < 0 || head >= S2N * S2N || (v ? r + len > S2N : c + len > S2N)) return null; return Array.from({ length: len }, (_, i) => head + i * (v ? S2N : 1)); };
+  const s2ShipAt = (cell, len, v) => { let r = Math.floor(cell / S2N), c = cell % S2N; if (v) r = Math.min(r, S2N - len); else c = Math.min(c, S2N - len); return s2Ship(r * S2N + c, len, v); };
+  // block — клетки кораблей напарника: свои корабли их не касаются даже углами
+  const s2Fits = (ships, cells, skip = -1, block = []) => !!cells && cells.every((y) => !block.some((x) => s2Near(x, y))) && ships.every((s, i) => i === skip || s.every((x) => cells.every((y) => !s2Near(x, y))));
+  const s2Random = (block = []) => {
+    for (let t = 0; t < 300; t++) { const out = []; let ok = true;
+      for (const len of SEA_SIZES) { let put = false;
+        for (let k = 0; k < 600 && !put; k++) { const cells = s2Ship(Math.floor(Math.random() * S2N * S2N), len, Math.random() < 0.5); if (s2Fits(out, cells, -1, block)) { out.push(cells); put = true; } }
+        if (!put) { ok = false; break; } }
+      if (ok) return out; }
+    return null;
+  };
+  const s2Team = (r, u) => +(r?.state?.teams?.[u] ?? (gPlayers(r).indexOf(u) < 2 ? 0 : 1));
+  const s2Mate = (r) => gPlayers(r).find((u) => u !== me.id && s2Team(r, u) === s2Team(r, me.id));
+  const s2MateCells = () => { const m = s2Mate(G.row); return ((G.s2For === G.row?.id && G.s2Ours?.[m]) || []).flat(); };
+  const S2_SIZES = SEA_SIZES.flatMap((n) => [n, n]);
+  const s2Tally = (sunk) => { const k = {}; (sunk || []).forEach((s) => (k[s.length] = (k[s.length] || 0) + 1));
+    return `<span class="sea-tally s2-tally" aria-hidden="true">${S2_SIZES.map((n) => { const dead = k[n] > 0 && k[n]--; return `<i class="${dead ? "dead" : ""}">${"<b></b>".repeat(n)}</i>`; }).join("")}</span>`; };
+  const s2Diff = (a, b) => { const s0 = a.state || {}, s1 = b.state || {}, myT = s2Team(b, me.id);
+    if (s0.phase === "place" && s1.phase === "fire") { G.seaStart = Date.now(); sfx("ping"); haptic("card"); }
+    if (s1.last && (s1.n || 0) !== (s0.n || 0)) { const f = { mine: +s1.last.t === myT, c: s1.last.c, res: s1.last.res, at: Date.now() }; G.s2Fresh = f; seaPlayFx(f); }
+    if (s1.skip && JSON.stringify(s1.skip) !== JSON.stringify(s0.skip || null)) toast(s1.skip.by === me.id ? "Ты не выстрелил за минуту — ход ушёл дальше" : `${personOf(s1.skip.by).nick} не выстрелил за минуту — ход ушёл дальше`);
+    if (b.status === "active" && b.turn === me.id && a.turn !== me.id) sfx("turn", 0.7);
+    if (a.status === "active" && b.status === "done") setTimeout(() => sfx(+s1.wt === myT ? "win" : "lose"), 900);
+  };
+  const s2Board = (o) => { const N = S2N, P = 100 / N, mk = o.marks || {}, fr = o.fresh;
+    const cells = Array.from({ length: N * N }, (_, c) => { const m = mk[c], can = o.target && !m;
+      return `<button type="button" class="sea-c${m ? " m-" + m : ""}${fr && fr.c === c ? " fresh" : ""}${can ? " can" : ""}" data-b="${o.id}" data-sc="${c}"${o.target || o.place ? "" : ` tabindex="-1"`} aria-label="${S2_LET[c % N]}${Math.floor(c / N) + 1}${m === "h" ? ", ранен" : m === "k" ? ", потоплен" : m ? ", мимо" : ""}">${m ? `<i class="mk"></i>` : ""}</button>`; }).join("");
+    const ship = ({ s, cls = "", i = -1 }, k) => { const v = s2Vert(s), r = Math.floor(s[0] / N), c = s[0] % N;
+      return `<span class="sea-ship len${s.length} ${v ? "v" : "h"} ${cls}${i >= 0 && o.sel === i ? " sel" : ""}" style="left:${c * P}%;top:${r * P}%;width:${(v ? 1 : s.length) * P}%;height:${(v ? s.length : 1) * P}%;--i:${k}"><i></i></span>`; };
+    return `<div class="sea-frame n14${o.sm ? " sm" : ""}${o.target ? " tgt" : ""}${o.place ? " place" : ""}"><div class="sea-let" aria-hidden="true">${[...S2_LET].map((x) => `<span>${x}</span>`).join("")}</div><div class="sea-num" aria-hidden="true">${Array.from({ length: N }, (_, i) => `<span>${i + 1}</span>`).join("")}</div><div class="sea-grid${o.shake ? " shake" + (o.shake === "k" ? " big" : "") : ""}" id="sea-${o.id}"><div class="sea-water"></div>${(o.ships || []).map(ship).join("")}${o.radar ? `<div class="sea-radar"></div>` : ""}<div class="sea-cells">${cells}</div>${o.flash ? `<div class="sea-flash ${o.flash.cls}">${o.flash.text}</div>` : ""}</div></div>`;
+  };
+  const drawSea2 = () => {
+    const box = $("gameBox"); if (!box || S.view !== "game") return;
+    const r = G.row, st = r.state || {}, ps = gPlayers(r), myT = s2Team(r, me.id), enT = 1 - myT, mate = s2Mate(r);
+    const done = r.status === "done", phase = r.status === "declined" ? "off" : st.phase || "place", iReady = !!st.ready?.[me.id];
+    const ours = G.s2For === r.id ? G.s2Ours || {} : {}, mateShips = (done ? st.fleets?.[mate] : ours[mate]) || [];
+    if (phase === "place" && !iReady && (G.s2DraftFor !== r.id || !G.s2Draft)) { G.s2Draft = s2Random(mateShips.flat()); G.s2DraftFor = r.id; G.s2Sel = null; G.seaDropAt = Date.now(); }
+    // напарник поставил корабли, пока я двигал свои: если задели — переставляю мои
+    if (phase === "place" && !iReady && G.s2Draft && mateShips.length && !G.s2Draft.every((s) => s2Fits([], s, -1, mateShips.flat()))) {
+      G.s2Draft = s2Random(mateShips.flat()); G.s2Sel = null; G.seaDropAt = Date.now(); toast(`${personOf(mate).nick} поставил корабли рядом с твоими — я переставил твои`); }
+    const myShips = phase === "place" && !iReady ? G.s2Draft || [] : ours[me.id] || st.fleets?.[me.id] || [];
+    const shotsE = st.shots?.[myT] || {}, shotsUs = st.shots?.[enT] || {}, sunkE = st.sunk?.[myT] || [], sunkUs = st.sunk?.[enT] || [];
+    const myTurn = phase === "fire" && r.status === "active" && r.turn === me.id, won = done && +st.wt === myT;
+    const enemies = ps.filter((u) => s2Team(r, u) === enT), enemyFleet = done ? enemies.flatMap((u) => st.fleets?.[u] || []) : [];
+    const fr = G.s2Fresh && Date.now() - G.s2Fresh.at < 1500 ? G.s2Fresh : null, fE = fr?.mine ? fr : null, fM = fr && !fr.mine ? fr : null;
+    const drop = G.seaDropAt && Date.now() - G.seaDropAt < 900, startFx = G.seaStart && Date.now() - G.seaStart < 2400;
+    const turnU = r.status === "active" && phase === "fire" ? r.turn : null, turnT = turnU ? s2Team(r, turnU) : null;
+    // порядок выстрелов: двое одной команды, потом двое другой
+    const ord = st.order?.length ? st.order : [...ps.filter((u) => s2Team(r, u) === myT), ...enemies];
+    const teamBox = (t) => { const us = ord.filter((u) => s2Team(r, u) === t), left = 20 - (t === myT ? sunkUs : sunkE).length;
+      return `<div class="s2-team ${t === myT ? "us" : "them"}${turnT === t ? " act" : ""}"><span class="s2-th"><b>${t === myT ? "Твоя команда" : "Соперники"}</b>${phase === "fire" || done ? `<small>${left} ${plural(left, "корабль", "корабля", "кораблей")} на плаву</small>` : ""}</span>
+        ${us.map((u) => `<span class="s2-p${u === turnU ? " now" : ""}">${avaP({ ...personOf(u), id: u })}<span><b>${u === me.id ? "Ты" : esc(personOf(u).nick)}</b><small>${phase === "place" ? (st.ready?.[u] ? "флот готов" : "расставляет") : u === turnU ? "стреляет" : `${ord.indexOf(u) + 1}-й в очереди`}</small></span></span>`).join("")}
+        ${phase === "fire" || done ? s2Tally(t === myT ? sunkUs : sunkE) : ""}</div>`; };
+    let line;
+    if (phase === "off") line = "Партия отменена";
+    else if (done) line = won ? `+6 XP каждому${r.result === "resign" ? " · соперники сдались" : r.result === "timeout" ? " · у соперников вышло время" : ""}` : `Победили ${enemies.map((u) => esc(personOf(u).nick)).join(" и ")} · тебе +2 XP`;
+    else if (phase === "place") line = iReady ? (st.ready?.[mate] ? "Ваш флот на позиции. Ждём соперников…" : `Твой флот готов. Ждём ${esc(personOf(mate).nick)}…`) : G.s2Sel != null ? "Нажми клетку — корабль встанет туда. Ещё раз на корабль — повернуть" : "Нажми на свой корабль, чтобы передвинуть или повернуть его";
+    else if (myTurn) line = st.last?.by === me.id && st.last.res !== "m" ? (st.last.res === "k" ? "Потопил! Стреляй ещё" : "Попал! Стреляй ещё") : "Твой залп — выбери клетку";
+    else line = turnU === mate ? `Стреляет напарник ${esc(personOf(mate).nick)}…` : turnU ? `Стреляет ${esc(personOf(turnU).nick)}…` : "Ждём выстрела…";
+    const flash = (f, mine) => (f && f.res !== "m" ? { cls: f.res, text: f.res === "k" ? (mine ? "Потоплен!" : "Наш корабль потоплен") : mine ? "Ранил!" : "Попадание!" } : null);
+    const newSunk = fE?.res === "k" ? sunkE.find((x) => x.includes(fE.c)) : null;
+    const enemyB = () => s2Board({ id: "e", target: myTurn, radar: myTurn, marks: shotsE, fresh: fE, shake: fE && fE.res !== "m" ? fE.res : null,
+      flash: startFx ? { cls: "start", text: `К бою!<small>${+st.first === myT ? "Первой стреляет твоя команда" : "Первыми стреляют соперники"}</small>` } : flash(fE, true),
+      ships: [...sunkE.map((x) => ({ s: x, cls: "sunk enemy" + (x === newSunk ? " new" : "") })), ...enemyFleet.filter((x) => !sunkE.some((y) => y[0] === x[0])).map((x) => ({ s: x, cls: "ghost" }))] });
+    const ourB = (o) => s2Board({ id: "m", marks: shotsUs, fresh: fM, shake: fM && fM.res !== "m" ? fM.res : null, flash: flash(fM, false), ...o,
+      ships: [...mateShips.map((x) => ({ s: x, cls: "mate" + (x.every((c) => shotsUs[c] === "k") ? " sunk" : "") })),
+        ...myShips.map((x, i) => ({ s: x, i: phase === "place" && !iReady ? i : -1, cls: (x.every((c) => shotsUs[c] === "k") ? "sunk" : "") + (drop ? " drop" : "") }))] });
+    let body;
+    if (phase === "off") body = `<div class="g-line">${line}</div>`;
+    else if (phase === "place") body = `<div class="sea-step"><b>${iReady ? "Флот готов" : "Расставь свой флот"}</b><small>${iReady ? "Бой начнётся, когда флоты расставят все четверо. Какая команда стреляет первой, решит жребий" : `Поле одно на двоих: ты и ${esc(personOf(mate).nick)}. Твои 10 кораблей не касаются даже углами ни друг друга, ни кораблей напарника${mateShips.length ? " — его корабли уже на поле, бледные" : ""}`}</small></div>
+        ${teamBox(myT)}${ourB({ place: !iReady, sel: G.s2Sel, radar: iReady })}<div class="g-line">${line}</div><div class="g-clock" id="seaClock"></div>`;
+    else body = `${done ? `<div class="sea-end ${won ? "win" : "lose"}"><b>${won ? "Победа команды!" : "Наш флот на дне"}</b><small>${line}</small></div>` : ""}
+        ${teamBox(enT)}${enemyB()}${done ? "" : `<div class="g-line ${myTurn ? "mine" : ""}">${line}</div>`}${r.status === "active" ? `<div class="g-clock" id="gClock"></div>` : ""}
+        <div class="sea-mine"><span class="sea-cap">Наши воды</span>${ourB({ sm: true })}</div>${teamBox(myT)}`;
+    const acts = phase === "place" && !iReady && r.status === "active" ? `<button class="pill ghost" type="button" data-seamix>перемешать</button><button class="pill" type="button" data-seago>в бой!</button>`
+      : done || phase === "off" ? `<button class="pill" type="button" data-gnew2="sea2">новая партия</button>` : "";
+    const resign = r.status === "active" ? `<button class="pill sm ghost" type="button" data-gresign>сдаться</button>` : "";
+    box.innerHTML = `<div class="g-wrap g-sea g-sea2"><div class="g-title"><span class="gt-code">SEA2 · 2 на 2</span><b>Морской бой</b></div>${body}<div class="g-acts">${acts}${resign}<button class="pill sm ghost" type="button" data-gworld>к играм</button></div></div>`;
+    moveClock(); seaPlaceClock(); mountGameChat(); fxAfterDraw();
+  };
+  const s2Tap = (b, c) => {
+    const r = G.row, st = r?.state || {};
+    if (b === "e") return st.phase === "fire" ? s2Fire(c) : null;
+    if (b !== "m" || r.status !== "active" || st.phase !== "place" || st.ready?.[me.id] || !G.s2Draft) return;
+    const D = G.s2Draft, blk = s2MateCells(), i = D.findIndex((x) => x.includes(c));
+    if (i >= 0) {
+      if (G.s2Sel === i && D[i].length > 1) { const n = s2ShipAt(D[i][0], D[i].length, !s2Vert(D[i]));
+        if (s2Fits(D, n, i, blk)) { D[i] = n; haptic("tap"); sfx("flip"); } else toast("Тут не развернуть — мешает край или соседний корабль"); }
+      else { G.s2Sel = i; haptic("tap"); }
+      return drawSea2();
+    }
+    if (G.s2Sel == null) return toast("Сначала нажми на свой корабль");
+    const sh = D[G.s2Sel], n = s2ShipAt(c, sh.length, s2Vert(sh));
+    if (s2Fits(D, n, G.s2Sel, blk)) { D[G.s2Sel] = n; G.s2Sel = null; haptic("tap"); sfx("card"); } else toast("Сюда не встанет: корабли не касаются даже углами — и с кораблями напарника тоже");
+    drawSea2();
+  };
+  const s2Go = async () => { const D = G.s2Draft; if (!D || G.busy) return;
+    G.busy = true; const { error } = await sb.rpc("sea2_place", { g: G.row.id, ships: D }); G.busy = false;
+    if (error) {
+      if (/touches mate/.test(error.message)) { G.s2Draft = null; await refreshGame(); drawSea2(); return toast("Напарник только что поставил корабли рядом — я переставил твои, проверь и жми «в бой»"); }
+      return toast(/bad fleet/.test(error.message) ? "Флот стоит неправильно — нажми «перемешать»" : /already/.test(error.message) ? "Флот уже на позиции" : /not now/.test(error.message) ? "Расстановка уже закончилась" : "Не получилось: " + humanErr(error));
+    }
+    haptic("card"); sfx("ping"); refreshGame();
+  };
+  const s2Fire = async (c) => {
+    if (G.busy) return; const r = G.row, shots = r.state?.shots?.[s2Team(r, me.id)] || {};
+    if (shots[c]) return toast("Сюда уже стреляли");
+    if (r.turn !== me.id) return toast(r.turn === s2Mate(r) ? "Сейчас стреляет напарник" : "Сейчас стреляют соперники");
+    haptic("tap"); document.querySelector(`#sea-e [data-sc="${c}"]`)?.classList.add("aim");
+    G.busy = true; const { error } = await sb.rpc("sea2_fire", { g: r.id, c }); G.busy = false;
+    if (error) toast(/not your turn/.test(error.message) ? "Сейчас не твой выстрел" : /already/.test(error.message) ? "Сюда уже стреляли" : "Не получилось: " + humanErr(error));
+    refreshGame();
+  };
   /* ---------- «Дачный магнат»: участки Пхукета на 2–6 дачников, всё решает сервер ---------- */
   // own icons of the board: 24-grid, flat fills, one outline colour (--ol: navy on light, white on dark)
   const MG_IC = {
@@ -12915,6 +13055,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     const box = $("gameBox"); if (!box || S.view !== "game") return;
     if (G.row?.kind === "shron") return drawShron();
     if (gKind() === "sea") return drawSea();
+    if (gKind() === "sea2" && !["invite", "declined"].includes(G.row.status)) return drawSea2();
     if (gMulti(G.row)) { if (["invite", "declined"].includes(G.row.status)) { drawLobby(); lobChat(); } else if (G.row.kind === "durak") drawDurak(); else if (G.row.kind === "magnat") drawMagnat(); else drawPoker(); mountGameChat(); return dkAfter(); }
     const k = gKind(), st = gState(), flip = !G.local && myColor() === "b";
     let squares = [], status = "", over = null, targets = [], last = st.last || [], took = null;
@@ -13108,8 +13249,9 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
       if (error) return toast(/in hand/.test(error.message) ? "Дождись конца раздачи" : /no rebuy/.test(error.message) ? "За этим столом без докупки" : /still has/.test(error.message) ? "У тебя ещё есть фишки" : /no rebuys left/.test(error.message) ? "Додепы закончились" : "Не получилось: " + humanErr(error));
       haptic("card"); sfx("chip"); sfx("chip", 0.15); return refreshGame(); }
     if (b.dataset.gnew2) return openTableSetup(b.dataset.gnew2);
+    if (b.hasAttribute("data-seamix") && gKind() === "sea2") { G.s2Draft = s2Random(s2MateCells()); G.s2Sel = null; G.seaDropAt = Date.now(); haptic("tap"); sfx("deal"); return drawSea2(); }
     if (b.hasAttribute("data-seamix")) { G.seaDraft = seaRandom(); G.seaSel = null; G.seaDropAt = Date.now(); haptic("tap"); sfx("deal"); return drawSea(); }
-    if (b.hasAttribute("data-seago")) return seaGo();
+    if (b.hasAttribute("data-seago")) return gKind() === "sea2" ? s2Go() : seaGo();
     if (b.dataset.seaagain) return newGame("sea", b.dataset.seaagain);
     if (b.hasAttribute("data-grm")) return rematch();
     if (b.dataset.mg) return mgPlay(b.dataset.mg);
