@@ -1,7 +1,7 @@
 -- 21.11.2026: «Морской бой 2 на 2» — отдельный режим (kind 'sea2').
 -- Две команды по двое. У команды одно поле 14×14 (клетка = ряд·14 + столбец, 0…195) и два обычных флота —
 -- каждый расставляет свой (4,3,3,2,2,2,1,1,1,1), корабли не касаются ни своих, ни кораблей напарника.
--- Ходы: стреляют двое одной команды, потом двое другой (state.order); попал — стреляешь ещё.
+-- Ходы (с 21.11 вечера): через одного — игрок одной команды, потом игрок другой (state.order = A1, B1, A2, B2); попал — стреляешь ещё.
 -- Побеждает команда, потопившая все 20 кораблей. Команды по местам: players[1..2] — собравший и его напарник, [3..4] — соперники.
 -- state: phase place|fire, ready {uid:true}, teams {uid:0|1}, order [4 uid], shots {"0":{клетка:m|h|k|o}, "1":{…}} — выстрелы команды
 -- по чужому полю, sunk {"0":[[клетки]], "1":[…]}, last {by,c,res,t}, n, afk {uid:N} (3 пропуска подряд — команда проиграла), wt — победившая команда.
@@ -86,7 +86,8 @@ begin
   if (select count(*) from jsonb_object_keys(st->'ready')) >= 4 then
     t0 := array(select q from unnest(r.players) with ordinality x(q, i) where (st->'teams'->>q::text)::int = 0 order by i);
     t1 := array(select q from unnest(r.players) with ordinality x(q, i) where (st->'teams'->>q::text)::int = 1 order by i);
-    ord := case when random() < 0.5 then t0 || t1 else t1 || t0 end;
+    -- через одного: первая команда по жребию, дальше команды чередуются
+    ord := case when random() < 0.5 then array[t0[1], t1[1], t0[2], t1[2]] else array[t1[1], t0[1], t1[2], t0[2]] end;
     st := st || jsonb_build_object('phase', 'fire', 'first', (st->'teams'->>ord[1]::text)::int, 'order', to_jsonb(ord), 'n', 0, 'afk', '{}'::jsonb,
       'shots', jsonb_build_object('0', '{}'::jsonb, '1', '{}'::jsonb), 'sunk', jsonb_build_object('0', '[]'::jsonb, '1', '[]'::jsonb));
     update world_games set state = st, turn = ord[1], ver = ver + 1, updated_at = now() where id = g;

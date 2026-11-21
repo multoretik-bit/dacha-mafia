@@ -5494,7 +5494,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261121075821"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261121081651"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -12152,7 +12152,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
       <div class="lob-felt felt2"><span class="lob-art">${gameArt(r.kind)}</span>
         <div class="lob-info"><b>${dead ? "Стол не собрался" : plan ? `Стол ${at ? pkWhen(at) : "собирается"}` : `За столом ${inN} из ${ps.length}`}</b>
           ${plan && !dead ? `<span class="lob-when">${at ? `<i class="lob-cd" data-at="${esc(r.opts.at)}">${pkLeft(at)}</i>` : ""}<i>придут ${inN} из ${ps.length}</i></span>` : ""}
-          <small>${r.kind === "sea2" ? "Две команды по двое · у команды поле 14×14 и 20 кораблей · стреляют двое одной команды, потом двое другой · попал — стреляй ещё" : r.kind === "magnat" ? `У всех по 1500 · участки, домики и сделки · ${+r.opts?.mins ? `игра на ${r.opts.mins} минут, побеждает самый богатый` : "до последнего, кто не обанкротится"}` : r.kind === "poker" ? pkRules(r) : r.opts?.cheat ? "С мухлежом: бей и подкидывай чем хочешь · увидел мухлёж — жми на пару · поймали — берёшь" : "52 карты · по 6 в руку · подкидывают все · последний с картами — дурак"}</small></div></div>
+          <small>${r.kind === "sea2" ? "Две команды по двое · у команды поле 14×14 и 20 кораблей · стреляют через одного: игрок одной команды, потом другой · попал — стреляй ещё" : r.kind === "magnat" ? `У всех по 1500 · участки, домики и сделки · ${+r.opts?.mins ? `игра на ${r.opts.mins} минут, побеждает самый богатый` : "до последнего, кто не обанкротится"}` : r.kind === "poker" ? pkRules(r) : r.opts?.cheat ? "С мухлежом: бей и подкидывай чем хочешь · увидел мухлёж — жми на пару · поймали — берёшь" : "52 карты · по 6 в руку · подкидывают все · последний с картами — дурак"}</small></div></div>
       <div class="lob-list">${ps.map((u) => { const p = personOf(u), s = lb[u] || "invited";
         return `<div class="lob-row ${s}">${avaP({ ...p, id: u })}<span class="nm"><b>${esc(p.nick)}${u === me.id ? " · ты" : ""}</b><small>${r.kind === "sea2" ? (ps.indexOf(u) < 2 ? `команда ${hostNick} · ` : "соперники · ") : ""}${u === r.a ? "собрал стол · " : ""}${plan && s === "in" && u !== r.a ? "придёт" : plan && s === "declined" ? "не сможет прийти" : tag[s][0]}</small></span>${host && !dead && s !== "in" && u !== r.a ? `<button class="lob-sw" type="button" data-lbsw="${u}">заменить</button>` : `<i>${tag[s][1]}</i>`}</div>`; }).join("")}</div>
       ${r.kind === "poker" && !dead && gcOthers(r).length ? `<button class="lob-chat" type="button" data-lbchat id="lobChat"></button>` : ""}
@@ -12747,7 +12747,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     drawSea();
   };
   const seaBotTurn = () => { clearTimeout(G.seaBotT); G.seaBotT = setTimeout(() => { const L = G.local; if (!L || L.kind !== "sea" || L.turn !== "bot" || L.over || S.view !== "game") return; seaLocalShot("bot", seaBotPick(L.shots.bot, L.sunk.bot)); }, 950 + Math.random() * 650); };
-  /* ---------- «Морской бой 2 на 2»: у команды одно поле 14×14 и два флота; стреляют двое одной команды, потом двое другой ---------- */
+  /* ---------- «Морской бой 2 на 2»: у команды одно поле 14×14 и два флота; стреляют через одного: команды чередуются ---------- */
   const S2N = 14, S2_LET = "АБВГДЕЖЗИКЛМНО";
   const s2Near = (a, b) => Math.abs(Math.floor(a / S2N) - Math.floor(b / S2N)) <= 1 && Math.abs((a % S2N) - (b % S2N)) <= 1;
   const s2Vert = (s) => s.length > 1 && s[1] - s[0] === S2N;
@@ -12809,8 +12809,8 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     const fr = G.s2Fresh && Date.now() - G.s2Fresh.at < 1500 ? G.s2Fresh : null, fE = fr?.mine ? fr : null, fM = fr && !fr.mine ? fr : null;
     const drop = G.seaDropAt && Date.now() - G.seaDropAt < 900, startFx = G.seaStart && Date.now() - G.seaStart < 2400;
     const turnU = r.status === "active" && phase === "fire" ? r.turn : null, turnT = turnU ? s2Team(r, turnU) : null;
-    // порядок выстрелов: двое одной команды, потом двое другой
-    const ord = st.order?.length ? st.order : [...ps.filter((u) => s2Team(r, u) === myT), ...enemies];
+    // порядок выстрелов: через одного — команды чередуются
+    const mine2 = ps.filter((u) => s2Team(r, u) === myT), ord = st.order?.length ? st.order : [mine2[0], enemies[0], mine2[1], enemies[1]].filter(Boolean);
     const teamBox = (t) => { const us = ord.filter((u) => s2Team(r, u) === t), left = 20 - (t === myT ? sunkUs : sunkE).length;
       return `<div class="s2-team ${t === myT ? "us" : "them"}${turnT === t ? " act" : ""}"><span class="s2-th"><b>${t === myT ? "Твоя команда" : "Соперники"}</b>${phase === "fire" || done ? `<small>${left} ${plural(left, "корабль", "корабля", "кораблей")} на плаву</small>` : ""}</span>
         ${us.map((u) => `<span class="s2-p${u === turnU ? " now" : ""}">${avaP({ ...personOf(u), id: u })}<span><b>${u === me.id ? "Ты" : esc(personOf(u).nick)}</b><small>${phase === "place" ? (st.ready?.[u] ? "флот готов" : "расставляет") : u === turnU ? "стреляет" : `${ord.indexOf(u) + 1}-й в очереди`}</small></span></span>`).join("")}
