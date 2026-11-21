@@ -3827,6 +3827,8 @@ html.ui2 #wHead .wh-t::before { content: "Моя точка на карте"; fo
 .u2-lv-p span b { display: block; font: 800 14.500px/1.2 var(--f-body); } .u2-lv-p span small { display: block; margin-top: 2px; font: 600 12px/1.3 var(--f-body); color: var(--muted); }
 .u2-lv-p em { font: 800 15px/1 var(--f-display); font-style: normal; } .u2-lv-p > i { grid-column: 1 / -1; display: block; height: 8px; border-radius: 99px; background: #EEF2FB; overflow: hidden; } .u2-lv-p > i > u { display: block; height: 100%; border-radius: 99px; animation: u2grow .7s cubic-bezier(.2,.8,.2,1) backwards; transform-origin: left; }
 @keyframes u2grow { from { transform: scaleX(0); } }
+.u2-lv-mult { margin: 14px 0 2px; padding: 12px 14px; border-radius: 16px; background: #EEF2FF; } .u2-lv-mult b { display: block; font: 800 14.500px/1.25 var(--f-display); color: #0A3BFF; } .u2-lv-mult small { display: block; margin-top: 3px; font: 600 12.500px/1.35 var(--f-body); color: var(--muted); }
+.u2-lv-note { margin: -4px 0 10px; font: 600 13px/1.4 var(--f-body); color: var(--muted); }
 .u2-lv-rules { display: grid; border-radius: 18px; background: #F5F7FC; overflow: hidden; } .u2-lv-rules > div { display: flex; justify-content: space-between; gap: 12px; padding: 11px 14px; font: 700 13.500px/1.3 var(--f-body); }
 .u2-lv-rules > div + div { border-top: 1px solid #E6EBF7; } .u2-lv-rules b { font: 800 13.500px/1.3 var(--f-display); color: var(--u-blue, #0A3BFF); white-space: nowrap; }
 .u2-lv-none { margin: 0; color: var(--muted); font: 700 14px/1.4 var(--f-body); }
@@ -4941,6 +4943,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 
 /* the owner gives tomatoes */
 .tm-grant .t-body { gap: 10px; } .tm-grant .h2 b { color: #E5243B; }
+.xp-grant .t-body { gap: 10px; } .xp-grant .h2 b { color: #0A3BFF; }
 .tmg-q { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .tmg-q button { padding: 11px 4px; border-radius: 14px; background: #FFE9E6; color: #B4231B; font: 900 15px/1 var(--f-body); }
 .tmg-q button:active { transform: scale(.96); }
@@ -5474,7 +5477,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261120110932"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261121065328"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -6225,6 +6228,12 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
         <div class="tmg-q"><button type="button" data-tmg="5">+5</button><button type="button" data-tmg="10">+10</button><button type="button" data-tmg="50">+50</button><button type="button" data-tmg="100">+100</button></div>
         <div class="tmg-own"><input class="field" id="tmN" type="number" inputmode="numeric" min="1" max="1000" placeholder="сколько" aria-label="Сколько помидоров"><button class="pill sm" type="button" data-tmg="give">выдать</button><button class="pill sm ghost" type="button" data-tmg="take">забрать</button></div>
       </div></div></div>
+      <div class="ticket xp-grant" style="width:100%"><div class="ticket-in"><div class="t-body">
+        <div class="eyebrow">XP · выдаёшь ты</div>
+        <h2 class="h2">Подарено XP: <b id="xpHas">…</b></h2>
+        <div class="tmg-q"><button type="button" data-xpg="50">+50</button><button type="button" data-xpg="100">+100</button><button type="button" data-xpg="250">+250</button><button type="button" data-xpg="500">+500</button></div>
+        <div class="tmg-own"><input class="field" id="xpN" type="number" inputmode="numeric" min="1" max="100000" placeholder="сколько" aria-label="Сколько XP"><button class="pill sm" type="button" data-xpg="give">выдать</button><button class="pill sm ghost" type="button" data-xpg="take">забрать</button></div>
+      </div></div></div>
       <div class="ticket" style="width:100%"><div class="ticket-in"><div class="t-body" style="gap:8px;padding-bottom:6px">
         <div class="eyebrow">Ведущий · назначаешь только ты</div>
         <h2 class="h2">${hostLine}</h2>
@@ -6241,6 +6250,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
       <button class="pill ghost sm" data-p="people">все дачники</button>${isMe && !inTG ? `<button class="pill dark sm" data-p="out">выйти</button>` : ""}`;
     try { ui2Profile(id, isMe, row, 2); } catch {}
     if (canGrant && $("tmHas")) sb.rpc("give_tomatoes", { u: id, n: 0 }).then(({ data, error }) => { const el = $("tmHas"); if (el && !error) el.textContent = data; });
+    if (canGrant && $("xpHas")) sb.rpc("give_xp", { u: id, n: 0 }).then(({ data, error }) => { const el = $("xpHas"); if (el) el.textContent = error ? "—" : data; });
     $("profBtns").onchange = async (e) => {
       if (e.target.id !== "myQrFile" || !e.target.files[0]) return;
       const f = e.target.files[0];
@@ -6302,6 +6312,16 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
         if (error) return toast("Не получилось: " + humanErr(error));
         haptic("card"); if ($("tmHas")) $("tmHas").textContent = data; if ($("tmN")) $("tmN").value = ""; if (id === me.id) myTomatoes = data;
         return toast(n > 0 ? `${isMe ? "Себе" : row.nick}: +${n} помидоров, теперь ${data}` : `Забрал ${-n} — теперь ${data}`);
+      }
+      const xq = e.target.closest("[data-xpg]");
+      if (xq && canGrant) {
+        let n = xq.dataset.xpg;
+        if (n === "give" || n === "take") { const v = Math.floor(+($("xpN")?.value || 0)); if (!(v >= 1 && v <= 100000)) return toast("Впиши, сколько XP: от 1 до 100 000"); n = n === "take" ? -v : v; } else n = +n;
+        xq.disabled = true; const { data, error } = await sb.rpc("give_xp", { u: id, n }); xq.disabled = false;
+        if (error) return toast("Не получилось: " + humanErr(error));
+        haptic("card"); if ($("xpHas")) $("xpHas").textContent = data; if ($("xpN")) $("xpN").value = "";
+        try { drawProfLevel(id); } catch {}
+        return toast(n > 0 ? `${isMe ? "Себе" : row.nick}: +${n} XP` : `Забрал XP — подарено теперь ${data}`);
       }
       const pb = e.target.closest("[data-prem]");
       if (pb && canGrant) {
@@ -8064,6 +8084,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     qr: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.500v2.500H14zM18 18h2v2h-2zM18 14h2M14 19.500h1.500"/>',
     host: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7"/>',
     lock: '<rect x="5" y="10.500" width="14" height="9.500" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/>',
+    star: '<path d="m12 3.500 2.600 5.300 5.900.900-4.250 4.100 1 5.800L12 16.900l-5.250 2.700 1-5.800L3.500 9.700l5.900-.900z"/>',
     more: '<circle cx="6" cy="12" r="1.300"/><circle cx="12" cy="12" r="1.300"/><circle cx="18" cy="12" r="1.300"/>',
     out: '<path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 8l4 4-4 4M19 12H9"/>',
   };
@@ -8114,6 +8135,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
       : el.querySelector("[data-picon]") ? ["icon", "face", "Иконка на аватарке", "видна во всех списках"]
       : el.classList.contains("qr-one") || el.querySelector("[data-qlabel], [data-qr]") ? ["qr", "qr", "Сканы для оплаты", "QR, по которому тебе переводят"]
       : el.classList.contains("tm-grant") ? ["tmgrant", "tomato", "Выдать помидоры", "себе или любому дачнику"]
+      : el.classList.contains("xp-grant") ? ["xpgrant", "star", "Выдать XP", "себе или любому дачнику"]
       : el.querySelector("[data-prem], .pm-grant, [data-grant]") || /выдаёшь/i.test(el.textContent.slice(0, 80)) ? ["grant", "prem", "Выдать PREMIUM", "только ты"]
       : el.querySelector(".host-row") ? ["host", "host", "Что я веду", (el.querySelector(".h2, h2")?.textContent || "").replace(/^Ведёт:\s*/, "") || "мафия, спорт, бункерные"]
       : ["more" + Math.random().toString(36).slice(2, 6), "more", (el.querySelector(".eyebrow")?.textContent || "Ещё").trim(), ""];
@@ -8227,29 +8249,39 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
       const kb = e.target.closest("[data-rk]"); if (kb) { U.rk = kb.dataset.rk || null; haptic("tap"); window.scrollTo(0, 0); ui2Rat(); }
     });
   }
-  // «из чего мой уровень»: the same numbers the server adds up (dacha_xp)
+  // «из чего мой уровень»: the parts the server adds up (dacha_xp_parts, supabase/xp_v2.sql)
   async function ui2LvlInfo(uid) {
     uid = uid || me.id; const who = uid === me.id ? me : personOf(uid);
     const v = document.createElement("div"); v.className = "veil u2-lv-veil";
     v.innerHTML = `<div class="u2-lv" role="dialog" aria-modal="true" aria-label="Из чего складывается уровень"><div class="wait" style="padding:30px;justify-content:center"><span class="pulse"></span>Считаю…</div></div>`;
     v.addEventListener("click", (e) => { if (e.target === v || e.target.closest("[data-close]")) v.remove(); });
     document.body.append(v);
-    let xp = 0, ss = []; try { const [a, b] = await Promise.all([sb.rpc("dacha_xp", { u: uid }), sb.rpc("sport_stats", { p: uid }), people.length ? null : loadPeople()]); xp = +a.data || 0; ss = b.data || []; } catch {}
+    let P = null; try { const [a] = await Promise.all([sb.rpc("dacha_xp_parts", { u: uid }), people.length ? null : loadPeople()]); P = a.error ? null : a.data; } catch {}
     if (!v.isConnected) return;
-    const row = people.find((q) => q.id === uid) || {}, L = wLevel(xp);
-    const maf = 20 * (+row.games || 0) + 10 * (+row.wins || 0), host = 30 * (+row.hosted || 0);
-    const sport = ss.reduce((t, x) => t + 20 * (+x.games || 0) + 5 * (+x.wins || 0), 0), rest = Math.max(0, xp - maf - host - sport);
-    const parts = [["Мафия", `${+row.games || 0} ${plural(+row.games || 0, "игра", "игры", "игр")} · ${+row.wins || 0} ${plural(+row.wins || 0, "победа", "победы", "побед")}`, maf, "#E3263A"],
-      ["Вёл игры", `${+row.hosted || 0} ${plural(+row.hosted || 0, "игра", "игры", "игр")} ведущим`, host, "#0B1B4D"],
-      ["Волейбол, футбол, бункерные", `${ss.reduce((t, x) => t + (+x.games || 0), 0)} игр · ${ss.reduce((t, x) => t + (+x.wins || 0), 0)} побед`, sport, "#F27A1A"],
-      ["Остальное", "настольные игры, ивенты дачников, жизнь на карте, премиум", rest, "#0A3BFF"]].filter((x) => x[2] > 0);
+    const n = (x) => +x || 0, pl = (k, a, b, c) => `${k} ${plural(k, a, b, c)}`, xp = n(P?.total), L = wLevel(xp);
+    const m = P?.mafia || {}, s2 = P?.sport || {}, bk = P?.bunker || {}, ev = P?.events || {}, mult = n(P?.mult) || 1, visits = n(P?.visits);
+    const off = (t, d, x, c) => [t, d.filter(Boolean).join(" · "), Math.round(n(x) * mult), c];
+    const parts = P ? [
+      off("Мафия вживую", [pl(n(m.n), "игра", "игры", "игр"), n(m.w) && pl(n(m.w), "победа", "победы", "побед"), n(m.h) && `${n(m.h)} вёл`], m.xp, "#E3263A"),
+      off("Волейбол, футбол, бункерные", [pl(n(s2.n), "игра", "игры", "игр"), n(s2.w) && pl(n(s2.w), "победа", "победы", "побед"), n(s2.h) && `${pl(n(s2.h), "дату", "даты", "дат")} вёл`], s2.xp, "#F27A1A"),
+      off("Бункерные за столом", [n(bk.n) && pl(n(bk.n), "игра", "игры", "игр"), n(bk.h) && `${n(bk.h)} вёл`], bk.xp, "#8A6A12"),
+      off("Ивенты дачников", [n(ev.n) && `пришёл ${pl(n(ev.n), "раз", "раза", "раз")}`, n(ev.h) && `устроил ${pl(n(ev.h), "раз", "раза", "раз")}`], ev.xp, "#14903F"),
+      ["Стаж на даче", P.since ? `с ${new Date(P.since + "T12:00").toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" })} · 2 XP в день` : "", n(P.tenure), "#0B1B4D"],
+      ["Для дачи", [n(P.ann?.n) && pl(n(P.ann.n), "анонс", "анонса", "анонсов"), n(P.inv?.n) && `${n(P.inv.n)} ${plural(n(P.inv.n), "приглашение приняли", "приглашения приняли", "приглашений приняли")}`].filter(Boolean).join(" · "), n(P.ann?.xp) + n(P.inv?.xp), "#5B3FD6"],
+      ["Онлайн-игры и карта", "настольные игры, уход за персонажем", n(P.online), "#0A3BFF"],
+      ...(P.support != null ? [["Поддержка дачи", "премиум, пополнения, помидоры", n(P.support), "#C9A227"], ["Подарок", "XP от владельца", n(P.bonus), "#E5243B"]] : [["Поддержка и подарки", "", n(P.extra), "#C9A227"]]),
+    ].filter((x) => x[2] > 0) : [];
     const max = Math.max(1, ...parts.map((x) => x[2]));
+    const nextT = visits < 10 ? [10, "×1,2"] : visits < 25 ? [25, "×1,35"] : visits < 50 ? [50, "×1,5"] : null;
+    const multCard = P ? `<div class="u2-lv-mult"><b>${mult > 1 ? `Постоянный дачник · ×${String(mult).replace(".", ",")}` : "Живые встречи"}</b><small>${pl(visits, "день", "дня", "дней")} на даче вживую${nextT ? ` · ещё ${pl(nextT[0] - visits, "день", "дня", "дней")} — и все живые встречи ${nextT[1]}` : " — максимальный множитель"}</small></div>` : "";
     v.firstElementChild.innerHTML = `<div class="u2-lv-top"><span class="u2r-mav big">${avaP({ ...who, id: uid })}<b>${L.lvl}</b></span><div><b>${L.lvl} уровень дачника</b><small>${L.xp} XP · до ${L.lvl + 1}-го ещё ${L.left}</small></div></div>
       <div class="u2-lv-bar"><i style="width:${L.pct}%"></i></div>
+      ${multCard}
       <h3>Из чего он сложился</h3>
-      <div class="u2-lv-parts">${parts.length ? parts.map(([t, d, n, c]) => `<div class="u2-lv-p"><span><b>${t}</b><small>${d}</small></span><em>${n} XP</em><i><u style="width:${Math.max(4, Math.round((n / max) * 100))}%;background:${c}"></u></i></div>`).join("") : `<p class="u2-lv-none">Пока пусто — сыграй первую игру.</p>`}</div>
+      <div class="u2-lv-parts">${!P ? `<p class="u2-lv-none">Не получилось посчитать — открой ещё раз.</p>` : parts.length ? parts.map(([t, d, k, c]) => `<div class="u2-lv-p"><span><b>${t}</b>${d ? `<small>${d}</small>` : ""}</span><em>${k} XP</em><i><u style="width:${Math.max(4, Math.round((k / max) * 100))}%;background:${c}"></u></i></div>`).join("") : `<p class="u2-lv-none">Пока пусто — приходи на первую игру вживую.</p>`}</div>
       <h3>Как растёт уровень</h3>
-      <div class="u2-lv-rules">${[["Сыграл в мафию", "+20"], ["Победил в мафии", "+10"], ["Провёл игру ведущим", "+30"], ["Сыграл в волейбол, футбол, бункерные", "+20"], ["Победил в спорте", "+5"], ["Сходил на ивент дачников", "+15"], ["Победил в настольной игре", "до +30"], ["Месяц PREMIUM", "+100"]].map(([t, n]) => `<div><span>${t}</span><b>${n}</b></div>`).join("")}</div>
+      <p class="u2-lv-note">Больше всего — за живые встречи. Чем чаще приходишь, тем дороже каждая: 10 дней на даче — ×1,2, 25 — ×1,35, 50 — ×1,5.</p>
+      <div class="u2-lv-rules">${[["Сыграл в мафию", "+30"], ["Победа в мафии", "+10"], ["Провёл игру в мафию", "+50"], ["Пришёл на волейбол, футбол, бункерные", "+80"], ["Победа в спорте", "+10"], ["Вёл дату спорта", "+150"], ["Сходил на ивент дачников", "+60"], ["Устроил ивент — и люди пришли", "+120"], ["Отправил анонс", "+30"], ["Каждый день с первой встречи", "+2"], ["Приглашение приняли", "+5"], ["Победа в онлайн-игре", "до +8"], ["Месяц PREMIUM", "+100"]].map(([t, k]) => `<div><span>${t}</span><b>${k}</b></div>`).join("")}</div>
       <button class="u2-btn" type="button" data-close>Понятно</button>`;
   }
   // the first page: the main rating of dachniks on top, then a tile for every game
@@ -11729,7 +11761,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     const r = G.row, st = r.state, box = $("gameBox"), E = shEpilogue(r), cat = shCatOf(st), wasIn = E.inside.includes(me.id), wasLeft = (st.left || []).includes(me.id);
     const rows = (a) => a.map((u) => `<button type="button" data-shp="${u}">${shAva(u)}<span>${shName(u)}</span></button>`).join("") || `<span style="font:600 12.5px var(--f-body);color:#AEB7CC">никого</span>`;
     box.innerHTML = `<div class="shr shr-end"><div class="shr-h"><b class="t">Бункерные</b><div class="shr-pl"><span>финал</span></div></div><div class="shr-stripe"></div>
-      <div class="shr-verdict ${E.cls}"><small>${esc(cat?.name || "")} · через год</small><b>${E.verdict}</b><em>шанс выжить ${E.pct} %</em>${E.note ? `<p>${esc(E.note)}</p>` : ""}${st.ended === "host_left" ? "<p>Ведущий ушёл из-за стола, игра закончилась раньше.</p>" : ""}<p>${st.narrator === me.id ? "Прочитай хронику вслух." : (st.mode === "live" && shIsHost(r) ? "Прочитай хронику вслух. " : "") + (wasIn ? "Ты внутри." : wasLeft ? "Ты вышел из игры." : "Ты остался снаружи.")} ${gPlayers(r).filter((u) => r.lobby?.[u] === "in" && !shBot(u)).length >= 2 ? (wasIn ? "+30 XP" : wasLeft ? "+5 XP" : "+10 XP") : "С ботами XP не начисляется."}</p></div>
+      <div class="shr-verdict ${E.cls}"><small>${esc(cat?.name || "")} · через год</small><b>${E.verdict}</b><em>шанс выжить ${E.pct} %</em>${E.note ? `<p>${esc(E.note)}</p>` : ""}${st.ended === "host_left" ? "<p>Ведущий ушёл из-за стола, игра закончилась раньше.</p>" : ""}<p>${st.narrator === me.id ? "Прочитай хронику вслух." : (st.mode === "live" && shIsHost(r) ? "Прочитай хронику вслух. " : "") + (wasIn ? "Ты внутри." : wasLeft ? "Ты вышел из игры." : "Ты остался снаружи.")} ${gPlayers(r).filter((u) => r.lobby?.[u] === "in" && !shBot(u)).length >= 2 ? (st.mode === "live" ? "+50 XP за игру вживую" : wasIn ? "+6 XP" : wasLeft ? "+1 XP" : "+2 XP") : "С ботами XP не начисляется."}</p></div>
       <div class="shr-sum"><div><h4>Внутри</h4><em>${E.pct} %</em>${rows(E.inside)}</div><div><h4>Снаружи</h4><em>${E.outPct} %</em>${rows(E.outside)}</div></div>
       <div class="shr-sec"><span>Хроника</span></div>
       <div class="shr-chron">${E.events.map((e) => `<div class="shr-m ${e.cls}"><b>${e.month} мес.</b><div><b>${esc(e.title)}</b><span>${esc(e.text)}</span></div></div>`).join("")}</div>
@@ -12171,8 +12203,8 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     const nm = (u) => esc(personOf(u).nick), loser = st.loser;
     const role = (u) => done.includes(u) ? "вышел ✓" : !act ? "" : u === st.def ? "отбивается" : u === st.att ? "ходит" : passed.includes(u) ? "пас" : "";
     let line;
-    if (r.status === "done") line = r.result === "draw" ? "Ничья — дураков нет · +15 XP" : loser === me.id ? (r.result === "timeout" ? "Время на ход вышло — ты дурак 🃏" : r.result === "resign" ? "Ты сдался — ты дурак 🃏" : "Ты — дурак 🃏 · +10 XP")
-      : `<b>${nm(loser)}</b> — дурак! ${ps.length > 2 ? "Ты выбрался ✓ +20 XP" : "Ты победил ✓ +20 XP"}`;
+    if (r.status === "done") line = r.result === "draw" ? "Ничья — дураков нет · +3 XP" : loser === me.id ? (r.result === "timeout" ? "Время на ход вышло — ты дурак 🃏" : r.result === "resign" ? "Ты сдался — ты дурак 🃏" : "Ты — дурак 🃏 · +2 XP")
+      : `<b>${nm(loser)}</b> — дурак! ${ps.length > 2 ? "Ты выбрался ✓ +4 XP" : "Ты победил ✓ +4 XP"}`;
     else if (iOut) line = "Ты без карт — ты не дурак ✓ Смотрим, кто останется";
     else if (iDef) line = open ? "Отбивайся или бери" : "Всё отбито — ждём, подкинут ли ещё";
     else if (!tbl.length) line = iAtt ? "Твой ход — ходи любой картой" : `Ходит <b>${nm(st.att)}</b> под <b>${nm(st.def)}</b>`;
@@ -12293,7 +12325,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     const seatsHTML = opps.map((u, i) => { const t = Math.PI - ((i + 1) * Math.PI) / (opps.length + 1);
       return seat(u, 50 + 40 * Math.cos(t), 47 - 40 * Math.sin(t), 50 + 27 * Math.cos(t), 56 - 25 * Math.sin(t)); }).join("");
     let line;
-    if (r.status === "done") line = r.winner === me.id ? "Все фишки твои — победа! +30 XP" : `Стол выиграл <b>${esc(personOf(r.winner).nick)}</b> · +10 XP`;
+    if (r.status === "done") line = r.winner === me.id ? "Все фишки твои — победа! +6 XP" : `Стол выиграл <b>${esc(personOf(r.winner).nick)}</b> · +2 XP`;
     else if (st.street === "wait") line = `Фишки остались у одного. ${canRebuy ? "Докупись — и игра продолжится." : "Ждём, докупится ли кто-нибудь."} <small class="pk-nx">через минуту стол закроется</small>`;
     else if (res) line = wins.length ? wins.map((w) => `<b>${esc(personOf(w.u).nick)}</b> забирает банк ${w.amt}${netOf(w) ? ` (${netTxt(netOf(w))} чистыми)` : ""}${w.name ? ` · ${esc(w.name)}` : ""}`).join(" · ") + `<small class="pk-nx">следующая раздача через пару секунд…</small>` : "Раздача окончена";
     else if (iWait) line = `<b>${esc(personOf(r.a).nick)}</b> зовёт тебя за стол — игра уже идёт, сядешь со следующей раздачи со стеком ${st.stack || r.opts?.stack || 500}`;
@@ -12614,7 +12646,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     let line;
     if (phase === "invite") line = r.b === me.id ? `<b>${esc(personOf(r.a).nick)}</b> вызывает тебя на морской бой` : `Ждём, пока ${esc(oppP.nick)} примет вызов`;
     else if (phase === "off") line = "Партия отменена";
-    else if (done) line = L ? (won ? "Флот бота на дне!" : "Бот потопил твой флот") : won ? `+30 XP${r.result === "resign" ? " · соперник сдался" : r.result === "timeout" ? (st.phase === "place" ? " · соперник не расставил флот" : " · у соперника вышло время") : ""}` : `Победил ${esc(oppP.nick)} · тебе +${r.result === "win" ? 10 : 5} XP${r.result === "timeout" ? " · время вышло" : ""}`;
+    else if (done) line = L ? (won ? "Флот бота на дне!" : "Бот потопил твой флот") : won ? `+6 XP${r.result === "resign" ? " · соперник сдался" : r.result === "timeout" ? (st.phase === "place" ? " · соперник не расставил флот" : " · у соперника вышло время") : ""}` : `Победил ${esc(oppP.nick)} · тебе +${r.result === "win" ? 2 : 1} XP${r.result === "timeout" ? " · время вышло" : ""}`;
     else if (phase === "place") line = iReady ? `Флот на позиции. Ждём ${esc(oppP.nick)}…` : G.seaSel != null ? "Нажми клетку — корабль встанет туда. Ещё раз на корабль — повернуть" : "Нажми на корабль, чтобы передвинуть или повернуть его";
     else if (myTurn) line = lastMine && last.res !== "m" ? (last.res === "k" ? "Потопил! Стреляй ещё" : "Попал! Стреляй ещё") : "Твой залп — выбери клетку";
     else line = `Стреляет ${esc(oppP.nick)}…`;
@@ -12814,7 +12846,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     const left = st.end_at ? Math.max(0, Math.round((new Date(st.end_at).getTime() - Date.now()) / 60000)) : null;
     let act = "";
     if (done) { const order = [...ps].sort((a, b) => (mgOut(st, a) - mgOut(st, b)) || mgWorth(st, b) - mgWorth(st, a));
-      act = `<div class="mg-end"><span class="me-ic" aria-hidden="true">${mgIc("win")}</span><b>${r.winner === me.id ? "Ты — дачный магнат!" : `${mgName(r.winner)} — дачный магнат`}</b><small>${r.winner === me.id ? "+40 XP" : "тебе +10 XP"}</small>
+      act = `<div class="mg-end"><span class="me-ic" aria-hidden="true">${mgIc("win")}</span><b>${r.winner === me.id ? "Ты — дачный магнат!" : `${mgName(r.winner)} — дачный магнат`}</b><small>${r.winner === me.id ? "+8 XP" : "тебе +2 XP"}</small>
         <div class="me-list">${order.map((u, i) => `<span><em>${i + 1}</em>${mgWho(u)}${mgOut(st, u) ? `<small>банкрот</small>` : mgM(mgWorth(st, u))}</span>`).join("")}</div></div>`; }
     else if (my && ph === "roll") act = `<div class="mg-act">${jail ? `<p class="mg-hint">${mgIc("visa")} Ты на визаране: выбрось дубль, заплати 50 или продли визу</p>` : ""}<button class="pill mg-roll" type="button" data-mg="roll">${mgIc("dice")} ${jail ? "Бросить на дубль" : (st.dbl || 0) > 0 ? "Дубль! Бросай ещё" : "Бросить кубики"}</button>
       ${jail ? `<div class="mg-row"><button class="pill ghost" type="button" data-mg="jailpay" ${cash < 50 ? "disabled" : ""}>заплатить 50</button>${+st.free?.[me.id] ? `<button class="pill ghost" type="button" data-mg="jailcard">продлить визу</button>` : ""}</div>` : ""}</div>`;
@@ -12913,7 +12945,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     let line;
     if (row?.status === "invite") line = row.b === me.id ? `<b>${esc(a.nick)}</b> зовёт тебя сыграть` : `Ждём, пока ${esc(bP.nick)} примет приглашение`;
     else if (row?.status === "declined") line = "Партия отменена";
-    else if (done) { const w = row ? row.winner : G.local.over?.winC; line = row ? (row.result === "draw" ? "Ничья · +15 XP обоим" : `${row.winner === me.id ? "Ты победил! +30 XP" : `Победил ${esc(personOf(row.winner).nick)} · тебе +10 XP`}${row.result === "resign" ? " (соперник сдался)" : row.result === "timeout" ? " (время на ход вышло)" : ""}`) : (G.local.over.res === "draw" ? G.local.over.why : `${G.local.over.why} · победили ${w === "w" ? "белые" : k === "chess" ? "чёрные" : "красные"}`); }
+    else if (done) { const w = row ? row.winner : G.local.over?.winC; line = row ? (row.result === "draw" ? "Ничья · +3 XP обоим" : `${row.winner === me.id ? "Ты победил! +6 XP" : `Победил ${esc(personOf(row.winner).nick)} · тебе +2 XP`}${row.result === "resign" ? " (соперник сдался)" : row.result === "timeout" ? " (время на ход вышло)" : ""}`) : (G.local.over.res === "draw" ? G.local.over.why : `${G.local.over.why} · победили ${w === "w" ? "белые" : k === "chess" ? "чёрные" : "красные"}`); }
     else line = gMyTurn() ? (G.local ? `Ходят ${turnC === "w" ? "белые" : k === "chess" ? "чёрные" : "красные"}` : "Твой ход") : "Ход соперника";
     const order = [...Array(64).keys()]; if (flip) order.reverse();
     box.innerHTML = `<div class="g-wrap g-${k}">
@@ -12961,7 +12993,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     G.busy = false;
     if (error) { toast(/not your turn|stale/.test(error.message) ? "Соперник уже сходил — обновляю" : "Не получилось: " + humanErr(error)); return refreshGame(); }
     haptic("tap"); G.sel = null; await refreshGame();
-    if (over) { haptic("card"); toast(over.res === "win" ? (win === me.id ? "Победа! +30 XP" : "Партия окончена") : "Ничья! +15 XP"); }
+    if (over) { haptic("card"); toast(over.res === "win" ? (win === me.id ? "Победа! +6 XP" : "Партия окончена") : "Ничья! +3 XP"); }
   };
   /* ---------- bots: chess and checkers think a few moves ahead (alpha-beta, a time cap so the phone never hangs) ---------- */
   const BOT = { t0: 0, cap: 1500, stop: false };
@@ -13095,7 +13127,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     if (b.hasAttribute("data-gresign")) return sheet({ eyebrow: GAMES_W[G.row.kind].name,
       title: G.row.status === "invite" ? (gMulti(G.row) && G.row.a !== me.id ? "Выйти из-за стола?" : gMulti(G.row) ? "Отменить стол?" : "Отменить приглашение?") : G.row.kind === "poker" ? "Выйти из-за стола?" : "Сдаться?",
       text: G.row.status === "invite" ? "" : G.row.kind === "poker" ? (() => { const st = G.row.state || {}, x = +(st.chips || {})[me.id] || 0, inp = +(st.contrib || {})[me.id] || 0;
-        return `Уйдёшь со своими фишками${x ? ` — ${x} засчитаются за тобой` : ""}, вернуться можно с ними же. ${inp && (st.live || []).includes(me.id) && !["result", "wait"].includes(st.street) ? `Что уже поставил в этой раздаче (${inp}) — останется в банке. ` : ""}Если не походишь минуту — то же самое: фишки остаются за тобой.`; })() : G.row.kind === "durak" ? "Кто сдаётся — тот и дурак. Остальным +20 XP, тебе +5 XP." : "Соперник получит победу и +30 XP, тебе +5 XP.",
+        return `Уйдёшь со своими фишками${x ? ` — ${x} засчитаются за тобой` : ""}, вернуться можно с ними же. ${inp && (st.live || []).includes(me.id) && !["result", "wait"].includes(st.street) ? `Что уже поставил в этой раздаче (${inp}) — останется в банке. ` : ""}Если не походишь минуту — то же самое: фишки остаются за тобой.`; })() : G.row.kind === "durak" ? "Кто сдаётся — тот и дурак. Остальным +4 XP, тебе +1 XP." : "Соперник получит победу и +6 XP, тебе +1 XP.",
       ok: G.row.status === "invite" ? (gMulti(G.row) && G.row.a !== me.id ? "выйти" : "отменить") : G.row.kind === "poker" ? "выйти" : "сдаться", okClass: "red",
       onOk: async () => { const { error } = await sb.rpc("game_resign", { g: G.row.id }); if (error) return toast("Не получилось: " + humanErr(error)); refreshGame(); } });
   });
@@ -13134,7 +13166,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     if (b.dataset.wcare) {
       const { error } = await sb.rpc("world_care", { a: b.dataset.wcare });
       if (error) return toast(/cooldown/.test(error.message) ? "Пока рано — загляни чуть позже" : "Не получилось: " + humanErr(error));
-      haptic("card"); toast({ feed: "Ням! +10 XP", wash: "Чистота! +10 XP", play: "Весело! +15 XP", sleep: "Выспался! +8 XP" }[b.dataset.wcare]);
+      haptic("card"); toast({ feed: "Ням! +2 XP", wash: "Чистота! +2 XP", play: "Весело! +3 XP", sleep: "Выспался! +2 XP" }[b.dataset.wcare]);
       await loadWorld(); drawWorldMe(); drawWorldRate(); drawWorldMap(); return;
     }
     if (b.dataset.wst) {
