@@ -386,3 +386,23 @@ AS $function$
   where g.status = 'done' and g.kind in ('chess', 'checkers', 'durak', 'poker', 'sea', 'magnat', 'sea2') and p is not null
   group by p, g.kind
 $function$;
+
+-- 21.11 (вечер): союзники видят корабли друг друга, пока расставляют. Черновик лежит в sea_fleet
+-- (видно только своей команде через sea2_ours), ver +1 — у напарника обновляется поле; часы расстановки не трогаем.
+create or replace function public.sea2_draft(g uuid, ships jsonb) returns void language plpgsql security definer set search_path to 'public' as $$
+declare r world_games; me_ uuid := auth.uid(); tm int; mate uuid; other jsonb;
+begin
+  select * into r from world_games where id = g for update;
+  if not found or r.kind <> 'sea2' or me_ is null or not me_ = any(r.players) then raise exception 'not your game'; end if;
+  if r.status <> 'active' or coalesce(r.state->>'phase', '') <> 'place' or coalesce(r.state->'ready', '{}'::jsonb) ? me_::text then raise exception 'not now'; end if;
+  tm := (r.state->'teams'->>me_::text)::int;
+  select q into mate from unnest(r.players) q where q <> me_ and (r.state->'teams'->>q::text)::int = tm;
+  select f.ships into other from sea_fleet f where f.game_id = g and f.user_id = mate;
+  if not sea2_check(ships, other) then
+    raise exception '%', case when other is not null and sea2_check(ships, null) then 'touches mate' else 'bad fleet' end;
+  end if;
+  insert into sea_fleet (game_id, user_id, ships) values (g, me_, ships) on conflict (game_id, user_id) do update set ships = excluded.ships;
+  update world_games set ver = ver + 1 where id = g;
+end $$;
+revoke all on function public.sea2_draft(uuid, jsonb) from public, anon;
+grant execute on function public.sea2_draft(uuid, jsonb) to authenticated;
