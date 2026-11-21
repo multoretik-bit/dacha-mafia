@@ -5494,7 +5494,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261121081651"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261121082302"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -8298,7 +8298,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
       <div class="u2-lv-parts">${!P ? `<p class="u2-lv-none">Не получилось посчитать — открой ещё раз.</p>` : parts.length ? parts.map(([t, d, k, c]) => `<div class="u2-lv-p"><span><b>${t}</b>${d ? `<small>${d}</small>` : ""}</span><em>${k} XP</em><i><u style="width:${Math.max(4, Math.round((k / max) * 100))}%;background:${c}"></u></i></div>`).join("") : `<p class="u2-lv-none">Пока пусто — приходи на первую игру вживую.</p>`}</div>
       <h3>Как растёт уровень</h3>
       <p class="u2-lv-note">Больше всего — за живые встречи. Чем чаще приходишь, тем дороже каждая: 10 дней на даче — ×1,2, 25 — ×1,35, 50 — ×1,5.</p>
-      <div class="u2-lv-rules">${[["Сыграл в мафию", "+30"], ["Победа в мафии", "+10"], ["Провёл игру в мафию", "+50"], ["Пришёл на волейбол, футбол, бункерные", "+80"], ["Победа в спорте", "+10"], ["Вёл дату спорта", "+150"], ["Сходил на ивент дачников", "+60"], ["Устроил ивент — и люди пришли", "+120"], ["Отправил анонс", "+30"], ["Каждый день с первой встречи", "+2"], ["Приглашение приняли", "+5"], ["Победа в онлайн-игре", "до +8"], ["Месяц PREMIUM", "+100"]].map(([t, k]) => `<div><span>${t}</span><b>${k}</b></div>`).join("")}</div>
+      <div class="u2-lv-rules">${[["Сыграл в мафию", "+30"], ["Победа в мафии", "+10"], ["Провёл игру в мафию", "+50"], ["Пришёл на волейбол, футбол, бункерные", "+80"], ["Победа в спорте", "+10"], ["Вёл дату спорта", "+150"], ["Сходил на ивент дачников", "+60"], ["Устроил ивент — и люди пришли", "+120"], ["Отправил анонс", "+30"], ["Каждый день с первой встречи", "+2"], ["Приглашение приняли", "+5"], ["Победа в онлайн-игре", "до +27"], ["Месяц PREMIUM", "+100"]].map(([t, k]) => `<div><span>${t}</span><b>${k}</b></div>`).join("")}</div>
       <button class="u2-btn" type="button" data-close>Понятно</button>`;
   }
   // the first page: the main rating of dachniks on top, then a tile for every game
@@ -11781,7 +11781,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     const r = G.row, st = r.state, box = $("gameBox"), E = shEpilogue(r), cat = shCatOf(st), wasIn = E.inside.includes(me.id), wasLeft = (st.left || []).includes(me.id);
     const rows = (a) => a.map((u) => `<button type="button" data-shp="${u}">${shAva(u)}<span>${shName(u)}</span></button>`).join("") || `<span style="font:600 12.5px var(--f-body);color:#AEB7CC">никого</span>`;
     box.innerHTML = `<div class="shr shr-end"><div class="shr-h"><b class="t">Бункерные</b><div class="shr-pl"><span>финал</span></div></div><div class="shr-stripe"></div>
-      <div class="shr-verdict ${E.cls}"><small>${esc(cat?.name || "")} · через год</small><b>${E.verdict}</b><em>шанс выжить ${E.pct} %</em>${E.note ? `<p>${esc(E.note)}</p>` : ""}${st.ended === "host_left" ? "<p>Ведущий ушёл из-за стола, игра закончилась раньше.</p>" : ""}<p>${st.narrator === me.id ? "Прочитай хронику вслух." : (st.mode === "live" && shIsHost(r) ? "Прочитай хронику вслух. " : "") + (wasIn ? "Ты внутри." : wasLeft ? "Ты вышел из игры." : "Ты остался снаружи.")} ${gPlayers(r).filter((u) => r.lobby?.[u] === "in" && !shBot(u)).length >= 2 ? (st.mode === "live" ? "+50 XP за игру вживую" : wasIn ? "+6 XP" : wasLeft ? "+1 XP" : "+2 XP") : "С ботами XP не начисляется."}</p></div>
+      <div class="shr-verdict ${E.cls}"><small>${esc(cat?.name || "")} · через год</small><b>${E.verdict}</b><em>шанс выжить ${E.pct} %</em>${E.note ? `<p>${esc(E.note)}</p>` : ""}${st.ended === "host_left" ? "<p>Ведущий ушёл из-за стола, игра закончилась раньше.</p>" : ""}<p>${st.narrator === me.id ? "Прочитай хронику вслух." : (st.mode === "live" && shIsHost(r) ? "Прочитай хронику вслух. " : "") + (wasIn ? "Ты внутри." : wasLeft ? "Ты вышел из игры." : "Ты остался снаружи.")} ${gPlayers(r).filter((u) => r.lobby?.[u] === "in" && !shBot(u)).length >= 2 ? (st.mode === "live" ? "+50 XP за игру вживую" : wasIn ? "+20 XP" : wasLeft ? "+3 XP" : "+7 XP") : "С ботами XP не начисляется."}</p></div>
       <div class="shr-sum"><div><h4>Внутри</h4><em>${E.pct} %</em>${rows(E.inside)}</div><div><h4>Снаружи</h4><em>${E.outPct} %</em>${rows(E.outside)}</div></div>
       <div class="shr-sec"><span>Хроника</span></div>
       <div class="shr-chron">${E.events.map((e) => `<div class="shr-m ${e.cls}"><b>${e.month} мес.</b><div><b>${esc(e.title)}</b><span>${esc(e.text)}</span></div></div>`).join("")}</div>
@@ -12227,8 +12227,8 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     const nm = (u) => esc(personOf(u).nick), loser = st.loser;
     const role = (u) => done.includes(u) ? "вышел ✓" : !act ? "" : u === st.def ? "отбивается" : u === st.att ? "ходит" : passed.includes(u) ? "пас" : "";
     let line;
-    if (r.status === "done") line = r.result === "draw" ? "Ничья — дураков нет · +3 XP" : loser === me.id ? (r.result === "timeout" ? "Время на ход вышло — ты дурак 🃏" : r.result === "resign" ? "Ты сдался — ты дурак 🃏" : "Ты — дурак 🃏 · +2 XP")
-      : `<b>${nm(loser)}</b> — дурак! ${ps.length > 2 ? "Ты выбрался ✓ +4 XP" : "Ты победил ✓ +4 XP"}`;
+    if (r.status === "done") line = r.result === "draw" ? "Ничья — дураков нет · +10 XP" : loser === me.id ? (r.result === "timeout" ? "Время на ход вышло — ты дурак 🃏" : r.result === "resign" ? "Ты сдался — ты дурак 🃏" : "Ты — дурак 🃏 · +7 XP")
+      : `<b>${nm(loser)}</b> — дурак! ${ps.length > 2 ? "Ты выбрался ✓ +13 XP" : "Ты победил ✓ +13 XP"}`;
     else if (iOut) line = "Ты без карт — ты не дурак ✓ Смотрим, кто останется";
     else if (iDef) line = open ? "Отбивайся или бери" : "Всё отбито — ждём, подкинут ли ещё";
     else if (!tbl.length) line = iAtt ? "Твой ход — ходи любой картой" : `Ходит <b>${nm(st.att)}</b> под <b>${nm(st.def)}</b>`;
@@ -12349,7 +12349,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     const seatsHTML = opps.map((u, i) => { const t = Math.PI - ((i + 1) * Math.PI) / (opps.length + 1);
       return seat(u, 50 + 40 * Math.cos(t), 47 - 40 * Math.sin(t), 50 + 27 * Math.cos(t), 56 - 25 * Math.sin(t)); }).join("");
     let line;
-    if (r.status === "done") line = r.winner === me.id ? "Все фишки твои — победа! +6 XP" : `Стол выиграл <b>${esc(personOf(r.winner).nick)}</b> · +2 XP`;
+    if (r.status === "done") line = r.winner === me.id ? "Все фишки твои — победа! +20 XP" : `Стол выиграл <b>${esc(personOf(r.winner).nick)}</b> · +7 XP`;
     else if (st.street === "wait") line = `Фишки остались у одного. ${canRebuy ? "Докупись — и игра продолжится." : "Ждём, докупится ли кто-нибудь."} <small class="pk-nx">через минуту стол закроется</small>`;
     else if (res) line = wins.length ? wins.map((w) => `<b>${esc(personOf(w.u).nick)}</b> забирает банк ${w.amt}${netOf(w) ? ` (${netTxt(netOf(w))} чистыми)` : ""}${w.name ? ` · ${esc(w.name)}` : ""}`).join(" · ") + `<small class="pk-nx">следующая раздача через пару секунд…</small>` : "Раздача окончена";
     else if (iWait) line = `<b>${esc(personOf(r.a).nick)}</b> зовёт тебя за стол — игра уже идёт, сядешь со следующей раздачи со стеком ${st.stack || r.opts?.stack || 500}`;
@@ -12670,7 +12670,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     let line;
     if (phase === "invite") line = r.b === me.id ? `<b>${esc(personOf(r.a).nick)}</b> вызывает тебя на морской бой` : `Ждём, пока ${esc(oppP.nick)} примет вызов`;
     else if (phase === "off") line = "Партия отменена";
-    else if (done) line = L ? (won ? "Флот бота на дне!" : "Бот потопил твой флот") : won ? `+6 XP${r.result === "resign" ? " · соперник сдался" : r.result === "timeout" ? (st.phase === "place" ? " · соперник не расставил флот" : " · у соперника вышло время") : ""}` : `Победил ${esc(oppP.nick)} · тебе +${r.result === "win" ? 2 : 1} XP${r.result === "timeout" ? " · время вышло" : ""}`;
+    else if (done) line = L ? (won ? "Флот бота на дне!" : "Бот потопил твой флот") : won ? `+20 XP${r.result === "resign" ? " · соперник сдался" : r.result === "timeout" ? (st.phase === "place" ? " · соперник не расставил флот" : " · у соперника вышло время") : ""}` : `Победил ${esc(oppP.nick)} · тебе +${r.result === "win" ? 7 : 3} XP${r.result === "timeout" ? " · время вышло" : ""}`;
     else if (phase === "place") line = iReady ? `Флот на позиции. Ждём ${esc(oppP.nick)}…` : G.seaSel != null ? "Нажми клетку — корабль встанет туда. Ещё раз на корабль — повернуть" : "Нажми на корабль, чтобы передвинуть или повернуть его";
     else if (myTurn) line = lastMine && last.res !== "m" ? (last.res === "k" ? "Потопил! Стреляй ещё" : "Попал! Стреляй ещё") : "Твой залп — выбери клетку";
     else line = `Стреляет ${esc(oppP.nick)}…`;
@@ -12817,7 +12817,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
         ${phase === "fire" || done ? s2Tally(t === myT ? sunkUs : sunkE) : ""}</div>`; };
     let line;
     if (phase === "off") line = "Партия отменена";
-    else if (done) line = won ? `+6 XP каждому${r.result === "resign" ? " · соперники сдались" : r.result === "timeout" ? " · у соперников вышло время" : ""}` : `Победили ${enemies.map((u) => esc(personOf(u).nick)).join(" и ")} · тебе +2 XP`;
+    else if (done) line = won ? `+20 XP каждому${r.result === "resign" ? " · соперники сдались" : r.result === "timeout" ? " · у соперников вышло время" : ""}` : `Победили ${enemies.map((u) => esc(personOf(u).nick)).join(" и ")} · тебе +7 XP`;
     else if (phase === "place") line = iReady ? (st.ready?.[mate] ? "Ваш флот на позиции. Ждём соперников…" : `Твой флот готов. Ждём ${esc(personOf(mate).nick)}…`) : G.s2Sel != null ? "Нажми клетку — корабль встанет туда. Ещё раз на корабль — повернуть" : "Нажми на свой корабль, чтобы передвинуть или повернуть его";
     else if (myTurn) line = st.last?.by === me.id && st.last.res !== "m" ? (st.last.res === "k" ? "Потопил! Стреляй ещё" : "Попал! Стреляй ещё") : "Твой залп — выбери клетку";
     else line = turnU === mate ? `Стреляет напарник ${esc(personOf(mate).nick)}…` : turnU ? `Стреляет ${esc(personOf(turnU).nick)}…` : "Ждём выстрела…";
@@ -12999,7 +12999,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     const left = st.end_at ? Math.max(0, Math.round((new Date(st.end_at).getTime() - Date.now()) / 60000)) : null;
     let act = "";
     if (done) { const order = [...ps].sort((a, b) => (mgOut(st, a) - mgOut(st, b)) || mgWorth(st, b) - mgWorth(st, a));
-      act = `<div class="mg-end"><span class="me-ic" aria-hidden="true">${mgIc("win")}</span><b>${r.winner === me.id ? "Ты — дачный магнат!" : `${mgName(r.winner)} — дачный магнат`}</b><small>${r.winner === me.id ? "+8 XP" : "тебе +2 XP"}</small>
+      act = `<div class="mg-end"><span class="me-ic" aria-hidden="true">${mgIc("win")}</span><b>${r.winner === me.id ? "Ты — дачный магнат!" : `${mgName(r.winner)} — дачный магнат`}</b><small>${r.winner === me.id ? "+27 XP" : "тебе +7 XP"}</small>
         <div class="me-list">${order.map((u, i) => `<span><em>${i + 1}</em>${mgWho(u)}${mgOut(st, u) ? `<small>банкрот</small>` : mgM(mgWorth(st, u))}</span>`).join("")}</div></div>`; }
     else if (my && ph === "roll") act = `<div class="mg-act">${jail ? `<p class="mg-hint">${mgIc("visa")} Ты на визаране: выбрось дубль, заплати 50 или продли визу</p>` : ""}<button class="pill mg-roll" type="button" data-mg="roll">${mgIc("dice")} ${jail ? "Бросить на дубль" : (st.dbl || 0) > 0 ? "Дубль! Бросай ещё" : "Бросить кубики"}</button>
       ${jail ? `<div class="mg-row"><button class="pill ghost" type="button" data-mg="jailpay" ${cash < 50 ? "disabled" : ""}>заплатить 50</button>${+st.free?.[me.id] ? `<button class="pill ghost" type="button" data-mg="jailcard">продлить визу</button>` : ""}</div>` : ""}</div>`;
@@ -13099,7 +13099,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     let line;
     if (row?.status === "invite") line = row.b === me.id ? `<b>${esc(a.nick)}</b> зовёт тебя сыграть` : `Ждём, пока ${esc(bP.nick)} примет приглашение`;
     else if (row?.status === "declined") line = "Партия отменена";
-    else if (done) { const w = row ? row.winner : G.local.over?.winC; line = row ? (row.result === "draw" ? "Ничья · +3 XP обоим" : `${row.winner === me.id ? "Ты победил! +6 XP" : `Победил ${esc(personOf(row.winner).nick)} · тебе +2 XP`}${row.result === "resign" ? " (соперник сдался)" : row.result === "timeout" ? " (время на ход вышло)" : ""}`) : (G.local.over.res === "draw" ? G.local.over.why : `${G.local.over.why} · победили ${w === "w" ? "белые" : k === "chess" ? "чёрные" : "красные"}`); }
+    else if (done) { const w = row ? row.winner : G.local.over?.winC; line = row ? (row.result === "draw" ? "Ничья · +10 XP обоим" : `${row.winner === me.id ? "Ты победил! +20 XP" : `Победил ${esc(personOf(row.winner).nick)} · тебе +7 XP`}${row.result === "resign" ? " (соперник сдался)" : row.result === "timeout" ? " (время на ход вышло)" : ""}`) : (G.local.over.res === "draw" ? G.local.over.why : `${G.local.over.why} · победили ${w === "w" ? "белые" : k === "chess" ? "чёрные" : "красные"}`); }
     else line = gMyTurn() ? (G.local ? `Ходят ${turnC === "w" ? "белые" : k === "chess" ? "чёрные" : "красные"}` : "Твой ход") : "Ход соперника";
     const order = [...Array(64).keys()]; if (flip) order.reverse();
     box.innerHTML = `<div class="g-wrap g-${k}">
@@ -13147,7 +13147,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     G.busy = false;
     if (error) { toast(/not your turn|stale/.test(error.message) ? "Соперник уже сходил — обновляю" : "Не получилось: " + humanErr(error)); return refreshGame(); }
     haptic("tap"); G.sel = null; await refreshGame();
-    if (over) { haptic("card"); toast(over.res === "win" ? (win === me.id ? "Победа! +6 XP" : "Партия окончена") : "Ничья! +3 XP"); }
+    if (over) { haptic("card"); toast(over.res === "win" ? (win === me.id ? "Победа! +20 XP" : "Партия окончена") : "Ничья! +10 XP"); }
   };
   /* ---------- bots: chess and checkers think a few moves ahead (alpha-beta, a time cap so the phone never hangs) ---------- */
   const BOT = { t0: 0, cap: 1500, stop: false };
@@ -13282,7 +13282,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     if (b.hasAttribute("data-gresign")) return sheet({ eyebrow: GAMES_W[G.row.kind].name,
       title: G.row.status === "invite" ? (gMulti(G.row) && G.row.a !== me.id ? "Выйти из-за стола?" : gMulti(G.row) ? "Отменить стол?" : "Отменить приглашение?") : G.row.kind === "poker" ? "Выйти из-за стола?" : "Сдаться?",
       text: G.row.status === "invite" ? "" : G.row.kind === "poker" ? (() => { const st = G.row.state || {}, x = +(st.chips || {})[me.id] || 0, inp = +(st.contrib || {})[me.id] || 0;
-        return `Уйдёшь со своими фишками${x ? ` — ${x} засчитаются за тобой` : ""}, вернуться можно с ними же. ${inp && (st.live || []).includes(me.id) && !["result", "wait"].includes(st.street) ? `Что уже поставил в этой раздаче (${inp}) — останется в банке. ` : ""}Если не походишь минуту — то же самое: фишки остаются за тобой.`; })() : G.row.kind === "durak" ? "Кто сдаётся — тот и дурак. Остальным +4 XP, тебе +1 XP." : "Соперник получит победу и +6 XP, тебе +1 XP.",
+        return `Уйдёшь со своими фишками${x ? ` — ${x} засчитаются за тобой` : ""}, вернуться можно с ними же. ${inp && (st.live || []).includes(me.id) && !["result", "wait"].includes(st.street) ? `Что уже поставил в этой раздаче (${inp}) — останется в банке. ` : ""}Если не походишь минуту — то же самое: фишки остаются за тобой.`; })() : G.row.kind === "durak" ? "Кто сдаётся — тот и дурак. Остальным +13 XP, тебе +3 XP." : "Соперник получит победу и +20 XP, тебе +3 XP.",
       ok: G.row.status === "invite" ? (gMulti(G.row) && G.row.a !== me.id ? "выйти" : "отменить") : G.row.kind === "poker" ? "выйти" : "сдаться", okClass: "red",
       onOk: async () => { const { error } = await sb.rpc("game_resign", { g: G.row.id }); if (error) return toast("Не получилось: " + humanErr(error)); refreshGame(); } });
   });
@@ -13321,7 +13321,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     if (b.dataset.wcare) {
       const { error } = await sb.rpc("world_care", { a: b.dataset.wcare });
       if (error) return toast(/cooldown/.test(error.message) ? "Пока рано — загляни чуть позже" : "Не получилось: " + humanErr(error));
-      haptic("card"); toast({ feed: "Ням! +2 XP", wash: "Чистота! +2 XP", play: "Весело! +3 XP", sleep: "Выспался! +2 XP" }[b.dataset.wcare]);
+      haptic("card"); toast({ feed: "Ням! +7 XP", wash: "Чистота! +7 XP", play: "Весело! +10 XP", sleep: "Выспался! +5 XP" }[b.dataset.wcare]);
       await loadWorld(); drawWorldMe(); drawWorldRate(); drawWorldMap(); return;
     }
     if (b.dataset.wst) {

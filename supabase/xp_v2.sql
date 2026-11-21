@@ -7,7 +7,7 @@
 --   бункерные за столом в приложении (режим «вживую»): сыграл 50, вёл 80
 --   ивент дачников: пришёл 60, ты устроил и пришли люди 120 (за каждый день)
 --   множитель по дням встреч: 10+ дней ×1,2 · 25+ ×1,35 · 50+ ×1,5
--- ОНЛАЙН: настольные игры и жизнь на карте — пятая часть их очков (world_chars.xp / 5)
+-- ОНЛАЙН: настольные игры и жизнь на карте — ⅔ их очков (world_chars.xp · 2 / 3; до 21.11 вечера было / 5): победа 20 XP
 -- ДЛЯ ДАЧИ: анонс 30 (один день — один раз), принятое приглашение 5 (до 100 приглашений)
 -- СТАЖ: 2 XP за каждый день с первой встречи вживую
 -- ПОДДЕРЖКА: месяц PREMIUM 100, пополнение 10, покупка помидоров 10 (как было)
@@ -86,7 +86,7 @@ begin
   mult := case when visits >= 50 then 1.5 when visits >= 25 then 1.35 when visits >= 10 then 1.2 else 1 end;
   base := 30 * maf_n + 10 * maf_w + 50 * maf_h + 80 * sp_n + 10 * sp_w + 150 * sp_h + 50 * bk_n + 80 * bk_h + 60 * ce_n + 120 * ce_h;
   offline := round(base * mult);
-  online := coalesce((select xp from world_chars where user_id = u), 0) / 5;
+  online := coalesce((select xp from world_chars where user_id = u), 0) * 2 / 3;
   select count(distinct (created_at at time zone 'Asia/Bangkok')::date) into ann_n from announces where created_by = u;
   select least(100, count(*)) into inv_n from world_invites where from_id = u and status = 'accepted';
   select count(*) filter (where purpose = 'premium'),
