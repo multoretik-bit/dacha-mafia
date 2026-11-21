@@ -3216,6 +3216,9 @@ body.pdark .topbar .title, body.pdark .topbar h1, body.pdark .top-title { color:
 .sea-frame.n14 .sea-cells { grid-template-columns: repeat(14, minmax(0, 1fr)); grid-template-rows: repeat(14, minmax(0, 1fr)); }
 .sea-frame.n14 .sea-let span, .sea-frame.n14 .sea-num span { font-size: 9px; } .sea-frame.n14.sm { max-width: 290px; } .sea-frame.n14.sm span { font-size: 7px; }
 .sea-frame.n14 .sea-ship, html.ui2 .sea-frame.n14 .sea-ship { padding: .75%; }
+/* 14×14: линии клеток и узор по 14 клеток, а не по 10 */
+.sea-frame.n14 .sea-grid::after { background-size: calc(100% / 14) calc(100% / 14); }
+html.ui2 .sea-frame.n14 .sea-grid { background-size: calc(200% / 14) calc(200% / 14), auto; }
 .sea-ship.mate i { opacity: .55; filter: saturate(.55); } .sea-ship.mate.sunk i { opacity: .9; filter: none; }
 .s2-team { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 12px; border-radius: 16px; background: #F3F6FD; color: var(--navy-ink); }
 .s2-team.act { background: #FFF6D6; box-shadow: inset 0 0 0 2px #FFC83D; }
@@ -5491,7 +5494,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261121074938"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261121075611"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
