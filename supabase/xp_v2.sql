@@ -42,6 +42,12 @@ end $$;
 revoke all on function public.give_xp(uuid, integer) from public, anon;
 grant execute on function public.give_xp(uuid, integer) to authenticated;
 
+-- бункерные вживую считаются только с 3+ живыми людьми за столом (боты — не профили): тестовые столы «я + боты» не в счёт
+create or replace function public.xp_real_table(w world_games) returns boolean language sql stable security definer set search_path to 'public' as $$
+  select (select count(*) from unnest(w.players) x join profiles p on p.id = x where w.lobby->>x::text = 'in') >= 3
+$$;
+revoke all on function public.xp_real_table(world_games) from public, anon;
+
 create or replace function public.dacha_xp_parts(u uuid)
 returns jsonb language plpgsql stable security definer set search_path to 'public' as $$
 declare
@@ -59,7 +65,7 @@ begin
       and exists (select 1 from sport_results r where r.event_id = e.id);
   select count(*) filter (where w.lobby->>u::text = 'in' and u = any(w.players)), count(*) filter (where w.state->>'host' = u::text)
     into bk_n, bk_h from world_games w
-    where w.kind = 'shron' and w.status = 'done' and w.state->>'mode' = 'live' and (u = any(w.players) or w.state->>'host' = u::text);
+    where w.kind = 'shron' and w.status = 'done' and w.state->>'mode' = 'live' and public.xp_real_table(w) and (u = any(w.players) or w.state->>'host' = u::text);
   select count(*) into ce_n from csignups where user_id = u and day <= today;
   select count(*) into ce_h from (select distinct c.event_id, c.day from csignups c join cevents e on e.id = c.event_id
     where e.created_by = u and e.status = 'approved' and c.day <= today and c.user_id <> u) t;
@@ -72,7 +78,7 @@ begin
     union select e.day from sport_signups ss join sport_events e on e.id = ss.event_id
       where ss.user_id = u and ss.role = 'host' and e.status <> 'removed' and e.day < today and exists (select 1 from sport_results r where r.event_id = e.id)
     union select (w.updated_at at time zone 'Asia/Bangkok')::date from world_games w
-      where w.kind = 'shron' and w.status = 'done' and w.state->>'mode' = 'live' and ((w.lobby->>u::text = 'in' and u = any(w.players)) or w.state->>'host' = u::text)
+      where w.kind = 'shron' and w.status = 'done' and w.state->>'mode' = 'live' and public.xp_real_table(w) and ((w.lobby->>u::text = 'in' and u = any(w.players)) or w.state->>'host' = u::text)
     union select day from csignups where user_id = u and day <= today
     union select c.day from csignups c join cevents e on e.id = c.event_id where e.created_by = u and e.status = 'approved' and c.day <= today and c.user_id <> u
   ) t;
