@@ -548,11 +548,12 @@ async function worldInvite(req: Request, body: any) {
   void mem;   // 06.11: DACHA WORLD is open for everybody
   const { data: to } = await admin.from("profiles").select("tg_id").eq("id", body.to).maybeSingle();
   if (!to?.tg_id) return json({ error: "У человека не подключён бот" }, 400);
-  let gameUrl = "";
+  let gameUrl = "", short10 = false;
   if (typeof body.game === "string") {
-    const { data: g } = await admin.from("world_games").select("id, a, b, kind, players").eq("id", body.game).maybeSingle();
+    const { data: g } = await admin.from("world_games").select("id, a, b, kind, players, opts").eq("id", body.game).maybeSingle();
     if (!g || g.a !== user.id || (g.b !== body.to && !(g.players || []).includes(body.to))) return json({ error: "Нет такой партии" }, 400);
     gameUrl = APP + "?v=game&g=" + g.id;
+    short10 = !(g.kind === "poker" && g.opts?.plan);   // «собрать заранее» живёт до своего времени
   }
   let invId = "";
   if (typeof body.invite === "string") {
@@ -565,14 +566,34 @@ async function worldInvite(req: Request, body: any) {
   const wKb = { inline_keyboard: [
     [{ text: gameUrl ? "Принять и играть" : invId ? "Договориться в приложении" : "Открыть DACHA", web_app: { url: gameUrl || (invId ? APP + "?v=invite&i=" + invId : APP) } }],
     ...(me?.tg_username ? [[{ text: "Написать в Telegram", url: "https://t.me/" + me.tg_username }]] : [])] };
-  let r: any = await sendWidget(to.tg_id, W_INVITE, { ...(invId ? { q: `i:${invId}` } : {}), f: cut(me?.nick || "Дачник", 24), u: me?.tg_username || "", w: cut(what, 60), ...(gameUrl ? { g: 1 } : {}) },
+  let r: any = !WIDGETS_ON ? null : await sendWidget(to.tg_id, W_INVITE, { ...(invId ? { q: `i:${invId}` } : {}), f: cut(me?.nick || "Дачник", 24), u: me?.tg_username || "", w: cut(what, 60), ...(gameUrl ? { g: 1 } : {}) },
     `${me?.nick || "Дачник"} зовёт тебя ${what}${gameUrl ? "" : where}`, wKb);
-  if (widgetRefused(r)) r = await tgApi("sendMessage", { chat_id: to.tg_id, text: `🌍 DACHA WORLD\n${me?.nick || "Дачник"}${me?.tg_username ? " (@" + me.tg_username + ")" : ""} зовёт тебя ${what}${gameUrl ? " ♟" : "!"}${gameUrl ? "" : where}`,
+  if (!WIDGETS_ON || widgetRefused(r)) r = await tgApi("sendMessage", { chat_id: to.tg_id, text: `🌍 DACHA WORLD\n${me?.nick || "Дачник"}${me?.tg_username ? " (@" + me.tg_username + ")" : ""} зовёт тебя ${what}${gameUrl ? " ♟" : "!"}${gameUrl ? "" : where}${short10 ? "\n\nПриглашение действует 10 минут" : ""}`,
     reply_markup: { inline_keyboard: [
       ...(invId ? [[{ text: "✅ Иду", callback_data: `wi:ok:${invId}` }, { text: "❌ Не могу", callback_data: `wi:no:${invId}` }]] : []),
       [{ text: gameUrl ? "Принять и играть" : invId ? "💬 Договориться в приложении" : "Открыть DACHA", web_app: { url: gameUrl || (invId ? APP + "?v=invite&i=" + invId : APP) } }],
       ...(me?.tg_username ? [[{ text: "Написать в Telegram", url: "https://t.me/" + me.tg_username }]] : [])] } });
+  // запоминаем сообщение: сгорит приглашение — бот его уберёт (invite_cleanup)
+  if (gameUrl && r?.ok && r.result?.message_id) await admin.from("game_invite_msgs").insert({ game_id: body.game, user_id: body.to, chat_id: to.tg_id, message_id: r.result.message_id }).then(() => {}, () => {});
   return json({ ok: !!r?.ok, error: r?.ok ? undefined : "Telegram не доставил" });
+}
+
+// ---------- раз в минуту (pg_cron → pg_net): сгоревшие приглашения в игры — убрать сообщения бота ----------
+async function inviteCleanup(body: any) {
+  const { data: k } = await admin.from("app_secrets").select("value").eq("name", "cron_key").maybeSingle();
+  if (!k?.value || body.key !== k.value) return json({ error: "no" }, 403);
+  await admin.rpc("invites_sweep");
+  const { data: due } = await admin.rpc("invite_msgs_due");
+  let gone = 0;
+  for (const m of (due || []) as any[]) {
+    if (m.drop_it) {
+      const d: any = await tgApi("deleteMessage", { chat_id: m.chat_id, message_id: m.message_id });
+      if (d?.ok) gone++;
+      else await tgApi("editMessageReplyMarkup", { chat_id: m.chat_id, message_id: m.message_id, reply_markup: { inline_keyboard: [] } });
+    }
+    await admin.from("game_invite_msgs").delete().eq("game_id", m.game_id).eq("user_id", m.user_id).eq("message_id", m.message_id);
+  }
+  return json({ ok: true, due: (due || []).length, gone });
 }
 
 // ---------- chat: a message not read in the app within a few seconds goes to Telegram too ----------
@@ -1017,6 +1038,7 @@ Deno.serve(async (req) => {
   if (body.action === "wallet_notify") return walletNotify(req, body);
   if (body.action === "tomato_notify") return tomatoNotify(req, body);
   if (body.action === "world_invite") return worldInvite(req, body);
+  if (body.action === "invite_cleanup") return inviteCleanup(body);
   if (body.action === "invite_answered") return inviteAnswered(req, body);
   if (body.action === "game_answered") return gameAnswered(req, body);
   if (body.action === "dm_notify") return dmNotify(req, body);

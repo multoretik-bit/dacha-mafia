@@ -5494,7 +5494,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261121082302"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261124082323"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -12062,7 +12062,9 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
   // ---------- tables for a company: lobby, «Дурак» на 2–8, «Ривер» (2 карты + 5 на столе, фишки) ----------
   const gPlayers = (g) => (g?.players?.length ? g.players : [g?.a, g?.b].filter(Boolean));
   const gMulti = (g) => ["durak", "poker", "magnat", "sea2"].includes(g?.kind);
-  const gInv = (g) => !!me && (g.status === "invite" || (g.status === "active" && g.kind === "poker")) && (g.lobby && Object.keys(g.lobby).length ? g.lobby[me.id] === "invited" : g.status === "invite" && g.b === me.id);
+  const INV_MS = 10 * 60 * 1000;
+  const invFresh = (g, u) => (g.kind === "poker" && g.opts?.plan) || Date.now() - new Date((g.lobby_at && g.lobby_at[u]) || g.created_at).getTime() < INV_MS;
+  const gInv = (g) => !!me && (g.status === "invite" || (g.status === "active" && g.kind === "poker")) && (g.lobby && Object.keys(g.lobby).length ? g.lobby[me.id] === "invited" : g.status === "invite" && g.b === me.id) && invFresh(g, me.id);
   const gOpp = (g) => (g.a === me.id ? g.b || gPlayers(g).find((x) => x !== me.id) : g.a);
   const gTitle = (g) => g.kind === "shron" ? `Бункерные · ${gPlayers(g).length} ${plural(gPlayers(g).length, "игрок", "игрока", "игроков")}` : `${GAMES_W[g.kind].name}${gMulti(g) && gPlayers(g).length > 2 ? ` · ${gPlayers(g).length} ${plural(gPlayers(g).length, "игрок", "игрока", "игроков")}` : ` · ${esc(personOf(gOpp(g)).nick)}`}`;
   const seatOrder = (ps) => { const i0 = ps.indexOf(me.id); return i0 < 0 ? ps : [...ps.slice(i0 + 1), ...ps.slice(0, i0)]; };
@@ -12143,10 +12145,12 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 
   // the lobby: who is at the table, who we still wait for
   const drawLobby = () => {
-    const box = $("gameBox"), r = G.row, lb = r.lobby || {}, host = r.a === me.id, mine = lb[me.id], ps = gPlayers(r);
+    const box = $("gameBox"), r = G.row, lb = { ...(r.lobby || {}) }, host = r.a === me.id, ps = gPlayers(r);
+    ps.forEach((u) => { if (lb[u] === "invited" && !invFresh(r, u)) lb[u] = "expired"; });   // сервер отметит в течение минуты — показываем сразу
+    const mine = lb[me.id];
     const inN = ps.filter((u) => lb[u] === "in").length, stack = +r.opts?.stack || 500, dead = r.status === "declined";
     const plan = r.kind === "poker" && !!r.opts?.plan, at = r.opts?.at ? new Date(r.opts.at) : null, hostNick = esc(personOf(r.a).nick);
-    const tag = { in: ["за столом", "✓"], invited: ["ждём ответа…", "⏳"], declined: ["не сможет", "✕"] };
+    const tag = { in: ["за столом", "✓"], invited: ["ждём ответа…", "⏳"], declined: ["не сможет", "✕"], expired: ["не ответил за 10 минут", "✕"] };
     box.innerHTML = `<div class="g-wrap g-lobby">
       <div class="g-title"><span class="gt-code">${GAMES_W[r.kind].code} · ${r.kind === "sea2" ? "2 на 2" : r.kind === "poker" ? "стол на компанию" : r.kind === "magnat" ? "2–6 дачников" : "подкидной"}</span><b>${GAMES_W[r.kind].name}</b></div>
       <div class="lob-felt felt2"><span class="lob-art">${gameArt(r.kind)}</span>
@@ -12156,7 +12160,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
       <div class="lob-list">${ps.map((u) => { const p = personOf(u), s = lb[u] || "invited";
         return `<div class="lob-row ${s}">${avaP({ ...p, id: u })}<span class="nm"><b>${esc(p.nick)}${u === me.id ? " · ты" : ""}</b><small>${r.kind === "sea2" ? (ps.indexOf(u) < 2 ? `команда ${hostNick} · ` : "соперники · ") : ""}${u === r.a ? "собрал стол · " : ""}${plan && s === "in" && u !== r.a ? "придёт" : plan && s === "declined" ? "не сможет прийти" : tag[s][0]}</small></span>${host && !dead && s !== "in" && u !== r.a ? `<button class="lob-sw" type="button" data-lbsw="${u}">заменить</button>` : `<i>${tag[s][1]}</i>`}</div>`; }).join("")}</div>
       ${r.kind === "poker" && !dead && gcOthers(r).length ? `<button class="lob-chat" type="button" data-lbchat id="lobChat"></button>` : ""}
-      <p class="lob-note">${r.kind === "sea2" && !dead ? `Бой начнётся сам, когда сядут все четверо${inN < 4 ? ` · ждём ${4 - inN}` : ""}.${host && gNoShow(r).length ? " Кто не может — замени его, команда останется той же." : ""}` : dead ? "Никто не сел — можно собрать новый стол." : plan ? (host ? (inN >= 2 ? `${at ? `${pkWhen(at)[0].toUpperCase() + pkWhen(at).slice(1)} раздача начнётся сама, пока стол открыт у тебя. ` : ""}Можно начать и раньше.` : "Ждём ответов — раздачу можно начать, когда придут хотя бы двое.") : `Раздачу начнёт ${hostNick}${at ? ` ${pkWhen(at)}` : ""}. До этого договаривайтесь в чате стола.`) : host ? (inN >= 2 ? "Можно начинать, остальные подтянутся в следующий раз. Или подожди всех — игра начнётся сама." : r.kind === "poker" ? "Как только сядет хотя бы один — сразу начнём, остальные подсядут позже." : "Ждём, пока кто-нибудь сядет за стол.") : mine === "invited" ? `${esc(personOf(r.a).nick)} зовёт тебя за стол.` : "Ты за столом. Начнём, когда все ответят или хозяин нажмёт «начать»."}</p>
+      <p class="lob-note">${r.kind === "sea2" && !dead ? `Бой начнётся сам, когда сядут все четверо${inN < 4 ? ` · ждём ${4 - inN}` : ""}.${host && gNoShow(r).length ? " Кто не может — замени его, команда останется той же." : ""}` : dead ? "Никто не сел — можно собрать новый стол." : plan ? (host ? (inN >= 2 ? `${at ? `${pkWhen(at)[0].toUpperCase() + pkWhen(at).slice(1)} раздача начнётся сама, пока стол открыт у тебя. ` : ""}Можно начать и раньше.` : "Ждём ответов — раздачу можно начать, когда придут хотя бы двое.") : `Раздачу начнёт ${hostNick}${at ? ` ${pkWhen(at)}` : ""}. До этого договаривайтесь в чате стола.`) : host ? (inN >= 2 ? "Можно начинать, остальные подтянутся в следующий раз. Или подожди всех — игра начнётся сама." : r.kind === "poker" ? "Как только сядет хотя бы один — сразу начнём, остальные подсядут позже." : "Ждём, пока кто-нибудь сядет за стол.") : mine === "invited" ? `${esc(personOf(r.a).nick)} зовёт тебя за стол. Ответь в течение 10 минут.` : mine === "expired" ? "Приглашение сгорело: прошло больше 10 минут. Попроси позвать ещё раз." : "Ты за столом. Начнём, когда все ответят или хозяин нажмёт «начать»."}</p>
       <div class="g-acts">${dead ? `<button class="pill" type="button" data-gnew2="${r.kind}">собрать новый стол</button>`
         : host ? `${r.kind === "sea2" ? "" : `<button class="pill" type="button" data-lbstart ${inN >= 2 ? "" : "disabled"}>${plan ? "начать раздачу" : "начать"} · ${inN} ${plural(inN, "игрок", "игрока", "игроков")}</button>`}${plan ? `<button class="pill ghost" type="button" data-lbtime>изменить время</button>` : ""}${ps.length < gMaxP(r) || gNoShow(r).length ? `<button class="pill ghost" type="button" data-lbadd>${gNoShow(r).length ? "позвать / заменить" : "позвать ещё"}</button>` : ""}`
         : plan ? (mine === "in" ? `<button class="pill ghost" type="button" data-lbrsvp="0">не смогу прийти</button>` : mine === "declined" ? `<button class="pill" type="button" data-lbrsvp="1">всё-таки приду</button>` : `<button class="pill" type="button" data-lbrsvp="1">приду</button><button class="pill ghost" type="button" data-lbrsvp="0">не смогу</button>`)
@@ -12191,7 +12195,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     if (Date.now() >= new Date(r.opts.at).getTime() && inN >= 2 && G.autoGo !== r.id) { G.autoGo = r.id; sb.rpc("game_start", { g: r.id }).then(({ error }) => { if (!error) { haptic("card"); refreshGame(); } }); } }, 20000);
   // who was invited but never sat down: the host may call someone else instead
   const gMaxP = (r) => (r.kind === "magnat" ? 6 : r.kind === "sea2" ? 4 : 8);
-  const gNoShow = (r) => { const lb = r.lobby || {}; return Object.keys(lb).length ? gPlayers(r).filter((u) => u !== r.a && u !== me.id && (lb[u] === "invited" || lb[u] === "declined")) : []; };
+  const gNoShow = (r) => { const lb = r.lobby || {}; return Object.keys(lb).length ? gPlayers(r).filter((u) => u !== r.a && u !== me.id && (lb[u] === "invited" || lb[u] === "declined" || lb[u] === "expired")) : []; };
   const gCanAdd = (r) => r.a === me.id || (r.kind === "poker" && r.lobby?.[me.id] === "in");
   const lobbyAdd = () => {
     const r = G.row, ns = gNoShow(r), room = gPlayers(r).length < gMaxP(r);
@@ -12668,8 +12672,8 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
       const sub = phase === "fire" || done ? `${left} ${plural(left, "корабль", "корабля", "кораблей")} на плаву${act ? " · стреляет" : ""}` : phase === "invite" || phase === "off" ? "" : (isMe ? iReady : oppReady) ? "флот готов" : "расставляет флот";
       return `<div class="g-player sea-pl ${act ? "act" : ""}">${av}<span class="gp-t"><b>${isMe ? "Ты" : esc(oppP.nick)}</b>${sub ? `<small>${sub}</small>` : ""}</span>${phase === "fire" || done ? seaTally(isMe ? theirSunk : mySunk) : ""}</div>`; };
     let line;
-    if (phase === "invite") line = r.b === me.id ? `<b>${esc(personOf(r.a).nick)}</b> вызывает тебя на морской бой` : `Ждём, пока ${esc(oppP.nick)} примет вызов`;
-    else if (phase === "off") line = "Партия отменена";
+    if (phase === "invite") line = r.b === me.id ? (invFresh(r, me.id) ? `<b>${esc(personOf(r.a).nick)}</b> вызывает тебя на морской бой` : "Приглашение сгорело — прошло больше 10 минут") : `Ждём, пока ${esc(oppP.nick)} примет вызов`;
+    else if (phase === "off") line = r.result === "expired" ? "Приглашение сгорело — никто не ответил за 10 минут" : "Партия отменена";
     else if (done) line = L ? (won ? "Флот бота на дне!" : "Бот потопил твой флот") : won ? `+20 XP${r.result === "resign" ? " · соперник сдался" : r.result === "timeout" ? (st.phase === "place" ? " · соперник не расставил флот" : " · у соперника вышло время") : ""}` : `Победил ${esc(oppP.nick)} · тебе +${r.result === "win" ? 7 : 3} XP${r.result === "timeout" ? " · время вышло" : ""}`;
     else if (phase === "place") line = iReady ? `Флот на позиции. Ждём ${esc(oppP.nick)}…` : G.seaSel != null ? "Нажми клетку — корабль встанет туда. Ещё раз на корабль — повернуть" : "Нажми на корабль, чтобы передвинуть или повернуть его";
     else if (myTurn) line = lastMine && last.res !== "m" ? (last.res === "k" ? "Потопил! Стреляй ещё" : "Попал! Стреляй ещё") : "Твой залп — выбери клетку";
@@ -13098,7 +13102,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
       return `<div class="g-player ${act ? "act" : ""}">${G.local ? `<span class="g-dot ${c}"></span>` : avaP({ ...pp, id: c === "w" ? row.a : row.b })}<span class="gp-t"><b>${esc(pp.nick)}</b><small>${c === "w" ? "белые" : k === "chess" ? "чёрные" : "красные"}${act ? " · ходит" : ""}</small></span>${took ? `<span class="gp-took ${c}" title="взял шашек"><i></i>${took[c]}</span>` : ""}</div>`; };
     let line;
     if (row?.status === "invite") line = row.b === me.id ? `<b>${esc(a.nick)}</b> зовёт тебя сыграть` : `Ждём, пока ${esc(bP.nick)} примет приглашение`;
-    else if (row?.status === "declined") line = "Партия отменена";
+    else if (row?.status === "declined") line = row.result === "expired" ? "Приглашение сгорело — никто не ответил за 10 минут" : "Партия отменена";
     else if (done) { const w = row ? row.winner : G.local.over?.winC; line = row ? (row.result === "draw" ? "Ничья · +10 XP обоим" : `${row.winner === me.id ? "Ты победил! +20 XP" : `Победил ${esc(personOf(row.winner).nick)} · тебе +7 XP`}${row.result === "resign" ? " (соперник сдался)" : row.result === "timeout" ? " (время на ход вышло)" : ""}`) : (G.local.over.res === "draw" ? G.local.over.why : `${G.local.over.why} · победили ${w === "w" ? "белые" : k === "chess" ? "чёрные" : "красные"}`); }
     else line = gMyTurn() ? (G.local ? `Ходят ${turnC === "w" ? "белые" : k === "chess" ? "чёрные" : "красные"}` : "Твой ход") : "Ход соперника";
     const order = [...Array(64).keys()]; if (flip) order.reverse();
@@ -13275,7 +13279,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     if (b.hasAttribute("data-grestart")) { G.local = null; return renderGame(); }
     if (b.hasAttribute("data-gaccept") || b.hasAttribute("data-gdecline")) {
       const { error } = await sb.rpc("game_answer", { g: G.row.id, ok: b.hasAttribute("data-gaccept") });
-      if (error) return toast("Не получилось: " + humanErr(error)); haptic("card");
+      if (error) { if (/expired/.test(error.message)) { toast("Приглашение сгорело: прошло больше 10 минут. Попроси позвать ещё раз"); return refreshGame(); } return toast("Не получилось: " + humanErr(error)); } haptic("card");
       if (b.hasAttribute("data-gaccept")) sb.functions.invoke("tg", { body: { action: "game_answered", game: G.row.id } }).catch(() => {});   // the one who invited gets a message in the bot
       return refreshGame();
     }

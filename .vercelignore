@@ -6,3 +6,5 @@ _t.html
 _s.html
 _sheet.html
 tiles_src/
+tools/
+.secrets/
