@@ -4756,7 +4756,8 @@ html[data-v="host"] .toast, html[data-v="host"] .inv-pop { bottom: calc(112px + 
 .hc-role { display: inline-block; max-width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 4px 8px; border-radius: 99px; font: 800 10.500px/1 var(--f-body); }
 .hc-role.t-mafia { background: #0B1B4D; color: #fff; } .hc-role.t-city { background: #FDE7EA; color: #C21F33; } .hc-role.t-solo { background: #E8EEFF; color: #0A3BFF; }
 .hc-grid.hide .hc-role { color: transparent !important; background: #DCE1EC !important; }
-.hc-f { display: flex; gap: 4px; } .hc-f i { width: 9px; height: 9px; border-radius: 50%; background: #DCE1EC; } .hc-f i.on { background: #E5243B; }
+.hc-mute { display: inline-block; margin-left: 4px; padding: 2px 6px; border-radius: 99px; background: #E5243B; color: #fff; font: 800 10px/1.2 var(--f-body); vertical-align: middle; }
+.hc-f { display: flex; align-items: center; gap: 4px; } .hc-f i { width: 9px; height: 9px; border-radius: 50%; background: #DCE1EC; } .hc-f i.on { background: #E5243B; }
 .hc-st { font: 700 10.500px/1.1 var(--f-body); color: var(--muted); } .hc-st.ok { color: #178A5B; }
 .hc-t.dead { background: #F0F1F4; } .hc-t.dead .hc-a > * { filter: grayscale(1); opacity: .45; } .hc-t.dead > b { text-decoration: line-through; color: var(--muted); }
 /* night: one row per role */
@@ -5510,7 +5511,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261125084121"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261125095025"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -6985,8 +6986,10 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
   // pieces of the console
   const hcAva = (s) => (s.user_id ? avaP({ ...personOf(s.user_id), id: s.user_id }) : `<span class="ava guest">${esc([...(s.guest_name || "?")][0] || "?")}</span>`);
   const hcShort = (s) => { const t = String(seatName(s)).trim(); return t.length > 9 ? t.slice(0, 8) + "…" : t; };
-  const hcFouls = (s) => `<span class="hc-f" aria-label="Фолы: ${s.fouls || 0} из 3">${[1, 2, 3].map((i) => `<i class="${i <= (s.fouls || 0) ? "on" : ""}"></i>`).join("")}</span>`;
-  const hcDied = (s) => (s.died_how === "vote" ? "выгнан" : s.died_how === "night" ? "убит ночью" : s.died_how === "fouls" ? "3 фола" : "выбыл");
+  // 25.11: четыре фола — на третьем игрок молчит (пропускает свою речь), на четвёртом выходит
+  const FOUL_MUTE = 3, FOUL_OUT = 4;
+  const hcFouls = (s) => `<span class="hc-f" aria-label="Фолы: ${s.fouls || 0} из ${FOUL_OUT}${(s.fouls || 0) === FOUL_MUTE ? ", молчит" : ""}">${[1, 2, 3, 4].map((i) => `<i class="${i <= (s.fouls || 0) ? "on" : ""}"></i>`).join("")}${(s.fouls || 0) === FOUL_MUTE ? `<b class="hc-mute">молчит</b>` : ""}</span>`;
+  const hcDied = (s) => (s.died_how === "vote" ? "выгнан" : s.died_how === "night" ? "убит ночью" : s.died_how === "fouls" ? "4 фола" : "выбыл");
   const hcRole = (s) => `<span class="hc-role t-${s.team}">${esc(s.role_name)}</span>`;
   const HN_IC = {
     maf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7.500"/><circle cx="12" cy="12" r="2.200" fill="currentColor"/><path d="M12 1.500v4M12 18.500v4M1.500 12h4M18.500 12h4"/></svg>',
@@ -7052,7 +7055,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     const v = document.createElement("div"); v.className = "veil bank-veil";
     v.innerHTML = `<div class="bank hp-sheet" role="dialog" aria-modal="true" aria-label="${esc(seatName(x))}">
         <div class="hp-h"><span class="hc-a big">${hcAva(x)}<i class="hc-n">${x.seat}</i></span><span class="hp-t"><b>${esc(seatName(x))}</b>${hcRole(x)}<small>${x.user_id ? (x.profiles?.tg_username ? "@" + esc(x.profiles.tg_username) : "дачник") : "гость"} · ${out ? hcDied(x) : x.seen_at ? "карту посмотрел" : "карту ещё не открыл"}</small></span></div>
-        ${out ? "" : `<div class="hp-f"><span class="hp-fl"><b>Фолы</b>${hcFouls(x)}<small>${x.fouls || 0} из 3</small></span><span class="hp-fb">${x.fouls ? `<button class="hv-pm" type="button" data-unfoul="${x.seat}" aria-label="Снять фол">−</button>` : ""}<button class="pill sm" type="button" data-foul="${x.seat}">+ фол</button></span></div>`}
+        ${out ? "" : `<div class="hp-f"><span class="hp-fl"><b>Фолы</b>${hcFouls(x)}<small>${x.fouls || 0} из ${FOUL_OUT}${(x.fouls || 0) === FOUL_MUTE ? " · пропускает речь" : ""}</small></span><span class="hp-fb">${x.fouls ? `<button class="hv-pm" type="button" data-unfoul="${x.seat}" aria-label="Снять фол">−</button>` : ""}<button class="pill sm" type="button" data-foul="${x.seat}">+ фол</button></span></div>`}
         <div class="hp-acts">${!x.user_id ? `<button class="pill sm ghost" type="button" data-pguest>показать карту гостю</button>` : ""}${!x.seen_at && !out ? `<button class="pill sm ghost" type="button" data-psubst>заменить игрока</button>` : ""}
           <button class="pill sm ${out ? "" : "red"}" type="button" data-toggle="${x.seat}">${out ? "вернуть в игру" : "выбыл из игры"}</button></div>
         <button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`;
@@ -7103,14 +7106,21 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
       } });
     }
     if (b.dataset.foul || b.dataset.unfoul) {
-      const s = seatBy(+(b.dataset.foul || b.dataset.unfoul)), to = Math.max(0, Math.min(3, (s.fouls || 0) + (b.dataset.foul ? 1 : -1)));
+      const s = seatBy(+(b.dataset.foul || b.dataset.unfoul)), to = Math.max(0, Math.min(FOUL_OUT, (s.fouls || 0) + (b.dataset.foul ? 1 : -1)));
       const put = async () => {
         const { error } = await sb.from("seats").update({ fouls: to }).eq("id", s.id);
         if (error) { toast("Не получилось: " + humanErr(error)); return false; }
         s.fouls = to; haptic("tap"); return true;
       };
-      if (to < 3) { if (await put()) { if (b.dataset.foul) logIt(`фол ${to}/3: ${pad(s.seat)} ${seatName(s)}`); save(); drawConsole(); } return; }
-      return sheet({ eyebrow: "Третий фол", title: `${pad(s.seat)} ${seatName(s)} уходит`, text: `Роль: ${s.role_name}. После трёх фолов игрок выбывает у всех в приложении.`, ok: "удалить из игры", okClass: "red", onOk: async () => {
+      if (to < FOUL_OUT) {
+        if (await put()) {
+          if (b.dataset.foul) logIt(`фол ${to}/${FOUL_OUT}: ${pad(s.seat)} ${seatName(s)}${to === FOUL_MUTE ? " — молчит" : ""}`);
+          if (b.dataset.foul && to === FOUL_MUTE) toast(`Третий фол: ${seatName(s)} молчит — пропускает свою речь`);
+          save(); drawConsole();
+        }
+        return;
+      }
+      return sheet({ eyebrow: "Четвёртый фол", title: `${pad(s.seat)} ${seatName(s)} уходит`, text: `Роль: ${s.role_name}. На третьем фоле игрок молчит, на четвёртом выбывает у всех в приложении.`, ok: "удалить из игры", okClass: "red", onOk: async () => {
         if (!(await put()) || !(await killSeats([{ seat: s.seat }], "fouls"))) return;
         await setPhaseDb(g.phase || "setup", g.round || 0);
         logIt(`${pad(s.seat)} ${seatName(s)} ушёл по фолам (${s.role_name})`); toast("Игрок ушёл по фолам"); drawLive();
