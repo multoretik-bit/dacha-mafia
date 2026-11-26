@@ -3382,6 +3382,18 @@ html.ui2 .sea-frame.n14 .sea-grid { background-size: calc(200% / 14) calc(200% /
 .grp-sides { display: grid; gap: 6px; }
 .grp-side { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--soft, #EEF0F5); } .grp-side > b { font: 800 14px/1.2 var(--f-body); color: var(--navy-ink); }
 .grp-side .gr-bar { grid-column: 1; grid-row: 2; } .grp-side > span { grid-column: 2; grid-row: 1 / 3; display: grid; justify-items: end; gap: 2px; font: 900 16px/1 var(--f-body); color: var(--navy-ink); } .grp-side > span small { font: 700 11px/1.2 var(--f-body); color: var(--muted); }
+.cm-box { display: grid; gap: 10px; padding: 12px; border-radius: 16px; background: var(--soft, #EEF0F5); }
+.cm-bar { display: flex; height: 14px; border-radius: 99px; overflow: hidden; gap: 2px; background: var(--soft, #EEF0F5); }
+.cm-bar i { display: block; min-width: 6px; } .cm-bar i.t-city { background: var(--red); } .cm-bar i.t-mafia { background: var(--ink); } .cm-bar i.t-solo { background: var(--blue); }
+.cm-leg { display: flex; flex-wrap: wrap; gap: 6px 14px; } .cm-leg span { display: inline-flex; align-items: center; gap: 6px; font: 800 13px/1.2 var(--f-body); color: var(--navy-ink); }
+.cm-leg span small { font: 700 12px/1 var(--f-body); color: var(--muted); } .cm-leg .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.cm-note { margin: 0; font: 600 12.5px/1.35 var(--f-body); color: var(--muted); }
+.cm-roles { display: flex; flex-wrap: wrap; gap: 6px; } .cm-roles span { padding: 5px 10px; border-radius: 99px; background: #fff; font: 800 12px/1.2 var(--f-body); color: var(--navy-ink); box-shadow: inset 0 0 0 1.5px var(--hair); }
+.cm-strip { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 4px; scroll-snap-type: x proximity; }
+.cm-card { flex: 0 0 58px; display: grid; gap: 3px; justify-items: center; scroll-snap-align: start; }
+.cm-card img { width: 58px; height: 85px; object-fit: cover; border-radius: 7px; box-shadow: 0 1px 4px rgba(11,27,77,.18); }
+.cm-card .cm-ph { width: 58px; height: 85px; border-radius: 7px; display: grid; place-items: center; font: 900 13px/1 var(--f-body); color: #fff; }
+.cm-card small { font: 700 10.5px/1.2 var(--f-body); color: var(--muted); text-align: center; } .cm-card small.w { color: #16A34A; }
 .grp-side.s-city .gr-bar em { background: var(--red); } .grp-side.s-mafia .gr-bar em { background: var(--ink); } .grp-side.s-solo .gr-bar em { background: var(--blue); } .grp-side.s-sport .gr-bar em { background: var(--gc); }
 .grp-roles { border-radius: 14px; background: var(--soft, #EEF0F5); } .grp-roles .role { padding: 10px 12px; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; } .grp-roles .r-ic, .grp-roles .r-ic img { width: 40px; height: 40px; }
 .grp-rt { display: grid; gap: 3px; min-width: 0; } .grp-rt small { font: 600 11.5px/1.25 var(--f-body); color: var(--muted); } .grp-roles .rs-num { font: 900 16px/1 var(--f-body); color: var(--navy-ink); text-align: right; }
@@ -5511,7 +5523,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261126185146"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261126193726"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -11052,7 +11064,29 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     return `${prHero(rk2(ranked, D.id), g, w)}${prCtxHTML(ctx)}
       ${prFacts([fav && ["Чаще всего", fav.role_name], best && ["Сильнее всего", best.role_name], hosted && ["Вёл игр", hosted]].filter(Boolean))}
       ${sides.length ? `<div class="pg-sub">За какую сторону</div><div class="grp-sides">${sides.map((x) => { const p = prPct(x.w, x.g); return `<div class="grp-side s-${esc(x.t)}"><b>${esc(TEAM[x.t].label)}</b><i class="gr-bar"><em style="width:${p}%"></em></i><span>${p}%<small>${x.w} из ${x.g}</small></span></div>`; }).join("")}</div>` : ""}
+      ${prMonth(D.month)}
       ${rs.length ? `<div class="pg-sub">За кого играл</div><div class="roles grp-roles">${rs.map(role).join("")}</div>` : ""}`;
+  };
+  // какие карты выпадали за 30 дней: доли сторон, роли и сами карты по порядку (новые слева)
+  const prMonth = (rows) => {
+    if (!rows) return "";
+    if (!rows.length) return `<div class="pg-sub">Карты за 30 дней</div><div class="empty-note">За последний месяц доигранных игр нет.</div>`;
+    const n = rows.length, cnt = (t) => rows.filter((r) => r.team === t).length;
+    const sides = ["mafia", "city", "solo"].map((t) => ({ t, c: cnt(t) })).filter((x) => x.c);
+    const pc = (c) => Math.round((c / n) * 100);
+    const exp = rows.reduce((a, r) => a + (r.n ? r.m / r.n : 0), 0), maf = cnt("mafia");
+    const byRole = {}; rows.forEach((r) => { byRole[r.role_name] = (byRole[r.role_name] || 0) + 1; });
+    const roles = Object.entries(byRole).sort((a, b) => b[1] - a[1]);
+    const col = { city: "var(--red)", mafia: "var(--ink)", solo: "var(--blue)" };
+    const d = (x) => new Date(x).toLocaleDateString("ru-RU", { day: "numeric", month: "short" }).replace(".", "");
+    return `<div class="pg-sub">Карты за 30 дней · ${n} ${prG(n)}</div>
+      <div class="cm-box">
+        <div class="cm-bar" role="img" aria-label="${sides.map((x) => `${TEAM[x.t].label}: ${pc(x.c)}%`).join(", ")}">${sides.map((x) => `<i class="t-${x.t}" style="flex:${x.c}"></i>`).join("")}</div>
+        <div class="cm-leg">${sides.map((x) => `<span><i class="dot" style="background:${col[x.t]}"></i>${esc(TEAM[x.t].label)} ${pc(x.c)}%<small>${x.c} из ${n}</small></span>`).join("")}</div>
+        <p class="cm-note">Мафия выпала ${maf} ${plural(maf, "раз", "раза", "раз")} из ${n}. По составу этих столов в среднем ожидалось ${exp.toLocaleString("ru-RU", { maximumFractionDigits: 1 })} — роли раздаются случайно, прошлые игры не влияют.</p>
+        <div class="cm-roles">${roles.map(([r, c]) => `<span>${esc(r)} × ${c}</span>`).join("")}</div>
+        <div class="cm-strip">${rows.map((r) => `<div class="cm-card" title="${esc(r.role_name)}">${r.role_art ? `<img src="${esc(r.role_art)}" alt="${esc(r.role_name)}" loading="lazy">` : `<span class="cm-ph" style="background:${col[r.team] || "var(--ink)"}">${esc((r.role_name || "?").slice(0, 3).toUpperCase())}</span>`}<small class="${r.won ? "w" : ""}">${d(r.played_at)}${r.won ? "<br>победа" : ""}</small></div>`).join("")}</div>
+      </div>`;
   };
   const prSport = (D, k, ctx) => {
     const x = D.sports.find((y) => y.sport === k), M = meta(k);
@@ -11105,10 +11139,10 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     document.body.append(v); haptic("tap");
     try {
       const sk = Object.keys(SPORTS);
-      const [st, ss, xp, , , gr, ...bds] = await Promise.all([sb.rpc("player_stats", { p: id }), sb.rpc("sport_stats", { p: id }), sb.rpc("dacha_xp", { u: id }), loadPeople(), sp.loaded ? null : loadSports().catch(() => {}), W.grate ? null : sb.rpc("games_rating").then((r) => { if (!r.error) W.grate = r.data || []; }), ...sk.map((k) => sportBoard(k).catch(() => []))]);
+      const [st, ss, xp, cm, , , gr, ...bds] = await Promise.all([sb.rpc("player_stats", { p: id }), sb.rpc("sport_stats", { p: id }), sb.rpc("dacha_xp", { u: id }), sb.rpc("player_cards_month", { p: id }), loadPeople(), sp.loaded ? null : loadSports().catch(() => {}), W.grate ? null : sb.rpc("games_rating").then((r) => { if (!r.error) W.grate = r.data || []; }), ...sk.map((k) => sportBoard(k).catch(() => []))]);
       if (st.error) throw st.error; if (ss.error) throw ss.error;
       if (!v.isConnected) return;
-      D = { id, row: people.find((p) => p.id === id) || { games: 0, wins: 0, hosted: 0 }, roles: st.data || [], sports: ss.data || [], boards: Object.fromEntries(sk.map((k, n) => [k, bds[n] || []])) };
+      D = { id, row: people.find((p) => p.id === id) || { games: 0, wins: 0, hosted: 0 }, month: cm?.error ? null : cm?.data || [], roles: st.data || [], sports: ss.data || [], boards: Object.fromEntries(sk.map((k, n) => [k, bds[n] || []])) };
       if (!xp.error) v.querySelector("[data-lv]").textContent = `уровень ${wLevel(xp.data).lvl}`;
       paint();
     } catch (x) { if (v.isConnected) body.innerHTML = `<div class="empty-note grp-empty">Не получилось загрузить: ${esc(humanErr(x))}</div>`; }
