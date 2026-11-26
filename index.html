@@ -5511,7 +5511,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261126103825"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261126185146"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -5576,6 +5576,14 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     pri: ["cards/pri.webp"],
     mir: ["cards/mir-1.webp", "cards/mir-2.webp", "cards/mir-3.webp", "cards/mir-4.webp"],
   };
+
+  // 27.11: every person of the deck in every role — cards/v3/<person>-<role>.webp (tools/cards_v3.py)
+  const CARD_V3 = {"kom":["cards/v3/p01-kom.webp","cards/v3/p02-kom.webp"],"maf":["cards/v3/p01-maf.webp","cards/v3/p02-maf.webp","cards/v3/p03-maf.webp","cards/v3/p04-maf.webp","cards/v3/p05-maf.webp","cards/v3/p12-maf.webp"],"man":["cards/v3/p01-man.webp","cards/v3/p02-man.webp","cards/v3/p03-man.webp","cards/v3/p04-man.webp","cards/v3/p05-man.webp"],"mir":["cards/v3/p01-mir.webp","cards/v3/p02-mir.webp","cards/v3/p03-mir.webp","cards/v3/p04-mir.webp","cards/v3/p05-mir.webp"],"doc":["cards/v3/p02-doc.webp","cards/v3/p03-doc.webp","cards/v3/p04-doc.webp","cards/v3/p05-doc.webp"]};
+  Object.entries(CARD_V3).forEach(([r, l]) => { CARD_ART[r] = [...(CARD_ART[r] || []), ...l]; });
+  const ART_PERSON = { "cards/doc.webp": "p01", "cards/don.webp": "p02", "cards/kom.webp": "p03", "cards/kom-3.webp": "p04", "cards/kur-2.webp": "p05",
+    "cards/maf-2.webp": "p06", "cards/maf-4.webp": "p08", "cards/maf.webp": "p09", "cards/man.webp": "p10", "cards/man-2.webp": "p11",
+    "cards/mir-1.webp": "p12", "cards/mir-2.webp": "p13", "cards/mir-3.webp": "p14", "cards/mir-4.webp": "p15", "cards/pat.webp": "p16", "cards/pri.webp": "p17" };
+  const artPerson = (src) => ART_PERSON[src] || (/cards\/v3\/(p\d+)-/.exec(src) || [])[1] || src;
 
   // retired variants: stay in the deck view, locked, and are never dealt
   const LOCKED_ART = {};
@@ -6007,7 +6015,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     $("deckEyebrow").textContent = `Колода · ${total} ${plural(total, "карточка", "карточки", "карточек")}`;
     $("deckStub").textContent = `${roles.length} ${plural(roles.length, "роль", "роли", "ролей")}`;
     $("deckList").innerHTML = roles.map((r) => `<div class="deck-role team-${r.team}">
-        <div class="deck-h"><span class="dot team-${r.team}"></span><b>${esc(r.name)}</b><span class="r-code">${esc(r.code)}</span><small>${TEAM[r.team].label}${CARD_ART[r.id].length > 1 ? ` · ${CARD_ART[r.id].length} варианта` : ""}</small></div>
+        <div class="deck-h"><span class="dot team-${r.team}"></span><b>${esc(r.name)}</b><span class="r-code">${esc(r.code)}</span><small>${TEAM[r.team].label}${CARD_ART[r.id].length > 1 ? ` · ${CARD_ART[r.id].length} ${plural(CARD_ART[r.id].length, "вариант", "варианта", "вариантов")}` : ""}</small></div>
         <div class="deck-grid">${CARD_ART[r.id].map((src, i) => `<button class="deck-card" type="button" data-deck="${r.id}" data-i="${i}" aria-label="${esc(r.name)}${CARD_ART[r.id].length > 1 ? `, вариант ${i + 1}` : ""}"><img src="${src}" alt="" loading="lazy"></button>`).join("")}${(LOCKED_ART[r.id] || []).map((src) => `<button class="deck-card locked" type="button" data-locked aria-label="${esc(r.name)}: карточка закрыта"><img src="${src}" alt="" loading="lazy"><span class="lock">${icon("lock")}<small>закрыта</small></span></button>`).join("")}</div>
       </div>`).join("");
   };
@@ -6753,12 +6761,14 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   // one random variant per seat; within a game variants of a role repeat only after all of them are used
   const pickArts = (deck) => {
-    const pools = {};
+    const faces = new Set(), cards = new Set();
     return deck.map((id) => {
       const all = CARD_ART[id];
       if (!all?.length) return null;
-      if (!pools[id]?.length) pools[id] = shuffle([...all]);
-      return pools[id].pop();
+      const a = all.filter((x) => !faces.has(artPerson(x)) && !cards.has(x)), b = all.filter((x) => !cards.has(x));
+      const pool = a.length ? a : b.length ? b : all, src = pool[rnd(pool.length)];
+      faces.add(artPerson(src)); cards.add(src);
+      return src;
     });
   };
   const dealOffline = () => {

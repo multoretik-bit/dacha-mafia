@@ -1,0 +1,34 @@
+{
+ "kom": [
+  "cards/v3/p01-kom.webp",
+  "cards/v3/p02-kom.webp"
+ ],
+ "maf": [
+  "cards/v3/p01-maf.webp",
+  "cards/v3/p02-maf.webp",
+  "cards/v3/p03-maf.webp",
+  "cards/v3/p04-maf.webp",
+  "cards/v3/p05-maf.webp",
+  "cards/v3/p12-maf.webp"
+ ],
+ "man": [
+  "cards/v3/p01-man.webp",
+  "cards/v3/p02-man.webp",
+  "cards/v3/p03-man.webp",
+  "cards/v3/p04-man.webp",
+  "cards/v3/p05-man.webp"
+ ],
+ "mir": [
+  "cards/v3/p01-mir.webp",
+  "cards/v3/p02-mir.webp",
+  "cards/v3/p03-mir.webp",
+  "cards/v3/p04-mir.webp",
+  "cards/v3/p05-mir.webp"
+ ],
+ "doc": [
+  "cards/v3/p02-doc.webp",
+  "cards/v3/p03-doc.webp",
+  "cards/v3/p04-doc.webp",
+  "cards/v3/p05-doc.webp"
+ ]
+}
