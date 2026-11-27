@@ -6,6 +6,9 @@
   "cards/v3/p05-don.webp?v=c6fff634",
   "cards/v3/p06-don.webp?v=cf28c038",
   "cards/v3/p08-don.webp?v=80bd7f20",
+  "cards/v3/p09-don.webp?v=24828093",
+  "cards/v3/p11-don.webp?v=52146993",
+  "cards/v3/p12-don.webp?v=37f86cfa",
   "cards/v3/p13-don.webp?v=7ee3e80f"
  ],
  "kom": [
@@ -16,8 +19,8 @@
   "cards/v3/p08-kom.webp?v=2b2102ec",
   "cards/v3/p09-kom.webp?v=b5ddee86",
   "cards/v3/p10-kom.webp?v=8807c833",
-  "cards/v3/p11-kom.webp?v=363fa9c4",
-  "cards/v3/p12-kom.webp?v=e1891ded",
+  "cards/v3/p11-kom.webp?v=19704ac1",
+  "cards/v3/p12-kom.webp?v=23da3950",
   "cards/v3/p13-kom.webp?v=3c9884cc",
   "cards/v3/p14-kom.webp?v=d407dba1",
   "cards/v3/p15-kom.webp?v=3af18289",
@@ -29,6 +32,8 @@
   "cards/v3/p03-kur.webp?v=43ce1aa0",
   "cards/v3/p04-kur.webp?v=70e56a62",
   "cards/v3/p06-kur.webp?v=45cb9eb4",
+  "cards/v3/p08-kur.webp?v=2db952a7",
+  "cards/v3/p12-kur.webp?v=1c22657f",
   "cards/v3/p13-kur.webp?v=f47dbb97"
  ],
  "maf": [
@@ -38,9 +43,9 @@
   "cards/v3/p04-maf.webp?v=234624d2",
   "cards/v3/p05-maf.webp?v=458e8e69",
   "cards/v3/p10-maf.webp?v=442fc766",
-  "cards/v3/p11-maf.webp?v=2985c751",
-  "cards/v3/p12-maf.webp?v=8cfca7c4",
-  "cards/v3/p13-maf.webp?v=1a3f830b",
+  "cards/v3/p11-maf.webp?v=498cd110",
+  "cards/v3/p12-maf.webp?v=69a14a08",
+  "cards/v3/p13-maf.webp?v=e96b2268",
   "cards/v3/p15-maf.webp?v=fc707eb4",
   "cards/v3/p16-maf.webp?v=25e6d7f6",
   "cards/v3/p17-maf.webp?v=653fcbca"
@@ -50,11 +55,11 @@
   "cards/v3/p02-man.webp?v=c00edfed",
   "cards/v3/p03-man.webp?v=6854b16f",
   "cards/v3/p04-man.webp?v=d19f5cce",
-  "cards/v3/p05-man.webp?v=ec1c4859",
-  "cards/v3/p06-man.webp?v=f5ce6d2f",
+  "cards/v3/p05-man.webp?v=40b7a95b",
+  "cards/v3/p06-man.webp?v=50164ddf",
   "cards/v3/p08-man.webp?v=88c2c586",
   "cards/v3/p09-man.webp?v=82d3bbf6",
-  "cards/v3/p12-man.webp?v=ea7ba366",
+  "cards/v3/p12-man.webp?v=ca6eb074",
   "cards/v3/p13-man.webp?v=730d4703",
   "cards/v3/p14-man.webp?v=804f509e",
   "cards/v3/p15-man.webp?v=07ed5eb6",
@@ -70,7 +75,8 @@
   "cards/v3/p08-mir.webp?v=74f40c62",
   "cards/v3/p09-mir.webp?v=b871c63e",
   "cards/v3/p10-mir.webp?v=f88a0c6b",
-  "cards/v3/p11-mir.webp?v=1899edec",
+  "cards/v3/p11-mir.webp?v=c5fe7b2d",
+  "cards/v3/p12-mir.webp?v=268e973c",
   "cards/v3/p16-mir.webp?v=936ff53b",
   "cards/v3/p17-mir.webp?v=671c13a5"
  ],
@@ -82,6 +88,9 @@
   "cards/v3/p05-pat.webp?v=e5fee76a",
   "cards/v3/p06-pat.webp?v=578ea014",
   "cards/v3/p08-pat.webp?v=eb53697a",
+  "cards/v3/p09-pat.webp?v=77628898",
+  "cards/v3/p11-pat.webp?v=f22fbe7f",
+  "cards/v3/p12-pat.webp?v=50547d1e",
   "cards/v3/p13-pat.webp?v=d9997578"
  ],
  "doc": [
@@ -93,8 +102,8 @@
   "cards/v3/p08-doc.webp?v=98ae5751",
   "cards/v3/p09-doc.webp?v=89900be0",
   "cards/v3/p10-doc.webp?v=87f2a106",
-  "cards/v3/p11-doc.webp?v=c7200278",
-  "cards/v3/p12-doc.webp?v=36054b67",
+  "cards/v3/p11-doc.webp?v=f712f0b1",
+  "cards/v3/p12-doc.webp?v=6866432c",
   "cards/v3/p13-doc.webp?v=c6f9ba44",
   "cards/v3/p14-doc.webp?v=f06e4d30",
   "cards/v3/p15-doc.webp?v=f73808f6",
@@ -105,7 +114,11 @@
   "cards/v3/p02-pri.webp?v=b6321616",
   "cards/v3/p03-pri.webp?v=1eee1054",
   "cards/v3/p04-pri.webp?v=660fc905",
-  "cards/v3/p05-pri.webp?v=1d539413",
+  "cards/v3/p05-pri.webp?v=f59b3ac2",
+  "cards/v3/p08-pri.webp?v=1f94996d",
+  "cards/v3/p09-pri.webp?v=109d4616",
+  "cards/v3/p11-pri.webp?v=bc08c4bc",
+  "cards/v3/p12-pri.webp?v=8e82fedd",
   "cards/v3/p13-pri.webp?v=a6c22cac"
  ]
 }
