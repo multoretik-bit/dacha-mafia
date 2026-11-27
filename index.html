@@ -5523,7 +5523,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261126193726"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261127053302"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -5590,7 +5590,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
   };
 
   // 27.11: every person of the deck in every role — cards/v3/<person>-<role>.webp (tools/cards_v3.py)
-  const CARD_V3 = {"kom":["cards/v3/p01-kom.webp","cards/v3/p02-kom.webp"],"maf":["cards/v3/p01-maf.webp","cards/v3/p02-maf.webp","cards/v3/p03-maf.webp","cards/v3/p04-maf.webp","cards/v3/p05-maf.webp","cards/v3/p12-maf.webp"],"man":["cards/v3/p01-man.webp","cards/v3/p02-man.webp","cards/v3/p03-man.webp","cards/v3/p04-man.webp","cards/v3/p05-man.webp"],"mir":["cards/v3/p01-mir.webp","cards/v3/p02-mir.webp","cards/v3/p03-mir.webp","cards/v3/p04-mir.webp","cards/v3/p05-mir.webp"],"doc":["cards/v3/p02-doc.webp","cards/v3/p03-doc.webp","cards/v3/p04-doc.webp","cards/v3/p05-doc.webp"]};
+  const CARD_V3 = {"kom":["cards/v3/p01-kom.webp","cards/v3/p02-kom.webp","cards/v3/p05-kom.webp"],"maf":["cards/v3/p01-maf.webp","cards/v3/p02-maf.webp","cards/v3/p03-maf.webp","cards/v3/p04-maf.webp","cards/v3/p05-maf.webp","cards/v3/p12-maf.webp"],"man":["cards/v3/p01-man.webp","cards/v3/p02-man.webp","cards/v3/p03-man.webp","cards/v3/p04-man.webp","cards/v3/p05-man.webp","cards/v3/p06-man.webp"],"mir":["cards/v3/p01-mir.webp","cards/v3/p02-mir.webp","cards/v3/p03-mir.webp","cards/v3/p04-mir.webp","cards/v3/p05-mir.webp","cards/v3/p08-mir.webp"],"doc":["cards/v3/p02-doc.webp","cards/v3/p03-doc.webp","cards/v3/p04-doc.webp","cards/v3/p05-doc.webp","cards/v3/p06-doc.webp"]};
   Object.entries(CARD_V3).forEach(([r, l]) => { CARD_ART[r] = [...(CARD_ART[r] || []), ...l]; });
   const ART_PERSON = { "cards/doc.webp": "p01", "cards/don.webp": "p02", "cards/kom.webp": "p03", "cards/kom-3.webp": "p04", "cards/kur-2.webp": "p05",
     "cards/maf-2.webp": "p06", "cards/maf-4.webp": "p08", "cards/maf.webp": "p09", "cards/man.webp": "p10", "cards/man-2.webp": "p11",

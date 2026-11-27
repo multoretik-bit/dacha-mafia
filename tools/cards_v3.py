@@ -54,7 +54,9 @@ def gen(only=None, limit=0):
             continue
         tpl, name, label, bg, costume = ROLES[rid]
         pf = os.path.join(work, key + ".txt")
-        open(pf, "w", encoding="utf-8").write(PROMPT.format(name=name, label=label, bg=bg, costume=costume))
+        # номер карточки в запросе: у ChatGPT Classic имя файла — по хэшу запроса, без него карточки одной роли затирали друг друга
+        open(pf, "w", encoding="utf-8").write(PROMPT.format(name=name, label=label, bg=bg, costume=costume)
+                                              + f"\n(Служебный номер задания {key} — на карточке его не писать.)")
         chat = os.path.join(work, key + ".chat.txt")          # новый чат на каждую карточку
         if os.path.isfile(chat): os.remove(chat)
         t0 = time.time()
