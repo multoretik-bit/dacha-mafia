@@ -125,6 +125,10 @@ def build():
         if bb: im = im.crop(bb)
         im = im.resize((800, round(im.height * 800 / im.width)), Image.LANCZOS)
         im.save(os.path.join(dst, f[:-4] + ".webp"), "WEBP", quality=84, method=6)
+    # метка версии в адресе: картинки кешируются на сутки+, перерисованная карточка без неё показывалась старой
+    import hashlib
+    for rid, l in made.items():
+        made[rid] = [f"{u}?v={hashlib.md5(open(os.path.join(ROOT, u), 'rb').read()).hexdigest()[:8]}" for u in l]
     json.dump(made, open(os.path.join(dst, "list.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print({k: len(v) for k, v in made.items()})
 
