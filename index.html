@@ -197,6 +197,11 @@ button { cursor: pointer; border: 0; background: none; padding: 0; }
 .deck-people::-webkit-scrollbar { display: none; }
 .dp-btn { flex: 0 0 auto; display: grid; justify-items: center; gap: 5px; padding: 0; scroll-snap-align: start; color: var(--muted); }
 .dp-btn small { font: 800 11px/1 var(--f-body); }
+.dp-btn em { max-width: 58px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 11.5px/1.1 var(--f-body); font-style: normal; color: var(--navy-ink); margin-bottom: -2px; }
+.dp-tg { display: block; width: 50px; height: 50px; border-radius: 50%; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--hair); }
+.dp-btn.full .dp-tg { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--ink); }
+.dp-tg .ava, .dp-tg .prem { width: 50px !important; height: 50px !important; font-size: 20px; }
+.dp-tg .prem .ava { width: 50px !important; height: 50px !important; }
 .dp-ava { display: block; width: 50px; height: 50px; border-radius: 50%; background: var(--soft) center 24% / 250% no-repeat; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--hair); }
 .dp-btn.full .dp-ava { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--ink); }
 .dp-btn:active .dp-ava { transform: scale(.94); }
@@ -5547,7 +5552,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261127094416"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261127094602"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -6072,7 +6077,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
     $("deckStub").textContent = `${people.length} ${plural(people.length, "человек", "человека", "человек")}`;
     const have = (p) => roles.filter((r) => p.cards[r.id]).length;
     const ava = (p) => `<span class="dp-ava" style="background-image:url('${esc(p.ava)}')"></span>`;
-    $("deckPeople").innerHTML = people.map((p) => `<button class="dp-btn${have(p) === roles.length ? " full" : ""}" type="button" data-person="${p.id}" aria-label="${esc(p.name)}: ${have(p)} из ${roles.length}">${ava(p)}<small>${have(p)}/${roles.length}</small></button>`).join("");
+    $("deckPeople").innerHTML = people.map((p) => `<button class="dp-btn${have(p) === roles.length ? " full" : ""}" type="button" data-person="${p.id}" aria-label="${esc(p.name)}: ${have(p)} из ${roles.length}">${personProfile(p.id) ? `<span class="dp-tg">${avaP(personProfile(p.id))}</span>` : ava(p)}<em>${esc(p.name)}</em><small>${have(p)}/${roles.length}</small></button>`).join("");
     const head = (p) => { const u = personProfile(p.id), n = `${have(p)} из ${roles.length}`;
       return u ? `<button class="dp-prof" type="button" data-prof="${esc(u.id)}" aria-label="Профиль: ${esc(p.name)}">${avaP(u)}<span><b>${esc(p.name)}</b><small>${esc(u.nick)}${u.tg_username ? ` · @${esc(u.tg_username)}` : ""}</small></span><span class="dp-n">${n}</span><span class="dp-go">›</span></button>`
         : `<div class="deck-h">${ava(p)}<b>${esc(p.name)}</b><small>${n} ${plural(roles.length, "роли", "ролей", "ролей")}</small></div>`; };
