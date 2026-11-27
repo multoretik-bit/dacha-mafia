@@ -10,11 +10,13 @@ GEN = r"C:\Users\ТИВИЩКА\Documents\RETIKO Студии\Прочее (не
 
 # человек → его карточка (исходник v2) и роль, в которой он уже есть
 PEOPLE = {
-    "p01": ("doc.png", "doc"), "p02": ("don.png", None), "p03": ("kom.png", "kom"), "p04": ("kom-3.png", "kom"),
-    "p05": ("kur-2.png", None), "p06": ("maf-2.png", "maf"), "p08": ("maf-4.png", "maf"), "p09": ("maf.png", "maf"),
+    "p01": ("doc.png", "doc"), "p02": ("don.png", "don"), "p03": ("kom.png", "kom"), "p04": ("kom-3.png", "kom"),
+    "p05": ("kur-2.png", "kur"), "p06": ("maf-2.png", "maf"), "p08": ("maf-4.png", "maf"), "p09": ("maf.png", "maf"),
     "p10": ("man.png", "man"), "p11": ("man-2.png", "man"), "p12": ("mir-1.png", "mir"), "p13": ("mir-2.png", "mir"),
-    "p14": ("mir-3.png", "mir"), "p15": ("mir-4.png", "mir"), "p16": ("pat.png", None), "p17": ("pri.png", None),
+    "p14": ("mir-3.png", "mir"), "p15": ("mir-4.png", "mir"), "p16": ("pat.png", "pat"), "p17": ("pri.png", "pri"),
 }
+# 27.11: у кого на карточке лица не видно (p11 — маньяк в гриме) — лицо берём с настоящего фото
+FACE = {"p11": ("p11-photo.png", "Матвей: короткие тёмные слегка вьющиеся волосы, молодой, спортивный; на фото он без рубашки — на карточке, разумеется, одет и без грима")}
 ROLES = {
     "maf": ("maf.png", "Мафия", "MAF МАФИЯ, сбоку MAFIA", "красный фон с ромбами",
             "строгий чёрный пиджак, тёмная рубашка или водолазка — образ мафиози, уверенный холодный взгляд"),
@@ -26,12 +28,40 @@ ROLES = {
             "чёрный пиджак, рубашка, на груди металлический значок-звезда, серьёзный проницательный взгляд"),
     "mir": ("mir-1.png", "Мирный житель", "CIV МИРНЫЙ ЖИТЕЛЬ, сбоку CIVILIAN", "жёлтый фон с ромбами",
             "обычная повседневная одежда в его собственном стиле, расслабленный дружелюбный вид"),
+    "don": ("don.png", "Дон мафии", "DON ДОН МАФИИ, сбоку MAFIA", "красный фон с ромбами",
+            "дорогой тёмный костюм-тройка, белая рубашка, чёрный галстук, платок в кармане — глава мафии, властный взгляд"),
+    # 27.11: ещё три роли города — у каждого человека тоже
+    "pat": ("pat.png", "Патрульный", "PTR ПАТРУЛЬНЫЙ, сбоку PATROL", "бирюзовый фон с ромбами",
+            "тёмно-синяя полицейская форма патрульного с рацией на плече и металлическим жетоном на груди, собранный внимательный вид"),
+    "pri": ("pri.png", "Священник", "PRS СВЯЩЕННИК, сбоку PRIEST", "серый фон с ромбами",
+            "чёрная сутана священника с белым колоратком и простым крестом на цепочке, спокойный добрый взгляд"),
+    "kur": ("kur-2.png", "Куртизанка", "CRT КУРТИЗАНКА, сбоку COURTESAN", "оранжевый фон с ромбами",
+            "элегантный вечерний образ: чёрный приталенный пиджак и светлый топ или рубашка, лёгкий загадочный обольщающий взгляд (всё прилично и закрыто)"),
 }
 
 PROMPT = """Картинка 1 — игровая карточка с реальным человеком. Картинка 2 — образец карточки роли «{name}».
 Сделай НОВУЮ карточку строго в стиле картинки 2: та же белая рамка со скруглёнными углами, {bg} точно того же цвета и рисунка, та же нижняя плашка с надписью «{label}» тем же шрифтом и цветами, та же композиция (портрет по пояс, анфас, по центру), тот же фотореализм, свет и качество.
 Но человек на карточке — с картинки 1: то же самое лицо, черты, причёска, цвет волос, телосложение, пол и возраст, чтобы его сразу узнали. Меняется только одежда под роль: {costume}.
 Никакого другого текста, логотипов и людей. Вертикальный формат 2:3, вокруг карточки прозрачный фон."""
+
+
+SWAP = """На прикреплённой картинке две части: СЛЕВА — готовая игровая карточка, СПРАВА — настоящее фото человека ({who}).
+Сделай одну карточку: возьми карточку слева и замени на ней лицо, причёску и голову на лицо человека с фото справа — его черты, форма лица, нос, брови, волосы, возраст, чтобы его сразу узнали. Выражение лица — уверенное, спокойное, оба глаза открыты.
+Всё остальное оставь в точности как на карточке слева: рамка, фон с ромбами, плашка «{label}», одежда, поза, свет. Фото справа в результат не включай. Никакого нового текста. Вертикальный формат 2:3, вокруг карточки прозрачный фон."""
+
+
+def _gen(out, prompt_file, refs, chat):
+    if os.path.isfile(chat): os.remove(chat)                  # новый чат на каждую карточку
+    return subprocess.run([sys.executable, "-X", "utf8", GEN, "--out", out, "--prompt-file", prompt_file,
+                           *[x for f in refs for x in ("--ref", f)], "--chat-file", chat],
+                          capture_output=True, text=True, encoding="utf-8", errors="replace")
+
+
+def _pair(card, photo, out):
+    from PIL import Image
+    a = Image.open(card).convert("RGBA"); b = Image.open(photo).convert("RGBA"); H = 1024
+    a = a.resize((round(a.width * H / a.height), H)); b = b.resize((round(b.width * H / b.height), H), Image.LANCZOS)
+    c = Image.new("RGB", (a.width + b.width + 40, H), "white"); c.paste(a, (0, 0), a); c.paste(b, (a.width + 40, 0), b); c.save(out)
 
 
 def jobs():
@@ -55,14 +85,18 @@ def gen(only=None, limit=0):
         tpl, name, label, bg, costume = ROLES[rid]
         pf = os.path.join(work, key + ".txt")
         # номер карточки в запросе: у ChatGPT Classic имя файла — по хэшу запроса, без него карточки одной роли затирали друг друга
-        open(pf, "w", encoding="utf-8").write(PROMPT.format(name=name, label=label, bg=bg, costume=costume)
-                                              + f"\n(Служебный номер задания {key} — на карточке его не писать.)")
-        chat = os.path.join(work, key + ".chat.txt")          # новый чат на каждую карточку
-        if os.path.isfile(chat): os.remove(chat)
+        text = PROMPT.format(name=name, label=label, bg=bg, costume=costume)
+        open(pf, "w", encoding="utf-8").write(text + f"\n(Служебный номер задания {key} — на карточке его не писать.)")
         t0 = time.time()
-        r = subprocess.run([sys.executable, "-X", "utf8", GEN, "--out", out, "--prompt-file", pf,
-                            "--ref", os.path.join(SRC, PEOPLE[pid][0]), "--ref", os.path.join(SRC, tpl), "--chat-file", chat],
-                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        # лицо скрыто гримом (FACE): шаг 1 — карточка в стиле колоды, шаг 2 — лицо с настоящего фото.
+        # Карточка и фото идут ОДНОЙ склейкой: второе вложение ChatGPT теряет (маленькое фото не доезжало)
+        base = os.path.join(work, key + "-base.png") if pid in FACE else out
+        r = _gen(base, pf, [os.path.join(SRC, PEOPLE[pid][0]), os.path.join(SRC, tpl)], os.path.join(work, key + ".chat.txt"))
+        if pid in FACE and os.path.isfile(base):
+            pair = os.path.join(work, key + "-pair.png"); _pair(base, os.path.join(SRC, FACE[pid][0]), pair)
+            sf = os.path.join(work, key + "-swap.txt")
+            open(sf, "w", encoding="utf-8").write(SWAP.format(who=FACE[pid][1], label=label) + f"\n(Служебный номер задания {key}-swap.)")
+            r = _gen(out, sf, [pair], os.path.join(work, key + "-swap.chat.txt"))
         ok = os.path.isfile(out)
         print(f"{key}: {'ok' if ok else 'FAIL'} {time.time() - t0:.0f}s {'' if ok else (r.stderr or r.stdout)[-400:]}", flush=True)
         if not ok:
@@ -82,13 +116,15 @@ def build():
     made = {}
     for f in sorted(os.listdir(OUT)):
         if not f.endswith(".png"): continue
+        pid, rid = f[:-4].split("-")
+        made.setdefault(rid, []).append(f"cards/v3/{f[:-4]}.webp")
+        w = os.path.join(dst, f[:-4] + ".webp")                # уже собрана и не новее исходника — не пережимаем (method=6 медленный)
+        if os.path.isfile(w) and os.path.getmtime(w) >= os.path.getmtime(os.path.join(OUT, f)): continue
         im = Image.open(os.path.join(OUT, f)).convert("RGBA")
         bb = im.split()[3].point(lambda a: 255 if a > 40 else 0).getbbox()
         if bb: im = im.crop(bb)
         im = im.resize((800, round(im.height * 800 / im.width)), Image.LANCZOS)
         im.save(os.path.join(dst, f[:-4] + ".webp"), "WEBP", quality=84, method=6)
-        pid, rid = f[:-4].split("-")
-        made.setdefault(rid, []).append(f"cards/v3/{f[:-4]}.webp")
     json.dump(made, open(os.path.join(dst, "list.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print({k: len(v) for k, v in made.items()})
 

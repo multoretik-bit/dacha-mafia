@@ -193,6 +193,22 @@ button { cursor: pointer; border: 0; background: none; padding: 0; }
 .deck-card .lock svg { width: 30px; height: 30px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .5)); }
 .deck-card .lock small { font: 800 10.5px/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; }
 .deck-card:active { transform: scale(.96) rotate(-1deg); }
+.deck-people { display: flex; gap: 10px; overflow-x: auto; padding: 4px 16px 14px; scroll-snap-type: x proximity; scroll-padding-inline: 16px; scrollbar-width: none; }
+.deck-people::-webkit-scrollbar { display: none; }
+.dp-btn { flex: 0 0 auto; display: grid; justify-items: center; gap: 5px; padding: 0; scroll-snap-align: start; color: var(--muted); }
+.dp-btn small { font: 800 11px/1 var(--f-body); }
+.dp-ava { display: block; width: 50px; height: 50px; border-radius: 50%; background: var(--soft) center 24% / 250% no-repeat; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--hair); }
+.dp-btn.full .dp-ava { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--ink); }
+.dp-btn:active .dp-ava { transform: scale(.94); }
+.deck-person { scroll-margin-top: 70px; }
+.deck-person .deck-h { align-items: center; }
+.deck-person .deck-h .dp-ava { width: 36px; height: 36px; box-shadow: none; }
+.deck-card.ph { position: relative; display: grid; place-content: center; justify-items: center; gap: 4px; aspect-ratio: 800 / 1180; border-radius: 10px; filter: none;
+  border: 2px dashed currentColor; background: color-mix(in srgb, currentColor 7%, #fff); color: var(--ink); }
+.deck-card.ph.team-city { color: var(--red); } .deck-card.ph.team-solo { color: var(--blue); }
+.deck-card.ph b { font: italic 900 22px/1 var(--f-display); }
+.deck-card.ph span { font: 800 11px/1.15 var(--f-body); color: var(--navy-ink); text-align: center; padding: 0 6px; }
+.deck-card.ph small { font: 700 10px/1 var(--f-body); color: var(--muted); }
 .deck-veil { align-items: center; overflow-y: auto; }
 .deck-big { width: min(92vw, 420px); display: grid; gap: 12px; margin: auto; animation: deckIn .32s cubic-bezier(.2, .9, .3, 1.2); }
 .deck-big > img { width: 100%; max-height: 62vh; object-fit: contain; filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .35)); }
@@ -5289,7 +5305,8 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
   <section id="vDeck" class="col" hidden>
     <div class="ticket"><div class="ticket-in">
       <div class="t-body" style="padding-bottom:6px"><div class="eyebrow" id="deckEyebrow">Колода</div><h2 class="h1">Все карточки</h2>
-        <p class="lead">Каждая роль и все её варианты. При раздаче вариант выпадает случайно.</p></div>
+        <p class="lead">Каждый человек — в каждой роли. При раздаче карточка выпадает случайно, одно лицо за игру — только раз.</p></div>
+      <div class="deck-people" id="deckPeople"></div>
       <div id="deckList"></div>
       <div class="stub"><span id="deckStub"></span><b>DECK</b></div>
     </div></div>
@@ -5523,7 +5540,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261127084636"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261127093013"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -5590,7 +5607,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
   };
 
   // 27.11: every person of the deck in every role — cards/v3/<person>-<role>.webp (tools/cards_v3.py)
-  const CARD_V3 = {"kom":["cards/v3/p01-kom.webp","cards/v3/p02-kom.webp","cards/v3/p05-kom.webp","cards/v3/p08-kom.webp","cards/v3/p09-kom.webp","cards/v3/p10-kom.webp"],"maf":["cards/v3/p01-maf.webp","cards/v3/p02-maf.webp","cards/v3/p03-maf.webp","cards/v3/p04-maf.webp","cards/v3/p05-maf.webp","cards/v3/p10-maf.webp","cards/v3/p11-maf.webp","cards/v3/p12-maf.webp"],"man":["cards/v3/p01-man.webp","cards/v3/p02-man.webp","cards/v3/p03-man.webp","cards/v3/p04-man.webp","cards/v3/p05-man.webp","cards/v3/p06-man.webp","cards/v3/p08-man.webp","cards/v3/p09-man.webp"],"mir":["cards/v3/p01-mir.webp","cards/v3/p02-mir.webp","cards/v3/p03-mir.webp","cards/v3/p04-mir.webp","cards/v3/p05-mir.webp","cards/v3/p08-mir.webp","cards/v3/p09-mir.webp","cards/v3/p10-mir.webp"],"doc":["cards/v3/p02-doc.webp","cards/v3/p03-doc.webp","cards/v3/p04-doc.webp","cards/v3/p05-doc.webp","cards/v3/p06-doc.webp","cards/v3/p08-doc.webp","cards/v3/p09-doc.webp","cards/v3/p10-doc.webp"]};
+  const CARD_V3 = {"kom":["cards/v3/p01-kom.webp","cards/v3/p02-kom.webp","cards/v3/p05-kom.webp","cards/v3/p06-kom.webp","cards/v3/p08-kom.webp","cards/v3/p09-kom.webp","cards/v3/p10-kom.webp","cards/v3/p11-kom.webp","cards/v3/p12-kom.webp","cards/v3/p13-kom.webp","cards/v3/p14-kom.webp","cards/v3/p15-kom.webp"],"maf":["cards/v3/p01-maf.webp","cards/v3/p02-maf.webp","cards/v3/p03-maf.webp","cards/v3/p04-maf.webp","cards/v3/p05-maf.webp","cards/v3/p10-maf.webp","cards/v3/p11-maf.webp","cards/v3/p12-maf.webp","cards/v3/p13-maf.webp","cards/v3/p15-maf.webp","cards/v3/p16-maf.webp"],"man":["cards/v3/p01-man.webp","cards/v3/p02-man.webp","cards/v3/p03-man.webp","cards/v3/p04-man.webp","cards/v3/p05-man.webp","cards/v3/p06-man.webp","cards/v3/p08-man.webp","cards/v3/p09-man.webp","cards/v3/p12-man.webp","cards/v3/p13-man.webp","cards/v3/p14-man.webp","cards/v3/p15-man.webp"],"mir":["cards/v3/p01-mir.webp","cards/v3/p02-mir.webp","cards/v3/p03-mir.webp","cards/v3/p04-mir.webp","cards/v3/p05-mir.webp","cards/v3/p08-mir.webp","cards/v3/p09-mir.webp","cards/v3/p10-mir.webp","cards/v3/p11-mir.webp"],"doc":["cards/v3/p02-doc.webp","cards/v3/p03-doc.webp","cards/v3/p04-doc.webp","cards/v3/p05-doc.webp","cards/v3/p06-doc.webp","cards/v3/p08-doc.webp","cards/v3/p09-doc.webp","cards/v3/p10-doc.webp","cards/v3/p11-doc.webp","cards/v3/p12-doc.webp","cards/v3/p13-doc.webp","cards/v3/p14-doc.webp","cards/v3/p15-doc.webp","cards/v3/p16-doc.webp"]};
   Object.entries(CARD_V3).forEach(([r, l]) => { CARD_ART[r] = [...(CARD_ART[r] || []), ...l]; });
   const ART_PERSON = { "cards/doc.webp": "p01", "cards/don.webp": "p02", "cards/kom.webp": "p03", "cards/kom-3.webp": "p04", "cards/kur-2.webp": "p05",
     "cards/maf-2.webp": "p06", "cards/maf-4.webp": "p08", "cards/maf.webp": "p09", "cards/man.webp": "p10", "cards/man-2.webp": "p11",
@@ -6022,7 +6039,41 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 
   /* ---------- deck: every card that exists ---------- */
   const deckRoles = () => [...BASE, CIVIL].filter((r) => CARD_ART[r.id]?.length);
+  // 27.11: колода по людям. Порядок ролей: мафия, соло, город — сетка 3×3
+  const DECK_ORDER = ["maf", "don", "man", "kom", "pat", "doc", "kur", "pri", "mir"];
+  const PERSON_NAME = { p11: "Матвей" };
+  const PERSON_AVA = { p11: "cards/v3/p11-maf.webp" };       // на своей карточке лицо под гримом
+  const deckPeople = () => {
+    const roles = DECK_ORDER.map(roleById).filter((r) => r && CARD_ART[r.id]), by = {};
+    roles.forEach((r) => CARD_ART[r.id].forEach((src) => {
+      const p = artPerson(src); if (p === src) return;
+      ((by[p] = by[p] || {})[r.id] = by[p][r.id] || []).push(src);
+    }));
+    const own = {}; Object.entries(ART_PERSON).forEach(([src, p]) => { own[p] = own[p] || src; });
+    const ids = Object.keys(by).sort();
+    return { roles, people: ids.map((id, i) => ({ id, n: i + 1, name: PERSON_NAME[id] || `Лицо ${i + 1}`, ava: PERSON_AVA[id] || own[id] || Object.values(by[id])[0][0], cards: by[id] })) };
+  };
+  const renderDeckPeople = () => {
+    const { roles, people } = deckPeople();
+    const total = people.reduce((a, p) => a + Object.values(p.cards).reduce((x, l) => x + l.length, 0), 0);
+    $("deckEyebrow").textContent = `Колода · ${total} ${plural(total, "карточка", "карточки", "карточек")}`;
+    $("deckStub").textContent = `${people.length} ${plural(people.length, "человек", "человека", "человек")}`;
+    const have = (p) => roles.filter((r) => p.cards[r.id]).length;
+    const ava = (p) => `<span class="dp-ava" style="background-image:url('${esc(p.ava)}')"></span>`;
+    $("deckPeople").innerHTML = people.map((p) => `<button class="dp-btn${have(p) === roles.length ? " full" : ""}" type="button" data-person="${p.id}" aria-label="${esc(p.name)}: ${have(p)} из ${roles.length}">${ava(p)}<small>${have(p)}/${roles.length}</small></button>`).join("");
+    $("deckList").innerHTML = people.map((p) => `<div class="deck-role deck-person" id="dp-${p.id}">
+        <div class="deck-h">${ava(p)}<b>${esc(p.name)}</b><small>${have(p)} из ${roles.length} ${plural(roles.length, "роли", "ролей", "ролей")}</small></div>
+        <div class="deck-grid">${roles.map((r) => (p.cards[r.id] || []).map((src) => `<button class="deck-card" type="button" data-deck="${r.id}" data-src="${esc(src)}" data-who="${esc(p.name)}" aria-label="${esc(p.name)} — ${esc(r.name)}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join("")
+          || `<button class="deck-card ph team-${r.team}" type="button" data-ph="${esc(r.name)}" aria-label="${esc(p.name)} — ${esc(r.name)}: карточки пока нет"><b>${esc(r.code)}</b><span>${esc(r.name)}</span><small>скоро</small></button>`).join("")}</div>
+      </div>`).join("");
+  };
+  $("deckPeople").onclick = (e) => {
+    const b = e.target.closest("[data-person]"); if (!b) return;
+    $("dp-" + b.dataset.person)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    haptic("tap");
+  };
   const renderDeck = () => {
+    try { return renderDeckPeople(); } catch (err) { console.warn("deck by people", err); }
     const roles = deckRoles(), total = roles.reduce((a, r) => a + CARD_ART[r.id].length, 0);
     $("deckEyebrow").textContent = `Колода · ${total} ${plural(total, "карточка", "карточки", "карточек")}`;
     $("deckStub").textContent = `${roles.length} ${plural(roles.length, "роль", "роли", "ролей")}`;
@@ -6033,13 +6084,14 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
   };
   $("deckList").onclick = (e) => {
     if (e.target.closest("[data-locked]")) { haptic("tap"); return toast("Эта карточка пока закрыта"); }
+    const ph = e.target.closest("[data-ph]"); if (ph) { haptic("tap"); return toast(`${ph.dataset.ph}: карточку ещё рисуем`); }
     const b = e.target.closest("[data-deck]"); if (!b) return;
-    const r = roleById(b.dataset.deck), src = CARD_ART[r.id][+b.dataset.i];
+    const r = roleById(b.dataset.deck), src = b.dataset.src || CARD_ART[r.id][+b.dataset.i];
     const v = document.createElement("div"); v.className = "veil deck-veil";
     v.innerHTML = `<div class="deck-big" role="dialog" aria-modal="true" aria-label="${esc(r.name)}">
         <img src="${src}" alt="${esc(r.name)}">
         <div class="ticket"><div class="ticket-in"><div class="t-body" style="gap:6px">
-          <div class="eyebrow">${TEAM[r.team].long}</div><h2 class="h2">${esc(r.name)}</h2><p class="lead">${esc(r.desc)}</p>
+          <div class="eyebrow">${TEAM[r.team].long}${b.dataset.who ? ` · ${esc(b.dataset.who)}` : ""}</div><h2 class="h2">${esc(r.name)}</h2><p class="lead">${esc(r.desc)}</p>
           <button class="pill sm" type="button" data-close style="align-self:flex-start">закрыть</button></div></div></div>
       </div>`;
     v.addEventListener("click", (ev) => { if (ev.target === v || ev.target.closest("[data-close]")) v.remove(); });
