@@ -17,6 +17,17 @@ PEOPLE = {
 }
 # 27.11: у кого на карточке лица не видно (p11 — маньяк в гриме) — лицо берём с настоящего фото
 FACE = {"p11": ("p11-photo.png", "Матвей: короткие тёмные слегка вьющиеся волосы, молодой, спортивный; на фото он без рубашки — на карточке, разумеется, одет и без грима")}
+# 27.11: роль в образе с настоящего фото (владелец прислал): склейка «карточка человека + фото образа» — картинка 1
+LOOK_IRINA = ("бордовое бархатное платье на тонких бретелях, на плечах белая пушистая меховая накидка-палантин, длинные красные бархатные перчатки выше локтя, "
+              "жемчужное ожерелье, жемчужный браслет поверх перчатки, жемчужные серьги-гвоздики, волосы убраны в гладкую ретро-укладку с волной, ярко-красная помада — голливудский шик 50-х")
+LOOK = {"p13": ("p13-look-2.png", {
+    "maf": LOOK_IRINA + "; уверенная лёгкая улыбка, взгляд в камеру",
+    "don": LOOK_IRINA + ", на пальце поверх перчатки массивный золотой перстень; холодный властный взгляд сверху вниз, подбородок чуть приподнят — она тут главная"})}
+LOOK_PROMPT = """Картинка 1 — две части: СЛЕВА игровая карточка с реальным человеком (это её лицо), СПРАВА фото этой же девушки в вечернем образе. Картинка 2 — образец карточки роли «{name}».
+Сделай НОВУЮ карточку строго в стиле картинки 2: та же белая рамка со скруглёнными углами, {bg} точно того же цвета и рисунка, та же нижняя плашка с надписью «{label}» тем же шрифтом и цветами, та же композиция (портрет по пояс, анфас, по центру), тот же фотореализм, свет и качество.
+Человек — с картинки 1: то же лицо, черты, цвет волос, возраст, чтобы её сразу узнали. Образ — как на фото справа: {costume}.
+Никакого другого текста, логотипов и людей. Фото справа в результат не включай. Вертикальный формат 2:3, вокруг карточки прозрачный фон."""
+
 ROLES = {
     "maf": ("maf.png", "Мафия", "MAF МАФИЯ, сбоку MAFIA", "красный фон с ромбами",
             "строгий чёрный пиджак, тёмная рубашка или водолазка — образ мафиози, уверенный холодный взгляд"),
@@ -85,13 +96,22 @@ def gen(only=None, limit=0):
         tpl, name, label, bg, costume = ROLES[rid]
         pf = os.path.join(work, key + ".txt")
         # номер карточки в запросе: у ChatGPT Classic имя файла — по хэшу запроса, без него карточки одной роли затирали друг друга
-        text = PROMPT.format(name=name, label=label, bg=bg, costume=costume)
+        ref1 = os.path.join(SRC, PEOPLE[pid][0])
+        if pid in LOOK and rid in LOOK[pid][1]:
+            costume = LOOK[pid][1][rid]
+            text = LOOK_PROMPT.format(name=name, label=label, bg=bg, costume=costume)
+            from PIL import Image
+            ph = Image.open(os.path.join(SRC, LOOK[pid][0])); ph = ph.crop((0, 0, ph.width, round(ph.height * .94)))  # снизу подпись со скриншота
+            lp = os.path.join(work, key + "-look.png"); ph.save(lp)
+            ref1 = os.path.join(work, key + "-lookpair.png"); _pair(os.path.join(SRC, PEOPLE[pid][0]), lp, ref1)
+        else:
+            text = PROMPT.format(name=name, label=label, bg=bg, costume=costume)
         open(pf, "w", encoding="utf-8").write(text + f"\n(Служебный номер задания {key} — на карточке его не писать.)")
         t0 = time.time()
         # лицо скрыто гримом (FACE): шаг 1 — карточка в стиле колоды, шаг 2 — лицо с настоящего фото.
         # Карточка и фото идут ОДНОЙ склейкой: второе вложение ChatGPT теряет (маленькое фото не доезжало)
         base = os.path.join(work, key + "-base.png") if pid in FACE else out
-        r = _gen(base, pf, [os.path.join(SRC, PEOPLE[pid][0]), os.path.join(SRC, tpl)], os.path.join(work, key + ".chat.txt"))
+        r = _gen(base, pf, [ref1, os.path.join(SRC, tpl)],os.path.join(work, key + ".chat.txt"))
         if pid in FACE and os.path.isfile(base):
             pair = os.path.join(work, key + "-pair.png"); _pair(base, os.path.join(SRC, FACE[pid][0]), pair)
             sf = os.path.join(work, key + "-swap.txt")
