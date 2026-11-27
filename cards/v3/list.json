@@ -2,7 +2,10 @@
  "kom": [
   "cards/v3/p01-kom.webp",
   "cards/v3/p02-kom.webp",
-  "cards/v3/p05-kom.webp"
+  "cards/v3/p05-kom.webp",
+  "cards/v3/p08-kom.webp",
+  "cards/v3/p09-kom.webp",
+  "cards/v3/p10-kom.webp"
  ],
  "maf": [
   "cards/v3/p01-maf.webp",
@@ -10,6 +13,8 @@
   "cards/v3/p03-maf.webp",
   "cards/v3/p04-maf.webp",
   "cards/v3/p05-maf.webp",
+  "cards/v3/p10-maf.webp",
+  "cards/v3/p11-maf.webp",
   "cards/v3/p12-maf.webp"
  ],
  "man": [
@@ -18,7 +23,9 @@
   "cards/v3/p03-man.webp",
   "cards/v3/p04-man.webp",
   "cards/v3/p05-man.webp",
-  "cards/v3/p06-man.webp"
+  "cards/v3/p06-man.webp",
+  "cards/v3/p08-man.webp",
+  "cards/v3/p09-man.webp"
  ],
  "mir": [
   "cards/v3/p01-mir.webp",
@@ -26,13 +33,18 @@
   "cards/v3/p03-mir.webp",
   "cards/v3/p04-mir.webp",
   "cards/v3/p05-mir.webp",
-  "cards/v3/p08-mir.webp"
+  "cards/v3/p08-mir.webp",
+  "cards/v3/p09-mir.webp",
+  "cards/v3/p10-mir.webp"
  ],
  "doc": [
   "cards/v3/p02-doc.webp",
   "cards/v3/p03-doc.webp",
   "cards/v3/p04-doc.webp",
   "cards/v3/p05-doc.webp",
-  "cards/v3/p06-doc.webp"
+  "cards/v3/p06-doc.webp",
+  "cards/v3/p08-doc.webp",
+  "cards/v3/p09-doc.webp",
+  "cards/v3/p10-doc.webp"
  ]
 }
