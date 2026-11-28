@@ -28,13 +28,10 @@
   "cards/v3/p17-kom.webp?v=76048015"
  ],
  "kur": [
-  "cards/v3/p01-kur.webp?v=f15f5fee",
-  "cards/v3/p03-kur.webp?v=43ce1aa0",
-  "cards/v3/p04-kur.webp?v=70e56a62",
-  "cards/v3/p06-kur.webp?v=45cb9eb4",
-  "cards/v3/p08-kur.webp?v=2db952a7",
-  "cards/v3/p12-kur.webp?v=1c22657f",
-  "cards/v3/p13-kur.webp?v=f47dbb97"
+  "cards/v3/p01-kur.webp?v=78fee835",
+  "cards/v3/p02-kur.webp?v=835d27f1",
+  "cards/v3/p03-kur.webp?v=4965de86",
+  "cards/v3/p04-kur.webp?v=0b219b60"
  ],
  "maf": [
   "cards/v3/p01-maf.webp?v=14d41dd4",
@@ -93,6 +90,19 @@
   "cards/v3/p12-pat.webp?v=50547d1e",
   "cards/v3/p13-pat.webp?v=d9997578"
  ],
+ "pri": [
+  "cards/v3/p01-pri.webp?v=5c307d00",
+  "cards/v3/p02-pri.webp?v=b6321616",
+  "cards/v3/p03-pri.webp?v=1eee1054",
+  "cards/v3/p04-pri.webp?v=660fc905",
+  "cards/v3/p05-pri.webp?v=f59b3ac2",
+  "cards/v3/p06-pri.webp?v=8de60a37",
+  "cards/v3/p08-pri.webp?v=1f94996d",
+  "cards/v3/p09-pri.webp?v=109d4616",
+  "cards/v3/p11-pri.webp?v=bc08c4bc",
+  "cards/v3/p12-pri.webp?v=8e82fedd",
+  "cards/v3/p13-pri.webp?v=a6c22cac"
+ ],
  "doc": [
   "cards/v3/p02-doc.webp?v=a3aa7f66",
   "cards/v3/p03-doc.webp?v=4fa852fa",
@@ -109,16 +119,5 @@
   "cards/v3/p15-doc.webp?v=f73808f6",
   "cards/v3/p16-doc.webp?v=ff0509d1",
   "cards/v3/p17-doc.webp?v=91bb9e78"
- ],
- "pri": [
-  "cards/v3/p02-pri.webp?v=b6321616",
-  "cards/v3/p03-pri.webp?v=1eee1054",
-  "cards/v3/p04-pri.webp?v=660fc905",
-  "cards/v3/p05-pri.webp?v=f59b3ac2",
-  "cards/v3/p08-pri.webp?v=1f94996d",
-  "cards/v3/p09-pri.webp?v=109d4616",
-  "cards/v3/p11-pri.webp?v=bc08c4bc",
-  "cards/v3/p12-pri.webp?v=8e82fedd",
-  "cards/v3/p13-pri.webp?v=a6c22cac"
  ]
 }
