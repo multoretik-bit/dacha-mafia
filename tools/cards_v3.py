@@ -29,6 +29,8 @@ FACE = {"p11": ("p11-photo.png", "Матвей: густые тёмные поч
         "p18": ("p18-photo.png", "парень: короткая стрижка, виски коротко выбриты, тёмные волосы чуть вверх, худое вытянутое лицо, прямые тёмные брови, светлая кожа, лёгкая щетина; "
                 "на одном фото он в очках — на карточке БЕЗ очков"),
         "p17": ("pri.png", "Никита: справа его настоящая карточка — худощавое вытянутое лицо, тёмно-русые густые волосы, зачёсанные вверх с объёмом, тёмные брови, светлая кожа, молодой")}
+# 29.11: у кого нет своей карточки — основа берётся с готовой карточки этого человека-донора в той же роли, затем лицо с фото
+DONOR = {"p18": "p04"}
 # свою роль тоже перерисовать (старая карточка с непохожим лицом уходит из колоды, её место занимает v3)
 OWN_REDO = {"p12", "p14", "p05"}   # p05: своя куртизанка — образ поскромнее, перерисовать смелой
 # 27.11: роль в образе с настоящего фото (владелец прислал): склейка «карточка человека + фото образа» — картинка 1
@@ -151,7 +153,14 @@ def gen(only=None, limit=0):
         # лицо скрыто гримом (FACE): шаг 1 — карточка в стиле колоды, шаг 2 — лицо с настоящего фото.
         # Карточка и фото идут ОДНОЙ склейкой: второе вложение ChatGPT теряет (маленькое фото не доезжало)
         base = os.path.join(work, key + "-base.png") if pid in FACE else out
-        r = _gen(base, pf, [ref1, os.path.join(SRC, tpl)],os.path.join(work, key + ".chat.txt"))
+        donor = None
+        if pid in DONOR:                                  # своей карточки нет: основа — готовая карточка другого в этой роли (стиль колоды точный)
+            d = DONOR[pid]; own = PEOPLE[d][1]
+            donor = os.path.join(SRC, PEOPLE[d][0]) if rid == own else os.path.join(OUT, f"{d}-{rid}.png")
+        if donor and os.path.isfile(donor):
+            import shutil; shutil.copy(donor, base); r = subprocess.CompletedProcess([], 0, "", "")
+        else:
+            r = _gen(base, pf, [ref1, os.path.join(SRC, tpl)],os.path.join(work, key + ".chat.txt"))
         if pid in FACE and os.path.isfile(base):
             pair = os.path.join(work, key + "-pair.png"); _pair(base, os.path.join(SRC, FACE[pid][0]), pair)
             sf = os.path.join(work, key + "-swap.txt")
