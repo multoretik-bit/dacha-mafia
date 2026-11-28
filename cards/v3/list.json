@@ -7,6 +7,7 @@
   "cards/v3/p06-don.webp?v=cf28c038",
   "cards/v3/p08-don.webp?v=80bd7f20",
   "cards/v3/p09-don.webp?v=24828093",
+  "cards/v3/p10-don.webp?v=d8c5fff1",
   "cards/v3/p11-don.webp?v=52146993",
   "cards/v3/p12-don.webp?v=37f86cfa",
   "cards/v3/p13-don.webp?v=7ee3e80f"
@@ -31,7 +32,9 @@
   "cards/v3/p01-kur.webp?v=78fee835",
   "cards/v3/p02-kur.webp?v=835d27f1",
   "cards/v3/p03-kur.webp?v=4965de86",
-  "cards/v3/p04-kur.webp?v=0b219b60"
+  "cards/v3/p04-kur.webp?v=0b219b60",
+  "cards/v3/p08-kur.webp?v=9c95f402",
+  "cards/v3/p09-kur.webp?v=94ab2541"
  ],
  "maf": [
   "cards/v3/p01-maf.webp?v=14d41dd4",
@@ -86,6 +89,7 @@
   "cards/v3/p06-pat.webp?v=578ea014",
   "cards/v3/p08-pat.webp?v=eb53697a",
   "cards/v3/p09-pat.webp?v=77628898",
+  "cards/v3/p10-pat.webp?v=4df6e4ea",
   "cards/v3/p11-pat.webp?v=f22fbe7f",
   "cards/v3/p12-pat.webp?v=50547d1e",
   "cards/v3/p13-pat.webp?v=d9997578"
@@ -99,6 +103,7 @@
   "cards/v3/p06-pri.webp?v=8de60a37",
   "cards/v3/p08-pri.webp?v=1f94996d",
   "cards/v3/p09-pri.webp?v=109d4616",
+  "cards/v3/p10-pri.webp?v=58361da5",
   "cards/v3/p11-pri.webp?v=bc08c4bc",
   "cards/v3/p12-pri.webp?v=8e82fedd",
   "cards/v3/p13-pri.webp?v=a6c22cac"
