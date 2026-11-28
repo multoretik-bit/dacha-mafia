@@ -5552,7 +5552,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261128073238"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261128073359"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -9028,8 +9028,8 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
       if (S.view === "hub") { drawWeek(); drawHubGames(); }
       return;
     }
-    // мафия: тап по названию — сама игра («я ведущий / я игрок»); лица и «N идут» — список записавшихся
-    if (kind === "mafia" && e.target.closest(".wk-main")) { haptic("tap"); return go("home"); }
+    // любая игра: тап по названию — сама игра («я ведущий / я игрок»), как плитка в «Ивентах»; лица и «N идут» — список записавшихся
+    if (e.target.closest(".wk-main")) { haptic("tap"); return kind === "mafia" ? go("home") : go("sport", kind); }
     if (e.target.closest("[data-wopen], .wk-faces, .wk-n")) return openEvent(kind, id);
   };
   const drawHubGames = () => {
