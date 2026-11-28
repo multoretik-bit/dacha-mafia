@@ -1277,11 +1277,6 @@ html:not(.hw) .topbar { background: color-mix(in srgb, #FFF4D6 80%, transparent)
 
 .rate-btn { color: #B07A00; background: #FFF6DA; box-shadow: 0 0 0 1px #F5DFA0, 0 4px 12px -6px rgba(176,122,0,.45); }
 .rate-btn svg { width: 22px; height: 22px; }
-.ev-togame { display: flex; align-items: center; gap: 12px; width: 100%; margin: 12px 0 0; padding: 14px 16px; border-radius: 18px; background: var(--navy-ink, #0B1B4D); color: #fff; text-align: left; }
-.ev-togame b { display: block; font: 800 16px/1.2 var(--f-body); }
-.ev-togame small { display: block; margin-top: 2px; font: 600 12.5px/1.3 var(--f-body); opacity: .75; }
-.ev-togame .dl-go { margin-left: auto; font-size: 22px; opacity: .8; }
-.ev-togame:active { transform: scale(.98); }
 .deck-link { display: flex; align-items: center; gap: 10px; margin: 6px auto 0; padding: 6px 14px 6px 6px; border-radius: 999px; color: var(--muted); font-weight: 800; font-size: 13.5px; }
 .deck-link .ml-ic { width: 32px; height: 32px; border-radius: 10px; }
 .deck-link .ml-ic svg { width: 17px; height: 17px; }
@@ -5557,7 +5552,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261128072840"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261128073042"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -9049,7 +9044,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
         <span class="gt-code">${M.code}</span><b class="gt-name">${M.name}</b><small class="gt-next">${line(k)}</small></button>`;
     }).join("") + `<button class="game-tile g-shron" type="button" data-game="shron"><img class="gt-art" src="shron/cover.svg?v=1" alt="" aria-hidden="true"><span class="gt-code">BNK · 4–16 игроков</span><b class="gt-name">Бункерные</b><small class="gt-next">${sp.events.some((e) => e.sport === "bunker" && e.status !== "removed" && stillOn(e)) ? line("bunker") : "кто останется снаружи?"}</small></button>`;
   };
-  $("hubGames").onclick = (e) => { const b = e.target.closest("[data-game]"); if (!b) return; haptic("tap"); b.dataset.game === "mafia" ? (() => { const n = me && ev.list.find((x) => x.status === "open" && stillOn(x)); n ? openEvent("mafia", n.id) : go("home"); })() : b.dataset.game === "shron" ? go("sport", "bunker") : go("sport", b.dataset.game); };
+  $("hubGames").onclick = (e) => { const b = e.target.closest("[data-game]"); if (!b) return; haptic("tap"); b.dataset.game === "mafia" ? go("home") : b.dataset.game === "shron" ? go("sport", "bunker") : go("sport", b.dataset.game); };
 
   /* ---------- birthdays (day + month only) ---------- */
   const bdays = new Map(); let bdaysAt = 0;
@@ -14219,8 +14214,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
         <div class="ev-act" style="padding-top:12px">${mine ? `${mineTag(e)}<button class="linkish" type="button" data-leave>не смогу</button>` : joinBtns("data-join", host, off ? "disabled" : "")}</div>
         ${myRoleOn(e) === "player" && !off ? `<div class="wk-pay" style="padding:0 16px 14px">${payBtn("mafia", e)}</div>` : ""}
         ${host ? editHTML(e) : ""}
-      </div></article>
-      <button class="ev-togame" type="button" data-togame><span><b>Играть</b><small>${host ? "раздать карты как ведущий или войти по коду" : "войти за стол по коду и получить карту"}</small></span><span class="dl-go">›</span></button>`;
+      </div></article>`;
   };
   const drawPaySettings = () => {
     const box = $("paySettings");
@@ -14305,7 +14299,6 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
   $("eventsList").addEventListener("click", (e) => {
     const day = e.target.closest("[data-sel]");
     if (day) { ev.sel = day.dataset.sel; ev.editing = null; drawEvents(); return; }
-    if (e.target.closest("[data-togame]")) { haptic("tap"); return go("home"); }
     const card = e.target.closest("[data-ev]"); if (!card) return;
     const id = card.dataset.ev, b = e.target.closest("button"); if (!b) return;
     const event = ev.list.find((x) => x.id === id);
