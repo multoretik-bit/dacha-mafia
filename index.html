@@ -5051,9 +5051,10 @@ html.ui2 .lz { border-radius: 26px; }
 .lz-h span + span { animation-delay: .12s; }
 .lz-d { display: flex; align-items: center; gap: 10px; margin-top: 8px; font: 600 15px/1 Oswald, var(--f-body); letter-spacing: .03em; color: rgba(255, 255, 255, .88); animation: lzUp .9s .3s cubic-bezier(.2, .7, .2, 1) both; }
 .lz-d i { width: 1px; height: 13px; background: rgba(255, 255, 255, .5); }
-.lz-f { position: relative; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 16px 14px; max-width: 70%; }
-.lz-n { display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0; border: 0; background: none; color: rgba(255, 255, 255, .85); font: 700 12px/1.2 var(--f-body); text-align: left; }
-.lz-faces { display: flex; } .lz-faces > * { width: 24px !important; height: 24px !important; margin-left: -7px; border: 2px solid #1a1430; border-radius: 50%; } .lz-faces > :first-child { margin-left: 0; }
+.lz-f { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px 14px 16px; }
+.lz-n { display: flex; align-items: center; gap: 4px; min-height: 40px; margin-left: auto; padding: 4px; border: 0; border-radius: 999px; background: rgba(14, 10, 32, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); cursor: pointer; }
+.lz-faces { gap: 4px; } .lz-faces > *, .lz-faces > * + * { width: 30px; height: 30px; margin: 0; font-size: 13px; box-shadow: none; } .lz-faces .prem .ava { width: 30px; height: 30px; }
+.lz-more { min-width: 30px; height: 30px; padding: 0 6px; border-radius: 15px; display: grid; place-items: center; background: rgba(255, 255, 255, .16); color: #fff; font: 800 12px/1 var(--f-body); font-style: normal; }
 .lz-go { flex: none; min-height: 38px; padding: 0 18px; border: 0; border-radius: 999px; background: #FFC83D; color: #1b1530; font: 800 14px/1 var(--f-body); }
 .lz-go:active { transform: scale(.97); }
 .lz-in { display: flex; align-items: center; gap: 10px; font: 800 13px/1 var(--f-body); color: #FFC83D; }
@@ -5578,7 +5579,7 @@ html.ui2 .lz { border-radius: 26px; }
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261129105750"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261129121728"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -8984,7 +8985,7 @@ html.ui2 .lz { border-radius: 26px; }
       <div class="lz-img"><video src="poster-lz.mp4?v=2" poster="poster-lz-wide.webp?v=1" muted loop playsinline ${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : "autoplay"} preload="auto" aria-hidden="true"></video></div>
       <div class="lz-t"><h2 class="lz-h"><span>Последний</span><span>заезд</span></h2><div class="lz-d"><span>12 декабря</span><i></i><span>${hm(e.start_time)}</span></div><div class="lz-cd" aria-label="до игры"></div></div>
       <div class="lz-f">${mine ? `<span class="lz-in">ты в списке<button class="lz-out" type="button" data-wleave>не смогу</button></span>` : `<button class="lz-go" type="button" data-join>Записаться</button>`}
-      ${list.length ? `<button class="lz-n" type="button" data-lzopen><span class="lz-faces">${list.slice(0, 3).map((x) => avaP(x.profiles || {})).join("")}</span>${goingN(list)}</button>` : ""}</div></article>`;
+      ${list.length ? `<button class="lz-n" type="button" data-lzopen aria-label="${goingN(list)}, кто записан"><span class="wk-faces lz-faces">${list.slice(0, 4).map((x) => avaP(x.profiles || {})).join("")}</span>${heads(list) > 4 ? `<i class="lz-more">+${heads(list) - 4}</i>` : ""}</button>` : ""}</div></article>`;
     if (box.dataset.h !== html) {   // без перерисовки анимация не перезапускается
       box.innerHTML = html; box.dataset.h = html;
       const v = box.querySelector("video");   // в Telegram autoplay из innerHTML срабатывает не везде — звук выключаем и запускаем сами
