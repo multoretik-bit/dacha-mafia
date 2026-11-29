@@ -5040,9 +5040,11 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 .lz { position: relative; display: block; margin: 0 0 14px; min-height: 172px; border-radius: 22px; overflow: hidden; background: #1a1430; color: #fff; isolation: isolate; cursor: pointer; box-shadow: var(--sh); }
 html.ui2 .lz { border-radius: 26px; }
 .lz-img { position: absolute; inset: 0; z-index: -2; }
-.lz-img img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; display: block; transform-origin: 64% 60%; animation: lzZoom 28s ease-in-out infinite alternate; }
+.lz-img video { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; display: block; transform-origin: 64% 60%; animation: lzZoom 28s ease-in-out infinite alternate; pointer-events: none; }
+.lz-cd { display: flex; align-items: baseline; gap: 2px; margin-top: 9px; font: 700 17px/1 Oswald, var(--f-body); font-variant-numeric: tabular-nums; color: #FFC83D; animation: lzUp .9s .45s cubic-bezier(.2, .7, .2, 1) both; }
+.lz-cd small { margin: 0 6px 0 1px; font: 600 11px/1 var(--f-body); color: rgba(255, 255, 255, .7); }
+.lz-cd .lz-cs { margin-left: 1px; min-width: 2ch; font-size: 12px; color: rgba(255, 200, 61, .65); }
 .lz::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(14, 10, 32, .88) 0%, rgba(14, 10, 32, .62) 38%, rgba(14, 10, 32, 0) 62%); }
-.lz-glow { position: absolute; z-index: -1; right: -4%; top: 18%; width: 46%; height: 70%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 196, 92, .28), rgba(255, 196, 92, 0)); animation: lzGlow 3.6s ease-in-out infinite alternate; pointer-events: none; }
 .lz-t { position: relative; padding: 16px 16px 0; max-width: 62%; }
 .lz-h { margin: 0; font: 800 22px/1.05 Unbounded, var(--f-body); letter-spacing: -.01em; }
 .lz-h span { display: block; animation: lzUp .9s cubic-bezier(.2, .7, .2, 1) both; }
@@ -5058,9 +5060,8 @@ html.ui2 .lz { border-radius: 26px; }
 .lz-out { min-height: 36px; padding: 0; border: 0; background: none; color: rgba(255, 255, 255, .7); font: 600 12px/1 var(--f-body); text-decoration: underline; text-underline-offset: 3px; }
 .lz :focus-visible { outline: 2px solid #FFC83D; outline-offset: 3px; }
 @keyframes lzZoom { from { transform: scale(1); } to { transform: scale(1.07); } }
-@keyframes lzGlow { from { opacity: .45; } to { opacity: 1; } }
 @keyframes lzUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .lz-img img, .lz-glow, .lz-h span, .lz-d { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .lz-img video, .lz-h span, .lz-d, .lz-cd { animation: none; } }
 </style>
 </head>
 <body>
@@ -5578,7 +5579,7 @@ html.ui2 .lz { border-radius: 26px; }
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261129104125"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261129104659"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -8981,12 +8982,26 @@ html.ui2 .lz { border-radius: 26px; }
     const e = ev.list.find((x) => x.day === LZ_DAY && x.status === "open");
     if (!me || !e || Date.now() > Date.parse(`${LZ_DAY}T23:30:00+07:00`)) { box.innerHTML = ""; return; }
     const list = e.signups || [], mine = isMine(e), html = `<article class="lz" data-ev="${e.id}" aria-label="Последний заезд, 12 декабря">
-      <div class="lz-img"><img src="poster-lz-wide.webp?v=1" alt="" draggable="false"></div><span class="lz-glow" aria-hidden="true"></span>
-      <div class="lz-t"><h2 class="lz-h"><span>Последний</span><span>заезд</span></h2><div class="lz-d"><span>12 декабря</span><i></i><span>${hm(e.start_time)}</span></div></div>
+      <div class="lz-img"><video src="poster-lz.mp4?v=1" poster="poster-lz-wide.webp?v=1" muted loop playsinline ${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : "autoplay"} preload="auto" aria-hidden="true"></video></div>
+      <div class="lz-t"><h2 class="lz-h"><span>Последний</span><span>заезд</span></h2><div class="lz-d"><span>12 декабря</span><i></i><span>${hm(e.start_time)}</span></div><div class="lz-cd" aria-label="до игры"></div></div>
       <div class="lz-f">${mine ? `<span class="lz-in">ты в списке<button class="lz-out" type="button" data-wleave>не смогу</button></span>` : `<button class="lz-go" type="button" data-join>Записаться</button>`}
       ${list.length ? `<button class="lz-n" type="button" data-lzopen><span class="lz-faces">${list.slice(0, 3).map((x) => avaP(x.profiles || {})).join("")}</span>${goingN(list)}</button>` : ""}</div></article>`;
-    if (box.dataset.h !== html) { box.innerHTML = html; box.dataset.h = html; }   // без перерисовки анимация не перезапускается
+    if (box.dataset.h !== html) {   // без перерисовки анимация не перезапускается
+      box.innerHTML = html; box.dataset.h = html;
+      const v = box.querySelector("video");   // в Telegram autoplay из innerHTML срабатывает не везде — звук выключаем и запускаем сами
+      if (v && !matchMedia("(prefers-reduced-motion: reduce)").matches) { v.muted = true; v.play?.().catch(() => {}); }
+    }
+    const at = Date.parse(`${LZ_DAY}T${hm(e.start_time) || "20:00"}:00+07:00`);
+    const tick = () => {
+      const el = box.querySelector(".lz-cd"); if (!el) { clearInterval(lzTimer); lzTimer = 0; return; }
+      let ms = at - Date.now();
+      if (ms <= 0) { el.innerHTML = `<b>уже идёт!</b>`; return; }
+      const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, sec = Math.floor(ms / 1e3) % 60, cs = Math.floor(ms / 10) % 100;
+      el.innerHTML = `<b>${d}</b><small>д</small><b>${pad(h)}</b><small>ч</small><b>${pad(m)}</b><small>м</small><b>${pad(sec)}</b><small>с</small><b class="lz-cs">${pad(cs)}</b>`;
+    };
+    tick(); if (!lzTimer) lzTimer = setInterval(tick, 53);
   };
+  let lzTimer = 0;
   $("hubPoster").onclick = async (x) => {
     const card = x.target.closest("[data-ev]"); if (!card) return;
     const id = card.dataset.ev, redraw = () => { if (S.view === "hub") { drawWeek(); drawHubGames(); } };
