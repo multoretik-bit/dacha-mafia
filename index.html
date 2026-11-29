@@ -5040,7 +5040,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 .lz { position: relative; display: block; margin: 0 0 14px; min-height: 172px; border-radius: 22px; overflow: hidden; background: #1a1430; color: #fff; isolation: isolate; cursor: pointer; box-shadow: var(--sh); }
 html.ui2 .lz { border-radius: 26px; }
 .lz-img { position: absolute; inset: 0; z-index: -2; }
-.lz-img video { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; display: block; transform-origin: 64% 60%; animation: lzZoom 28s ease-in-out infinite alternate; pointer-events: none; }
+.lz-img video { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; display: block; pointer-events: none; }
 .lz-cd { display: flex; align-items: baseline; gap: 2px; margin-top: 9px; font: 700 17px/1 Oswald, var(--f-body); font-variant-numeric: tabular-nums; color: #FFC83D; animation: lzUp .9s .45s cubic-bezier(.2, .7, .2, 1) both; }
 .lz-cd small { margin: 0 6px 0 1px; font: 600 11px/1 var(--f-body); color: rgba(255, 255, 255, .7); }
 .lz-cd .lz-cs { margin-left: 1px; min-width: 2ch; font-size: 12px; color: rgba(255, 200, 61, .65); }
@@ -5059,9 +5059,8 @@ html.ui2 .lz { border-radius: 26px; }
 .lz-in { display: flex; align-items: center; gap: 10px; font: 800 13px/1 var(--f-body); color: #FFC83D; }
 .lz-out { min-height: 36px; padding: 0; border: 0; background: none; color: rgba(255, 255, 255, .7); font: 600 12px/1 var(--f-body); text-decoration: underline; text-underline-offset: 3px; }
 .lz :focus-visible { outline: 2px solid #FFC83D; outline-offset: 3px; }
-@keyframes lzZoom { from { transform: scale(1); } to { transform: scale(1.07); } }
 @keyframes lzUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .lz-img video, .lz-h span, .lz-d, .lz-cd { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .lz-h span, .lz-d, .lz-cd { animation: none; } }
 </style>
 </head>
 <body>
@@ -5579,7 +5578,7 @@ html.ui2 .lz { border-radius: 26px; }
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261129104659"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261129105750"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -8982,7 +8981,7 @@ html.ui2 .lz { border-radius: 26px; }
     const e = ev.list.find((x) => x.day === LZ_DAY && x.status === "open");
     if (!me || !e || Date.now() > Date.parse(`${LZ_DAY}T23:30:00+07:00`)) { box.innerHTML = ""; return; }
     const list = e.signups || [], mine = isMine(e), html = `<article class="lz" data-ev="${e.id}" aria-label="Последний заезд, 12 декабря">
-      <div class="lz-img"><video src="poster-lz.mp4?v=1" poster="poster-lz-wide.webp?v=1" muted loop playsinline ${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : "autoplay"} preload="auto" aria-hidden="true"></video></div>
+      <div class="lz-img"><video src="poster-lz.mp4?v=2" poster="poster-lz-wide.webp?v=1" muted loop playsinline ${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : "autoplay"} preload="auto" aria-hidden="true"></video></div>
       <div class="lz-t"><h2 class="lz-h"><span>Последний</span><span>заезд</span></h2><div class="lz-d"><span>12 декабря</span><i></i><span>${hm(e.start_time)}</span></div><div class="lz-cd" aria-label="до игры"></div></div>
       <div class="lz-f">${mine ? `<span class="lz-in">ты в списке<button class="lz-out" type="button" data-wleave>не смогу</button></span>` : `<button class="lz-go" type="button" data-join>Записаться</button>`}
       ${list.length ? `<button class="lz-n" type="button" data-lzopen><span class="lz-faces">${list.slice(0, 3).map((x) => avaP(x.profiles || {})).join("")}</span>${goingN(list)}</button>` : ""}</div></article>`;
