@@ -5036,6 +5036,30 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 .an-go { display: grid; gap: 10px; }
 .ce-go.own { display: grid; gap: 8px; justify-items: center; }
 .ev-host-pick { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .ev-host-pick > span { font: 700 12px/1 var(--f-body); color: var(--muted); } .ev-host-pick b { flex: 1; font: 800 14px/1.2 var(--f-body); }
+/* 29.11: постер-анонс «Последний заезд» на главной (мафия 12.12) */
+.lz { position: relative; display: block; margin: 0 0 16px; border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 5; background: #231c4a; color: #fff; isolation: isolate; cursor: pointer; box-shadow: 0 14px 32px -16px rgba(35, 24, 90, .6); }
+.lz-img { position: absolute; inset: 0; z-index: -2; }
+.lz-img img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: 50% 78%; animation: lzZoom 28s ease-in-out infinite alternate; }
+.lz::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(22, 16, 54, .45) 0%, rgba(22, 16, 54, 0) 34%, rgba(8, 6, 18, 0) 60%, rgba(8, 6, 18, .82) 100%); }
+.lz-glow { position: absolute; z-index: -1; left: 52%; top: 58%; width: 46%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 196, 92, .32), rgba(255, 196, 92, 0)); animation: lzGlow 3.6s ease-in-out infinite alternate; pointer-events: none; }
+.lz-t { position: absolute; left: 22px; right: 22px; top: 24px; }
+.lz-h { margin: 0; font: 800 clamp(28px, 9vw, 38px)/1.02 Unbounded, var(--f-body); letter-spacing: -.015em; }
+.lz-h span { display: block; animation: lzUp .9s cubic-bezier(.2, .7, .2, 1) both; }
+.lz-h span + span { animation-delay: .12s; }
+.lz-d { display: flex; align-items: center; gap: 12px; margin-top: 12px; font: 600 18px/1 Oswald, var(--f-body); letter-spacing: .03em; color: rgba(255, 255, 255, .88); animation: lzUp .9s .3s cubic-bezier(.2, .7, .2, 1) both; }
+.lz-d i { width: 1px; height: 15px; background: rgba(255, 255, 255, .5); }
+.lz-f { position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.lz-n { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; color: rgba(255, 255, 255, .9); font: 700 14px/1.2 var(--f-body); text-align: left; }
+.lz-faces { display: flex; } .lz-faces > * { width: 28px !important; height: 28px !important; margin-left: -8px; border: 2px solid #1a1430; border-radius: 50%; } .lz-faces > :first-child { margin-left: 0; }
+.lz-go { flex: none; min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: #FFC83D; color: #1b1530; font: 800 15px/1 var(--f-body); }
+.lz-go:active { transform: scale(.97); }
+.lz-in { display: flex; align-items: center; gap: 12px; font: 800 14px/1 var(--f-body); color: #FFC83D; }
+.lz-out { min-height: 44px; padding: 0; border: 0; background: none; color: rgba(255, 255, 255, .7); font: 600 13px/1 var(--f-body); text-decoration: underline; text-underline-offset: 3px; }
+.lz :focus-visible { outline: 2px solid #FFC83D; outline-offset: 3px; }
+@keyframes lzZoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+@keyframes lzGlow { from { opacity: .45; } to { opacity: 1; } }
+@keyframes lzUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lz-img img, .lz-glow, .lz-h span, .lz-d { animation: none; } }
 </style>
 </head>
 <body>
@@ -5078,6 +5102,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
       <img class="hub-logo" src="logo-dacha-hub.webp?v=2" alt="DACHA" draggable="false">
       <p class="hub-tag">Дом, вдали от дома</p>
     </div>
+    <div id="hubPoster"></div>
     <div id="hubHello"></div>
     <div id="hubInv"></div>
     <div id="hubTrips" class="tr-list"></div>
@@ -5552,7 +5577,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261129063307"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261129103608"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -8948,6 +8973,32 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
   $("goReq").onclick = () => go("requests");
   $("gameOnHub").onclick = () => go(canHost() && S.on.gameId ? "host" : "player");
 
+  // 29.11: постер-анонс последней мафии (12.12) — висит на главной до конца вечера игры
+  const LZ_DAY = "2026-12-12";
+  const drawPoster = () => {
+    const box = $("hubPoster"); if (!box) return;
+    const e = ev.list.find((x) => x.day === LZ_DAY && x.status === "open");
+    if (!me || !e || Date.now() > Date.parse(`${LZ_DAY}T23:30:00+07:00`)) { box.innerHTML = ""; return; }
+    const list = e.signups || [], mine = isMine(e), html = `<article class="lz" data-ev="${e.id}" aria-label="Последний заезд, 12 декабря">
+      <div class="lz-img"><img src="poster-lz.webp?v=1" alt="" draggable="false"></div><span class="lz-glow" aria-hidden="true"></span>
+      <div class="lz-t"><h2 class="lz-h"><span>Последний</span><span>заезд</span></h2><div class="lz-d"><span>12 декабря</span><i></i><span>${hm(e.start_time)}</span></div></div>
+      <div class="lz-f"><button class="lz-n" type="button" data-lzopen>${list.length ? `<span class="lz-faces">${list.slice(0, 4).map((x) => avaP(x.profiles || {})).join("")}</span>${goingN(list)}` : "ещё никто не записался"}</button>
+      ${mine ? `<span class="lz-in">ты в списке<button class="lz-out" type="button" data-wleave>не смогу</button></span>` : `<button class="lz-go" type="button" data-join>Записаться</button>`}</div></article>`;
+    if (box.dataset.h !== html) { box.innerHTML = html; box.dataset.h = html; }   // без перерисовки анимация не перезапускается
+  };
+  $("hubPoster").onclick = async (x) => {
+    const card = x.target.closest("[data-ev]"); if (!card) return;
+    const id = card.dataset.ev, redraw = () => { if (S.view === "hub") { drawWeek(); drawHubGames(); } };
+    if (x.target.closest("[data-wleave]")) return leaveDate("mafia", id, redraw);
+    if (x.target.closest("[data-join]")) {
+      haptic("tap");
+      const { error } = await sb.from("signups").insert({ event_id: id, user_id: me.id, role: "player" });
+      if (error) return toast("Не получилось: " + humanErr(error));
+      await loadEvents(); redraw();
+      return toast("Записал тебя на последний заезд", { label: "оплатить", run: () => go("events") });
+    }
+    haptic("tap"); openEvent("mafia", id);
+  };
   let weekSel = null;
   const weekItems = (day) => [
     ...ce.list.filter((e) => e.status === "approved" && ceDates(e, day, day).length).map((e) => ({ kind: "community", e, time: hm(e.start_time), day })),
@@ -8990,6 +9041,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
       done?.();
     } });
   const drawWeek = () => {
+    try { drawPoster(); } catch {}
     const t = bkkToday(), days = Array.from({ length: 7 }, (_, i) => addDays(t, i));
     if (!weekSel || !days.includes(weekSel)) weekSel = days.find((d) => weekItems(d).length) || t;
     $("weekDays").innerHTML = days.map((d) => {
