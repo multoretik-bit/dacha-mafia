@@ -5615,7 +5615,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261203123029"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261203125730"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -5996,7 +5996,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
   // the back button walks back through the screens you opened, down to the DACHA main page
   const navStack = [];
   let navBack = false, navReady = false;
-  const goBack = () => { haptic("tap"); const t = navStack.pop(); navBack = true; try { go(t ? t.v : "hub", t?.a); } finally { navBack = false; } };
+  const goBack = () => { haptic("tap"); if (window.__pcBack) return window.__pcBack(); const t = navStack.pop(); navBack = true; try { go(t ? t.v : "hub", t?.a); } finally { navBack = false; } };
   const FP = { list: [], order: [], pos: 0, on: false, t: 0, d: 0, shuffle: false, repeat: 0, panel: "cover", audio: null, lyr: -1, covers: null, drag: false };
   const FP_BAR = ["hub", "fm", "home", "sport", "sportrate", "sportlist", "profile", "crew", "ratings", "people", "inbox", "events"];
   const fpBar = (view) => { if (FP.list.length) fpSave(true); const show = !!FP.list.length && FP_BAR.includes(view); $("fmMini").hidden = !show; document.body.classList.toggle("fm-mini-on", show); };
@@ -6337,6 +6337,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     $("profStats").innerHTML = `<div><b>${row.games}</b><small>${plural(row.games, "игра", "игры", "игр")}</small></div><div><b>${row.wins}</b><small>${plural(row.wins, "победа", "победы", "побед")}</small></div>${row.games >= 5 ? `<div><b>${rate}%</b><small>побед</small></div>` : `<div><b>—</b><small>% побед с 5 игр</small></div>`}`;
     try { ui2Profile(id, isMe, row, 1); } catch {}
     try { dxPassport(id, extra); } catch {}
+    try { pcRow(isMe); } catch {}
     $("profRoles").innerHTML = (stats || []).length
       ? stats.map((s) => {
           const art = ART[s.role_id];
@@ -8868,6 +8869,19 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
   };
   // the dachnik's passport in the profile: a stamp (the dacha's tag) for every dacha the person is in, with the date they joined
   const DX_PASS_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.500" y="2.500" width="15" height="19" rx="2.500"/><circle cx="12" cy="10.500" r="3.600"/><path d="M8.400 10.500h7.200M12 6.900c-1.300 1.100-1.300 6.100 0 7.200M12 6.900c1.300 1.100 1.300 6.100 0 7.200M9 17.500h6"/></svg>';
+  // 03.12 БЕТА (видит только @tivishka): коллекция бумажных карт — сфоткал настоящую карту, она появилась в коллекции. Экран и нейросеть — scan/scan.js
+  const PC_V = "1";
+  const pcRow = async (isMe) => {
+    let el = $("pcRow"); if (!isMe || !canGrant) { el?.remove(); return; }
+    const host = $("dxPass") || document.getElementById("ui2Lvl") || $("profStats"); if (!host) return;
+    if (!el) { el = document.createElement("button"); el.type = "button"; el.id = "pcRow"; el.className = "dx-pass";
+      el.onclick = async () => { haptic("tap"); try { (await import("./scan/scan.js?v=" + PC_V)).open({ sb, me, esc, haptic, toast, onChange: () => pcRow(true) }); } catch { toast("Не открылось. Проверь интернет"); } }; }
+    if (host.nextElementSibling !== el) host.after(el);
+    const put = (t) => { el.innerHTML = `<span class="dx-pass-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9.500" y="4" width="10" height="15" rx="2" transform="rotate(9 14.500 11.500)"/><path d="M7.300 6.200 5.600 6.700a2 2 0 0 0-1.300 2.500l3 9.600a2 2 0 0 0 2.300 1.300"/></svg></span><span class="dx-pass-t"><b>Бумажные карты</b><small>${t}</small></span><span class="dx-pass-go">открыть</span>`; };
+    if (!el.innerHTML) put("сфоткай и собери все");
+    const { data } = await sb.from("paper_cards").select("card").eq("user_id", me.id), n = (data || []).length;
+    if (el.isConnected) put(n ? `${n} ${plural(n, "карта", "карты", "карт")} в коллекции` : "сфоткай и собери все");
+  };
   const dxPassport = (id, extra) => {
     let el = $("dxPass"); const host = document.getElementById("ui2Lvl") || $("profStats");
     if (!dxOn() || !host) { el?.remove(); return; }

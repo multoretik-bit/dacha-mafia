@@ -4,3 +4,8 @@
 исходники карт/
 tiles_src/
 .secrets/
+
+tools/scan/bg/
+tools/scan/*.npz
+tools/scan/net.onnx
+tools/scan/__pycache__/
