@@ -647,7 +647,7 @@ async function dmDeliver(m: any) {
   ]);
   if (!to?.tg_id || !m.game_id) return;
   const { data: g } = await admin.from("world_games").select("kind, players").eq("id", m.game_id).maybeSingle();
-  const GN: Record<string, string> = { chess: "шахматы", checkers: "шашки", durak: "дурак", poker: "ривер" };
+  const GN: Record<string, string> = { nardy: "нарды", chess: "шахматы", checkers: "шашки", durak: "дурак", poker: "ривер" };
   const many = (g?.players || []).length > 2;
   const r: any = await tgApi("sendMessage", { chat_id: to.tg_id, parse_mode: "HTML",
     text: `💬 <b>${esc2(from?.nick || "Дачник")}</b> · ${GN[g?.kind] || "игра"}${many ? ` · чат стола (${g.players.length})` : ""}:\n${esc2(m.body)}\n\n<i>Ответь на это сообщение (свайп влево) — ответ ${many ? "увидят все за столом" : "придёт в игру"}</i>`,
@@ -725,7 +725,7 @@ async function inviteNotifyFrom(inv: any) {
     reply_markup: { inline_keyboard: [[{ text: "Открыть DACHA", web_app: { url: APP + "?v=invite&i=" + inv.id } }], ...(to?.tg_username ? [[{ text: "Написать в Telegram", url: "https://t.me/" + to.tg_username }]] : [])] } });
 }
 // somebody accepted my game invitation (sat at the table / «приду» / took the duel): the bot tells the one who invited, once
-const GAME_NAMES: Record<string, string> = { chess: "Шахматы", checkers: "Шашки", durak: "Дурак", poker: "Ривер", sea: "Морской бой", sea2: "Морской бой 2 на 2", magnat: "Дачный магнат" };
+const GAME_NAMES: Record<string, string> = { nardy: "Нарды", chess: "Шахматы", checkers: "Шашки", durak: "Дурак", poker: "Ривер", sea: "Морской бой", sea2: "Морской бой 2 на 2", magnat: "Дачный магнат" };
 async function gameAnswered(req: Request, body: any) {
   const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
   const { data: { user } } = await admin.auth.getUser(jwt);

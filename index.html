@@ -3956,15 +3956,15 @@ html.ui2 .w-gtiles > .w-gtile { animation: u2in .35s cubic-bezier(.2,.8,.2,1) ba
 
 /* UI2 «Игры»: the same rhythm as the home page — a wide block, then pairs */
 html.ui2 .w-gtiles { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 12px !important; }
-html.ui2 .w-gtile.g-sea, html.ui2 .w-gtile.g-magnat { grid-column: span 2 !important; min-height: 212px !important; }
-html.ui2 .w-gtile:not(.g-sea):not(.g-magnat) { min-height: 232px !important; padding: 14px !important; background-position: right center !important;
+html.ui2 .w-gtile.g-sea, html.ui2 .w-gtile.g-magnat, html.ui2 .w-gtile.g-nardy { grid-column: span 2 !important; min-height: 212px !important; }
+html.ui2 .w-gtile:not(.g-sea):not(.g-magnat):not(.g-nardy) { min-height: 232px !important; padding: 14px !important; background-position: right center !important;
   background-image: linear-gradient(0deg, rgba(4,12,60,.92) 0%, rgba(4,12,60,.7) 34%, rgba(4,12,60,0) 58%), var(--art, none) !important; }
-html.ui2 .w-gtile:not(.g-sea):not(.g-magnat) > .gt-name { font-size: 19px; }
-html.ui2 .w-gtile:not(.g-sea):not(.g-magnat) > .gt-next { max-width: 100%; font-size: 12px; }
-html.ui2 .w-gtile:not(.g-sea):not(.g-magnat) > .w-gacts { gap: 6px; margin-top: 10px; }
-html.ui2 .w-gtile:not(.g-sea):not(.g-magnat) > .w-gacts button { min-height: 42px; padding: 0 6px; font-size: 13px; border-radius: 13px; }
+html.ui2 .w-gtile:not(.g-sea):not(.g-magnat):not(.g-nardy) > .gt-name { font-size: 19px; }
+html.ui2 .w-gtile:not(.g-sea):not(.g-magnat):not(.g-nardy) > .gt-next { max-width: 100%; font-size: 12px; }
+html.ui2 .w-gtile:not(.g-sea):not(.g-magnat):not(.g-nardy) > .w-gacts { gap: 6px; margin-top: 10px; }
+html.ui2 .w-gtile:not(.g-sea):not(.g-magnat):not(.g-nardy) > .w-gacts button { min-height: 42px; padding: 0 6px; font-size: 13px; border-radius: 13px; }
 html.ui2 .w-gtile > .w-gacts button + button { background: rgba(11,27,77,.62); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5); }
-html.ui2 .w-gtile.g-sea > .w-gacts, html.ui2 .w-gtile.g-magnat > .w-gacts { max-width: 64%; }
+html.ui2 .w-gtile.g-sea > .w-gacts, html.ui2 .w-gtile.g-magnat > .w-gacts, html.ui2 .w-gtile.g-nardy > .w-gacts { max-width: 64%; }
 
 /* ========== UI2 · «Дачники»: я на карте ========== */
 .u2w { display: grid; gap: 14px; padding: 14px; border-radius: 24px; background: #fff; box-shadow: var(--sh); }
@@ -5067,6 +5067,73 @@ html.ui2 .lz { border-radius: 26px; }
 .lz :focus-visible { outline: 2px solid #FFC83D; outline-offset: 3px; }
 @keyframes lzUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .lz-h span, .lz-d, .lz-cd { animation: none; } }
+/* ========== «Нарды»: доска из дерева, пункты синие и красные, кости — на половине того, кто бросил ========== */
+.w-gtile.g-nardy { grid-column: span 2; min-height: 150px; background: linear-gradient(150deg, #9A63F0 0%, #6A35C9 48%, #2A0F66 100%); box-shadow: inset 0 0 0 2px rgba(255,200,61,.55), var(--sh); }
+.g-nardy { gap: 12px; }
+html.ui2[data-v="game"][data-g="nardy"] { --sky1: #7A3FD8; --sky2: #5326B0; --sky-ink: #fff; }
+html.ui2 .w-gtile.g-nardy { --gc: #6A35C9; --art: url("tiles/nardy.svg?v=1"); }
+.gg-art.nardy { gap: 4px; align-items: flex-start; } .gg-art.nardy .nd-die { width: 38px; height: 38px; transform: rotate(-10deg); } .gg-art.nardy .nd-die + .nd-die { transform: rotate(14deg); margin-top: 18px; }
+.nd-board { --ck: calc(var(--pw) - 2px); --ph: calc(var(--ck) * 5 + 8px); position: relative; display: grid; justify-content: center; align-content: center;
+  grid-template-columns: repeat(6, var(--pw)) 12px repeat(6, var(--pw)) 32px; grid-template-rows: var(--ph) 58px var(--ph);
+  padding: 9px 8px; border-radius: 20px; background: linear-gradient(145deg, #D08C4C, #8A5426); box-shadow: 0 0 0 3px #FFC83D, 0 18px 30px -18px rgba(40,10,60,.75);
+  user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.nd-board::before, .nd-board::after { content: ""; grid-row: 1 / 4; border-radius: 9px; box-shadow: inset 0 2px 5px rgba(80,40,0,.35);
+  background: repeating-linear-gradient(90deg, rgba(150,90,30,.06) 0 3px, transparent 3px 9px), linear-gradient(180deg, #F8E7C2, #F1D8A6); }
+.nd-board::before { grid-column: 1 / 7; } .nd-board::after { grid-column: 8 / 14; }
+.nd-pt { position: relative; z-index: 1; grid-row: 1; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; font: inherit; }
+.nd-pt.b { grid-row: 3; }
+.nd-tri { position: absolute; left: 1px; right: 1px; top: 0; height: 86%; background: #2F55C8; clip-path: polygon(0 0, 100% 0, 50% 100%); transition: background .15s; }
+.nd-pt.k1 .nd-tri { background: #E3263A; }
+.nd-pt.b .nd-tri { top: auto; bottom: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.nd-ck { position: absolute; z-index: 1; left: 50%; top: calc(var(--i) * var(--st) * var(--ck)); width: var(--ck); height: var(--ck); margin-left: calc(var(--ck) / -2); border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #FFFFFF, #F3E9D6 70%); box-shadow: inset 0 0 0 1.5px rgba(138,84,38,.4), inset 0 -2px 0 rgba(0,0,0,.1), 0 2px 3px rgba(60,25,0,.4); }
+.nd-pt.b .nd-ck { top: auto; bottom: calc(var(--i) * var(--st) * var(--ck)); }
+.nd-ck::after { content: ""; position: absolute; inset: 24%; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(138,84,38,.28); }
+.nd-ck.b { background: radial-gradient(circle at 36% 30%, #3F4C8F, #0B1B4D 70%); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.6), inset 0 -2px 0 rgba(0,0,0,.3), 0 2px 3px rgba(0,0,0,.45); }
+.nd-ck.b::after { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.25); }
+.nd-n { position: absolute; z-index: 2; left: 50%; top: calc(4 * var(--ck)); width: var(--ck); height: var(--ck); margin-left: calc(var(--ck) / -2); display: grid; place-items: center; font: 800 11px/1 var(--f-display); color: #0B1B4D; pointer-events: none; }
+.nd-n.b { color: #fff; } .nd-pt.b .nd-n { top: auto; bottom: calc(4 * var(--ck)); }
+/* what can move — a yellow ring on the top checker; the chosen one rises; where it can go — the point turns yellow */
+.nd-pt.src .nd-ck:last-of-type { box-shadow: inset 0 0 0 1.5px rgba(138,84,38,.4), 0 0 0 2.5px #FFC83D, 0 3px 6px rgba(60,25,0,.45); }
+.nd-pt.sel .nd-ck:last-of-type { box-shadow: 0 0 0 3px #FFC83D, 0 8px 12px -2px rgba(60,25,0,.6); transform: scale(1.12); z-index: 3; }
+.nd-pt.tgt .nd-tri { background: #FFC83D !important; animation: ndGlow 1s ease-in-out infinite alternate; }
+@keyframes ndGlow { to { filter: brightness(1.12) saturate(1.15); } }
+.nd-pt.last::before { content: ""; position: absolute; z-index: 2; left: 50%; top: -7px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #FFC83D; box-shadow: 0 0 0 1.5px #6B3C14; }
+.nd-pt.b.last::before { top: auto; bottom: -7px; }
+.nd-tray { grid-column: 14; grid-row: 1; margin: 0 0 0 6px; padding: 4px 3px; border: 0; border-radius: 8px; display: flex; flex-direction: column; gap: 1.5px;
+  background: rgba(40,16,0,.28); box-shadow: inset 0 2px 5px rgba(0,0,0,.4); cursor: default; }
+.nd-tray.b { grid-row: 3; flex-direction: column-reverse; }
+.nd-tray i { flex: 0 0 auto; height: calc((var(--ph) - 30px) / 15); min-height: 4px; border-radius: 2px; background: linear-gradient(90deg, #E9DCC2, #FFFFFF 45%, #E9DCC2); box-shadow: 0 1px 0 rgba(0,0,0,.25); }
+.nd-tray i.b { background: linear-gradient(90deg, #0B1B4D, #3F4C8F 45%, #0B1B4D); }
+.nd-tray.tgt { cursor: pointer; background: #FFC83D; box-shadow: 0 0 0 2px #fff, 0 0 16px rgba(255,200,61,.9); animation: ndGlow 1s ease-in-out infinite alternate; }
+.nd-side { grid-row: 2; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.nd-side.l { grid-column: 1 / 7; } .nd-side.r { grid-column: 8 / 14; }
+.nd-die { position: relative; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); width: 42px; height: 42px; padding: 7px; box-sizing: border-box; border-radius: 11px;
+  background: linear-gradient(150deg, #FFFFFF, #EFE9DD); box-shadow: inset 0 -3px 0 rgba(0,0,0,.09), 0 0 0 1.5px rgba(11,27,77,.12), 0 7px 12px -5px rgba(60,20,0,.6); transition: opacity .2s, transform .2s; }
+.nd-die i { width: 7px; height: 7px; margin: auto; border-radius: 50%; background: #0B1B4D; visibility: hidden; }
+.nd-die i.on { visibility: visible; }
+.nd-die.used { opacity: .38; transform: scale(.84); }
+.nd-die.roll { animation: ndRoll .75s cubic-bezier(.2,.8,.2,1) backwards; } .nd-die.roll + .nd-die.roll { animation-delay: .09s; }
+.nd-side.l .nd-die.roll { animation-name: ndRollL; }
+@keyframes ndRoll { 0% { transform: translate(70px, -26px) rotate(320deg) scale(.55); opacity: 0; } 55% { transform: translate(-4px, 3px) rotate(-14deg) scale(1.06); opacity: 1; } 100% { transform: none; } }
+@keyframes ndRollL { 0% { transform: translate(-70px, 26px) rotate(-320deg) scale(.55); opacity: 0; } 55% { transform: translate(4px, -3px) rotate(14deg) scale(1.06); opacity: 1; } 100% { transform: none; } }
+.nd-dd { display: grid; grid-template-columns: repeat(2, 6px); gap: 3px; } .nd-dd i { width: 6px; height: 6px; border-radius: 50%; background: #0B1B4D; }
+.nd-roll { display: inline-flex; align-items: center; gap: 10px; padding: 5px 16px 5px 6px; border: 0; border-radius: 15px; background: #FFC83D; color: #0B1B4D; font: 800 16px/1 var(--f-display); cursor: pointer;
+  box-shadow: 0 5px 0 #C98A12, 0 12px 18px -8px rgba(60,20,0,.6); transition: transform .12s, box-shadow .12s; animation: ndBob 1.8s ease-in-out infinite; }
+.nd-roll:active, .nd-roll.go { transform: translateY(4px); box-shadow: 0 1px 0 #C98A12, 0 6px 10px -6px rgba(60,20,0,.6); animation: none; }
+.nd-roll .nd-rd { display: flex; gap: 3px; } .nd-roll .nd-die { width: 30px; height: 30px; padding: 5px; border-radius: 8px; } .nd-roll .nd-die i { width: 5px; height: 5px; }
+.nd-roll .nd-die + .nd-die { transform: rotate(12deg); } .nd-roll.go .nd-die { animation: ndShake .25s linear infinite; }
+@keyframes ndBob { 50% { transform: translateY(-2px); } }
+@keyframes ndShake { 25% { transform: rotate(-16deg); } 75% { transform: rotate(16deg); } }
+.nd-pl .gp-t { min-width: 0; } .nd-pl .gp-t b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.nd-stat { margin-left: auto; display: grid; justify-items: center; gap: 2px; min-width: 38px; } .nd-stat + .nd-stat { margin-left: 6px; }
+.nd-stat b { font: 800 16px/1 var(--f-display); color: var(--navy-ink, #0B1B4D); } .nd-stat small { font-size: 10.5px; line-height: 1; color: var(--muted); }
+.nd-stat.off b { color: #16A34A; } .nd-stat.zero b { color: var(--muted); }
+.nd-dot { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #FFFFFF, #F3E9D6 70%); box-shadow: inset 0 0 0 2px rgba(138,84,38,.35), 0 2px 4px rgba(0,0,0,.2); }
+.nd-dot.b { background: radial-gradient(circle at 36% 30%, #3F4C8F, #0B1B4D 70%); box-shadow: inset 0 0 0 2px rgba(255,255,255,.5), 0 2px 4px rgba(0,0,0,.3); }
+.u2-inv-games button:last-child:nth-child(3n + 1) { grid-column: 1 / -1; aspect-ratio: auto; min-height: 86px; }
+@media (prefers-reduced-motion: reduce) { .nd-die.roll, .nd-roll, .nd-pt.tgt .nd-tri, .nd-tray.tgt { animation: none; } }
+
 /* ---------- 03.12: зима на даче (html.win, до 14.01): вечер с домиком на главной, морозные шапки экранов, снег ---------- */
 .ground > i { display: none; }
 html.win.ui2 { --w-ice1: #D9E7FF; --w-ice2: #B4CFFF; }
@@ -5615,7 +5682,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261203125730"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261206150544"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -8246,6 +8313,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     const n = DM.threads.reduce((t, x) => t + (+x.unread || 0), 0);
     b.hidden = !n; b.textContent = n > 9 ? "9+" : n; }
   const U2_EMB = {
+    nardy: '<rect x="11" y="16" width="15" height="15" rx="3.600" fill="#fff" transform="rotate(-12 18.500 23.500)"/><g fill="#0B1B4D" transform="rotate(-12 18.500 23.500)"><circle cx="15" cy="19.500" r="1.600"/><circle cx="18.500" cy="23.500" r="1.600"/><circle cx="22" cy="27.500" r="1.600"/></g><rect x="22.500" y="18.500" width="15" height="15" rx="3.600" fill="#FFC533" transform="rotate(14 30 26)"/><g fill="#0B1B4D" transform="rotate(14 30 26)"><circle cx="26.500" cy="22" r="1.600"/><circle cx="33.500" cy="22" r="1.600"/><circle cx="26.500" cy="30" r="1.600"/><circle cx="33.500" cy="30" r="1.600"/></g>',
     magnat: '<path d="M12.500 24.500 24 14l11.500 10.500V34a1.500 1.500 0 0 1-1.500 1.500H14A1.500 1.500 0 0 1 12.500 34z" fill="#FFC533"/><rect x="21" y="27" width="6" height="8.500" rx="1.200" fill="#0B1B4D"/>',
     sea: '<path d="M11 28h26l-4.200 7.500H15.200z" fill="#FFC533"/><path d="M23.500 12v15" stroke="#fff" stroke-width="2.400" stroke-linecap="round"/><path d="M25.500 13.500 34.500 25h-9z" fill="#fff"/>',
     chess: '<circle cx="24" cy="17" r="5.200" fill="#FFC533"/><path d="M18 34c0-6 2.800-8.200 6-11.500 3.200 3.300 6 5.500 6 11.500z" fill="#FFC533"/><rect x="15.500" y="33" width="17" height="3.800" rx="1.900" fill="#fff"/>',
@@ -8286,7 +8354,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     v.innerHTML = `<div class="u2-lv u2-inv" role="dialog" aria-modal="true" aria-label="Позвать ${esc(pp.nick)}">
       <div class="u2-lv-top"><span class="u2r-mav big">${avaP({ ...pp, id: uid })}</span><div><b>Позвать ${esc(pp.nick)}</b><small>он сразу получит приглашение</small></div></div>
       <h3>Сыграть онлайн</h3>
-      <div class="u2-inv-games">${["sea", "chess", "checkers", "durak", "poker", "magnat"].map((k) => `<button type="button" data-ig="${k}" style="background-image:linear-gradient(0deg, rgba(4,12,60,.88) 0%, rgba(4,12,60,.25) 55%, rgba(4,12,60,0) 75%), url(tiles/${k}.svg?v=3)"><b>${GAMES_W[k].name}</b></button>`).join("")}</div>
+      <div class="u2-inv-games">${["nardy", "sea", "chess", "checkers", "durak", "poker", "magnat"].map((k) => `<button type="button" data-ig="${k}" style="background-image:linear-gradient(0deg, rgba(4,12,60,.88) 0%, rgba(4,12,60,.25) 55%, rgba(4,12,60,0) 75%), url(tiles/${k}.svg?v=${k === "nardy" ? 1 : 3})"><b>${GAMES_W[k].name}</b></button>`).join("")}</div>
       <h3>Встретиться</h3>
       <div class="u2-inv-meet">${W_INVITE.map(([e2, l]) => `<button type="button" data-im="${e2}|${l}">${ic(MEET[l] || MEET["просто встретиться"])}<small>${l}</small></button>`).join("")}</div>
       <button class="u2-btn ghost" type="button" data-close>Отмена</button></div>`;
@@ -8303,7 +8371,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
   }
   function ui2Home() {
     if (!ui2On()) return;
-    const og = $("orGames"); if (og && !og.dataset.u2) { og.dataset.u2 = "1"; og.innerHTML = [["Магнат", "magnat"], ["Морской бой", "sea"], ["Шахматы", "chess"], ["Шашки", "checkers"], ["Дурак", "durak"], ["Ривер", "poker"]].map(([l, k]) => `<span class="or-g">${u2Emb(k)}<small>${l}</small></span>`).join(""); }
+    const og = $("orGames"); if (og && !og.dataset.u2) { og.dataset.u2 = "1"; og.innerHTML = [["Нарды", "nardy"], ["Магнат", "magnat"], ["Морской бой", "sea"], ["Шахматы", "chess"], ["Шашки", "checkers"], ["Дурак", "durak"], ["Ривер", "poker"]].map(([l, k]) => `<span class="or-g">${u2Emb(k)}<small>${l}</small></span>`).join(""); }
     const top = document.querySelector("#vHub .hub-top"); if (!top || top.querySelector(".u2-logo")) return;
     top.insertAdjacentHTML("afterbegin", `<img class="u2-logo" src="logo-dacha-hub.webp?v=2" alt="DACHA" draggable="false">`);
   }
@@ -10945,7 +11013,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     });
     document.body.append(v);
   };
-  const GAMES_W = { chess: { name: "Шахматы", code: "CHS" }, checkers: { name: "Шашки", code: "CHK" }, durak: { name: "Дурак", code: "CRD" }, poker: { name: "Ривер", code: "RVR" }, sea: { name: "Морской бой", code: "SEA" }, sea2: { name: "Морской бой 2×2", code: "SEA2" }, magnat: { name: "Дачный магнат", code: "MGN" }, shron: { name: "Бункерные", code: "BNK" } };
+  const GAMES_W = { nardy: { name: "Нарды", code: "NRD" }, chess: { name: "Шахматы", code: "CHS" }, checkers: { name: "Шашки", code: "CHK" }, durak: { name: "Дурак", code: "CRD" }, poker: { name: "Ривер", code: "RVR" }, sea: { name: "Морской бой", code: "SEA" }, sea2: { name: "Морской бой 2×2", code: "SEA2" }, magnat: { name: "Дачный магнат", code: "MGN" }, shron: { name: "Бункерные", code: "BNK" } };
 
   const renderWorld = async () => {
     const box = $("worldBox");
@@ -11135,6 +11203,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
   </svg></span>`;
   const gameArt = (k) => k === "magnat" ? MG_ART : k === "sea" ? SEA_ART : k === "chess" ? `<span class="gg-art chess2"><i class="pc ch w">${pcSvg("k")}</i><i class="pc ch b">${pcSvg("n")}</i></span>`
     : k === "checkers" ? `<span class="gg-art checkers"><i></i><i></i><i class="k"></i></span>`
+    : k === "nardy" ? `<span class="gg-art nardy">${ndDie(6)}${ndDie(4)}</span>`
     : k === "poker" ? `<span class="gg-art poker2">${dkCard("AH")}${dkCard("AS")}<span class="gg-chips">${chipSvg("c1")}${chipSvg("c2")}${chipSvg("c3")}</span></span>`
     : `<span class="gg-art durak2">${dkCard("AS")}${dkCard("KH")}${dkCard("QD")}</span>`;
   const MOVE_MS = 60 * 1000;   // a minute per move, then the move is lost
@@ -11183,8 +11252,8 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     const box = $("hubOnline"); if (!box) return;
     const mine = me ? W.games.filter((g) => g.a === me.id || g.b === me.id || gPlayers(g).includes(me.id)) : [];
     box.innerHTML = `
-      <div class="w-gtiles">${["sea", "chess", "checkers", "durak", "poker", "magnat"].map((k) => `<div class="w-gtile g-${k}">${gameArt(k)}${k === "sea" || k === "magnat" ? `<em class="gt-new">новинка</em>` : ""}<span class="gt-code">${GAMES_W[k].code}</span><b class="gt-name">${GAMES_W[k].name}</b>
-        ${gMulti({ kind: k }) ? `<small class="gt-next">${k === "magnat" ? "участки Пхукета, домики и сделки · 2–6 игроков" : `${k === "poker" ? "фишки" : "подкидной"} · 2–8 игроков`}</small><div class="w-gacts"><button type="button" data-gnew="${k}">собрать стол</button></div>` : `${k === "sea" ? `<small class="gt-next">10×10 · попал — стреляй ещё · или командами 2 на 2</small>` : ""}<div class="w-gacts"><button type="button" data-gnew="${k}">позвать</button><button type="button" data-glocal="${k}">с ботом</button>${k === "sea" ? `<button type="button" data-gnew="sea2">2 на 2</button>` : ""}</div>`}</div>`).join("")}</div>
+      <div class="w-gtiles">${["nardy", "sea", "chess", "checkers", "durak", "poker", "magnat"].map((k) => `<div class="w-gtile g-${k}">${gameArt(k)}${k === "nardy" || k === "magnat" ? `<em class="gt-new">новинка</em>` : ""}<span class="gt-code">${GAMES_W[k].code}</span><b class="gt-name">${GAMES_W[k].name}</b>
+        ${gMulti({ kind: k }) ? `<small class="gt-next">${k === "magnat" ? "участки Пхукета, домики и сделки · 2–6 игроков" : `${k === "poker" ? "фишки" : "подкидной"} · 2–8 игроков`}</small><div class="w-gacts"><button type="button" data-gnew="${k}">собрать стол</button></div>` : `${k === "sea" ? `<small class="gt-next">10×10 · попал — стреляй ещё · или командами 2 на 2</small>` : k === "nardy" ? `<small class="gt-next">длинные · с другом онлайн, с ботом или вдвоём на одном телефоне</small>` : ""}<div class="w-gacts"><button type="button" data-gnew="${k}">позвать</button><button type="button" data-glocal="${k}">с ботом</button>${k === "sea" ? `<button type="button" data-gnew="sea2">2 на 2</button>` : ""}</div>`}</div>`).join("")}</div>
       ${mine.length ? `<div class="ticket" style="margin-top:12px"><div class="ticket-in"><div class="t-body" style="padding-bottom:6px"><div class="eyebrow">Мои партии</div></div>
         ${mine.map((g) => { const multi = gMulti(g) || g.kind === "shron", ps = gPlayers(g), opp = gOpp(g), pp = personOf(opp), myTurn = g.status === "active" && (g.turn === me.id || seaMustPlace(g)), inv = gInv(g);
           const inN = multi ? ps.filter((u) => g.lobby?.[u] === "in").length : 0;
@@ -11205,6 +11274,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     sea: '<circle cx="12" cy="5" r="2"/><path d="M12 7v13"/><path d="M8.5 10.5h7"/><path d="M4.5 13.5a7.5 7.5 0 0 0 15 0"/><path d="M4.5 13.5 3 15M19.5 13.5 21 15"/>',
     magnat: '<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.2V20h12V9.2"/><path d="M10 20v-5.2h4V20"/>',
     chess: '<path d="M12 3v3.4M10.3 4.7h3.4"/><path d="M9.2 10.6a2.8 2.8 0 1 1 5.6 0c0 1.6-1 2.4-1.4 3.6h-2.8c-.4-1.2-1.4-2-1.4-3.6z"/><path d="M8.6 17.2h6.8l.8 2.8H7.8z"/><path d="M10 14.2 9.3 17.2M14 14.2l.7 3"/>',
+    nardy: '<rect x="4" y="4" width="16" height="16" rx="3.6"/><path d="M8.6 8.6h.01M15.4 8.6h.01M12 12h.01M8.6 15.4h.01M15.4 15.4h.01"/>',
     checkers: '<ellipse cx="12" cy="9.5" rx="7.5" ry="3"/><path d="M4.5 9.5v4c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-4"/><path d="M4.5 13.5v1c0 1.7 3.4 3 7.5 3"/>',
     durak: '<rect x="5.5" y="3.5" width="13" height="17" rx="2.2"/><path d="M12 8.2c-2.2 2.1-3.3 3.2-1.8 4.6.6.5 1.4.3 1.8-.2.4.5 1.2.7 1.8.2 1.5-1.4.4-2.5-1.8-4.6z"/><path d="M12 12.6v2.6"/>',
     poker: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/>',
@@ -11222,7 +11292,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     if (S.view === "people") renderPeople(); else if (S.view === "month") drawMonth(); else if (S.view === "ratings") renderRat(); else if (isSportView()) drawSportBoard();
     drawGamesRating(); });
 
-  const GR_K = [["all", "Все игры"], ["sea", "Морской бой"], ["sea2", "Морской бой 2×2"], ["magnat", "Магнат"], ["chess", "Шахматы"], ["checkers", "Шашки"], ["durak", "Дурак"], ["poker", "Ривер"]];
+  const GR_K = [["all", "Все игры"], ["sea", "Морской бой"], ["sea2", "Морской бой 2×2"], ["magnat", "Магнат"], ["chess", "Шахматы"], ["checkers", "Шашки"], ["nardy", "Нарды"], ["durak", "Дурак"], ["poker", "Ривер"]];
   const loadGamesRating = async () => { if (!sb || !me) return; const { data, error } = await sb.rpc("games_rating"); if (error) return; W.grate = data || []; drawGamesRating(); };
   const grList = (k) => { const agg = new Map();
     (W.grate || []).filter((x) => k === "all" || x.kind === k).forEach((x) => { const a = agg.get(x.user_id) || { u: x.user_id, p: 0, w: 0, by: {} }; a.p += x.played; a.w += x.wins; a.by[x.kind] = (a.by[x.kind] || 0) + x.played; agg.set(x.user_id, a); });
@@ -11400,7 +11470,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     pickPerson({ title: "Кого позвать?", exclude: [me.id], onPick: ask });
   };
   // ---------- реванш: любая партия на двоих — та же игра, тот же соперник, те же правила ----------
-  const RM_WHAT = { chess: "на реванш в шахматах", checkers: "на реванш в шашках", sea: "на реванш в морском бое", durak: "на реванш в дураке", poker: "на реванш в Ривере", magnat: "на реванш в Дачном магнате" };
+  const RM_WHAT = { nardy: "на реванш в нардах", chess: "на реванш в шахматах", checkers: "на реванш в шашках", sea: "на реванш в морском бое", durak: "на реванш в дураке", poker: "на реванш в Ривере", magnat: "на реванш в Дачном магнате" };
   const rmOk = (r) => !!r && !G.local && r.status === "done" && gPlayers(r).length === 2 && gPlayers(r).includes(me.id);
   const rmOpp = (r) => gPlayers(r).find((u) => u !== me.id);
   // the opponent may have already called me: then the button just opens that table
@@ -11432,13 +11502,13 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     const start = async (u) => {
       const { data: id, error } = await sb.rpc("game_invite", { k, opp: u });
       if (error) return toast("Не получилось: " + humanErr(error));
-      sb.functions.invoke("tg", { body: { action: "world_invite", to: u, what: { chess: "сыграть в шахматы", checkers: "сыграть в шашки", durak: "сыграть в дурака", sea: "сразиться в морской бой" }[k], game: id } }).catch(() => {});
+      sb.functions.invoke("tg", { body: { action: "world_invite", to: u, what: { nardy: "сыграть в нарды", chess: "сыграть в шахматы", checkers: "сыграть в шашки", durak: "сыграть в дурака", sea: "сразиться в морской бой" }[k], game: id } }).catch(() => {});
       haptic("card"); toast(`Позвал ${personOf(u).nick}. Как примет — начнёте`);
       go("game", id);
     };
     if (uid) return start(uid);
     if (!people.length) await loadPeople();
-    pickPerson({ title: { chess: "С кем в шахматы?", checkers: "С кем в шашки?", durak: "С кем в дурака?", sea: "С кем в морской бой?" }[k], sub: "бот пришлёт приглашение в Telegram", exclude: [me.id], onPick: start });
+    pickPerson({ title: { nardy: "С кем в нарды?", chess: "С кем в шахматы?", checkers: "С кем в шашки?", durak: "С кем в дурака?", sea: "С кем в морской бой?" }[k], sub: "бот пришлёт приглашение в Telegram", exclude: [me.id], onPick: start });
   };
   // while I share, my pin follows me: the phone reports moves, we send them when I moved ≥ 15 m or every 30 s
   const geoDist = (a, b) => { const R = 6371e3, t = Math.PI / 180, dl = (b.lat - a.lat) * t, dn = (b.lng - a.lng) * t;
@@ -12327,6 +12397,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
       ["demo:magnat", "Дачный магнат", "демо-партия: поле, участки, сделка, карточка"],
       ["local:chess:bot", "Шахматы", "настоящая партия против бота"],
       ["local:checkers:bot", "Шашки", "настоящая партия против бота"],
+      ["local:nardy:bot", "Нарды", "настоящая партия против бота"],
       ["local:sea:bot", "Морской бой", "настоящая партия против бота"],
       ["dx:new", "Первый вход новичка", "всё с начала, как у человека, который только открыл Дачу: выбор дачи, билет, главная"],
       ["dx:show", "Несколько дач: вход", "только экран выбора дачи, ничего не сбрасывая"],
@@ -12367,7 +12438,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     const box = $("gameBox");
     box.innerHTML = `<div class="empty-note"><div class="wait"><span class="pulse"></span>Открываю доску…</div></div>`;
     const chessLib = () => Promise.race([loadChess().catch(() => {}), new Promise((res) => setTimeout(res, 8000))]);
-    if (String(gameId).startsWith("local:")) { G.demo = null; const [k, bt] = gameId.slice(6).split(":"); if (k === "chess") await chessLib(); if (!G.local || G.local.kind !== k || (k !== "sea" && !!G.local.bot !== !!bt)) G.local = k === "sea" ? (G.seaDraftFor = null, seaLocalNew()) : { kind: k, fen: null, board: k === "checkers" ? ckInit() : null, turn: "w", over: null, bot: bt ? "b" : null }; G.row = null; }
+    if (String(gameId).startsWith("local:")) { G.demo = null; const [k, bt] = gameId.slice(6).split(":"); if (k === "chess") await chessLib(); if (!G.local || G.local.kind !== k || (k !== "sea" && !!G.local.bot !== !!bt)) G.local = k === "sea" ? (G.seaDraftFor = null, seaLocalNew()) : k === "nardy" ? ndLocalNew(bt) : { kind: k, fen: null, board: k === "checkers" ? ckInit() : null, turn: "w", over: null, bot: bt ? "b" : null }; G.row = null; }
     else if (String(gameId).startsWith("demo:")) { G.local = null; G.row = null; G.demo = null;
       if (!canGrant) { box.innerHTML = `<div class="ticket"><div class="ticket-in"><div class="t-body"><h2 class="h2">Партия не найдена</h2></div></div></div>`; return; }
       if (!people.length) await loadPeople();
@@ -13417,10 +13488,254 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
         if (error) return toast(mgErr(error));
         haptic("card"); sfx("coin"); sh.close(); toast(`Предложил сделку ${personOf(to).nick}`); refreshGame(); } });
   };
+  /* ---------- «Нарды» (длинные): 24 пункта; у каждого свой путь 0..23 — белые с абсолютного 0, чёрные с 12; дом 18–23 своего пути ----------
+     no hitting; one checker from the head per turn (the first turn with 6-6, 4-4, 3-3 — two); no fence of six without an opponent's checker ahead;
+     the whole roll must be played if it can be (with only one die playable — the bigger one); bearing off once all fifteen are home. */
+  const ndInit = () => ({ p: [15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], off: [0, 0], ft: [1, 1] });
+  const ndAbs = (c, t) => (c === "w" ? t : (t + 12) % 24);
+  const ndN = (p, c, a) => (c === "w" ? Math.max(p[a], 0) : Math.max(-p[a], 0));
+  const ndOther = (c) => (c === "w" ? "b" : "w");
+  const ndAllHome = (p, c) => { for (let t = 0; t < 18; t++) if (ndN(p, c, ndAbs(c, t))) return false; return true; };
+  const ndPip = (p, c) => { let s = 0; for (let t = 0; t < 24; t++) s += ndN(p, c, ndAbs(c, t)) * (24 - t); return s; };
+  // a fence of six in a row is not allowed while no opponent's checker stands ahead of it
+  const ndFences = (p, c) => {   // where such fences start (a step may not add a new one)
+    const o = ndOther(c), out = [];
+    for (let s = 0; s + 5 < 24; s++) {
+      let k = 0; while (k < 6 && ndN(p, c, ndAbs(c, s + k))) k++;
+      if (k < 6 || (s >= 7 && s <= 11)) continue;          // a fence across the opponent's start locks nobody in
+      let ahead = false; for (let q = (s + 17) % 24 + 1; q < 24 && !ahead; q++) ahead = ndN(p, o, ndAbs(o, q)) > 0;
+      if (!ahead) out.push(s);
+    }
+    return out;
+  };
+  // one step of one checker from my point t by die d; h — checkers already taken from the head this turn, hm — how many may be
+  const ndStep = (s, c, t, d, h, hm) => {
+    const p = s.p, a = ndAbs(c, t); if (!ndN(p, c, a)) return null;
+    if (t === 0 && h >= hm) return null;
+    const to = t + d, sg = c === "w" ? 1 : -1;
+    if (to < 24) { const b = ndAbs(c, to); if (c === "w" ? p[b] < 0 : p[b] > 0) return null; }
+    else { if (!ndAllHome(p, c)) return null; if (to > 24) for (let u = 18; u < t; u++) if (ndN(p, c, ndAbs(c, u))) return null; }
+    const q = p.slice(), off = s.off.slice(); q[a] -= sg;
+    if (to < 24) q[ndAbs(c, to)] += sg; else off[c === "w" ? 0 : 1]++;
+    if (to < 24) { const nf = ndFences(q, c); if (nf.length) { const was = ndFences(p, c); if (nf.some((x) => !was.includes(x))) return null; } }
+    return { s: { p: q, off, ft: s.ft }, h: h + (t === 0 ? 1 : 0), to: Math.min(to, 24) };
+  };
+  const ndDice = (d) => (d[0] === d[1] ? [d[0], d[0], d[0], d[0]] : [d[0], d[1]]);
+  const ndHeadMax = (s, c, d) => (s.ft && s.ft[c === "w" ? 0 : 1] && d[0] === d[1] && [3, 4, 6].includes(d[0]) ? 2 : 1);
+  const ndKey = (s, left, h) => s.p.join() + "|" + left.join() + "|" + h;
+  // the longest play from here (memo by position + dice left + head)
+  const ndMax = (s, c, left, h, hm, memo) => {
+    const key = ndKey(s, left, h); if (memo.has(key)) return memo.get(key);
+    let m = 0; const seen = new Set();
+    for (let i = 0; i < left.length && m < left.length; i++) { const d = left[i]; if (seen.has(d)) continue; seen.add(d);
+      const rest = left.slice(0, i).concat(left.slice(i + 1));
+      for (let t = 0; t < 24 && m < left.length; t++) { const r = ndStep(s, c, t, d, h, hm); if (r) m = Math.max(m, 1 + ndMax(r.s, c, rest, r.h, hm, memo)); } }
+    memo.set(key, m); return m;
+  };
+  // every step allowed right now: it has to lead to the longest play
+  const ndLegal = (s, c, left, h, hm, memo = new Map()) => {
+    const best = ndMax(s, c, left, h, hm, memo); if (!best) return [];
+    const res = [], seen = new Set();
+    for (let i = 0; i < left.length; i++) { const d = left[i]; if (seen.has(d)) continue; seen.add(d);
+      const rest = left.slice(0, i).concat(left.slice(i + 1));
+      for (let t = 0; t < 24; t++) { const r = ndStep(s, c, t, d, h, hm); if (r && 1 + ndMax(r.s, c, rest, r.h, hm, memo) === best) res.push({ from: t, to: r.to, d, r, rest }); } }
+    if (best === 1 && left.length === 2 && left[0] !== left[1]) { const big = Math.max(left[0], left[1]); if (res.some((x) => x.d === big)) return res.filter((x) => x.d === big); }
+    return res;
+  };
+  // where the chosen checker can get to with the dice left: point -> the steps to get there (the shortest way)
+  const ndReach = (W, c, from) => {
+    const res = new Map(), memo = new Map();
+    const rec = (s, left, h, t, path) => {
+      for (const x of ndLegal(s, c, left, h, W.hm, memo)) { if (x.from !== t) continue;
+        const p2 = path.concat([x]); if (!res.has(x.to) || res.get(x.to).length > p2.length) res.set(x.to, p2);
+        if (x.to < 24) rec(x.r.s, x.rest, x.r.h, x.to, p2); } };
+    rec(W.s, W.left, W.h, from, []); return res;
+  };
+  // the bot: every whole play of the roll, the best position by a simple sense of the game
+  const ndEval = (s, c) => {
+    const o = ndOther(c), p = s.p; let v = (ndPip(p, o) - ndPip(p, c)) * 1.0 + s.off[c === "w" ? 0 : 1] * 4;
+    let run = 0;
+    for (let t = 0; t < 24; t++) { const n = ndN(p, c, ndAbs(c, t));
+      if (n) { run++; v += t >= 1 ? 2.2 : 0; if (n > 3 && t > 0) v -= (n - 3) * 1.4; if (t >= 12) v += 0.6; v += run >= 2 ? run * 0.9 : 0; } else run = 0; }
+    const head = ndN(p, c, ndAbs(c, 0)); if (head > 0 && ndPip(p, c) < 300) v -= head * 0.8;
+    return v;
+  };
+  const ndBotPlay = (s, c, dice) => {
+    const hm = ndHeadMax(s, c, dice), memo = new Map(), done = new Set(); let best = null, bestV = -1e9, n = 0;
+    const rec = (st, left, h, path) => {
+      if (++n > 6000) return;
+      const L = ndLegal(st, c, left, h, hm, memo);
+      if (!L.length) { const k = st.p.join(); if (done.has(k)) return; done.add(k); const v = ndEval(st, c) + Math.random() * 0.3; if (v > bestV) { bestV = v; best = path; } return; }
+      for (const x of L) rec(x.r.s, x.rest, x.r.h, path.concat([x]));
+    };
+    rec(s, ndDice(dice), 0, []); return best || [];
+  };
+  const ndRand = () => { const u = new Uint8Array(1); do crypto.getRandomValues(u); while (u[0] >= 252); return 1 + (u[0] % 6); };
+  const ndLocalNew = (bot) => { let a, b; do { a = ndRand(); b = ndRand(); } while (a === b);
+    return { kind: "nardy", ...ndInit(), turn: a > b ? "w" : "b", start: [a, b], dice: null, over: null, bot: bot ? "b" : null, last: [], by: null, n: 0 }; };
+  // whose turn, which dice, the position under the finger (the move is gathered here and goes to the server whole)
+  const ndCtx = () => {
+    const L = G.local?.kind === "nardy" ? G.local : null, r = L ? null : G.row, st = L || r?.state || {};
+    const base = { p: st.p || ndInit().p, off: st.off || [0, 0], ft: st.ft || [1, 1] };
+    const turnC = L ? L.turn : r?.status === "active" && r.turn ? (r.turn === r.a ? "w" : "b") : null;
+    const dice = (L ? L.dice : st.dice) || null;
+    const meC = L ? (L.bot ? ndOther(L.bot) : "w") : r?.a === me.id ? "w" : "b";
+    const mine = L ? !L.over && !(L.bot && L.turn === L.bot) : r?.status === "active" && r.turn === me.id;
+    const key = (L ? "L" + L.n : r?.id + ":" + r?.ver) + ":" + (dice || "");
+    if (mine && dice) { if (!G.nd || G.nd.key !== key) G.nd = { key, s: base, left: ndDice(dice), h: 0, hm: ndHeadMax(base, turnC, dice), steps: [], sel: null }; }
+    else G.nd = null;
+    return { L, r, st, base, turnC, dice, meC, mine, W: G.nd };
+  };
+  const ND_PIPS = { 1: [4], 2: [2, 6], 3: [2, 4, 6], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+  const ndDie = (d, cls = "") => `<span class="nd-die ${cls}" aria-label="${d}">${Array.from({ length: 9 }, (_, i) => `<i${ND_PIPS[d]?.includes(i) ? ' class="on"' : ""}></i>`).join("")}</span>`;
+  const drawNardy = () => {
+    const box = $("gameBox"); if (!box) return;
+    const X = ndCtx(), { L, r, st, turnC, dice, meC, mine, W } = X;
+    const V = meC, s = W ? W.s : X.base, p = s.p, done = r ? r.status === "done" : !!L?.over;
+    let legal = [], reach = null; const srcs = new Set();
+    if (W && !G.busy) { legal = ndLegal(W.s, turnC, W.left, W.h, W.hm); legal.forEach((x) => srcs.add(x.from));
+      if (W.sel != null && srcs.has(W.sel)) reach = ndReach(W, turnC, W.sel); else W.sel = null; }
+    const lastA = new Set(); if (!W?.steps.length) (st.last || []).forEach(([f, t]) => { lastA.add(f); if (t >= 0) lastA.add(t); });
+    const pw = Math.max(20, Math.min(34, Math.floor(((box.clientWidth || 358) - 62) / 12)));
+    const tOf = (a) => (turnC ? (turnC === "w" ? a : (a + 12) % 24) : -1);
+    let pts = "";
+    for (let vt = 0; vt < 24; vt++) {
+      const a = ndAbs(V, vt), top = vt >= 12, ci = top ? vt - 12 : 11 - vt, n = Math.abs(p[a]), c = p[a] > 0 ? "w" : "b", t = tOf(a);
+      const stp = n > 5 ? (4 / (n - 1)).toFixed(3) : 1;
+      pts += `<button type="button" class="nd-pt ${top ? "t" : "b"} ${(ci + (top ? 1 : 0)) % 2 ? "k1" : "k0"}${srcs.has(t) && W?.sel == null ? " src" : ""}${W?.sel === t ? " sel" : ""}${reach?.has(t) ? " tgt" : ""}${lastA.has(a) ? " last" : ""}" style="grid-column:${ci < 6 ? ci + 1 : ci + 2}" data-nd="${t}" data-a="${a}" aria-label="${n ? `${n} ${c === "w" ? "бел." : "чёрн."}` : "пусто"}"><i class="nd-tri"></i>${Array.from({ length: n }, (_, i) => `<span class="nd-ck ${c}" style="--i:${i};--st:${stp}"></span>`).join("")}${n > 5 ? `<b class="nd-n ${c}">${n}</b>` : ""}</button>`;
+    }
+    const tray = (c, pos) => { const n = s.off[c === "w" ? 0 : 1], tg = reach?.has(24) && turnC === c;
+      return `<button type="button" class="nd-tray ${pos}${tg ? " tgt" : ""}" data-nd="${tg ? 24 : -1}" data-off="${c}" aria-label="выброшено ${n} из 15">${Array.from({ length: n }, () => `<i class="${c}"></i>`).join("")}</button>`; };
+    // the dice lie on the half of the one who threw them
+    const side = turnC === V ? "r" : "l";
+    let dz = "";
+    if (dice && !done) {
+      const dbl = dice[0] === dice[1], left = W ? W.left : null, rollCls = G.ndRolled === X.key ? "" : " roll";
+      const used = (i) => !!left && !dbl && !left.includes(dice[i]);
+      dz = `${ndDie(dice[0], (used(0) ? "used" : "") + rollCls)}${ndDie(dice[1], (used(1) ? "used" : "") + rollCls)}${dbl && left ? `<span class="nd-dd" aria-label="осталось ходов: ${left.length}">${left.map(() => "<i></i>").join("")}</span>` : ""}`;
+      G.ndRolled = X.key;
+    } else if (mine && !done) dz = `<button type="button" class="nd-roll" data-ndroll${G.busy ? " disabled" : ""}><span class="nd-rd">${ndDie(5)}${ndDie(3)}</span>Бросить</button>`;
+    const whoIs = (c) => (L ? { nick: L.bot ? (c === L.bot ? "Бот DACHA" : me?.nick || "Ты") : c === "w" ? "Белые" : "Чёрные" } : personOf(c === "w" ? r.a : r.b));
+    const head = (c) => { const pp = whoIs(c), act = !done && turnC === c, off = s.off[c === "w" ? 0 : 1];
+      return `<div class="g-player nd-pl ${act ? "act" : ""}">${L ? `<span class="nd-dot ${c}"></span>` : avaP({ ...pp, id: c === "w" ? r.a : r.b })}<span class="gp-t"><b>${esc(pp.nick)}</b><small>${c === "w" ? "белые" : "чёрные"}${act ? (dice ? " · ходит" : " · бросает") : ""}</small></span>`
+        + `<span class="nd-stat" title="сколько очков осталось пройти до конца"><b>${ndPip(s.p, c)}</b><small>путь</small></span><span class="nd-stat off${off ? "" : " zero"}"><b>${off}</b><small>из 15</small></span></div>`; };
+    const nick = (c) => esc(whoIs(c).nick), cw = (c) => (c === "w" ? "белые" : "чёрные");
+    const first = !st.n && st.start && !done ? (L ? `Первый бросок ${st.start[0]} : ${st.start[1]} — начинают ${cw(st.start[0] > st.start[1] ? "w" : "b")}. ` : `Первый бросок: ${st.start[0]} у ${nick("w")}, ${st.start[1]} у ${nick("b")}. `) : "";
+    let line;
+    if (r?.status === "invite") line = r.b === me.id ? `<b>${esc(personOf(r.a).nick)}</b> зовёт тебя в нарды` : `Ждём, пока ${esc(personOf(r.b).nick)} примет приглашение`;
+    else if (r?.status === "declined") line = r.result === "expired" ? "Приглашение сгорело — никто не ответил за 10 минут" : "Партия отменена";
+    else if (done) { const wc = r ? (r.winner === r.a ? "w" : "b") : L.over.winC, mars = r ? r.result === "mars" : L.over.mars;
+      line = r ? (r.winner === me.id ? `Победа${mars ? " марсом" : ""}! +${mars ? 45 : 30} XP` : `Победил ${esc(personOf(r.winner).nick)}${mars ? " марсом" : ""} · тебе +${r.result === "resign" || r.result === "timeout" ? 5 : 10} XP`)
+          + (r.result === "resign" ? (r.winner === me.id ? " (соперник сдался)" : " (ты сдался)") : r.result === "timeout" ? " (время на ход вышло)" : "")
+        : L.bot ? (wc === L.bot ? `Бот выиграл${mars ? " марсом" : ""}` : `Ты выиграл${mars ? " марсом" : ""}!`) : `Победили ${cw(wc)}${mars ? " — марс" : ""}`; }
+    else if (!dice) line = first + (mine ? (L && !L.bot ? `Бросают ${cw(turnC)}` : "Твой ход — бросай кости") : L ? "Бот бросает кости" : "Соперник бросает кости");
+    else if (mine && W && !legal.length && !W.steps.length) line = `${dice[0]} и ${dice[1]} — ходов нет, ход переходит`;
+    else if (mine && W) line = (L && !L.bot ? `Ходят ${cw(turnC)}: ` : "") + (W.steps.length ? `осталось ${W.left.join(" и ")}` : `выпало ${dice[0]} и ${dice[1]}${dice[0] === dice[1] ? " — дубль, четыре хода" : ""}`) + (W.sel == null ? " · выбери шашку" : " · куда поставить?");
+    else line = L ? "Бот думает…" : `У соперника ${dice[0]} и ${dice[1]} — ходит`;
+    const acts = r?.status === "invite" && r.b === me.id ? `<button class="pill" type="button" data-gaccept>принять</button><button class="pill ghost" type="button" data-gdecline>отказаться</button>`
+      : r && ["active", "invite"].includes(r.status) ? `<button class="pill sm ghost" type="button" data-gresign>${r.status === "invite" ? "отменить" : "сдаться"}</button>`
+      : L ? `<button class="pill sm ghost" type="button" data-grestart>заново</button>` : rmBtn(r);
+    box.innerHTML = `<div class="g-wrap g-nardy">
+      <div class="g-title"><span class="gt-code">NRD${L ? (L.bot ? " · с ботом" : " · вдвоём") : ""}</span><b>Нарды</b></div>
+      ${head(ndOther(V))}
+      <div class="nd-board" id="ndBoard" style="--pw:${pw}px">${pts}${tray(V, "t")}${tray(ndOther(V), "b")}<div class="nd-side l">${side === "l" ? dz : ""}</div><div class="nd-side r">${side === "r" ? dz : ""}</div></div>
+      ${head(V)}
+      <div class="g-line ${mine && !done ? "mine" : ""}">${line}</div>
+      ${r?.status === "active" ? `<div class="g-clock" id="gClock"></div>` : ""}
+      <div class="g-acts">${W?.steps.length ? `<button class="pill sm" type="button" data-ndundo>вернуть ход</button>` : ""}${acts}<button class="pill sm ghost" type="button" data-gworld>к играм</button></div>
+    </div>`;
+    ndAnimate(X); moveClock(); mountGameChat(); fxAfterDraw();
+    if (W && !G.busy && !legal.length && !W.steps.length && G.ndPass !== X.key) { G.ndPass = X.key; setTimeout(() => { if (G.nd?.key === X.key) ndFinish(); }, 1700); }
+    if (L && L.bot && L.turn === L.bot && !L.over && !L.thinking) ndBotGo();
+  };
+  // a checker slides from where it stood (a few steps of one checker — one slide)
+  const ndAnimate = (X) => {
+    let list = G.ndAnim; G.ndAnim = null;
+    if (!list && X.r) { const k = X.r.id + ":" + X.r.ver;
+      if (G.ndAnimFor !== X.r.id) { G.ndAnimFor = X.r.id; G.ndAnimKey = k; return; }
+      if (G.ndAnimKey === k) return; G.ndAnimKey = k;
+      const st = X.r.state || {}; if (st.dice || !st.by || st.by === X.meC) return;
+      list = (st.last || []).map(([f, t]) => [f, t, st.by]); }
+    if (!list?.length) return;
+    const merged = []; list.forEach((m) => { const pv = merged[merged.length - 1]; if (pv && pv[1] === m[0] && pv[2] === m[2]) pv[1] = m[1]; else merged.push(m.slice()); });
+    const board = document.getElementById("ndBoard"); if (!board) return;
+    merged.forEach(([f, t, c], j) => {
+      const src = board.querySelector(`.nd-pt[data-a="${f}"]`), dst = t < 0 ? board.querySelector(`.nd-tray[data-off="${c}"]`) : board.querySelector(`.nd-pt[data-a="${t}"]`); if (!src || !dst) return;
+      const el = t < 0 ? dst.querySelector(`i.${c}:last-child`) : [...dst.querySelectorAll(`.nd-ck.${c}`)].pop(); if (!el) return;
+      const a0 = src.getBoundingClientRect(), b0 = el.getBoundingClientRect(), top = src.classList.contains("t");
+      const ck = src.querySelector(".nd-ck")?.getBoundingClientRect().width || a0.width, o = Math.min(src.querySelectorAll(".nd-ck").length, 4.4) * ck + ck / 2;
+      const sy = top ? a0.top + o : a0.bottom - o;
+      el.style.transition = "none"; el.style.translate = `${a0.left + a0.width / 2 - (b0.left + b0.width / 2)}px ${sy - (b0.top + b0.height / 2)}px`; el.style.zIndex = 6;
+      requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transition = `translate .42s cubic-bezier(.3,.8,.3,1) ${j * 0.08}s`; el.style.translate = "0 0"; }));
+      setTimeout(() => { el.style.zIndex = ""; }, 520 + j * 80);
+    });
+    haptic("tap");
+  };
+  const ndTap = (t) => {
+    const X = ndCtx(), W = X.W; if (!W || G.busy) return;
+    if (W.sel != null && t !== W.sel) { const path = ndReach(W, X.turnC, W.sel).get(t); if (path) return ndApply(X, path); }
+    const ok = t >= 0 && t < 24 && ndLegal(W.s, X.turnC, W.left, W.h, W.hm).some((x) => x.from === t);
+    W.sel = ok && W.sel !== t ? t : null; haptic("tap"); drawNardy();
+  };
+  const ndApply = (X, path) => {
+    const W = X.W, c = X.turnC;
+    for (const x of path) { W.s = x.r.s; W.left = x.rest; W.h = x.r.h; W.steps.push({ from: x.from, to: x.to, d: x.d }); }
+    W.sel = null; G.ndAnim = path.map((x) => [ndAbs(c, x.from), x.to >= 24 ? -1 : ndAbs(c, x.to), c]);
+    // one checker can go on — keep it in the hand
+    const more = ndLegal(W.s, c, W.left, W.h, W.hm), last = path[path.length - 1].to;
+    if (more.length && last < 24 && more.every((x) => x.from === last)) W.sel = last;
+    drawNardy();
+    if (!more.length) setTimeout(() => { if (G.nd === W) ndFinish(); }, 460);
+  };
+  const ndFinish = async () => {
+    const X = ndCtx(), W = X.W; if (!W || G.busy || ndLegal(W.s, X.turnC, W.left, W.h, W.hm).length) return;
+    const c = X.turnC, ci = c === "w" ? 0 : 1, last = W.steps.map((x) => [ndAbs(c, x.from), x.to >= 24 ? -1 : ndAbs(c, x.to)]), won = W.s.off[ci] === 15;
+    if (X.L) { const L = X.L; L.p = W.s.p; L.off = W.s.off; L.ft = L.ft.map((v, i) => (i === ci ? 0 : v)); L.last = last; L.by = c; L.ld = L.dice; L.dice = null; L.n++;
+      if (won) { L.over = { winC: c, mars: W.s.off[1 - ci] === 0 }; haptic("card"); } else L.turn = ndOther(c);
+      G.nd = null; return drawNardy(); }
+    G.busy = true;
+    const { error } = await sb.rpc("game_move", { g: X.r.id, st: { p: W.s.p, off: W.s.off, last }, v: X.r.ver });
+    G.busy = false;
+    if (error) { toast(/not your turn|stale/.test(error.message) ? "Ход уже ушёл — обновляю" : "Не получилось: " + humanErr(error)); G.nd = null; return refreshGame(); }
+    haptic(won ? "card" : "tap"); G.ndAnimKey = X.r.id + ":" + (X.r.ver + 1); G.nd = null; await refreshGame();
+  };
+  const ndRoll = async () => {
+    const X = ndCtx(); if (!X.mine || X.dice || G.busy) return;
+    if (X.L) { X.L.dice = [ndRand(), ndRand()]; haptic("card"); return drawNardy(); }
+    G.busy = true; const b = document.querySelector("[data-ndroll]"); if (b) { b.disabled = true; b.classList.add("go"); }
+    const { error } = await sb.rpc("nardy_roll", { g: X.r.id }); G.busy = false;
+    if (error) toast(/not your turn/.test(error.message) ? "Сейчас ход соперника" : "Не получилось: " + humanErr(error)); else haptic("card");
+    refreshGame();
+  };
+  // the bot: throws, thinks a moment, moves checker by checker
+  const ndBotGo = () => {
+    const L = G.local; if (!L || L.kind !== "nardy" || !L.bot || L.over || L.turn !== L.bot || L.thinking) return;
+    L.thinking = true; const n0 = L.n, c = L.bot, ci = c === "w" ? 0 : 1;
+    const alive = () => G.local === L && L.n === n0 && S.view === "game";
+    setTimeout(() => {
+      if (!alive()) return (L.thinking = false);
+      L.dice = [ndRand(), ndRand()]; drawNardy();
+      setTimeout(() => {
+        if (!alive()) return (L.thinking = false);
+        let path = []; try { path = ndBotPlay({ p: L.p, off: L.off, ft: L.ft }, c, L.dice); } catch {}
+        const last = []; let i = 0;
+        const next = () => {
+          if (!alive()) return (L.thinking = false);
+          if (i >= path.length) { L.thinking = false; L.last = last; L.by = c; L.ld = L.dice; L.dice = null; L.ft = L.ft.map((v, j) => (j === ci ? 0 : v)); L.n++;
+            if (L.off[ci] === 15) L.over = { winC: c, mars: L.off[1 - ci] === 0 }; else L.turn = ndOther(c);
+            return drawNardy(); }
+          const x = path[i++]; L.p = x.r.s.p; L.off = x.r.s.off; const mv = [ndAbs(c, x.from), x.to >= 24 ? -1 : ndAbs(c, x.to)];
+          last.push(mv); G.ndAnim = [[...mv, c]]; drawNardy(); setTimeout(next, 560);
+        };
+        next();
+      }, L.dice[0] === L.dice[1] ? 1100 : 900);
+    }, 650);
+  };
   const drawGame = () => {
     const box = $("gameBox"); if (!box || S.view !== "game") return;
     if (G.row?.kind === "shron") return drawShron();
     if (gKind() === "sea") return drawSea();
+    if (gKind() === "nardy") return drawNardy();
     if (gKind() === "sea2" && !["invite", "declined"].includes(G.row.status)) return drawSea2();
     if (gMulti(G.row)) { if (["invite", "declined"].includes(G.row.status)) { drawLobby(); lobChat(); } else if (G.row.kind === "durak") drawDurak(); else if (G.row.kind === "magnat") drawMagnat(); else drawPoker(); mountGameChat(); return dkAfter(); }
     const k = gKind(), st = gState(), flip = !G.local && myColor() === "b";
@@ -13593,6 +13908,9 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
   $("gameBox").addEventListener("click", async (e) => {
     const scb = e.target.closest("[data-sc]"); if (scb) return seaTap(scb.dataset.b, +scb.dataset.sc);
     const mgc = e.target.closest("[data-mgc]"); if (mgc) return mgOpenCell(+mgc.dataset.mgc);
+    const ndb = e.target.closest("[data-nd]"); if (ndb) return ndTap(+ndb.dataset.nd);
+    if (e.target.closest("[data-ndroll]")) return ndRoll();
+    if (e.target.closest("[data-ndundo]")) { G.nd = null; haptic("tap"); return drawNardy(); }
     const sq = e.target.closest("[data-sq]"); if (sq) return tapSquare(+sq.dataset.sq);
     const dc = e.target.closest("[data-dkc]"); if (dc) return dkTapCard(dc.dataset.dkc);
     const dp = e.target.closest("[data-dkpair]"); if (dp && G.sel) return dkPlay("defend", G.sel, +dp.dataset.dkpair);
