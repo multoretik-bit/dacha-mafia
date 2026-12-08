@@ -4759,6 +4759,21 @@ html.ui2 #vHub > .row-btns:has(#goAnnounce) { display: none !important; }
 .mk2-acts button:active, .mk2-open:active { background: var(--soft, #EEF0F5); }
 .mk2-empty { margin: 0; padding: 14px; border-radius: 18px; background: rgba(255,255,255,.6); box-shadow: inset 0 0 0 1.5px rgba(11,27,77,.1); font: 600 13px/1.4 var(--f-body); color: var(--muted); }
 .mk2-more { display: grid; gap: 8px; }
+.mk2-sub { margin: -4px 2px 2px; font: 600 12.5px/1.3 var(--f-body); color: var(--muted); }
+.mk2-flt { display: flex; gap: 6px; overflow-x: auto; margin: 0 -2px 2px; padding: 2px; scrollbar-width: none; } .mk2-flt::-webkit-scrollbar { display: none; }
+.mk2-flt button { flex: none; padding: 8px 13px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px rgba(11,27,77,.09); font: 800 13px/1 var(--f-body); color: var(--u-ink, #0B1B4D); }
+.mk2-flt button[aria-pressed="true"] { background: var(--u-ink, #0B1B4D); color: #fff; box-shadow: none; }
+.org-bar { display: grid; gap: 9px; margin: 0 0 12px; padding: 11px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px rgba(11,27,77,.07), 0 12px 22px -18px rgba(11,27,77,.55); }
+.ticket-in > .org-bar { margin: 12px 12px 4px; background: #F3F5FB; box-shadow: none; }
+.org-l { display: flex; align-items: center; gap: 6px; padding: 0 3px; font: 800 12.5px/1 var(--f-body); color: #5B6478; } .org-l svg { width: 15px; height: 15px; color: #0A3BFF; }
+.org-bs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.org-b { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 10px; border-radius: 15px; background: #0A3BFF; color: #fff; font: 800 15px/1 var(--f-body); box-shadow: 0 10px 18px -12px rgba(10,59,255,.9); transition: transform .12s; }
+.org-b svg { width: 18px; height: 18px; flex: none; }
+.org-b.del { background: #fff; color: #D92D3A; box-shadow: inset 0 0 0 1.5px rgba(217,45,58,.35); }
+.org-b:active { transform: scale(.97); } .org-b:focus-visible { outline: 2.5px solid #0A3BFF; outline-offset: 2px; }
+.ge-f { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; } .ge-f > label { display: grid; gap: 5px; font: 700 12.5px/1 var(--f-body); color: var(--muted); } .ge-f .wide { grid-column: 1 / -1; }
+.ge-host { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(11,27,77,.08); } .ge-host span { font: 700 12.5px/1 var(--f-body); color: var(--muted); } .ge-host b { flex: 1; min-width: 0; font: 800 14px/1.2 var(--f-body); }
+.ge-f .ce-del { justify-self: center; }
 .ce-empty { display: block; width: 100%; text-align: left; } .ce-empty b { display: block; margin-top: 8px; color: #0A3BFF; font: 800 14px/1 var(--f-body); }
 .ce-edit-h { display: grid; gap: 3px; padding-right: 40px; } .ce-edit-h b { font: 800 20px/1.1 var(--f-display); letter-spacing: -.01em; } .ce-edit-h small { font: 600 13px/1.35 var(--f-body); color: var(--muted); }
 .ce-del { color: #D92D3A !important; }
@@ -5723,7 +5738,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261208113603"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261208121613"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -9784,7 +9799,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     const rows = e.signups, paidN = rows.filter((x) => pays[x.user_id]?.st === "paid").length;
     const tag = (u) => { const p = pays[u]; return !e.price ? "" : p?.st === "paid" ? `<span class="sl-tag ok">оплачено ✓</span>` : p?.st === "claim" ? `<span class="sl-tag wait">${p.m === "qr" ? "проверь перевод" : "отдаст наличными"}</span>` : `<span class="sl-tag no">не оплачено</span>`; };
     box.innerHTML = `<div class="ev-days so-days" role="group" aria-label="Дата">${list.map((x) => { const q = dayParts(x.day); return `<button class="chip" type="button" data-slsel="${x.id}" aria-pressed="${x.id === e.id}">${x.day === t ? "сегодня" : `${q.d} ${MON[q.m - 1]}`}</button>`; }).join("")}</div>
-      <div class="ticket"><div class="ticket-in">
+      <div class="ticket"><div class="ticket-in">${host && e.status === "open" ? orgBar((e.hosts || []).some((x) => x.user_id === me.id) ? "Ты ведущий" : "Для ведущих") : ""}
         <div class="t-body" style="padding-bottom:8px"><div class="eyebrow">${X.emoji} ${X.name} · ${esc(dayLabel(e.day))} · ${hm(e.start_time)}</div>
           <h2 class="h2">${rows.length ? `Записались ${rows.length}${heads(rows) > rows.length ? ` <small class="h2-plus">+${heads(rows) - rows.length} с ними</small>` : ""}` : "Пока никто не записался"}</h2>
           ${host && e.price && rows.length ? `<div class="sl-sum"><span class="ok">оплатили ${paidN}</span><span class="no">не оплатили ${rows.length - paidN}</span><span>ждём ${money((rows.length - paidN) * e.price)}</span></div>` : ""}</div>
@@ -9801,6 +9816,8 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     const X = SPORTS[sportId], e = sp.events.find((x) => x.id === slSel);
     if (b.dataset.slsel) { slSel = b.dataset.slsel; haptic("tap"); return drawSportList(); }
     if (!e) return;
+    if (b.hasAttribute("data-orged")) { haptic("tap"); return openGameEdit(X.id, e); }
+    if (b.hasAttribute("data-orgdel")) { haptic("tap"); return gameDelete({ game: X.id, id: e.id, day: e.day }); }
     const pays = JSON.parse($("spList").dataset.pays || "{}");
     if (b.dataset.slgot) {
       if (b.disabled) return; b.disabled = true;
@@ -10748,26 +10765,66 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     trip: '<path d="M4 15.5 6 10a2 2 0 0 1 1.9-1.4h8.2A2 2 0 0 1 18 10l2 5.5"/><path d="M3.5 15.5h17v3h-17z"/><circle cx="7.5" cy="18.5" r="1.6"/><circle cx="16.5" cy="18.5" r="1.6"/><path d="M9 5h6"/>',
   };
   const mk2Ic = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MK2_IC[k] || MK2_IC.event}</svg>`;
-  // what I made and can still change: my own events and trips, and the game dates I host
+  // everything planned that I can manage: the owner — all; a host — every date of his game; everybody — his own events
   const myMade = () => {
-    const t = bkkToday(), out = [];
-    ce.list.filter((e) => e.created_by === me.id && e.status !== "removed").forEach((e) => { const d = ceNext(e); if (d >= t || e.status !== "approved")
-      out.push({ k: "ce", id: e.id, e, day: d, time: hm(e.start_time), title: e.title, ic: e.kind === "trip" ? "trip" : "event", color: e.kind === "trip" ? "#0E9AA7" : "#7B3FE4",
-        sub: e.status === "pending" ? "на проверке" : e.status === "rejected" ? (e.reject_reason ? `не прошёл проверку: ${e.reject_reason}` : "не прошёл проверку — поправь и сохрани") : `${ceGoing(e, d).length ? `${e.kind === "trip" ? "едут" : "идут"} ${ceGoing(e, d).length}` : "пока никто не записался"}${e.weekly ? " · каждую неделю" : ""}`,
+    const t = bkkToday(), out = [], who = (u) => esc(personOf(u)?.nick || "");
+    ce.list.filter((e) => (e.created_by === me.id || canGrant) && e.status !== "removed" && e.status !== "rejected" || e.created_by === me.id && e.status === "rejected").forEach((e) => { const d = ceNext(e); if (d >= t || e.status !== "approved")
+      out.push({ k: "ce", g: "ce", id: e.id, e, day: d, time: hm(e.start_time), title: e.title, ic: e.kind === "trip" ? "trip" : "event", color: e.kind === "trip" ? "#0E9AA7" : "#7B3FE4",
+        sub: e.status === "pending" ? (e.created_by === me.id ? "на проверке" : `на проверке · от ${who(e.created_by)}`) : e.status === "rejected" ? (e.reject_reason ? `не прошёл проверку: ${e.reject_reason}` : "не прошёл проверку — поправь и сохрани") : `${ceGoing(e, d).length ? `${e.kind === "trip" ? "едут" : "идут"} ${ceGoing(e, d).length}` : "пока никто не записался"}${e.weekly ? " · каждую неделю" : ""}${e.created_by !== me.id ? ` · от ${who(e.created_by)}` : ""}`,
         warn: e.status !== "approved" }); });
-    const hosted = (e) => (e.hosts || []).some((x) => x.user_id === me.id) || e.created_by === me.id;
-    if (canHost() || canGrant) ev.list.filter((e) => e.status === "open" && e.day >= t && hosted(e)).forEach((e) =>
-      out.push({ k: "g", game: "mafia", id: e.id, e, day: e.day, time: hm(e.start_time), title: "Мафия", ic: "mafia", color: MAFIA_META.color, sub: (e.signups || []).length ? `записались ${(e.signups || []).length} · ты ведущий` : "пока никто не записался · ты ведущий" }));
-    sp.events.filter((e) => e.status === "open" && e.day >= t && isSportHost(e.sport) && hosted(e)).forEach((e) =>
-      out.push({ k: "g", game: e.sport, id: e.id, e, day: e.day, time: hm(e.start_time), title: meta(e.sport).name, ic: e.sport, color: meta(e.sport).color, sub: (e.sport_signups || []).length ? `записались ${(e.sport_signups || []).length}` : "пока никто не записался" }));
-    return out.sort((a, b) => (a.day + a.time).localeCompare(b.day + b.time)).slice(0, 20);
+    const hostLine = (e) => (e.hosts || []).length ? `ведёт ${e.hosts.map((x) => x.user_id === me.id ? "ты" : who(x.user_id)).join(", ")}` : "ведущий не выбран";
+    const went = (n) => (n ? `записались ${n}` : "пока никто не записался");
+    if (canHost() || canGrant) ev.list.filter((e) => e.status === "open" && e.day >= t).forEach((e) =>
+      out.push({ k: "g", g: "mafia", game: "mafia", id: e.id, e, day: e.day, time: hm(e.start_time), title: "Мафия", ic: "mafia", color: MAFIA_META.color, sub: `${went((e.signups || []).length)} · ${hostLine(e)}` }));
+    sp.events.filter((e) => e.status === "open" && e.day >= t && isSportHost(e.sport)).forEach((e) =>
+      out.push({ k: "g", g: e.sport, game: e.sport, id: e.id, e, day: e.day, time: hm(e.start_time), title: meta(e.sport).name, ic: e.sport, color: meta(e.sport).color, sub: `${went((e.signups || e.sport_signups || []).length)} · ${hostLine(e)}` }));
+    return out.sort((a, b) => (a.day + a.time).localeCompare(b.day + b.time)).slice(0, 80);
+  };
+  const ORG_IC = { ed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+    del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7"/></svg>',
+    key: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg>' };
+  // the organizer's pair of buttons, on the page of the event itself
+  const orgBar = (who, del = "Удалить") => `<div class="org-bar"><span class="org-l">${ORG_IC.key}${who}</span><div class="org-bs"><button class="org-b" type="button" data-orged>${ORG_IC.ed}<b>Изменить</b></button><button class="org-b del" type="button" data-orgdel>${ORG_IC.del}<b>${del}</b></button></div></div>`;
+  // a game date: time, price, place, note (and the host for mafia) — one sheet for every game
+  const openGameEdit = (kind, e) => {
+    const maf = kind === "mafia", v = document.createElement("div"); v.className = "veil bank-veil";
+    const hostsTxt = (e.hosts || []).length ? e.hosts.map((x) => esc((x.profiles || personOf(x.user_id)).nick)).join(", ") : "не выбран";
+    v.innerHTML = `<div class="bank mk-sheet mk2 ge" role="dialog" aria-modal="true" aria-label="Изменить игру">
+      <div class="ce-edit-h"><b>${meta(kind).name}: изменить игру</b><small>${esc(dayLabel(e.day))} · ${hm(e.start_time)}. Кто записался — останется записан.</small></div>
+      <form class="ge-f">
+        ${maf ? `<label>сбор<input class="field" type="time" name="g" value="${hm(e.gather_time)}" required></label>` : `<label>дата<input class="field" type="date" name="d" min="${bkkToday()}" value="${e.day}" required></label>`}
+        <label>начало<input class="field" type="time" name="s" value="${hm(e.start_time)}" required></label>
+        <label>цена, ฿<input class="field" type="number" name="p" min="0" step="10" value="${e.price || 0}"></label>
+        <label class="wide">место${placeSelect(e.place_id)}</label>
+        <label class="wide">заметка для всех<input class="field" name="n" maxlength="200" value="${esc(e.note || "")}" placeholder="что взять, где встречаемся"></label>
+        ${maf ? `<div class="wide ge-host"><span>ведущий</span><b>${hostsTxt}</b><button class="pill sm ghost" type="button" data-gehost>сменить</button></div>` : ""}
+        <button class="pill wide" type="submit">Сохранить изменения</button>
+        <button class="linkish ce-del wide" type="button" data-gedel>удалить игру</button>
+      </form>
+      <button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`;
+    v.addEventListener("click", (x) => {
+      if (x.target === v || x.target.closest("[data-close]")) return v.remove();
+      if (x.target.closest("[data-gedel]")) { haptic("tap"); return gameDelete({ game: kind, id: e.id, day: e.day }, () => v.remove()); }
+      if (x.target.closest("[data-gehost]")) { haptic("tap"); return pickPerson({ title: "Кто ведёт эту игру?", sub: "станет ведущим этой даты", exclude: [], onPick: async (u) => { v.remove(); await evAction(() => sb.rpc("set_date_host", { g: "mafia", e: e.id, u }), `Ведёт: ${personOf(u).nick}`); mineRefresh(); } }); }
+    });
+    v.addEventListener("submit", async (x) => {
+      x.preventDefault(); const f = x.target, val = (k) => f.elements[k]?.value || "";
+      let place_id; try { place_id = await placeFromForm(f); } catch (er) { return toast(humanErr(er)); }
+      const base = { start_time: val("s"), price: Math.max(0, parseInt(val("p"), 10) || 0), place_id, note: val("n").trim() || null };
+      v.remove(); haptic("card");
+      if (maf) await evAction(() => sb.from("events").update({ ...base, gather_time: val("g") }).eq("id", e.id), "Сохранено");
+      else await spAction(() => sb.from("sport_events").update({ ...base, day: val("d") || e.day, place: sp.places.find((p) => p.id === place_id)?.name || null }).eq("id", e.id), "Сохранено");
+      mineRefresh();
+    });
+    document.body.append(v);
   };
   const ceDelete = (e, after) => sheet({ eyebrow: e.kind === "trip" ? "Поездка" : "Ивент", title: `Удалить «${e.title}»?`, text: "Он пропадёт из календаря у всех, записи отменятся.", ok: "удалить", okClass: "red",
     onOk: async () => { const { error } = await sb.rpc("remove_cevent", { e: e.id }); if (error) return toast("Не получилось: " + humanErr(error)); haptic("card"); toast("Ивент удалён"); after?.(); await loadCevents(); if (S.view === "cevent" && ceId === e.id) go("hub"); else { try { drawHubCev(); } catch {} } mineRefresh(); } });
-  const gameDelete = (x) => sheet({ eyebrow: meta(x.game).name, title: `Убрать игру ${dayLabel(x.day)}?`, text: "Игра пропадёт из календаря у всех. Если анонс уже разослан — убери его в «Анонсах в боте».", ok: "убрать", okClass: "red",
-    onOk: async () => { const { error } = x.game === "mafia" ? await sb.from("events").update({ status: "cancelled" }).eq("id", x.id) : await sb.from("sport_events").update({ status: "removed" }).eq("id", x.id);
-      if (error) return toast("Не получилось: " + humanErr(error)); haptic("card"); toast("Игра убрана");
-      if (x.game === "mafia") { ev.loaded = false; await loadEvents().catch(() => {}); } else await loadSports().catch(() => {}); mineRefresh(); } });
+  const gameDelete = (x, after) => sheet({ eyebrow: meta(x.game).name, title: `Удалить игру ${dayLabel(x.day)}?`, text: "Игра пропадёт из календаря у всех. Если анонс уже разослан — убери его в «Анонсах в боте».", ok: "удалить", okClass: "red",
+    onOk: async () => { after?.(); haptic("card");
+      if (x.game === "mafia") { if (ev.sel === x.id) ev.sel = null; ev.editing = null; await evAction(() => canGrant ? sb.rpc("remove_event", { e: x.id }) : sb.from("events").update({ status: "cancelled" }).eq("id", x.id), "Игра удалена"); }
+      else { if (slSel === x.id) slSel = null; await spAction(() => sb.from("sport_events").update({ status: "removed" }).eq("id", x.id), "Игра удалена"); }
+      mineRefresh(); } });
   let mineRefresh = () => {};
   const openMake = async () => {
     if (!me) return go("auth");
@@ -10776,14 +10833,15 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     const kinds = [...games.map((g) => ({ k: "g:" + g, ic: g, t: meta(g).name, s: "дата в календаре и анонс в боте", c: meta(g).color })),
       { k: "ev", ic: "event", t: "Встреча", s: "чай, шахматы, прогулка — что угодно", c: "#7B3FE4" },
       { k: "trip", ic: "trip", t: "Поездка", s: "кто едет и на чём", c: "#0E9AA7" }];
-    const v = document.createElement("div"); v.className = "veil bank-veil";
+    const v = document.createElement("div"); v.className = "veil bank-veil"; let flt = "all";
     const draw = () => {
-      const sc = v.querySelector(".mk-sheet")?.scrollTop || 0, mine = myMade();
+      const sc = v.querySelector(".mk-sheet")?.scrollTop || 0, all = myMade(), groups = [...new Set(all.map((x) => x.g))], mine = flt === "all" || !groups.includes(flt) ? all : all.filter((x) => x.g === flt);
       v.innerHTML = `<div class="bank mk-sheet mk2" role="dialog" aria-modal="true" aria-label="Создать">
         <div class="mk2-h"><h2 class="h2">Создать</h2><small>Выбери, что будет. Дату, время и место — на следующем шаге</small></div>
         <div class="mk2-grid${kinds.length % 2 ? " odd" : ""}">${kinds.map((x) => `<button class="mk2-k" type="button" data-mk2="${x.k}" style="--kc:${x.c}"><span class="mk2-ki">${mk2Ic(x.ic)}</span><b>${x.t}</b><small>${x.s}</small></button>`).join("")}</div>
         ${!owner && !host ? `<p class="mk2-note">Ивент появится у всех после быстрой проверки — бот напишет, когда одобрят.</p>` : ""}
-        <section class="mk2-mine"><div class="mk2-sh"><b>Мои ивенты</b>${mine.length ? `<small>${mine.length}</small>` : ""}</div>
+        <section class="mk2-mine"><div class="mk2-sh"><b>${host || owner ? "Запланировано" : "Мои ивенты"}</b>${all.length ? `<small>${all.length}</small>` : ""}</div>${host || owner ? `<p class="mk2-sub">Все ближайшие ивенты, которыми ты управляешь</p>` : ""}
+          ${groups.length > 1 ? `<div class="mk2-flt" role="group" aria-label="Что показать">${["all", ...groups].map((g) => `<button type="button" data-mk2f="${g}" aria-pressed="${g === flt || (g === "all" && !groups.includes(flt))}">${g === "all" ? "Все" : g === "ce" ? "Встречи и поездки" : meta(g).name}</button>`).join("")}</div>` : ""}
           ${mine.length ? mine.map((x, i) => { const q = dayParts(x.day);
             return `<div class="mk2-ev${x.warn ? " warn" : ""}" style="--kc:${x.color}"><button class="mk2-open" type="button" data-mk2open="${i}"><span class="mk2-d"><b>${q.d}</b><small>${MON[q.m - 1]}</small></span><span class="mk2-t"><b>${esc(x.title)}</b><small>${esc(dayLabel(x.day))} · ${x.time}</small><em>${esc(x.sub)}</em></span></button>
               <span class="mk2-acts"><button type="button" data-mk2ed="${i}">изменить</button><button type="button" class="bad" data-mk2del="${i}">удалить</button></span></div>`; }).join("")
@@ -10800,9 +10858,10 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
       if (e.target === v || e.target.closest("[data-close]")) return v.remove();
       const b = e.target.closest("button"); if (!b) return;
       const x = v._mine?.[+(b.dataset.mk2open ?? b.dataset.mk2ed ?? b.dataset.mk2del ?? -1)];
-      if (b.dataset.mk2open && x) { haptic("tap"); v.remove(); return x.k === "ce" ? go("cevent", x.id) : x.game === "mafia" ? go("events") : go("sport", x.game); }
-      if (b.dataset.mk2ed && x) { haptic("tap"); return x.k === "ce" ? openCevCreate(x.e) : openAnnounce(x.game, x.day); }
+      if (b.dataset.mk2open && x) { haptic("tap"); v.remove(); return x.k === "ce" ? go("cevent", x.id) : openEvent(x.game, x.id); }
+      if (b.dataset.mk2ed && x) { haptic("tap"); return x.k === "ce" ? openCevCreate(x.e) : openGameEdit(x.game, x.e); }
       if (b.dataset.mk2del && x) { haptic("tap"); return x.k === "ce" ? ceDelete(x.e) : gameDelete(x); }
+      if (b.dataset.mk2f) { haptic("tap"); flt = b.dataset.mk2f; return draw(); }
       const k = b.dataset.mk2; if (!k) return; haptic("tap");
       if (k.startsWith("g:")) return openAnnounce(k.slice(2));
       if (k === "ev" || k === "trip") return openCevCreate(null, k);
@@ -10916,6 +10975,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     box.innerHTML = `<div class="ce-hero"><span class="ce-big">${esc(e.emoji)}</span><div class="pm-mark">${isTrip(e) ? "ПОЕЗДКА" : "ИВЕНТ ДАЧНИКОВ"}${e.weekly ? " · каждую неделю" : ""}</div><h1>${esc(e.title)}</h1>
         <button class="ce-org" type="button" data-orgp="${e.created_by}">${avaP(org)}<span>организатор <b>${esc(org.nick)}</b></span></button>
         ${e.status === "pending" ? `<span class="ce-state">на проверке у @tivishka</span>` : e.status === "rejected" ? `<span class="ce-state bad">не прошёл проверку${e.reject_reason ? ": " + esc(e.reject_reason) : ""}</span>` : ""}</div>
+      ${mineOrg || canGrant ? orgBar(mineOrg ? "Ты организатор" : "Ты управляешь этим ивентом", isTrip(e) ? "Удалить поездку" : "Удалить") : ""}
       ${dates.length > 1 ? `<div class="ev-days so-days" role="group" aria-label="Дата">${dates.map((d) => `<button class="chip" type="button" data-ceday="${d}" aria-pressed="${d === ceDay}">${esc(dayLabel(d))}</button>`).join("")}</div>` : ""}
       <div class="ticket"><div class="ticket-in"><div class="t-body" style="gap:10px">
         <div class="ce-facts"><span>🗓 ${esc(dayLabel(ceDay))} · ${hm(e.start_time)}</span><span>${e.price ? `💳 ${e.price} ฿` : "🆓 бесплатно"}</span></div>
@@ -10927,10 +10987,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
       ${g.map((x) => { const pp = personOf(x.user_id); return `<div class="sl-row"><span class="so-who">${avaP(pp)}<b>${esc(pp.nick)}${x.user_id === me.id ? " · ты" : ""}</b>${isTrip(e) && tripHowTag(e, ceDay, x.user_id) ? `<small class="tr-tag">${tripHowTag(e, ceDay, x.user_id)}</small>` : ""}</span>${mineOrg && x.user_id !== me.id ? `<button class="x-rm" type="button" data-cerm="${x.user_id}" aria-label="Убрать">×</button>` : ""}</div>`; }).join("")}
       ${ok && isTrip(e) ? (() => { const no = (e.ctrip || []).filter((x) => x.day === ceDay && !x.going); return `<div class="t-body" style="padding-top:12px;gap:10px">${tripCtl(e, ceDay)}${no.length ? `<p class="bio-meta" style="margin:0">Не едут: ${no.map((x) => esc(personOf(x.user_id).nick)).join(", ")}</p>` : ""}</div>`; })() : `<div class="ev-act" style="padding-top:12px">${ok ? (going ? `<span class="tag ok mine">ты идёшь ✓</span><button class="linkish" type="button" data-leave>не смогу</button>` : `<button class="pill sm" type="button" data-cejoin>я буду</button>`) : ""}</div>`}
       </div></div>
-      ${mineOrg || canGrant ? `<div class="ce-set"><div class="ce-set-h">Настройки ивента</div>
-      ${canMove && ceEdit ? `<div class="ce-move"><span class="ce-set-l">${e.weekly ? "Следующая дата серии" : "Новая дата и время"}</span><div class="ce-move-f"><label>дата<input class="field" id="ceMvD" type="date" min="${t}" max="${addDays(t, 90)}" value="${mvD}"></label><label>время<input class="field" id="ceMvT" type="time" value="${mvT}"></label></div>${g.length ? `<p class="bio-meta" style="margin:0">Записавшиеся перейдут на новую дату</p>` : ""}<div class="ce-move-b"><button class="pill sm" type="button" data-cesave>сохранить</button><button class="pill sm ghost" type="button" data-cemove>отмена</button></div></div>`
-        : canMove ? `<button class="ce-set-r" type="button" data-cemove><span class="ce-set-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 3v4M16 3v4M10 14.500h4"/></svg></span><span><b>Изменить</b><small>название, дату, место, цену, описание</small></span><em aria-hidden="true">›</em></button>` : ""}
-        <button class="ce-set-r bad" type="button" data-cecancel><span class="ce-set-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="m9 9 6 6M15 9l-6 6"/></svg></span><span><b>Удалить ивент</b><small>пропадёт из календаря у всех</small></span><em aria-hidden="true">›</em></button></div>` : ""}`;
+`;
   };
   $("cevBody").addEventListener("click", async (ev2) => {
     const e = ce.list.find((x) => x.id === ceId); if (!e) return;
@@ -10941,7 +10998,8 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     if (b.hasAttribute("data-cejoin")) { if (await ceJoin(e, ceDay, true)) drawCev(); return; }
     if (b.hasAttribute("data-leave")) return sheet({ eyebrow: "Ивент", title: "Не сможешь прийти?", text: "Запись отменится.", ok: "не смогу", okClass: "red", onOk: async () => { if (await ceJoin(e, ceDay, false)) drawCev(); } });
     if (b.dataset.cerm) return sheet({ eyebrow: "Ивент", title: `Убрать ${personOf(b.dataset.cerm).nick}?`, ok: "убрать", okClass: "red", onOk: async () => { const { error } = await sb.from("csignups").delete().eq("event_id", e.id).eq("day", ceDay).eq("user_id", b.dataset.cerm); if (error) return toast("Не получилось: " + humanErr(error)); await loadCevents(); drawCev(); } });
-    if (b.hasAttribute("data-cemove")) { haptic("tap"); return openCevCreate(e); }
+    if (b.hasAttribute("data-cemove") || b.hasAttribute("data-orged")) { haptic("tap"); return openCevCreate(e); }
+    if (b.hasAttribute("data-orgdel")) { haptic("tap"); return ceDelete(e); }
     if (b.hasAttribute("data-cesave")) { const nd = $("ceMvD").value, nt = $("ceMvT").value; if (!nd || !nt) return toast("Укажи дату и время"); b.disabled = true; const { error } = await sb.rpc("move_cevent", { e: e.id, new_day: nd, new_time: nt }); if (error) { b.disabled = false; return toast("Не получилось: " + humanErr(error)); } haptic("card"); ceEdit = false; ceDay = nd; await loadCevents(); toast("Дата изменена"); if (S.view === "cevent") drawCev(); return; }
     if (b.hasAttribute("data-cecancel")) { haptic("tap"); return ceDelete(e); }
   });
@@ -14770,7 +14828,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     const rows = e.signups, paidN = rows.filter((x) => st(x.user_id) === "paid").length;
     const tag = (u) => { const s2 = st(u), p = payOf(e.id, u); return !e.price ? "" : s2 === "paid" ? `<span class="sl-tag ok">оплачено ✓</span>` : s2 === "claim" ? `<span class="sl-tag wait">${p?.method === "qr" ? "проверь перевод" : "отдаст наличными"}</span>` : `<span class="sl-tag no">не оплачено</span>`; };
     box.innerHTML = `<div class="ev-days so-days" role="group" aria-label="Дата">${ev.list.map((x) => { const q = dayParts(x.day); return `<button class="chip" type="button" data-sel="${x.id}" aria-pressed="${x.id === e.id}">${x.day === t ? "сегодня" : `${q.d} ${MON[q.m - 1]}`}${x.status !== "open" ? " ✕" : ""}</button>`; }).join("")}</div>
-      <article class="ticket ${off ? "is-cancelled" : ""}" data-ev="${e.id}"><div class="ticket-in">
+      <article class="ticket ${off ? "is-cancelled" : ""}" data-ev="${e.id}"><div class="ticket-in">${host && !off ? orgBar(isMine(e) && myRoleOn(e) === "host" ? "Ты ведущий" : "Для ведущих") : ""}
         <div class="t-body" style="padding-bottom:8px;gap:8px"><div class="eyebrow">🎭 Мафия · ${esc(dayLabel(e.day))} · начало ${hm(e.start_time)} · сбор ${hm(e.gather_time)}${e.price ? ` · ${e.price} ฿` : ""}</div>
           ${placeChip(e)}
           <h2 class="h2">${off ? "Игра отменена" : rows.length ? `Записались ${rows.length}${heads(rows) > rows.length ? ` <small class="h2-plus">+${heads(rows) - rows.length} с ними</small>` : ""}` : "Пока никто не записался"}</h2>
@@ -14782,7 +14840,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
         ${host ? addCameHTML(e, "data-addsign") : ""}
         <div class="ev-act" style="padding-top:12px">${mine ? `${mineTag(e)}<button class="linkish" type="button" data-leave>не смогу</button>` : joinBtns("data-join", host, off ? "disabled" : "")}</div>
         ${myRoleOn(e) === "player" && !off ? `<div class="wk-pay" style="padding:0 16px 14px">${payBtn("mafia", e)}</div>` : ""}
-        ${host ? editHTML(e) : ""}
+        ${host && off ? `<div class="row-btns" style="justify-content:flex-start;padding:4px 16px 14px"><button class="pill sm ghost" type="button" data-evstatus>вернуть игру</button></div>` : ""}
       </div></article>`;
   };
   const drawPaySettings = () => {
@@ -14866,6 +14924,8 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     await loadEvents(); if (S.view === "events") drawEvents();
   };
   $("eventsList").addEventListener("click", (e) => {
+    const ob = e.target.closest("[data-orged], [data-orgdel]");
+    if (ob) { const x = ev.list.find((q) => q.id === ob.closest("[data-ev]")?.dataset.ev); if (!x) return; haptic("tap"); return ob.hasAttribute("data-orged") ? openGameEdit("mafia", x) : gameDelete({ game: "mafia", id: x.id, day: x.day }); }
     const day = e.target.closest("[data-sel]");
     if (day) { ev.sel = day.dataset.sel; ev.editing = null; drawEvents(); return; }
     const card = e.target.closest("[data-ev]"); if (!card) return;
