@@ -4707,7 +4707,7 @@ html[data-v="game"] .go-pill, html[data-v="host"] .go-pill, html[data-v="card"] 
 .go-pill:active { transform: scale(.97); }
 @media (prefers-reduced-motion: reduce) { .inv-pop, .go-pill, .go-pill.fresh .gp-ic::after { animation: none; } }
 
-/* ---------- one button to make something: at the bottom of the home page and of «Ивенты» ---------- */
+/* ---------- «+» to make an event: round over the tab bar on the home page, a pill in the heading of «Ивенты» ---------- */
 html.ui2 #vHub > .row-btns:has(#goAnnounce) { display: none !important; }
 .mk-btn { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; box-sizing: border-box; margin-top: 8px; padding: 12px 16px 12px 12px; border-radius: 22px; background: #fff; color: var(--u-ink, #0B1B4D); text-align: left; box-shadow: 0 0 0 1.500px rgba(10,59,255,.18), 0 14px 26px -20px rgba(11,27,77,.55); }
 .mk-btn:active { transform: scale(.98); }
@@ -4715,6 +4715,23 @@ html.ui2 #vHub > .row-btns:has(#goAnnounce) { display: none !important; }
 .mk-ic svg { width: 22px; height: 22px; }
 .mk-t { display: grid; gap: 3px; min-width: 0; } .mk-t b { font: 800 16px/1.15 var(--f-display); letter-spacing: -.01em; } .mk-t small { font: 600 12.500px/1.3 var(--f-body); color: var(--muted); }
 .mk-btn em, .mk-row em { font: 800 20px/1 var(--f-body); font-style: normal; color: #AEB6C8; }
+.mk-plus, .mk-tplus { display: none; }
+html.mk-on[data-v="hub"]:not(.is-blocked):not(.kb) .mk-plus { display: grid; }
+.mk-plus { position: fixed; z-index: 44; right: max(18px, calc(50vw - 211px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); width: 60px; height: 60px; border-radius: 50%; place-items: center; background: #0A3BFF; color: #fff;
+  box-shadow: 0 0 0 4px rgba(255,255,255,.92), 0 16px 26px -10px rgba(10,59,255,.85), 0 4px 10px rgba(11,27,77,.2); transition: transform .12s, bottom .2s; animation: mkIn .35s cubic-bezier(.2,.9,.3,1.3) backwards; }
+html.u2-tabs .mk-plus { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+html.u2-tabs .fm-mini-on .mk-plus, html.u2-tabs.fm-mini-on .mk-plus { bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
+html:has(.u2-geo:not(.out)) .mk-plus { opacity: 0; pointer-events: none; }
+.mk-plus svg { width: 28px; height: 28px; }
+@keyframes mkIn { from { transform: scale(.4); opacity: 0; } }
+html.mk-on[data-v="hub"] #vHub::after { content: ""; display: block; flex: none; height: 64px; }   /* the last block can scroll out from under the «+» */
+html.mk-ev[data-v="online"] .topbar .mk-tplus { display: inline-flex; }
+.mk-tplus { position: relative; flex: none; align-items: center; gap: 6px; height: 42px; margin-left: auto; padding: 0 18px 0 13px; border-radius: 999px; background: #0A3BFF; color: #fff; font: 800 15px/1 var(--f-body); box-shadow: 0 10px 18px -10px rgba(10,59,255,.9); transition: transform .12s; }
+.mk-tplus svg { width: 19px; height: 19px; }
+.mk-plus:active { transform: scale(.92); } .mk-tplus:active { transform: scale(.94); }
+.mk-plus:focus-visible, .mk-tplus:focus-visible { outline: 2.5px solid #0A3BFF; outline-offset: 3px; }
+.mk-plus .mk-n, .mk-tplus .mk-n { position: absolute; top: -5px; right: -5px; min-width: 20px; height: 20px; padding: 0 5px; font-size: 11px; line-height: 20px; box-shadow: 0 0 0 2px #fff; }
+@media (prefers-reduced-motion: reduce) { .mk-plus { animation: none; } }
 .mk-n { min-width: 24px; height: 24px; padding: 0 7px; box-sizing: border-box; border-radius: 99px; background: #FF4D5E; color: #fff; font: 800 12px/24px var(--f-body); font-style: normal; text-align: center; }
 .mk-sheet { gap: 14px; }
 .mk-list { display: grid; gap: 8px; }
@@ -5738,7 +5755,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261208121613"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261208133358"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -10745,15 +10762,16 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
     list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="4" width="17" height="16" rx="3"/><path d="M7.500 9h9M7.500 12.500h9M7.500 16h5"/></svg>',
   };
-  // the one button: at the very bottom of the home page and of the tab «Ивенты»
+  // 08.12: «+» to make an event — a round blue button over the tab bar on the home page, and «+ Создать» in the heading of «Ивенты»
   const drawMakeBtn = () => {
-    if (!me) { document.querySelectorAll(".mk-btn").forEach((x) => x.remove()); return; }
-    const host = isAnyHost(), owner = canGrant;
-    const html = `<span class="mk-ic">${MK_IC.plus}</span><span class="mk-t"><b>Создать ивент</b><small>${host ? "игра, встреча или поездка · твои ивенты" : "встреча или поездка · твои ивенты"}</small></span>${owner && REQN ? `<i class="mk-n" aria-label="Новых запросов: ${REQN}">${REQN > 9 ? "9+" : REQN}</i>` : `<em aria-hidden="true">›</em>`}`;
-    const put = (host0, id, after) => { if (!host0) return; let b = $(id); if (!b) { b = document.createElement("button"); b.type = "button"; b.id = id; b.className = "mk-btn"; b.onclick = () => { haptic("tap"); openMake(); }; }
-      if (b.innerHTML !== html) b.innerHTML = html; const ref = after(); if (ref ? ref.nextElementSibling !== b : host0.lastElementChild !== b) ref ? ref.after(b) : host0.append(b); };
-    put($("vHub"), "mkHub", () => document.querySelector("#vHub > [data-ad-slot]") || null);
-    const vo = $("vOnline"); if (vo?.classList.contains("dx-tab")) put(vo, "mkTab", () => null); else $("mkTab")?.remove();
+    $("mkHub")?.remove(); $("mkTab")?.remove();
+    const R = document.documentElement, evTab = !!$("vOnline")?.classList.contains("dx-tab");
+    R.classList.toggle("mk-on", !!me); R.classList.toggle("mk-ev", !!me && evTab);
+    if (!me) return;
+    const n = canGrant && REQN ? `<i class="mk-n" aria-label="Новых запросов: ${REQN}">${REQN > 9 ? "9+" : REQN}</i>` : "";
+    const mk = (id, cls, inner, put) => { let b = $(id); if (!b) { b = document.createElement("button"); b.type = "button"; b.id = id; b.className = cls; b.setAttribute("aria-label", "Создать ивент"); b.onclick = () => { haptic("tap"); openMake(); }; put(b); } if (b.innerHTML !== inner) b.innerHTML = inner; };
+    mk("mkPlus", "mk-plus", MK_IC.plus + n, (b) => document.body.append(b));
+    mk("mkTop", "mk-tplus", `${MK_IC.plus}<b>Создать</b>${n}`, (b) => $("topTitle").after(b));
   };
   // 08.12: one sheet «Создать»: pick what it will be (a game for hosts, a meeting or a trip for everybody), below — everything I made, with «изменить» and «удалить»
   const MK2_IC = {
