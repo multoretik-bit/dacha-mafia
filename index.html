@@ -1535,6 +1535,8 @@ html:not(.hw) .topbar { background: color-mix(in srgb, #FFF4D6 80%, transparent)
 .an-games { display: flex; flex-wrap: wrap; gap: 6px; }
 .an-games button { padding: 9px 14px; border-radius: 999px; background: var(--soft); font-weight: 800; font-size: 13.5px; color: var(--ink); }
 .an-games button[aria-pressed="true"] { background: var(--navy-ink); color: #fff; }
+.an-games button { display: inline-flex; align-items: center; gap: 7px; } .an-gi { display: grid; color: var(--kc, currentColor); } .an-gi svg { width: 18px; height: 18px; } .an-games button[aria-pressed="true"] .an-gi { color: #FFC83D; }
+.an-cam { display: grid; color: #0A3BFF; }
 .an-drop { display: grid; justify-items: center; gap: 4px; padding: 22px 14px; border-radius: 18px; border: 2px dashed #C9D0DD; background: #F7F8FB; color: var(--ink); text-align: center; }
 .an-drop span { font-size: 30px; }
 .an-drop b { font-weight: 800; font-size: 15px; }
@@ -4722,6 +4724,45 @@ html.ui2 #vHub > .row-btns:has(#goAnnounce) { display: none !important; }
 .mk-ev .mk-ri { background: #F1EAFE; color: #7B3FE4; } .mk-ann .mk-ri { background: #EEF2FB; color: #0A3BFF; } .mk-req .mk-ri { background: #FFF4D6; color: #B07A00; } .mk-lab .mk-ri { background: #E6F7EF; color: #178A5B; }
 .mk-rt { display: grid; gap: 3px; min-width: 0; } .mk-rt b { font: 800 15.500px/1.15 var(--f-body); } .mk-rt small { font: 600 12.500px/1.3 var(--f-body); color: var(--muted); }
 
+/* «Создать»: what it will be — tiles; below — everything I made, each with «изменить» and «удалить» */
+.mk2 { gap: 16px; }
+.mk2-h { display: grid; gap: 4px; padding-right: 40px; } .mk2-h small { font: 600 13px/1.35 var(--f-body); color: var(--muted); }
+.mk2-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mk2-k { --kc: #0A3BFF; position: relative; display: grid; align-content: start; gap: 4px; min-height: 112px; padding: 12px; border-radius: 20px; box-sizing: border-box; background: #fff; color: var(--u-ink, #0B1B4D); text-align: left;
+  box-shadow: 0 0 0 1px rgba(11,27,77,.07), 0 10px 20px -16px rgba(11,27,77,.5); transition: transform .12s; overflow: hidden; }
+.mk2-k::after { content: ""; position: absolute; right: -22px; bottom: -22px; width: 70px; height: 70px; border-radius: 50%; background: var(--kc); opacity: .08; }
+.mk2-k:active { transform: scale(.97); }
+.mk2-k:focus-visible, .mk2-open:focus-visible, .mk2-acts button:focus-visible { outline: 2.5px solid #0A3BFF; outline-offset: 2px; }
+.mk2-ki { width: 40px; height: 40px; margin-bottom: 6px; border-radius: 13px; display: grid; place-items: center; background: var(--kc); color: #fff; box-shadow: 0 8px 14px -9px var(--kc); }
+.mk2-ki svg { width: 22px; height: 22px; }
+.mk2-k b { font: 800 16px/1.1 var(--f-display); letter-spacing: -.01em; }
+.mk2-k small { font: 600 12px/1.3 var(--f-body); color: var(--muted); }
+.mk2-grid.odd .mk2-k:last-child { grid-column: 1 / -1; min-height: 0; grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; align-items: center; }
+.mk2-grid.odd .mk2-k:last-child .mk2-ki { grid-row: 1 / 3; margin: 0; }
+.mk2-note { margin: -6px 2px 0; font: 600 12.5px/1.35 var(--f-body); color: var(--muted); }
+.mk2-mine { display: grid; gap: 8px; }
+.mk2-sh { display: flex; align-items: baseline; gap: 8px; padding: 2px 2px 0; } .mk2-sh b { font: 800 17px/1 var(--f-display); } .mk2-sh small { font: 800 13px/1 var(--f-body); color: var(--muted); }
+.mk2-ev { --kc: #7B3FE4; display: grid; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px rgba(11,27,77,.07); overflow: hidden; }
+.mk2-ev.warn { box-shadow: 0 0 0 1.5px #F2B53A; }
+.mk2-open { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 12px; background: none; color: var(--u-ink, #0B1B4D); text-align: left; }
+.mk2-d { display: grid; justify-items: center; align-content: center; gap: 2px; height: 50px; border-radius: 14px; background: color-mix(in srgb, var(--kc) 12%, #fff); color: var(--kc); }
+.mk2-d b { font: 800 19px/1 var(--f-display); } .mk2-d small { font: 800 11px/1 var(--f-body); }
+.mk2-t { display: grid; gap: 3px; min-width: 0; }
+.mk2-t b { font: 800 15px/1.15 var(--f-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mk2-t small { font: 700 12.5px/1.2 var(--f-body); color: var(--u-ink, #0B1B4D); opacity: .75; }
+.mk2-t em { font: 600 12px/1.25 var(--f-body); font-style: normal; color: var(--muted); }
+.mk2-ev.warn .mk2-t em { color: #A86A00; }
+.mk2-acts { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(11,27,77,.07); }
+.mk2-acts button { padding: 10px 8px; background: none; font: 800 13px/1 var(--f-body); color: #0A3BFF; }
+.mk2-acts button + button { border-left: 1px solid rgba(11,27,77,.07); }
+.mk2-acts button.bad { color: #D92D3A; }
+.mk2-acts button:active, .mk2-open:active { background: var(--soft, #EEF0F5); }
+.mk2-empty { margin: 0; padding: 14px; border-radius: 18px; background: rgba(255,255,255,.6); box-shadow: inset 0 0 0 1.5px rgba(11,27,77,.1); font: 600 13px/1.4 var(--f-body); color: var(--muted); }
+.mk2-more { display: grid; gap: 8px; }
+.ce-empty { display: block; width: 100%; text-align: left; } .ce-empty b { display: block; margin-top: 8px; color: #0A3BFF; font: 800 14px/1 var(--f-body); }
+.ce-edit-h { display: grid; gap: 3px; padding-right: 40px; } .ce-edit-h b { font: 800 20px/1.1 var(--f-display); letter-spacing: -.01em; } .ce-edit-h small { font: 600 13px/1.35 var(--f-body); color: var(--muted); }
+.ce-del { color: #D92D3A !important; }
+
 /* «Привет, …»: a big avatar and the name, nothing else */
 .dx-hello { display: flex; align-items: center; gap: 12px; justify-self: start; max-width: 100%; padding: 0; color: inherit; text-align: left; margin-bottom: 4px; }
 .dx-hello > .ava, .dx-hello > .prem { width: 58px; height: 58px; flex: none; font-size: 24px; box-shadow: 0 0 0 3px #fff, 0 10px 20px -10px rgba(11,27,77,.6); border-radius: 50%; } .dx-hello > .prem > .ava { width: 100%; height: 100%; font-size: inherit; } .dx-hello .cash, .dx-hello .prem-ic { display: none !important; }
@@ -5682,7 +5723,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261206150544"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261208113603"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -7688,24 +7729,24 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     if (a.event_id && a.game !== "fm") opts.push({ label: a.game === "community" ? "убрать анонс и сам ивент" : "убрать анонс и саму игру", cls: "ghost", run: () => run(true) });
     choose({ eyebrow: "Анонс", title: "Убрать анонс у всех?", text: `Пост исчезнет у всех, кому пришёл (${a.n}), и в группе. Посту старше двух суток Telegram удалить не даст — у него текст сменится на «Анонс снят», а кнопки пропадут.`, options: opts });
   };
-  const openAnnounce = (preset) => {
+  const openAnnounce = (preset, presetDay) => {
     if (!isAnyHost()) return;
     const games = [canGrant || canHost() ? "mafia" : null, ...Object.keys(SPORTS).filter((k) => isSportHost(k))].filter(Boolean);
-    let file = null, uploaded = "", withBtn = true, asWidget = false, busy = false, game = games.includes(preset) ? preset : games[0], annEv = null, annDay = null, annKey = "";
+    let file = null, uploaded = "", withBtn = true, asWidget = false, busy = false, game = games.includes(preset) ? preset : games[0], annEv = null, annDay = presetDay || null, annKey = "";
     const datesOf = (g) => g === "mafia" ? ev.list.filter((x) => x.status === "open" && x.day >= bkkToday()) : sp.events.filter((x) => x.sport === g && x.status === "open" && x.day >= bkkToday());
     const v = document.createElement("div");
     v.className = "veil full dim";
     v.innerHTML = `<div class="ticket seat-sheet" role="dialog" aria-modal="true" aria-label="Сделать анонс"><div class="ticket-in"><div class="t-body">
       <div class="eyebrow">Анонс через @dacha_play_game · ${people.length || "все"} дачников</div>
       <h2 class="h1">Сделать анонс</h2>
-      <div class="an-games" role="group" aria-label="По какой игре">${games.map((k) => `<button type="button" data-game="${k}" aria-pressed="${k === game}">${meta(k).emoji} ${meta(k).name}</button>`).join("")}</div>
+      <div class="an-games" role="group" aria-label="По какой игре">${games.map((k) => `<button type="button" data-game="${k}" aria-pressed="${k === game}" style="--kc:${meta(k).color}"><span class="an-gi">${mk2Ic(k)}</span>${meta(k).name}</button>`).join("")}</div>
       <div class="an-dates" id="anDates"></div>
       <div class="an-host" id="anHost"></div>
       ${canGrant ? `<p class="bio-meta" style="margin:0">Твой анонс уйдёт всем в бот и ещё в группу DACHA.</p>` : ""}
       <div class="an-editbar" id="anEditBar" hidden></div>
       <textarea class="field" id="anText" maxlength="4000" placeholder="Текст анонса: дата, время, место, ведущий…" style="min-height:190px;resize:vertical;font-weight:600"></textarea>
       <input type="file" id="anFile" accept="image/png,image/jpeg,image/webp,video/mp4,video/quicktime,video/webm" hidden>
-      <button class="an-drop" type="button" data-an="pic" id="anDrop"><span>📷</span><b>Добавить картинку или видео</b><small>нажми, перетащи файл или вставь из буфера</small></button>
+      <button class="an-drop" type="button" data-an="pic" id="anDrop"><span class="an-cam"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.5"/></svg></span><b>Добавить картинку или видео</b><small>нажми, перетащи файл или вставь из буфера</small></button>
       <div class="row-btns" style="justify-content:flex-start"><button class="pill sm ghost" type="button" data-an="pic" id="anRe" hidden>заменить</button><button class="linkish" type="button" data-an="nopic" hidden>убрать</button></div>
       <img id="anPrev" alt="Картинка анонса" hidden style="max-width:100%;border-radius:12px;box-shadow:0 0 0 2px var(--ink)">
       <video id="anVid" controls playsinline preload="metadata" hidden style="max-width:100%;max-height:340px;border-radius:12px;box-shadow:0 0 0 2px var(--ink);background:#000"></video>
@@ -8864,6 +8905,16 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
   // the home page: «Вы в Даче …» and the huge planet; a swipe shows the other dachas, the closed ones can be bought
   // the top of the home page: one page per dacha, the whole yellow field swipes. Mine first: hello, where I am, my next event; the others: closed / soon / mine — and the way in
   const dxPlanet = (d, mine, orbit) => `<span class="dx-pl-g">${orbit ? `<span class="dx-orb" aria-hidden="true"><i><svg viewBox="-13 -10 26 20"><path d="M11 0-9-8-4 0-9 8Z"/></svg></i></span>` : ""}<img src="logo-dacha-hub.webp?v=2" alt="" draggable="false" decoding="async">${dxTag(d, false)}${mine ? "" : `<i class="dx-lock">${DX_LOCK}</i>`}</span>`;
+  // «Привет, имя» never runs under the bank / music / bell pill: the name gets exactly the room left of it
+  const dxFitHello = () => {
+    const h = document.querySelector("#vHub .dx-sl.cur .dx-hello"), cap = document.querySelector("#vHub .hub-top .top-cap"), row = h?.closest(".dx-pg-row");
+    if (!h || !cap || !row) return;
+    const off = h.getBoundingClientRect().left - h.closest(".dx-sl").getBoundingClientRect().left, room = cap.getBoundingClientRect().left - row.getBoundingClientRect().left - off - 10;
+    if (cap.offsetWidth && room > 60) h.style.maxWidth = Math.round(room) + "px";
+    const b = h.querySelector("b"); if (b) { b.style.fontSize = ""; let fs = parseFloat(getComputedStyle(b).fontSize) || 24; while (b.scrollWidth > b.clientWidth + 1 && fs > 19) { fs -= 1; b.style.fontSize = fs + "px"; } }
+    if (!dxFitHello.ro && document.fonts?.ready) document.fonts.ready.then(() => setTimeout(dxFitHello, 50));
+    if (!dxFitHello.ro && window.ResizeObserver) { dxFitHello.ro = new ResizeObserver(() => dxFitHello()); dxFitHello.ro.observe(cap); dxFitHello.ro.observe(row); }
+  };
   const dxPager = (c) => {
     const order = [dxOf(c), ...DX_LIST.filter((d) => d.k !== c)], nm = String(me?.nick || "").trim().split(/\s+/)[0] || "дачник";
     return `<div class="dx-pg-row">${order.map((d, i) => { const mine = dxPaid(d.k), n = dxCount(d);
@@ -8920,6 +8971,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
       }); }
     if (top.nextElementSibling !== pg) top.after(pg);
     if (pg.dataset.key !== key) { pg.dataset.key = key; pg.innerHTML = dxPager(c); dxPagerBind(pg); }
+    dxFitHello();
     ["dxNext", "dxMine", "dxBdays"].forEach((x) => $(x)?.remove());
     // birthdays: here only the ones that are today; the month list is in «Дачники»
     { const wk = hub.querySelector(".ticket.week"); let bt = $("dxBdToday");
@@ -10680,34 +10732,89 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
   const drawMakeBtn = () => {
     if (!me) { document.querySelectorAll(".mk-btn").forEach((x) => x.remove()); return; }
     const host = isAnyHost(), owner = canGrant;
-    const html = `<span class="mk-ic">${MK_IC.plus}</span><span class="mk-t"><b>${host ? "Ивент или анонс" : "Создать свой ивент"}</b><small>${host ? "свой ивент, дата игры и сообщение всем в боте" : "встреча, поездка, что угодно — увидят все после проверки"}</small></span>${owner && REQN ? `<i class="mk-n" aria-label="Новых запросов: ${REQN}">${REQN > 9 ? "9+" : REQN}</i>` : `<em aria-hidden="true">›</em>`}`;
+    const html = `<span class="mk-ic">${MK_IC.plus}</span><span class="mk-t"><b>Создать ивент</b><small>${host ? "игра, встреча или поездка · твои ивенты" : "встреча или поездка · твои ивенты"}</small></span>${owner && REQN ? `<i class="mk-n" aria-label="Новых запросов: ${REQN}">${REQN > 9 ? "9+" : REQN}</i>` : `<em aria-hidden="true">›</em>`}`;
     const put = (host0, id, after) => { if (!host0) return; let b = $(id); if (!b) { b = document.createElement("button"); b.type = "button"; b.id = id; b.className = "mk-btn"; b.onclick = () => { haptic("tap"); openMake(); }; }
       if (b.innerHTML !== html) b.innerHTML = html; const ref = after(); if (ref ? ref.nextElementSibling !== b : host0.lastElementChild !== b) ref ? ref.after(b) : host0.append(b); };
     put($("vHub"), "mkHub", () => document.querySelector("#vHub > [data-ad-slot]") || null);
     const vo = $("vOnline"); if (vo?.classList.contains("dx-tab")) put(vo, "mkTab", () => null); else $("mkTab")?.remove();
   };
-  // a dachnik makes an event right away; hosts and the owner choose what to make
-  const openMake = () => {
+  // 08.12: one sheet «Создать»: pick what it will be (a game for hosts, a meeting or a trip for everybody), below — everything I made, with «изменить» and «удалить»
+  const MK2_IC = {
+    mafia: '<path d="M3 15.5c3.2 1.6 14.8 1.6 18 0"/><path d="M5.8 15 7.4 7.3c.2-1 1.3-1.5 2.2-1l2.4 1.3 2.4-1.3c.9-.5 2 0 2.2 1l1.6 7.7"/><path d="M6.6 12.2c3.4.8 7.4.8 10.8 0"/>',
+    volley: '<circle cx="12" cy="12" r="9"/><path d="M12 3c-1.2 4.2-.2 8.4 4.2 11.4"/><path d="M3.4 9.6c4.2-.6 8.3 1.1 10.8 5.6"/><path d="M8.6 20.4c2.2-3.6 6.3-6 11.4-5.8"/>',
+    foot: '<circle cx="12" cy="12" r="9"/><path d="m12 8.4 3.3 2.4-1.3 3.9h-4l-1.3-3.9z"/><path d="M12 8.4V3.2M15.3 10.8l4.9-1.7M14 14.7l2.9 4.3M10 14.7 7.1 19M8.7 10.8 3.8 9.1"/>',
+    bunker: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 7v10M7 12h10"/><circle cx="12" cy="12" r="1.2"/>',
+    event: '<path d="M7.5 9.5a2.5 2.5 0 1 0 0-.01M16.5 9.5a2.5 2.5 0 1 0 0-.01"/><path d="M3 19a4.5 4.5 0 0 1 9 0M12 19a4.5 4.5 0 0 1 9 0"/>',
+    trip: '<path d="M4 15.5 6 10a2 2 0 0 1 1.9-1.4h8.2A2 2 0 0 1 18 10l2 5.5"/><path d="M3.5 15.5h17v3h-17z"/><circle cx="7.5" cy="18.5" r="1.6"/><circle cx="16.5" cy="18.5" r="1.6"/><path d="M9 5h6"/>',
+  };
+  const mk2Ic = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MK2_IC[k] || MK2_IC.event}</svg>`;
+  // what I made and can still change: my own events and trips, and the game dates I host
+  const myMade = () => {
+    const t = bkkToday(), out = [];
+    ce.list.filter((e) => e.created_by === me.id && e.status !== "removed").forEach((e) => { const d = ceNext(e); if (d >= t || e.status !== "approved")
+      out.push({ k: "ce", id: e.id, e, day: d, time: hm(e.start_time), title: e.title, ic: e.kind === "trip" ? "trip" : "event", color: e.kind === "trip" ? "#0E9AA7" : "#7B3FE4",
+        sub: e.status === "pending" ? "на проверке" : e.status === "rejected" ? (e.reject_reason ? `не прошёл проверку: ${e.reject_reason}` : "не прошёл проверку — поправь и сохрани") : `${ceGoing(e, d).length ? `${e.kind === "trip" ? "едут" : "идут"} ${ceGoing(e, d).length}` : "пока никто не записался"}${e.weekly ? " · каждую неделю" : ""}`,
+        warn: e.status !== "approved" }); });
+    const hosted = (e) => (e.hosts || []).some((x) => x.user_id === me.id) || e.created_by === me.id;
+    if (canHost() || canGrant) ev.list.filter((e) => e.status === "open" && e.day >= t && hosted(e)).forEach((e) =>
+      out.push({ k: "g", game: "mafia", id: e.id, e, day: e.day, time: hm(e.start_time), title: "Мафия", ic: "mafia", color: MAFIA_META.color, sub: (e.signups || []).length ? `записались ${(e.signups || []).length} · ты ведущий` : "пока никто не записался · ты ведущий" }));
+    sp.events.filter((e) => e.status === "open" && e.day >= t && isSportHost(e.sport) && hosted(e)).forEach((e) =>
+      out.push({ k: "g", game: e.sport, id: e.id, e, day: e.day, time: hm(e.start_time), title: meta(e.sport).name, ic: e.sport, color: meta(e.sport).color, sub: (e.sport_signups || []).length ? `записались ${(e.sport_signups || []).length}` : "пока никто не записался" }));
+    return out.sort((a, b) => (a.day + a.time).localeCompare(b.day + b.time)).slice(0, 20);
+  };
+  const ceDelete = (e, after) => sheet({ eyebrow: e.kind === "trip" ? "Поездка" : "Ивент", title: `Удалить «${e.title}»?`, text: "Он пропадёт из календаря у всех, записи отменятся.", ok: "удалить", okClass: "red",
+    onOk: async () => { const { error } = await sb.rpc("remove_cevent", { e: e.id }); if (error) return toast("Не получилось: " + humanErr(error)); haptic("card"); toast("Ивент удалён"); after?.(); await loadCevents(); if (S.view === "cevent" && ceId === e.id) go("hub"); else { try { drawHubCev(); } catch {} } mineRefresh(); } });
+  const gameDelete = (x) => sheet({ eyebrow: meta(x.game).name, title: `Убрать игру ${dayLabel(x.day)}?`, text: "Игра пропадёт из календаря у всех. Если анонс уже разослан — убери его в «Анонсах в боте».", ok: "убрать", okClass: "red",
+    onOk: async () => { const { error } = x.game === "mafia" ? await sb.from("events").update({ status: "cancelled" }).eq("id", x.id) : await sb.from("sport_events").update({ status: "removed" }).eq("id", x.id);
+      if (error) return toast("Не получилось: " + humanErr(error)); haptic("card"); toast("Игра убрана");
+      if (x.game === "mafia") { ev.loaded = false; await loadEvents().catch(() => {}); } else await loadSports().catch(() => {}); mineRefresh(); } });
+  let mineRefresh = () => {};
+  const openMake = async () => {
     if (!me) return go("auth");
     const host = isAnyHost(), owner = canGrant;
-    if (!host && !owner) return openCevCreate();
-    const rows = [
-      ["ev", "Свой ивент", "встреча, поездка, что угодно — увидят все после проверки", () => openCevCreate()],
-      host ? ["ann", "Анонс игры", "мафия, волейбол, футбол, бункерные: дата в календаре и сообщение всем в боте — сразу вместе", () => openAnnounce()] : null,
-      host ? ["list", "Разосланные анонсы", "все анонсы за 30 дней: поправить текст или убрать у всех", () => openAnnList()] : null,
-      owner ? ["req", "Запросы", REQN ? `ждут ответа: ${REQN} — пополнения, премиум, выводы, ивенты на проверке` : "пополнения, премиум, выводы, ивенты на проверке", () => go("requests"), REQN] : null,
-      owner ? ["lab", "Тест игр", "любая игра с ботами или на демо-столе, первый вход новичка", () => openLab()] : null,
-    ].filter(Boolean);
+    const games = host ? [canGrant || canHost() ? "mafia" : null, ...Object.keys(SPORTS).filter((k) => isSportHost(k))].filter(Boolean) : [];
+    const kinds = [...games.map((g) => ({ k: "g:" + g, ic: g, t: meta(g).name, s: "дата в календаре и анонс в боте", c: meta(g).color })),
+      { k: "ev", ic: "event", t: "Встреча", s: "чай, шахматы, прогулка — что угодно", c: "#7B3FE4" },
+      { k: "trip", ic: "trip", t: "Поездка", s: "кто едет и на чём", c: "#0E9AA7" }];
     const v = document.createElement("div"); v.className = "veil bank-veil";
-    v.innerHTML = `<div class="bank mk-sheet" role="dialog" aria-modal="true" aria-label="Что делаем">
-        <div class="ps-h"><h2 class="h2">Что делаем?</h2></div>
-        <div class="mk-list">${rows.map(([k, t, d, , n]) => `<button class="mk-row mk-${k}" type="button" data-mk="${k}"><span class="mk-ri">${MK_IC[k]}</span><span class="mk-rt"><b>${t}</b><small>${esc(d)}</small></span>${n ? `<i class="mk-n">${n > 9 ? "9+" : n}</i>` : `<em aria-hidden="true">›</em>`}</button>`).join("")}</div>
+    const draw = () => {
+      const sc = v.querySelector(".mk-sheet")?.scrollTop || 0, mine = myMade();
+      v.innerHTML = `<div class="bank mk-sheet mk2" role="dialog" aria-modal="true" aria-label="Создать">
+        <div class="mk2-h"><h2 class="h2">Создать</h2><small>Выбери, что будет. Дату, время и место — на следующем шаге</small></div>
+        <div class="mk2-grid${kinds.length % 2 ? " odd" : ""}">${kinds.map((x) => `<button class="mk2-k" type="button" data-mk2="${x.k}" style="--kc:${x.c}"><span class="mk2-ki">${mk2Ic(x.ic)}</span><b>${x.t}</b><small>${x.s}</small></button>`).join("")}</div>
+        ${!owner && !host ? `<p class="mk2-note">Ивент появится у всех после быстрой проверки — бот напишет, когда одобрят.</p>` : ""}
+        <section class="mk2-mine"><div class="mk2-sh"><b>Мои ивенты</b>${mine.length ? `<small>${mine.length}</small>` : ""}</div>
+          ${mine.length ? mine.map((x, i) => { const q = dayParts(x.day);
+            return `<div class="mk2-ev${x.warn ? " warn" : ""}" style="--kc:${x.color}"><button class="mk2-open" type="button" data-mk2open="${i}"><span class="mk2-d"><b>${q.d}</b><small>${MON[q.m - 1]}</small></span><span class="mk2-t"><b>${esc(x.title)}</b><small>${esc(dayLabel(x.day))} · ${x.time}</small><em>${esc(x.sub)}</em></span></button>
+              <span class="mk2-acts"><button type="button" data-mk2ed="${i}">изменить</button><button type="button" class="bad" data-mk2del="${i}">удалить</button></span></div>`; }).join("")
+          : `<p class="mk2-empty">Здесь будет всё, что ты создашь: с кнопками «изменить» и «удалить».</p>`}</section>
+        ${host || owner ? `<div class="mk2-more">${host ? `<button class="mk-row mk-ann" type="button" data-mk2="list"><span class="mk-ri">${MK_IC.list}</span><span class="mk-rt"><b>Анонсы в боте</b><small>разосланные за 30 дней: поправить текст или убрать у всех</small></span><em aria-hidden="true">›</em></button>` : ""}
+          ${owner ? `<button class="mk-row mk-req" type="button" data-mk2="req"><span class="mk-ri">${MK_IC.req}</span><span class="mk-rt"><b>Запросы</b><small>${REQN ? `ждут ответа: ${REQN}` : "пополнения, премиум, выводы, ивенты на проверке"}</small></span>${REQN ? `<i class="mk-n">${REQN > 9 ? "9+" : REQN}</i>` : `<em aria-hidden="true">›</em>`}</button>
+          <button class="mk-row mk-lab" type="button" data-mk2="lab"><span class="mk-ri">${MK_IC.lab}</span><span class="mk-rt"><b>Тест игр</b><small>игры с ботами, демо-столы, первый вход новичка</small></span><em aria-hidden="true">›</em></button>` : ""}</div>` : ""}
         <button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`;
+      const m = v.querySelector(".mk-sheet"); if (m) m.scrollTop = sc;
+      v._mine = mine;
+    };
+    mineRefresh = () => { if (v.isConnected) draw(); };
     v.addEventListener("click", (e) => {
       if (e.target === v || e.target.closest("[data-close]")) return v.remove();
-      const b = e.target.closest("[data-mk]"); if (!b) return; const r = rows.find((x) => x[0] === b.dataset.mk); haptic("tap"); v.remove(); r?.[3]();
+      const b = e.target.closest("button"); if (!b) return;
+      const x = v._mine?.[+(b.dataset.mk2open ?? b.dataset.mk2ed ?? b.dataset.mk2del ?? -1)];
+      if (b.dataset.mk2open && x) { haptic("tap"); v.remove(); return x.k === "ce" ? go("cevent", x.id) : x.game === "mafia" ? go("events") : go("sport", x.game); }
+      if (b.dataset.mk2ed && x) { haptic("tap"); return x.k === "ce" ? openCevCreate(x.e) : openAnnounce(x.game, x.day); }
+      if (b.dataset.mk2del && x) { haptic("tap"); return x.k === "ce" ? ceDelete(x.e) : gameDelete(x); }
+      const k = b.dataset.mk2; if (!k) return; haptic("tap");
+      if (k.startsWith("g:")) return openAnnounce(k.slice(2));
+      if (k === "ev" || k === "trip") return openCevCreate(null, k);
+      v.remove();
+      if (k === "list") return openAnnList();
+      if (k === "req") return go("requests");
+      if (k === "lab") return openLab();
     });
-    document.body.append(v);
+    draw(); document.body.append(v);
+    // fresh lists, then the «mine» part redraws
+    try { await Promise.all([loadCevents(), sp.loaded ? null : loadSports(), ev.loaded ? null : loadEvents()]); } catch {}
+    mineRefresh();
   };
   const refreshReqCount = async () => {
     const b = $("goReq"); if (!b) return;
@@ -10774,8 +10881,8 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     const mine = ce.list.filter((e) => e.created_by === me.id && e.status !== "approved");
     box.innerHTML = `<div class="ce-list">${ok.map(({ e, d }) => { const g = ceGoing(e, d), org = personOf(e.created_by);
         return `<button class="ce-card" type="button" data-ce="${e.id}"><span class="ce-ic">${esc(e.emoji)}</span><span class="ce-t"><b>${esc(e.title)}</b><small>${esc(dayLabel(d))} · ${hm(e.start_time)}${e.weekly ? " · каждую неделю" : ""} · ${e.price ? e.price + " ฿" : "бесплатно"}</small><small>от ${esc(org.nick)}${g.length ? ` · ${g.length} ${plural(g.length, "идёт", "идут", "идут")}` : ""}</small></span><span class="wk-go">›</span></button>`; }).join("")
-      }${mine.map((e) => `<button class="ce-card mine" type="button" data-ce="${e.id}"><span class="ce-ic">${esc(e.emoji)}</span><span class="ce-t"><b>${esc(e.title)}</b><small>${e.status === "pending" ? "⏳ на проверке" : "❌ не прошёл проверку"} · ${esc(dayLabel(e.day))}</small></span><span class="wk-go">›</span></button>`).join("")}
-      ${!ok.length && !mine.length ? `<p class="bio-meta" style="margin:0 4px">Пока нет. Организуй первым: чайная церемония, шахматы, прогулка — что угодно.</p>` : ""}</div>
+      }${mine.map((e) => `<button class="ce-card mine" type="button" data-ce="${e.id}"><span class="ce-ic">${esc(e.emoji)}</span><span class="ce-t"><b>${esc(e.title)}</b><small>${e.status === "pending" ? "на проверке" : "не прошёл проверку — поправь"} · ${esc(dayLabel(e.day))}</small></span><span class="wk-go">›</span></button>`).join("")}
+      ${!ok.length && !mine.length ? `<button class="mk2-empty ce-empty" type="button" data-cecreate>Пока пусто. Позови дачников первым: чай, шахматы, прогулка, поездка на острова. <b>Создать встречу</b></button>` : ""}</div>
 `;
   };
   $("hubCev").addEventListener("click", (e) => {
@@ -10808,7 +10915,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     const mvD = $("ceMvD")?.value || ceDay, mvT = $("ceMvT")?.value || hm(e.start_time), canMove = (mineOrg || canGrant) && e.status !== "rejected";
     box.innerHTML = `<div class="ce-hero"><span class="ce-big">${esc(e.emoji)}</span><div class="pm-mark">${isTrip(e) ? "ПОЕЗДКА" : "ИВЕНТ ДАЧНИКОВ"}${e.weekly ? " · каждую неделю" : ""}</div><h1>${esc(e.title)}</h1>
         <button class="ce-org" type="button" data-orgp="${e.created_by}">${avaP(org)}<span>организатор <b>${esc(org.nick)}</b></span></button>
-        ${e.status === "pending" ? `<span class="ce-state">⏳ на проверке у @tivishka</span>` : e.status === "rejected" ? `<span class="ce-state bad">❌ не прошёл проверку</span>` : ""}</div>
+        ${e.status === "pending" ? `<span class="ce-state">на проверке у @tivishka</span>` : e.status === "rejected" ? `<span class="ce-state bad">не прошёл проверку${e.reject_reason ? ": " + esc(e.reject_reason) : ""}</span>` : ""}</div>
       ${dates.length > 1 ? `<div class="ev-days so-days" role="group" aria-label="Дата">${dates.map((d) => `<button class="chip" type="button" data-ceday="${d}" aria-pressed="${d === ceDay}">${esc(dayLabel(d))}</button>`).join("")}</div>` : ""}
       <div class="ticket"><div class="ticket-in"><div class="t-body" style="gap:10px">
         <div class="ce-facts"><span>🗓 ${esc(dayLabel(ceDay))} · ${hm(e.start_time)}</span><span>${e.price ? `💳 ${e.price} ฿` : "🆓 бесплатно"}</span></div>
@@ -10822,8 +10929,8 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
       </div></div>
       ${mineOrg || canGrant ? `<div class="ce-set"><div class="ce-set-h">Настройки ивента</div>
       ${canMove && ceEdit ? `<div class="ce-move"><span class="ce-set-l">${e.weekly ? "Следующая дата серии" : "Новая дата и время"}</span><div class="ce-move-f"><label>дата<input class="field" id="ceMvD" type="date" min="${t}" max="${addDays(t, 90)}" value="${mvD}"></label><label>время<input class="field" id="ceMvT" type="time" value="${mvT}"></label></div>${g.length ? `<p class="bio-meta" style="margin:0">Записавшиеся перейдут на новую дату</p>` : ""}<div class="ce-move-b"><button class="pill sm" type="button" data-cesave>сохранить</button><button class="pill sm ghost" type="button" data-cemove>отмена</button></div></div>`
-        : canMove ? `<button class="ce-set-r" type="button" data-cemove><span class="ce-set-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 3v4M16 3v4M10 14.500h4"/></svg></span><span><b>Перенести</b><small>${e.weekly ? "следующую дату серии" : "другой день или время"}</small></span><em aria-hidden="true">›</em></button>` : ""}
-        <button class="ce-set-r bad" type="button" data-cecancel><span class="ce-set-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="m9 9 6 6M15 9l-6 6"/></svg></span><span><b>Отменить ивент</b><small>пропадёт из календаря у всех</small></span><em aria-hidden="true">›</em></button></div>` : ""}`;
+        : canMove ? `<button class="ce-set-r" type="button" data-cemove><span class="ce-set-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 3v4M16 3v4M10 14.500h4"/></svg></span><span><b>Изменить</b><small>название, дату, место, цену, описание</small></span><em aria-hidden="true">›</em></button>` : ""}
+        <button class="ce-set-r bad" type="button" data-cecancel><span class="ce-set-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="m9 9 6 6M15 9l-6 6"/></svg></span><span><b>Удалить ивент</b><small>пропадёт из календаря у всех</small></span><em aria-hidden="true">›</em></button></div>` : ""}`;
   };
   $("cevBody").addEventListener("click", async (ev2) => {
     const e = ce.list.find((x) => x.id === ceId); if (!e) return;
@@ -10834,16 +10941,27 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     if (b.hasAttribute("data-cejoin")) { if (await ceJoin(e, ceDay, true)) drawCev(); return; }
     if (b.hasAttribute("data-leave")) return sheet({ eyebrow: "Ивент", title: "Не сможешь прийти?", text: "Запись отменится.", ok: "не смогу", okClass: "red", onOk: async () => { if (await ceJoin(e, ceDay, false)) drawCev(); } });
     if (b.dataset.cerm) return sheet({ eyebrow: "Ивент", title: `Убрать ${personOf(b.dataset.cerm).nick}?`, ok: "убрать", okClass: "red", onOk: async () => { const { error } = await sb.from("csignups").delete().eq("event_id", e.id).eq("day", ceDay).eq("user_id", b.dataset.cerm); if (error) return toast("Не получилось: " + humanErr(error)); await loadCevents(); drawCev(); } });
-    if (b.hasAttribute("data-cemove")) { haptic("tap"); ceEdit = !ceEdit; return drawCev(); }
+    if (b.hasAttribute("data-cemove")) { haptic("tap"); return openCevCreate(e); }
     if (b.hasAttribute("data-cesave")) { const nd = $("ceMvD").value, nt = $("ceMvT").value; if (!nd || !nt) return toast("Укажи дату и время"); b.disabled = true; const { error } = await sb.rpc("move_cevent", { e: e.id, new_day: nd, new_time: nt }); if (error) { b.disabled = false; return toast("Не получилось: " + humanErr(error)); } haptic("card"); ceEdit = false; ceDay = nd; await loadCevents(); toast("Дата изменена"); if (S.view === "cevent") drawCev(); return; }
-    if (b.hasAttribute("data-cecancel")) return sheet({ eyebrow: "Ивент", title: "Отменить ивент?", text: "Он пропадёт из календаря у всех.", ok: "отменить", okClass: "red", onOk: async () => { const { error } = await sb.rpc("remove_cevent", { e: e.id }); if (error) return toast("Не получилось: " + humanErr(error)); toast("Ивент отменён"); await loadCevents(); go("hub"); } });
+    if (b.hasAttribute("data-cecancel")) { haptic("tap"); return ceDelete(e); }
   });
   // create
   const CE_PRICES = [0, 100, 200, 300, 500];
-  const openCevCreate = () => {
+  // create — or, with an event, change it whole (the organizer and @tivishka)
+  const openCevCreate = (edit, kind0) => {
     if (!me) return go("auth");
+    if (edit && !(edit.created_by === me.id || canGrant)) return;
     const t = bkkToday(), days = Array.from({ length: 21 }, (_, i) => addDays(t, i));
-    let emoji = "✨", day = t, weekly = false, busy = false, links = [], kind = "event";
+    let emoji = "✨", day = t, weekly = false, busy = false, links = [], kind = kind0 === "trip" ? "trip" : "event";
+    let init = null;
+    if (edit) {
+      emoji = edit.emoji || "✨"; kind = edit.kind === "trip" ? "trip" : "event"; weekly = !!edit.weekly;
+      const d0 = ceNext(edit) < t ? t : ceNext(edit); day = days.includes(d0) ? d0 : t;
+      const L = (edit.links || []).filter((l) => l?.url);
+      const mapL = !edit.place_id && edit.place ? L.find((l) => l.label === "Локация на карте") : null;
+      links = L.filter((l) => l !== mapL).map((l) => ({ label: l.label || "", url: l.url }));
+      init = { ti: edit.title || "", de: edit.description || "", tm: hm(edit.start_time) || "19:00", pr: String(edit.price || 0), pl: edit.place_id || (edit.place ? "new" : ""), pln: edit.place || "", plu: mapL?.url || "", dd: days.includes(d0) ? "" : d0 };
+    }
     const v = document.createElement("div"); v.className = "veil bank-veil";
     const syncLinks = () => { links = [...v.querySelectorAll(".ce-link")].map((r) => ({ label: r.querySelector("[name=ll]").value, url: r.querySelector("[name=lu]").value })); };
     // the card on top shows the event the way the others will see it, while you fill it in
@@ -10859,9 +10977,10 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     };
     const draw = (linksReady) => {
       if (!linksReady) syncLinks();
-      const f0 = v.querySelector("form"), keepNew = f0 ? [f0.elements.pln.value, f0.elements.plu.value] : ["", ""], keep = f0 ? Object.fromEntries(["ti", "de", "tm", "pr"].map((k) => [k, f0.elements[k].value])) : { ti: "", de: "", tm: "19:00", pr: "0" };
-      const keepPl = f0?.elements.plid?.value || "", keepDd = f0?.elements.dd?.value || "", trip = kind === "trip", sc = v.scrollTop;
-      v.innerHTML = `<div class="bank ce-sheet ce2${trip ? " trip" : ""}" role="dialog" aria-modal="true" aria-label="${trip ? "Своя поездка" : "Свой ивент"}"><form id="ceForm" onsubmit="return false">
+      const f0 = v.querySelector("form"), keepNew = f0 ? [f0.elements.pln.value, f0.elements.plu.value] : init ? [init.pln, init.plu] : ["", ""], keep = f0 ? Object.fromEntries(["ti", "de", "tm", "pr"].map((k) => [k, f0.elements[k].value])) : init || { ti: "", de: "", tm: "19:00", pr: "0" };
+      const keepPl = f0?.elements.plid?.value || (!f0 && init ? init.pl : ""), keepDd = f0?.elements.dd?.value || (!f0 && init ? init.dd : ""), trip = kind === "trip", sc = v.scrollTop;
+      v.innerHTML = `<div class="bank ce-sheet ce2${trip ? " trip" : ""}" role="dialog" aria-modal="true" aria-label="${edit ? "Изменить" : trip ? "Своя поездка" : "Свой ивент"}"><form id="ceForm" onsubmit="return false">
+        ${edit ? `<div class="ce-edit-h"><b>Изменить ${trip ? "поездку" : "ивент"}</b><small>${edit.status === "rejected" ? "после правки ивент снова уйдёт на проверку" : "изменения сразу увидят все, записи сохранятся"}</small></div>` : ""}
         <div class="ce-pv" aria-hidden="true"><span class="ce-pv-em"></span><span class="ce-pv-tx"><small class="ce-pv-k"></small><b class="ce-pv-t"></b><em class="ce-pv-m"></em></span></div>
         <div class="fm-tabs ce-kind" role="tablist" aria-label="Тип"><button type="button" role="tab" data-cekind="event" aria-selected="${!trip}">Ивент</button><button type="button" role="tab" data-cekind="trip" aria-selected="${trip}">Поездка</button></div>
         <section class="ce-sec"><h3>${trip ? "Куда едем" : "Что за ивент"}</h3>
@@ -10870,7 +10989,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
           <textarea class="field" name="de" maxlength="600" placeholder="Что будет, что взять с собой. Можно адрес, ссылки и @контакты" aria-label="Описание">${esc(keep.de)}</textarea></section>
         <section class="ce-sec"><h3>${trip ? "Когда выезжаем" : "Когда"}</h3>
           <div class="ce-days" role="group" aria-label="День">${days.map((d) => { const q = dayParts(d); return `<button type="button" class="wd${d === t ? " today" : ""}" data-ced="${d}" aria-selected="${d === day && !keepDd}"><small>${d === t ? "сег" : DOW[q.w]}</small><b>${q.d}</b><span class="wd-dots"></span></button>`; }).join("")}</div>
-          ${trip ? `<label class="ce-f">или другая дата<input class="field" type="date" name="dd" min="${t}" max="${addDays(t, 90)}" value="${keepDd}"></label>` : ""}
+          <label class="ce-f">или другая дата<input class="field" type="date" name="dd" min="${t}" max="${addDays(t, 90)}" value="${keepDd}"></label>
           <div class="ce-row"><label class="ce-f">${trip ? "выезд" : "начало"}<input class="field" type="time" name="tm" value="${keep.tm}" required></label>
             ${trip ? "" : `<label class="ce-f">повтор<button class="field ce-wk" type="button" data-cewk aria-pressed="${weekly}">${weekly ? "каждую неделю" : "один раз"}</button></label>`}</div></section>
         <section class="ce-sec"><h3>${trip ? "Куда или место сбора" : "Где"}</h3>${placeSelect(keepPl)}</section>
@@ -10880,9 +10999,10 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
         <section class="ce-sec"><h3>Ссылки <small>чат, карта, @контакт</small></h3>
           ${links.map((l) => `<div class="ce-link"><input class="field" name="ll" maxlength="40" placeholder="Подпись" aria-label="Подпись к ссылке" value="${esc(l.label)}"><input class="field" name="lu" maxlength="500" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="Ссылка или @контакт" aria-label="Ссылка" value="${esc(l.url)}"><button type="button" data-cerl aria-label="Убрать ссылку">×</button></div>`).join("")}
           ${links.length < 5 ? `<button class="ce-addl" type="button" data-cealn>+ добавить ссылку</button>` : ""}</section>
-        ${canGrant ? `<p class="ce-note">Проверка не нужна: ивент сразу появится в календаре у всех.</p>` : `<p class="ce-note">Бот проверит ивент и отправит @tivishka. После одобрения его увидят все, кто подписан на ивенты дачников.</p>`}
+        ${edit ? "" : canGrant ? `<p class="ce-note">Проверка не нужна: ивент сразу появится в календаре у всех.</p>` : `<p class="ce-note">Бот проверит ивент и отправит @tivishka. После одобрения его увидят все, кто подписан на ивенты дачников.</p>`}
         <p class="err" id="ceErr" role="alert"></p>
-        ${canGrant ? `<div class="ce-go own"><button class="an-go-main" type="button" data-cesend="all">${MK_IC.ann}<span><b>${trip ? "Создать поездку и разослать анонс" : "Создать ивент и разослать анонс"}</b><small>сразу в календаре, пост придёт всем в боте с «✋ Я буду»</small></span></button><button class="linkish" type="button" data-cesend="quiet">создать без рассылки</button></div>` : `<div class="ce-go"><button class="pill wide" type="button" data-cesend>отправить на проверку</button></div>`}</form>
+        ${edit ? `<div class="ce-go"><button class="pill wide" type="button" data-cesend="save">Сохранить изменения</button><button class="linkish ce-del" type="button" data-cedel>${trip ? "удалить поездку" : "удалить ивент"}</button></div>`
+          : canGrant ? `<div class="ce-go own"><button class="an-go-main" type="button" data-cesend="all">${MK_IC.ann}<span><b>${trip ? "Создать поездку и разослать анонс" : "Создать ивент и разослать анонс"}</b><small>сразу в календаре, пост придёт всем в боте с «✋ Я буду»</small></span></button><button class="linkish" type="button" data-cesend="quiet">создать без рассылки</button></div>` : `<div class="ce-go"><button class="pill wide" type="button" data-cesend>отправить на проверку</button></div>`}</form>
         <button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`;
       // a new place being typed survives a redraw
       const f1 = v.querySelector("form"); f1.elements.plid.value = keepPl; if (keepPl === "new") { f1.querySelector(".new-place").hidden = false; f1.elements.pln.value = keepNew[0]; f1.elements.plu.value = keepNew[1]; }
@@ -10903,6 +11023,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
       if (b.dataset.ced) { day = b.dataset.ced; if (f.elements.dd) f.elements.dd.value = ""; v.querySelectorAll("[data-ced]").forEach((x) => x.setAttribute("aria-selected", x === b)); haptic("tap"); return pv(); }
       if (b.hasAttribute("data-cewk")) { weekly = !weekly; b.setAttribute("aria-pressed", weekly); b.textContent = weekly ? "каждую неделю" : "один раз"; haptic("tap"); return pv(); }
       if (b.dataset.cpr != null) { f.elements.pr.value = b.dataset.cpr; haptic("tap"); return pv(); }
+      if (b.hasAttribute("data-cedel")) return ceDelete(edit, () => v.remove());
       if (b.hasAttribute("data-cesend")) {
         if (busy) return; busy = true; const err = v.querySelector("#ceErr"); err.textContent = "";
         try {
@@ -10910,6 +11031,14 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
           if (!f.elements.ti.value.trim()) { f.elements.ti.focus(); throw new Error("Напиши название"); }
           let place_id = f.elements.plid.value || null, place = null, mapLink = [];
           if (place_id === "new") { place_id = null; place = f.elements.pln.value.trim(); if (!place) throw new Error("Напиши название локации"); const mu = ceUrl(f.elements.plu.value); if (mu) mapLink = [{ label: "Локация на карте", url: mu }]; }
+          if (edit) {
+            const { data: st2, error: ee } = await sb.rpc("edit_cevent", { e: edit.id, kind, title: f.elements.ti.value, emoji, description: f.elements.de.value, day: f.elements.dd?.value || day, start_time: f.elements.tm.value || "19:00", weekly: kind === "trip" ? false : weekly, place_id, place, price: Math.min(10000, Math.max(0, parseInt(f.elements.pr.value, 10) || 0)), links: [...mapLink, ...links.map((l) => ({ label: l.label.trim(), url: ceUrl(l.url) })).filter((l) => l.url)] });
+            if (ee) throw ee;
+            if (st2 === "pending" && edit.status === "rejected") sb.functions.invoke("tg", { body: { action: "cevent_submitted", id: edit.id } }).catch(() => {});
+            haptic("card"); toast(st2 === "pending" && edit.status === "rejected" ? "Сохранено и снова отправлено на проверку" : "Изменения сохранены ✓"); v.remove();
+            await loadCevents(); if (S.view === "hub" || S.view === "online") drawHubCev(); if (S.view === "cevent") drawCev(); mineRefresh();
+            return;
+          }
           const { data: id, error } = await sb.rpc("create_cevent", { kind, title: f.elements.ti.value, emoji, description: f.elements.de.value, day: f.elements.dd?.value || day, start_time: f.elements.tm.value || "19:00", weekly: kind === "trip" ? false : weekly, place_id, place, price: Math.min(10000, Math.max(0, parseInt(f.elements.pr.value, 10) || 0)), links: [...mapLink, ...links.map((l) => ({ label: l.label.trim(), url: ceUrl(l.url) })).filter((l) => l.url)] });
           if (error) throw error;
           if (canGrant) {
@@ -14272,7 +14401,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
       ...games.map((g) => { const opp = gOpp(g); return { at: g.updated_at, html: `<button class="nf-row hot" type="button" data-nfgame="${g.id}">${avaP({ ...personOf(opp), id: opp })}<span><b>${GAMES_W[g.kind].name} · ${esc(personOf(opp).nick)}</b><small>${g.status === "invite" ? "зовёт тебя сыграть" : "твой ход"}</small></span><em>${g.status === "invite" ? "играть" : "ходить"}</em></button>` }; }),
     ].sort((a, b) => String(b.at).localeCompare(String(a.at)));
     box.innerHTML = `<div class="sec-title" style="margin:2px 2px 10px">Уведомления</div>
-      ${news.length ? `<div class="nf-card">${news.map((x) => x.html).join("")}</div>` : `<div class="nf-empty">Новых уведомлений нет 🎉</div>`}
+      ${news.length ? `<div class="nf-card">${news.map((x) => x.html).join("")}</div>` : `<div class="nf-empty">Новых уведомлений нет</div>`}
 `;
     try { ui2Inbox(); } catch {}
   };
