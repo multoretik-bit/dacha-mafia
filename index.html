@@ -5142,17 +5142,17 @@ html.ui2 .lz { border-radius: 26px; }
 .lz-in { display: flex; align-items: center; gap: 10px; font: 800 13px/1 var(--f-body); color: #FFC83D; }
 .lz-out { min-height: 36px; padding: 0; border: 0; background: none; color: rgba(255, 255, 255, .7); font: 600 12px/1 var(--f-body); text-decoration: underline; text-underline-offset: 3px; }
 .lz :focus-visible { outline: 2px solid #FFC83D; outline-offset: 3px; }
-/* 11.12: «Санта-Барбара» — лица своих сменяют друг друга мыльными переходами; портрет в золотой рамке справа, фон — тот же портрет, размытый */
-.lz-sb { overflow: hidden; background: radial-gradient(120% 100% at 72% 40%, #6B2D6E, #1a1430 72%); }
-.lz-sl { position: absolute; inset: 0; --x: calc(100% - 74px); --y: 37%; transform-origin: var(--x) var(--y); }
-.lz-bg { position: absolute; inset: -40px; background: center / cover no-repeat; filter: blur(24px) saturate(1.5) brightness(.62); transform: scale(1.15); }
-.lz-sl::after { content: ""; position: absolute; inset: 0; background: radial-gradient(40% 55% at var(--x) var(--y), rgba(255, 214, 150, .32), rgba(255, 214, 150, 0) 70%); mix-blend-mode: screen; }
-.lz-pt { position: absolute; z-index: 1; left: var(--x); top: var(--y); width: 108px; height: 108px; margin: -54px 0 0 -54px; padding: 4px; box-sizing: border-box; border-radius: 50%;
-  background: conic-gradient(from 210deg, #FFE7A3, #C58A23, #FFF6CF, #A86F16, #FFE7A3); box-shadow: 0 0 0 2px rgba(255, 255, 255, .18), 0 0 34px rgba(255, 196, 110, .6), 0 14px 24px rgba(0, 0, 0, .45); animation: lzKen 3.4s ease-out both; }
-.lz-pt img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; filter: saturate(1.12) contrast(1.04); }
-.lz-nm { position: absolute; z-index: 2; left: var(--x); top: calc(var(--y) + 46px); transform: translateX(-50%); max-width: 44%; padding: 4px 13px 5px; border-radius: 999px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  background: linear-gradient(180deg, #FFEDB8, #D9A23C); color: #3B1C05; font: italic 700 14px/1.1 Georgia, "Times New Roman", serif; box-shadow: 0 5px 12px rgba(0, 0, 0, .4); }
-@keyframes lzKen { from { transform: scale(.9); } to { transform: scale(1.04); } }
+/* 11.12: «Санта-Барбара» — лица своих на всю плашку, сменяют друг друга мыльными переходами; мягкое сериальное свечение, ник курсивом как в титрах */
+.lz-sb { overflow: hidden; background: #1a1430; }
+.lz-sl { position: absolute; inset: 0; overflow: hidden; --x: 66%; --y: 42%; transform-origin: var(--x) var(--y); }
+.lz-full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; filter: saturate(1.18) contrast(1.06); animation: lzKen 3.8s ease-out both; }
+.lz-glow { position: absolute; inset: 0; background: center 18% / cover no-repeat; filter: blur(10px) brightness(1.1); opacity: .24; mix-blend-mode: screen; animation: lzKen 3.8s ease-out both; }
+.lz-sl::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 95% at 68% 38%, rgba(255, 196, 140, .1) 0%, rgba(255, 196, 140, 0) 45%, rgba(26, 8, 34, .55) 100%); }
+.lz:has(.lz-sb)::after { background: linear-gradient(90deg, rgba(14, 10, 32, .82) 0%, rgba(14, 10, 32, .5) 42%, rgba(14, 10, 32, 0) 68%), linear-gradient(0deg, rgba(14, 10, 32, .6) 0%, rgba(14, 10, 32, 0) 42%); }
+.lz:has(.lz-sb) .lz-h { text-shadow: 0 2px 14px rgba(10, 4, 24, .7); }
+.lz-nm { position: absolute; z-index: 2; top: 13px; right: 16px; max-width: 42%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #FFE7A3; font: italic 700 18px/1.2 Georgia, "Times New Roman", serif; letter-spacing: .01em; text-shadow: 0 2px 10px rgba(0, 0, 0, .75), 0 0 18px rgba(255, 180, 90, .45); animation: lzNm 3.8s ease-out both; }
+@keyframes lzKen { from { transform: scale(1.02); } to { transform: scale(1.12) translate(-1.5%, -1%); } }
+@keyframes lzNm { 0%, 20% { opacity: 0; transform: translateY(6px); } 40% { opacity: 1; transform: none; } }
 .lz-sl.fx-star, .lz-sl.fx-heart { -webkit-mask: var(--m) var(--x) var(--y) / 0% no-repeat; mask: var(--m) var(--x) var(--y) / 0% no-repeat; animation: lzMask 1s cubic-bezier(.5, 0, .3, 1) forwards; }
 .lz-sl.fx-star { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2l13 33 35 2-27 22 9 35-30-19-30 19 9-35L2 37l35-2z'/%3E%3C/svg%3E"); }
 .lz-sl.fx-heart { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 92C20 70 4 52 4 32 4 16 16 6 30 6c9 0 16 5 20 12 4-7 11-12 20-12 14 0 26 10 26 26 0 20-16 38-46 60z'/%3E%3C/svg%3E"); }
@@ -5168,8 +5168,8 @@ html.ui2 .lz { border-radius: 26px; }
 .lz-sl.fx-zoom { animation: lzZoom .9s cubic-bezier(.2, .8, .25, 1) both; }
 @keyframes lzZoom { from { transform: scale(3.2) rotate(12deg); opacity: 0; } to { transform: none; opacity: 1; } }
 .lz-sl.fx-still { animation: none; }
-@media (max-width: 370px) { .lz-sl { --x: calc(100% - 56px); } .lz-pt { width: 86px; height: 86px; margin: -43px 0 0 -43px; } .lz-nm { top: calc(var(--y) + 36px); max-width: 36%; padding: 3px 10px 4px; font-size: 12.5px; } .lz-cd { font-size: 39px; } }
-@media (prefers-reduced-motion: reduce) { .lz-pt { animation: none; } }
+@media (max-width: 370px) { .lz-nm { font-size: 16px; } .lz-cd { font-size: 39px; } }
+@media (prefers-reduced-motion: reduce) { .lz-full, .lz-glow, .lz-nm { animation: none; } }
 @keyframes lzUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .lz-h span, .lz-d, .lz-cd { animation: none; } }
 /* ========== «Нарды»: доска из дерева, пункты синие и красные, кости — на половине того, кто бросил ========== */
@@ -5787,7 +5787,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261210181325"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261210182433"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -9255,7 +9255,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
       const img = new Image(); img.decoding = "async"; img.src = p.src;
       const show = () => {
         const sl = document.createElement("div"); sl.className = "lz-sl fx-" + fx;
-        sl.innerHTML = `<i class="lz-bg" style="background-image:url('${esc(p.src)}')"></i><span class="lz-pt"><img src="${esc(p.src)}" alt=""></span><b class="lz-nm">${esc(p.nick)}</b>`;
+        sl.innerHTML = `<img class="lz-full" src="${esc(p.src)}" alt=""><i class="lz-glow" style="background-image:url('${esc(p.src)}')"></i><b class="lz-nm">${esc(p.nick)}</b>`;
         s.append(sl); [...s.children].slice(0, -2).forEach((x) => x.remove());   // the one below stays until the new one has covered it
         lzSb.t = setTimeout(step, still ? 4000 : 2700);
       };
