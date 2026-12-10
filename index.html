@@ -5120,8 +5120,11 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 html.ui2 .lz { border-radius: 26px; }
 .lz-img { position: absolute; inset: 0; z-index: -2; }
 .lz-img video { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; display: block; pointer-events: none; }
-.lz-cd { display: flex; align-items: baseline; gap: 2px; margin-top: 9px; font: 700 17px/1 Oswald, var(--f-body); font-variant-numeric: tabular-nums; color: #FFC83D; animation: lzUp .9s .45s cubic-bezier(.2, .7, .2, 1) both; }
-.lz-cd small { margin: 0 6px 0 1px; font: 600 11px/1 var(--f-body); color: rgba(255, 255, 255, .7); }
+.lz-cd { display: flex; align-items: flex-start; gap: 3px; margin-top: 12px; font: 700 46px/.9 Oswald, var(--f-body); font-variant-numeric: tabular-nums; color: #FF3341; text-shadow: 0 0 22px rgba(255, 40, 55, .55), 0 2px 0 rgba(90, 0, 10, .5); animation: lzUp .9s .3s cubic-bezier(.2, .7, .2, 1) both; }
+.lz-cd > span { display: grid; justify-items: center; gap: 6px; min-width: 1.15em; }
+.lz-cd > i { font-style: normal; color: rgba(255, 51, 65, .75); }
+.lz-cd small { font: 700 10.5px/1 var(--f-body); letter-spacing: .02em; color: rgba(255, 255, 255, .72); text-shadow: none; }
+.lz-cd > b { font-size: 34px; }
 .lz-cd .lz-cs { margin-left: 1px; min-width: 2ch; font-size: 12px; color: rgba(255, 200, 61, .65); }
 .lz::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(14, 10, 32, .88) 0%, rgba(14, 10, 32, .62) 38%, rgba(14, 10, 32, 0) 62%); }
 .lz-t { position: relative; padding: 16px 16px 0; max-width: 62%; }
@@ -5756,7 +5759,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261210173809"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261210180722"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -9204,7 +9207,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     if (!me || !e || Date.now() > Date.parse(`${LZ_DAY}T23:30:00+07:00`)) { box.innerHTML = ""; return; }
     const list = e.signups || [], mine = isMine(e), html = `<article class="lz" data-ev="${e.id}" aria-label="Последний заезд, 12 декабря">
       <div class="lz-img"><video src="poster-lz.mp4?v=2" poster="poster-lz-wide.webp?v=1" muted loop playsinline ${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : "autoplay"} preload="auto" aria-hidden="true"></video></div>
-      <div class="lz-t"><h2 class="lz-h"><span>Последний</span><span>заезд</span></h2><div class="lz-d"><span>12 декабря</span><i></i><span>${hm(e.start_time)}</span></div><div class="lz-cd" aria-label="до игры"></div></div>
+      <div class="lz-t"><h2 class="lz-h"><span>Последний</span><span>заезд</span></h2><div class="lz-cd" role="timer" aria-label="до игры"></div></div>
       <div class="lz-f">${mine ? `<span class="lz-in">ты в списке<button class="lz-out" type="button" data-wleave>не смогу</button></span>` : `<button class="lz-go" type="button" data-join>Записаться</button>`}
       ${list.length ? `<button class="lz-n" type="button" data-lzopen aria-label="${goingN(list)}, кто записан"><span class="wk-faces lz-faces">${list.slice(0, 4).map((x) => avaP(x.profiles || {})).join("")}</span>${heads(list) > 4 ? `<i class="lz-more">+${heads(list) - 4}</i>` : ""}</button>` : ""}</div></article>`;
     if (box.dataset.h !== html) {   // без перерисовки анимация не перезапускается
@@ -9217,10 +9220,11 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
       const el = box.querySelector(".lz-cd"); if (!el) { clearInterval(lzTimer); lzTimer = 0; return; }
       let ms = at - Date.now();
       if (ms <= 0) { el.innerHTML = `<b>уже идёт!</b>`; return; }
-      const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, sec = Math.floor(ms / 1e3) % 60, cs = Math.floor(ms / 10) % 100;
-      el.innerHTML = `<b>${d}</b><small>д</small><b>${pad(h)}</b><small>ч</small><b>${pad(m)}</b><small>м</small><b>${pad(sec)}</b><small>с</small><b class="lz-cs">${pad(cs)}</b>`;
+      const h = Math.floor(ms / 36e5), m = Math.floor(ms / 6e4) % 60, sec = Math.floor(ms / 1e3) % 60;   // 11.12: one big red timer — hours (days folded in), minutes, seconds
+      const t = `<span><b>${pad(h)}</b><small>часов</small></span><i>:</i><span><b>${pad(m)}</b><small>минут</small></span><i>:</i><span><b>${pad(sec)}</b><small>секунд</small></span>`;
+      if (el.dataset.t !== t) { el.innerHTML = t; el.dataset.t = t; }
     };
-    tick(); if (!lzTimer) lzTimer = setInterval(tick, 53);
+    tick(); if (!lzTimer) lzTimer = setInterval(tick, 250);
   };
   let lzTimer = 0;
   $("hubPoster").onclick = async (x) => {
