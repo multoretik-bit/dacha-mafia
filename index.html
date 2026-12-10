@@ -5142,6 +5142,34 @@ html.ui2 .lz { border-radius: 26px; }
 .lz-in { display: flex; align-items: center; gap: 10px; font: 800 13px/1 var(--f-body); color: #FFC83D; }
 .lz-out { min-height: 36px; padding: 0; border: 0; background: none; color: rgba(255, 255, 255, .7); font: 600 12px/1 var(--f-body); text-decoration: underline; text-underline-offset: 3px; }
 .lz :focus-visible { outline: 2px solid #FFC83D; outline-offset: 3px; }
+/* 11.12: «Санта-Барбара» — лица своих сменяют друг друга мыльными переходами; портрет в золотой рамке справа, фон — тот же портрет, размытый */
+.lz-sb { overflow: hidden; background: radial-gradient(120% 100% at 72% 40%, #6B2D6E, #1a1430 72%); }
+.lz-sl { position: absolute; inset: 0; --x: calc(100% - 74px); --y: 37%; transform-origin: var(--x) var(--y); }
+.lz-bg { position: absolute; inset: -40px; background: center / cover no-repeat; filter: blur(24px) saturate(1.5) brightness(.62); transform: scale(1.15); }
+.lz-sl::after { content: ""; position: absolute; inset: 0; background: radial-gradient(40% 55% at var(--x) var(--y), rgba(255, 214, 150, .32), rgba(255, 214, 150, 0) 70%); mix-blend-mode: screen; }
+.lz-pt { position: absolute; z-index: 1; left: var(--x); top: var(--y); width: 108px; height: 108px; margin: -54px 0 0 -54px; padding: 4px; box-sizing: border-box; border-radius: 50%;
+  background: conic-gradient(from 210deg, #FFE7A3, #C58A23, #FFF6CF, #A86F16, #FFE7A3); box-shadow: 0 0 0 2px rgba(255, 255, 255, .18), 0 0 34px rgba(255, 196, 110, .6), 0 14px 24px rgba(0, 0, 0, .45); animation: lzKen 3.4s ease-out both; }
+.lz-pt img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; filter: saturate(1.12) contrast(1.04); }
+.lz-nm { position: absolute; z-index: 2; left: var(--x); top: calc(var(--y) + 46px); transform: translateX(-50%); max-width: 44%; padding: 4px 13px 5px; border-radius: 999px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  background: linear-gradient(180deg, #FFEDB8, #D9A23C); color: #3B1C05; font: italic 700 14px/1.1 Georgia, "Times New Roman", serif; box-shadow: 0 5px 12px rgba(0, 0, 0, .4); }
+@keyframes lzKen { from { transform: scale(.9); } to { transform: scale(1.04); } }
+.lz-sl.fx-star, .lz-sl.fx-heart { -webkit-mask: var(--m) var(--x) var(--y) / 0% no-repeat; mask: var(--m) var(--x) var(--y) / 0% no-repeat; animation: lzMask 1s cubic-bezier(.5, 0, .3, 1) forwards; }
+.lz-sl.fx-star { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2l13 33 35 2-27 22 9 35-30-19-30 19 9-35L2 37l35-2z'/%3E%3C/svg%3E"); }
+.lz-sl.fx-heart { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 92C20 70 4 52 4 32 4 16 16 6 30 6c9 0 16 5 20 12 4-7 11-12 20-12 14 0 26 10 26 26 0 20-16 38-46 60z'/%3E%3C/svg%3E"); }
+@keyframes lzMask { to { -webkit-mask-size: 700%; mask-size: 700%; } }
+.lz-sl.fx-iris { animation: lzIris .9s cubic-bezier(.5, 0, .3, 1) both; }
+@keyframes lzIris { from { clip-path: circle(0 at var(--x) var(--y)); } to { clip-path: circle(150% at var(--x) var(--y)); } }
+.lz-sl.fx-spin { animation: lzSpin 1s cubic-bezier(.2, .8, .25, 1) both; }
+@keyframes lzSpin { from { transform: rotate(-540deg) scale(.05); opacity: 0; } 40% { opacity: 1; } to { transform: none; } }
+.lz-sl.fx-dream { animation: lzDream 1.1s ease-out both; }
+@keyframes lzDream { from { opacity: 0; filter: blur(14px) brightness(2.2); } 55% { opacity: 1; filter: blur(4px) brightness(1.5); } to { filter: none; } }
+.lz-sl.fx-flip { animation: lzFlip .9s cubic-bezier(.3, .7, .3, 1) both; }
+@keyframes lzFlip { from { transform: perspective(700px) rotateY(-95deg); opacity: .2; } to { transform: perspective(700px) rotateY(0); opacity: 1; } }
+.lz-sl.fx-zoom { animation: lzZoom .9s cubic-bezier(.2, .8, .25, 1) both; }
+@keyframes lzZoom { from { transform: scale(3.2) rotate(12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.lz-sl.fx-still { animation: none; }
+@media (max-width: 370px) { .lz-sl { --x: calc(100% - 56px); } .lz-pt { width: 86px; height: 86px; margin: -43px 0 0 -43px; } .lz-nm { top: calc(var(--y) + 36px); max-width: 36%; padding: 3px 10px 4px; font-size: 12.5px; } .lz-cd { font-size: 39px; } }
+@media (prefers-reduced-motion: reduce) { .lz-pt { animation: none; } }
 @keyframes lzUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .lz-h span, .lz-d, .lz-cd { animation: none; } }
 /* ========== «Нарды»: доска из дерева, пункты синие и красные, кости — на половине того, кто бросил ========== */
@@ -5759,7 +5787,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261210180722"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261210181325"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -9201,12 +9229,46 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
 
   // 29.11: постер-анонс последней мафии (12.12) — висит на главной до конца вечера игры
   const LZ_DAY = "2026-12-12";
+  // 11.12: «Санта-Барбара» вместо видео — аватарки своих по очереди, с нарочито мыльными переходами (звёздочка, сердечко, вихрь, сон)
+  const LZ_ME = "6b811de8-1ef5-480d-ae41-098c7718ad92";
+  const LZ_STARS = ["e6df9a57-8a51-46cb-bada-a627d9b79862", "248b1dd6-4bb8-4c4f-81c2-be2f08a27f8f", "32e47c75-6ed5-465e-87c0-2da006230f2e", "9c463911-70e2-46d4-bf79-5e22fd78f13d",
+    "e03db708-22b0-4a13-bd33-60ea79b94c36", "568e9064-66bf-40c4-904b-3d5184a4fa31", "9e1418e5-54db-41a7-859b-0a9ef8176859", "0ef88a49-2549-4696-a77c-859f100533ba", "d3adc62f-d7b7-43d2-bfc5-60890085bc34"];
+  const LZ_FX = ["star", "dream", "spin", "heart", "iris", "flip", "zoom"];
+  const lzFaces = (e) => {
+    const seen = new Set([LZ_ME]), out = [];
+    const add = (p) => { if (!p?.id || seen.has(p.id) || !p.tg_photo) return; seen.add(p.id); out.push({ id: p.id, nick: p.nick || "", src: p.tg_photo }); };
+    LZ_STARS.forEach((id) => add(people.find((p) => p.id === id) || (e.signups || []).find((x) => x.user_id === id)?.profiles));
+    (e.signups || []).forEach((x) => add({ ...(x.profiles || {}), id: x.user_id }));
+    return out;
+  };
+  const lzSb = { i: 0, t: 0, list: [] };
+  const lzSbRun = (box, list) => {
+    lzSb.list = list;
+    const st = box.querySelector(".lz-sb"); if (!st) { clearTimeout(lzSb.t); lzSb.t = 0; return; }
+    if (lzSb.t) { if (st.childElementCount) return; clearTimeout(lzSb.t); }
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const step = () => {
+      lzSb.t = 0; const s = box.isConnected && box.querySelector(".lz-sb"); if (!s) return;
+      if (document.hidden || S.view !== "hub") { lzSb.t = setTimeout(step, 1000); return; }
+      const L = lzSb.list; if (!L.length) return;
+      const n = lzSb.i++, p = L[n % L.length], fx = still ? "still" : LZ_FX[n % LZ_FX.length];
+      const img = new Image(); img.decoding = "async"; img.src = p.src;
+      const show = () => {
+        const sl = document.createElement("div"); sl.className = "lz-sl fx-" + fx;
+        sl.innerHTML = `<i class="lz-bg" style="background-image:url('${esc(p.src)}')"></i><span class="lz-pt"><img src="${esc(p.src)}" alt=""></span><b class="lz-nm">${esc(p.nick)}</b>`;
+        s.append(sl); [...s.children].slice(0, -2).forEach((x) => x.remove());   // the one below stays until the new one has covered it
+        lzSb.t = setTimeout(step, still ? 4000 : 2700);
+      };
+      (img.decode ? img.decode() : Promise.reject()).then(show, () => { if (img.complete && img.naturalWidth) show(); else lzSb.t = setTimeout(step, 400); });
+    };
+    step();
+  };
   const drawPoster = () => {
     const box = $("hubPoster"); if (!box) return;
     const e = ev.list.find((x) => x.day === LZ_DAY && x.status === "open");
     if (!me || !e || Date.now() > Date.parse(`${LZ_DAY}T23:30:00+07:00`)) { box.innerHTML = ""; return; }
-    const list = e.signups || [], mine = isMine(e), html = `<article class="lz" data-ev="${e.id}" aria-label="Последний заезд, 12 декабря">
-      <div class="lz-img"><video src="poster-lz.mp4?v=2" poster="poster-lz-wide.webp?v=1" muted loop playsinline ${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : "autoplay"} preload="auto" aria-hidden="true"></video></div>
+    const faces = lzFaces(e), list = e.signups || [], mine = isMine(e), html = `<article class="lz" data-ev="${e.id}" aria-label="Последний заезд, 12 декабря">
+      ${faces.length >= 3 ? `<div class="lz-img lz-sb" aria-hidden="true"></div>` : `<div class="lz-img"><video src="poster-lz.mp4?v=2" poster="poster-lz-wide.webp?v=1" muted loop playsinline ${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : "autoplay"} preload="auto" aria-hidden="true"></video></div>`}
       <div class="lz-t"><h2 class="lz-h"><span>Последний</span><span>заезд</span></h2><div class="lz-cd" role="timer" aria-label="до игры"></div></div>
       <div class="lz-f">${mine ? `<span class="lz-in">ты в списке<button class="lz-out" type="button" data-wleave>не смогу</button></span>` : `<button class="lz-go" type="button" data-join>Записаться</button>`}
       ${list.length ? `<button class="lz-n" type="button" data-lzopen aria-label="${goingN(list)}, кто записан"><span class="wk-faces lz-faces">${list.slice(0, 4).map((x) => avaP(x.profiles || {})).join("")}</span>${heads(list) > 4 ? `<i class="lz-more">+${heads(list) - 4}</i>` : ""}</button>` : ""}</div></article>`;
@@ -9215,6 +9277,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
       const v = box.querySelector("video");   // в Telegram autoplay из innerHTML срабатывает не везде — звук выключаем и запускаем сами
       if (v && !matchMedia("(prefers-reduced-motion: reduce)").matches) { v.muted = true; v.play?.().catch(() => {}); }
     }
+    lzSbRun(box, faces);
     const at = Date.parse(`${LZ_DAY}T${hm(e.start_time) || "20:00"}:00+07:00`);
     const tick = () => {
       const el = box.querySelector(".lz-cd"); if (!el) { clearInterval(lzTimer); lzTimer = 0; return; }
