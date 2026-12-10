@@ -5085,6 +5085,7 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 .tmg-q button:active { transform: scale(.96); }
 .tmg-own { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; align-items: center; }
 .tmg-own .field { margin: 0; min-height: 40px; font-size: 16px; }
+.nick-grant .tmg-own { grid-template-columns: minmax(0, 1fr) auto; } .nick-grant .h2 b { color: #0A3BFF; } .nick-hint { font: 600 12px/1.3 var(--f-body); color: var(--muted); }
 
 /* the announce sheet: the host of the date, the sent announcements, editing one */
 .an-host { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 12px; border-radius: 16px; background: var(--u-mist, #EEF2FB); }
@@ -5755,7 +5756,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261208133358"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261210173809"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
@@ -6547,6 +6548,11 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
         ${canGrant ? (extra?.pay_qr2 ? `<div class="qr-one-row"><img class="qr-one-img" src="${esc(extra.pay_qr2)}" alt="Скан для рублей"><div class="qr-one-acts"><b class="qr-cap">₽ Скан для рублей</b><button class="pill sm" type="button" data-qrup="2">заменить</button><button class="pill sm ghost" type="button" data-qrdel="2">убрать</button></div></div>`
           : `<button class="pill wide ghost qr-add" type="button" data-qrup="2"><span>₽</span>Добавить скан для рублей</button>`) : ""}
         <input type="file" accept="image/*" id="myQrFile" hidden>
+      </div></div></div>` : ""}${canGrant && !isMe ? `<div class="ticket nick-grant" style="width:100%"><div class="ticket-in"><div class="t-body">
+        <div class="eyebrow">Ник · меняешь только ты</div>
+        <h2 class="h2">Сейчас: <b>${esc(row.nick)}</b></h2>
+        <form class="tmg-own" data-nickf><input class="field" id="nkOwn" maxlength="24" value="${esc(row.nick)}" autocomplete="off" enterkeyhint="done" aria-label="Новый ник дачника"><button class="pill sm" type="submit">сохранить</button></form>
+        <small class="nick-hint">до 24 символов · дачник увидит новый ник сразу</small>
       </div></div></div>` : ""}${canGrant ? `<div class="pm-grant">
         <div class="pm-mark">DACHA <b>PREMIUM</b> · выдаёшь ты</div>
         <h2>${active ? `PREMIUM ${forever ? "навсегда" : premLine}` : "Без PREMIUM"}</h2>
@@ -6586,6 +6592,17 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     try { ui2Profile(id, isMe, row, 2); } catch {}
     if (canGrant && $("tmHas")) sb.rpc("give_tomatoes", { u: id, n: 0 }).then(({ data, error }) => { const el = $("tmHas"); if (el && !error) el.textContent = data; });
     if (canGrant && $("xpHas")) sb.rpc("give_xp", { u: id, n: 0 }).then(({ data, error }) => { const el = $("xpHas"); if (el) el.textContent = error ? "—" : data; });
+    $("profBtns").onsubmit = async (e) => {   // the owner renames a dachnik (set_nick: only @tivishka)
+      if (!e.target.matches("[data-nickf]")) return; e.preventDefault();
+      const inp = $("nkOwn"), nick = (inp?.value || "").trim().replace(/\s+/g, " ");
+      if (!nick) return toast("Ник не может быть пустым");
+      if (nick === row.nick) return toast("Это и так его ник");
+      const btn = e.target.querySelector("button"); if (btn) btn.disabled = true;
+      const { error } = await sb.rpc("set_nick", { u: id, n: nick });
+      if (btn) btn.disabled = false;
+      if (error) return toast("Не получилось: " + humanErr(error));
+      haptic("ok"); people = []; toast(`Ник изменён: ${nick}`); renderProfile();
+    };
     $("profBtns").onchange = async (e) => {
       if (e.target.id !== "myQrFile" || !e.target.files[0]) return;
       const f = e.target.files[0];
@@ -8554,6 +8571,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
       : el.classList.contains("qr-one") || el.querySelector("[data-qlabel], [data-qr]") ? ["qr", "qr", "Сканы для оплаты", "QR, по которому тебе переводят"]
       : el.classList.contains("tm-grant") ? ["tmgrant", "tomato", "Выдать помидоры", "себе или любому дачнику"]
       : el.classList.contains("xp-grant") ? ["xpgrant", "star", "Выдать XP", "себе или любому дачнику"]
+      : el.classList.contains("nick-grant") ? ["nickgrant", "more", "Ник дачника", ""]
       : el.querySelector("[data-prem], .pm-grant, [data-grant]") || /выдаёшь/i.test(el.textContent.slice(0, 80)) ? ["grant", "prem", "Выдать PREMIUM", "только ты"]
       : el.querySelector(".host-row") ? ["host", "host", "Что я веду", (el.querySelector(".h2, h2")?.textContent || "").replace(/^Ведёт:\s*/, "") || "мафия, спорт, бункерные"]
       : ["more" + Math.random().toString(36).slice(2, 6), "more", (el.querySelector(".eyebrow")?.textContent || "Ещё").trim(), ""];
