@@ -102,7 +102,7 @@ export async function open(ctx) {                            // ctx: { sb, me, e
       <div class="pc-sum"><b>${n} из ${list.length}</b><span>${n === list.length && n ? "вся колода твоя" : n ? "в твоей коллекции" : "сфоткай первую карту"}</span><div class="pc-bar"><i style="width:${list.length ? n / list.length * 100 : 0}%"></i></div></div>
       ${ORDER.map((r) => { const L = list.filter((c) => c.r === r); return L.length ? `<h2>${HEAD[r]}</h2><div class="pc-grid">${L.map((c) => { const d = got.get(c.k);
         return d ? `<div class="pc-c ${fresh === c.k ? "fresh" : ""}"><img src="${url(c.k + ".webp")}" alt="${esc(c.n)}, ${ONE[r]}" loading="lazy"><b>${esc(c.n)}</b><small>${day(d)}</small></div>` : `<div class="pc-c no"><img src="${url("back.webp")}" alt="Карта ещё не найдена" loading="lazy"><b>не найдена</b></div>`; }).join("")}</div>` : ""; }).join("")}
-      <p class="pc-note">Тест: этот раздел видишь только ты.<br><button type="button" data-clear>Очистить мою коллекцию</button></p></div>
+      ${ctx.owner ? `<p class="pc-note"><button type="button" data-clear>Очистить мою коллекцию</button></p>` : ""}</div>
       <button class="pc-go" type="button" data-scan>${CAM}Сканировать карту</button>`;
   };
   el.addEventListener("click", async (e) => {

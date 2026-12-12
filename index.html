@@ -5792,10 +5792,27 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261211174931"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261212082345"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
-  const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" } }) : null;
+  // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
+  // sign in again with Telegram and repeat the request once — the person never has to reopen the app
+  let reAuthP = null;
+  const reAuth = () => reAuthP || (reAuthP = (async () => {
+    try { await tgAuth(); const { data: { session } } = await sb.auth.getSession(); if (!session) return null; try { sb.realtime.setAuth(session.access_token); } catch {} loadMe(session).then(() => { try { renderMeBtn(); } catch {} }).catch(() => {}); return session.access_token; }
+    catch { return null; }
+  })().finally(() => setTimeout(() => { reAuthP = null; }, 4000)));
+  const sbFetch = async (url, opts = {}) => {
+    const res = await fetch(url, opts);
+    if ((res.status !== 401 && res.status !== 403) || opts.__re || !/\/rest\/v1\//.test(String(url)) || !tgInit) return res;
+    const h = new Headers(opts.headers || {}), auth = h.get("Authorization") || "", guest = !/^Bearer eyJ/.test(auth);
+    let txt = ""; try { txt = await res.clone().text(); } catch {}
+    if (!(res.status === 401 && /JWT|jwt/.test(txt)) && !(guest && /permission denied|42501/.test(txt))) return res;
+    const tok = await reAuth(); if (!tok) return res;
+    h.set("Authorization", "Bearer " + tok);
+    return fetch(url, { ...opts, headers: h, __re: true });
+  };
+  const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "dachaMafia.auth" }, global: { fetch: sbFetch } }) : null;
   const tg = window.Telegram?.WebApp;
   // Telegram also passes the signed data in the URL hash, so sign-in works even if telegram.org is slow
   const tgInit = tg?.initData || new URLSearchParams(location.hash.slice(1)).get("tgWebAppData") || "";
@@ -9076,13 +9093,13 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
   };
   // the dachnik's passport in the profile: a stamp (the dacha's tag) for every dacha the person is in, with the date they joined
   const DX_PASS_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.500" y="2.500" width="15" height="19" rx="2.500"/><circle cx="12" cy="10.500" r="3.600"/><path d="M8.400 10.500h7.200M12 6.900c-1.300 1.100-1.300 6.100 0 7.200M12 6.900c1.300 1.100 1.300 6.100 0 7.200M9 17.500h6"/></svg>';
-  // 03.12 БЕТА (видит только @tivishka): коллекция бумажных карт — сфоткал настоящую карту, она появилась в коллекции. Экран и нейросеть — scan/scan.js
-  const PC_V = "1";
+  // 03.12 бета, с 12.12 всем: коллекция бумажных карт — сфоткал настоящую карту, она появилась в коллекции. Экран и нейросеть — scan/scan.js
+  const PC_V = "2";
   const pcRow = async (isMe) => {
-    let el = $("pcRow"); if (!isMe || !canGrant) { el?.remove(); return; }
+    let el = $("pcRow"); if (!isMe || !me) { el?.remove(); return; }
     const host = $("dxPass") || document.getElementById("ui2Lvl") || $("profStats"); if (!host) return;
     if (!el) { el = document.createElement("button"); el.type = "button"; el.id = "pcRow"; el.className = "dx-pass";
-      el.onclick = async () => { haptic("tap"); try { (await import("./scan/scan.js?v=" + PC_V)).open({ sb, me, esc, haptic, toast, onChange: () => pcRow(true) }); } catch { toast("Не открылось. Проверь интернет"); } }; }
+      el.onclick = async () => { haptic("tap"); try { (await import("./scan/scan.js?v=" + PC_V)).open({ sb, me, esc, haptic, toast, owner: canGrant, onChange: () => pcRow(true) }); } catch { toast("Не открылось. Проверь интернет"); } }; }
     if (host.nextElementSibling !== el) host.after(el);
     const put = (t) => { el.innerHTML = `<span class="dx-pass-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9.500" y="4" width="10" height="15" rx="2" transform="rotate(9 14.500 11.500)"/><path d="M7.300 6.200 5.600 6.700a2 2 0 0 0-1.300 2.500l3 9.600a2 2 0 0 0 2.300 1.300"/></svg></span><span class="dx-pass-t"><b>Бумажные карты</b><small>${t}</small></span><span class="dx-pass-go">открыть</span>`; };
     if (!el.innerHTML) put("сфоткай и собери все");
