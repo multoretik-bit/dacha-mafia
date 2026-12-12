@@ -5274,6 +5274,25 @@ html.win .u2-tab::before { content: ""; position: absolute; z-index: 0; inset: 0
 /* остальные экраны: гирлянда под верхним краем */
 html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body:not(.pdark) .topbar { background: url(win/lights.svg) 50% -4px / 120px 26px repeat-x, var(--sky1) !important; }
 @media (prefers-reduced-motion: reduce) { html.win.ui2 .ground > .w-snow, html.win.ui2 .ground > .w-snow.b { animation: none; } }
+
+/* 12.12: до 20:00 главная — чёрный экран: сколько осталось до мафии, «Я буду» и сколько придёт кроме тебя; в 20:00 сам исчезает */
+#blk { display: none; }
+html.blk-on[data-v="hub"] #blk { position: fixed; inset: 0; z-index: 44; display: grid; align-content: center; justify-items: center; gap: 0; padding: 24px 22px calc(110px + env(safe-area-inset-bottom, 0px)); background: #000; color: #fff; text-align: center; }
+html.blk-on[data-v="hub"] body { overflow: hidden; }
+html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
+#blk .blk-t { display: flex; align-items: flex-start; justify-content: center; gap: 6px; font: 700 clamp(84px, 30vw, 150px)/.9 var(--f-code); letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+#blk .blk-t span { display: grid; justify-items: center; gap: 10px; }
+#blk .blk-t small { font: 700 13px/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+#blk .blk-t i { font-style: normal; color: rgba(255,255,255,.35); animation: blkC 1s steps(1) infinite; }
+@keyframes blkC { 50% { opacity: 0; } }
+#blk .blk-go { margin-top: 58px; min-width: min(100%, 300px); min-height: 64px; padding: 0 34px; border-radius: 99px; background: #fff; color: #000; font: 800 22px/1 var(--f-body); }
+#blk .blk-go:active { transform: scale(.97); }
+#blk .blk-go[disabled] { opacity: .5; }
+#blk .blk-go.in { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.85); }
+#blk .blk-n { margin-top: 18px; font: 700 17px/1.35 var(--f-body); color: rgba(255,255,255,.72); }
+#blk .blk-n b { color: #fff; font-weight: 800; }
+#blk .blk-out { margin-top: 10px; padding: 8px 14px; color: rgba(255,255,255,.45); font: 700 14px/1 var(--f-body); text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { #blk .blk-t i { animation: none; } }
 </style>
 </head>
 <body>
@@ -5792,7 +5811,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261212082502"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261212111844"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -9218,6 +9237,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
   };
   const renderHub = () => {
     setTimeout(() => { try { dxHub(); drawMakeBtn(); } catch {} }, 0);
+    try { drawBlk(); } catch {}
     $("goAnnounce").hidden = !isAnyHost();
     refreshReqCount();
     $("goPolls").hidden = true;
@@ -9286,6 +9306,42 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
       (img.decode ? img.decode() : Promise.reject()).then(show, () => { if (img.complete && img.naturalWidth) show(); else lzSb.t = setTimeout(step, 400); });
     };
     step();
+  };
+
+  // 12.12 (владелец): до 20:00 главная — чёрная: часы и минуты до мафии, «Я буду», сколько придёт кроме тебя. В 20:00 исчезает сама.
+  const BLK_AT = Date.parse("2026-12-12T20:00:00+07:00");
+  let blkTimer = 0, blkLoad = 0;
+  const blkEv = () => ev.list.find((x) => x.day === LZ_DAY && x.status === "open");
+  const drawBlk = () => {
+    const on = Date.now() < BLK_AT;
+    document.documentElement.classList.toggle("blk-on", on);
+    let box = $("blk");
+    if (!on) { box?.remove(); clearInterval(blkTimer); blkTimer = 0; if (S.view === "hub" && box) renderHub(); return; }
+    if (!box) { box = document.createElement("section"); box.id = "blk"; box.setAttribute("aria-label", "До мафии"); document.body.append(box); box.onclick = blkClick; }
+    const ms = Math.max(0, BLK_AT - Date.now()), h = Math.floor(ms / 36e5), m = Math.floor(ms / 6e4) % 60;
+    const e = blkEv(), list = e?.signups || [], mine = !!(e && me && isMine(e));
+    const others = Math.max(0, heads(list) + (e?.hosts || []).length - (mine ? 1 : 0));
+    const html = `<div class="blk-t" role="timer" aria-label="до игры ${h} ч ${m} мин"><span><b>${pad(h)}</b><small>${plural(h, "час", "часа", "часов")}</small></span><i>:</i><span><b>${pad(m)}</b><small>${plural(m, "минута", "минуты", "минут")}</small></span></div>
+      ${mine ? `<button class="blk-go in" type="button" data-blkin>Ты идёшь</button>` : `<button class="blk-go" type="button" data-blkjoin ${me && !e ? "disabled" : ""}>Я буду</button>`}
+      <p class="blk-n">${e ? `${mine ? "Кроме тебя придут" : "Уже придут"} <b>${others}</b> ${plural(others, "человек", "человека", "человек")}` : "&nbsp;"}</p>
+      ${mine ? `<button class="blk-out" type="button" data-blkout>не смогу</button>` : ""}`;
+    if (box.dataset.h !== html) { box.innerHTML = html; box.dataset.h = html; }
+    if (!blkTimer) blkTimer = setInterval(() => { if (S.view === "hub") drawBlk(); }, 1000);
+    if (me && Date.now() - blkLoad > 40000) { blkLoad = Date.now(); loadEvents().then(drawBlk).catch(() => {}); }
+  };
+  const blkClick = async (x) => {
+    const e = blkEv();
+    if (x.target.closest("[data-blkjoin]")) {
+      haptic("tap"); if (!me) return go("auth"); if (!e) return;
+      const b = x.target.closest("button"); b.disabled = true;
+      const { error } = await sb.from("signups").insert({ event_id: e.id, user_id: me.id, role: "player" });
+      b.disabled = false;
+      if (error && !/duplicate key/i.test(error.message || "")) return toast("Не получилось: " + humanErr(error));
+      await loadEvents().catch(() => {}); drawBlk();
+      return toast("Записал тебя на мафию в 20:00", { label: "оплатить", run: () => go("events") });
+    }
+    if (x.target.closest("[data-blkout]") && e) { haptic("tap"); return leaveDate("mafia", e.id, () => drawBlk()); }
+    if (x.target.closest("[data-blkin]") && e) { haptic("tap"); return openEvent("mafia", e.id); }
   };
   const drawPoster = () => {
     const box = $("hubPoster"); if (!box) return;
