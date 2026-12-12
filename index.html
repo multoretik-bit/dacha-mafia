@@ -5792,7 +5792,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261212082345"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261212082502"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -6008,6 +6008,7 @@ html.win.ui2:not([data-v="game"]):not([data-v="shron"]):not([data-v="hub"]) body
     if (/duplicate key/i.test(m)) return "Это уже сделано — обнови страницу, если не видно";
     if (/already started/i.test(m)) return "Стол уже начал игру без тебя";
     if (/JWT|jwt expired/i.test(m)) return "Вход устарел. Закрой и открой приложение";
+    if (/permission denied/i.test(m)) return "Вход в приложение слетел. Закрой DACHA и открой снова из бота @dacha_play_game";
     return m || "Что-то пошло не так";
   };
   const tgAuth = async () => {
