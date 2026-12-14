@@ -5052,6 +5052,48 @@ body:has(.inv-pop) .toast { bottom: calc(180px + env(safe-area-inset-bottom, 0px
 html.gp-on body:has(.inv-pop) .toast { bottom: calc(236px + env(safe-area-inset-bottom, 0px)); }
 .toast.bad::before { background: #E5243B; box-shadow: 0 0 0 4px #FDECEE; }
 
+/* ---------- 14.12: уведомления с иконкой ---------- */
+.toast { --tc: #0A3BFF; --tb: #EAF0FF; position: fixed; box-sizing: border-box; gap: 11px; padding: 9px 10px 9px 9px; border-radius: 20px; min-height: 54px; max-width: min(calc(100vw - 24px), 400px); background: #fff; color: #0B1B4D; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(11,27,77,.06), 0 2px 4px rgba(11,27,77,.05), 0 22px 40px -18px rgba(11,27,77,.55); }
+.toast::before { content: none !important; display: none !important; }
+.toast::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--tc); opacity: .22; transform-origin: left; animation: tLife var(--life, 2800ms) linear forwards; }
+@keyframes tLife { to { transform: scaleX(0); } }
+.toast:not(:has(button)) { padding-right: 16px; }
+.t-ic { flex: none; width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: var(--tb); color: var(--tc); }
+.t-ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.t-ic .dcoin { width: 26px; height: 26px; stroke: none; }
+.t-ava { position: relative; flex: none; width: 40px; height: 40px; }
+.t-ava > .ava, .t-ava > .prem, .t-ava > .prem > .ava { width: 40px; height: 40px; font-size: 17px; }
+.t-ava .prem-ic { display: none !important; }
+.t-ava > i { position: absolute; right: -4px; bottom: -4px; width: 22px; height: 22px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 2px 6px -2px rgba(11,27,77,.5); }
+.t-ava > i .dcoin { width: 18px; height: 18px; }
+.t-tx { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.t-tx > span { font: 700 14px/1.3 var(--f-body); }
+.t-tx b { font: 800 15px/1.15 var(--f-display); letter-spacing: -.01em; }
+.t-tx small { font: 600 12.5px/1.3 var(--f-body); color: #6B7392; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.toast button { flex: none; align-self: center; background: var(--tc); color: #fff; border-radius: 99px; padding: 9px 14px; font: 800 13px/1 var(--f-body); }
+.toast.t-tap { cursor: pointer; }
+.toast.t-ok { --tc: #16A34A; --tb: #E7F8EE; }
+.toast.t-bad { --tc: #E5243B; --tb: #FDECEE; }
+.toast.t-hint { --tc: #C77800; --tb: #FFF4D6; }
+.toast.t-wait { --tc: #6B7392; --tb: #F1F3F8; }
+.toast.t-star { --tc: #D98A00; --tb: #FFF4D6; }
+.toast.t-moon { --tc: #1B2A6B; --tb: #E9ECF8; }
+.toast.t-sun { --tc: #E09A00; --tb: #FFF1C9; }
+.toast.t-tomato { --tc: #E8432B; --tb: #FFEDE8; }
+.toast.t-prem { --tc: #7A3CFF; --tb: #F1EAFF; }
+.toast.t-coin { --tc: #1544F2; --tb: #EAF0FF; }
+.toast.t-coin.t-tap, .toast.t-coin:has(.t-ava) { background: linear-gradient(100deg, #fff 55%, #EEF3FF); }
+.toast.t-bad button { background: #0B1B4D; }
+.t-spin { animation: tSpin .9s linear infinite; transform-origin: 12px 12px; }
+@keyframes tSpin { to { transform: rotate(360deg); } }
+.toast .t-ic { animation: tIcIn .45s .08s cubic-bezier(.2,.9,.3,1.3) both; }
+@keyframes tIcIn { from { transform: scale(.4) rotate(-12deg); opacity: 0; } }
+/* точка на монетах в шапке: пришли новые монеты */
+.coin-pill { position: relative; }
+.coin-pill.got::after { content: ""; position: absolute; top: -2px; right: -2px; width: 10px; height: 10px; border-radius: 50%; background: #E5243B; box-shadow: 0 0 0 2px #fff; }
+@media (prefers-reduced-motion: reduce) { .toast::after, .toast .t-ic, .t-spin { animation: none !important; } }
+
 /* 8. a tall ticket on a short screen scrolls instead of being cut at the top */
 .dx-open { align-content: safe center; }
 /* 9. iOS zooms into fields smaller than 16px: the fields people type in are 16px */
@@ -5920,7 +5962,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261214062726"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261214081917"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -6265,12 +6307,55 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
   setInterval(() => { if (document.visibilityState === "visible") showAd(); }, 60000);
 
   /* ---------- toast & sheets ---------- */
+  const COIN_SVG_T = '<svg class="dcoin" viewBox="0 0 40 40" aria-hidden="true"><use href="#dcoin"/></svg>';
   let toastT;
-  const toast = (msg, action) => {
+  /* 14.12: уведомление = иконка по смыслу + текст (+ кнопка). toast(msg, action, { kind, title, ava, life }) */
+  const T_IC = {
+    ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    bad: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.6v5"/><path d="M12 16.1v.1" stroke-width="2.4"/>',
+    hint: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><path d="M12 7.9v.1" stroke-width="2.4"/>',
+    send: '<path d="M20.5 3.5L10 14"/><path d="M20.5 3.5l-6.5 17-4-6.5-6.5-4z"/>',
+    wait: '<path d="M12 3.5a8.5 8.5 0 1 1-8.5 8.5" class="t-spin"/>',
+    cal: '<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
+    star: '<path d="M12 3.8l2.5 5.2 5.6.8-4.1 3.9 1 5.6L12 16.6l-5 2.7 1-5.6-4.1-3.9 5.6-.8z"/>',
+    moon: '<path d="M19.5 14.6A7.8 7.8 0 1 1 9.4 4.5a6.2 6.2 0 0 0 10.1 10.1z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>',
+    tomato: '<circle cx="12" cy="13.5" r="7"/><path d="M12 6.5c-1.6-1.8-3.6-2-5-1.6M12 6.5c1.4-1.6 3.2-1.9 4.6-1.5M12 6.5V3.8"/>',
+    prem: '<path d="M7 4.5h10l3.5 5L12 20 3.5 9.5z"/><path d="M3.5 9.5h17M9.5 4.5L12 20l2.5-15.5"/>',
+    user: '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/>',
+    bell: '<path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.8H5z"/><path d="M10 20.5a2.1 2.1 0 0 0 4 0"/>',
+  };
+  const toastKind = (m) =>
+    /^(Не получилось|Нет связи|Ошибка|Не дошло)/.test(m) ? "bad"
+    : /(…|\.\.\.)$|^(Загружаю|Секунду|Убираю|Сохраняю|Отправляю)/.test(m) ? "wait"
+    : /^(Сначала|Сейчас|Укажи|Выбери|Сколько|Отметь|Дождись|Разреши|Слишком|Не так|Пока рано|Это время|Тут не|Сюда|Эта |Этот |Это и так|Ник не|У тебя только|У тебя пока|Не хватает|Монет не хватает|Подкинуть|Чек нельзя|Раздавать|Ты уже|Ты не|Ты сворачивал|Приглашение сгорело|Позови|Флот|Ход уже|Соперник уже|Стол уже|За столом|Помидоры кончились|Ведущий на связи|Твоё место)/.test(m) ? "hint"
+    : /PREMIUM/.test(m) ? "prem"
+    : /монет|Dacha Coins/i.test(m) ? "coin"
+    : /помидор/i.test(m) ? "tomato"
+    : /XP\b|Победа|победил|выиграл/.test(m) ? "star"
+    : /Ночь|засыпает/.test(m) ? "moon"
+    : /Наступает день|^День/.test(m) ? "sun"
+    : /^(Позвал|Предложил|Отправлено|Анонс|Опрос|Подарено)|пришёл тебе|придёт сообщение/.test(m) ? "send"
+    : /^(Ивент|Игра создана|Игра обновлена|Стол |Записал тебя|Запись)/.test(m) ? "cal"
+    : /ведущ|Ник |ник\b|Профиль|выбыл|вместо/.test(m) ? "user"
+    : /Сохранено|сохранён|Подтверждено|Готово|Добавлено|Добавил|Записал|Отметил|изменён|Одобрено|Передано|включ|оформлена|разблок|✓/.test(m) ? "ok"
+    : "bell";
+  const toast = (msg, action, o = {}) => {
     document.querySelector(".toast")?.remove();
-    const t = document.createElement("div"); t.className = /^(Не получилось|Нет связи|Ошибка)/.test(String(msg)) ? "toast bad" : "toast"; t.setAttribute("role", "status");
-    t.innerHTML = `<span>${esc(msg)}</span>${action ? `<button>${esc(action.label)}</button>` : ""}`;
+    let m = String(msg ?? "").replace(/\s*[\u2600-\u27BF\u{1F300}-\u{1FAFF}]\uFE0F?/gu, "").trim();
+    const kind = o.kind || toastKind(m);
+    let title = o.title || "", sub = "";
+    if (title) sub = m;
+    else { const x = /^(Не получилось[^:]{0,40}|Не дошло):\s*(.+)$/.exec(m); if (x) { title = x[1]; sub = x[2]; } }
+    const life = o.life || (action ? 6000 : kind === "bad" ? 4200 : 2800);
+    const t = document.createElement("div"); t.className = "toast t-" + kind + (kind === "bad" ? " bad" : ""); t.setAttribute("role", kind === "bad" ? "alert" : "status");
+    t.style.setProperty("--life", life + "ms");
+    const ic = o.ava ? `<span class="t-ava">${o.ava}<i>${COIN_SVG_T}</i></span>`
+      : kind === "coin" ? `<span class="t-ic">${COIN_SVG_T}</span>`
+      : `<span class="t-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${T_IC[kind] || T_IC.bell}</svg></span>`;
+    t.innerHTML = `${ic}<span class="t-tx">${title ? `<b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}` : `<span>${esc(m)}</span>`}</span>${action ? `<button type="button">${esc(action.label)}</button>` : ""}`;
     if (action) t.querySelector("button").onclick = () => { t.remove(); action.run(); };
+    else if (o.open) { t.classList.add("t-tap"); t.addEventListener("click", () => { if (Math.abs(dx) > 8) return; t.remove(); o.open(); }); }
     // it slides in from the right; a swipe to the right sends it away
     let x0 = null, dx = 0;
     const away = () => { t.classList.add("out"); setTimeout(() => t.remove(), 360); };
@@ -6278,7 +6363,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
     t.addEventListener("pointermove", (e) => { if (x0 == null) return; dx = e.clientX - x0; t.style.transform = dx > 0 ? `translateX(${dx}px)` : ""; });
     const up = () => { if (x0 == null) return; x0 = null; t.style.transition = ""; t.style.transform = ""; if (dx > 60) away(); };
     t.addEventListener("pointerup", up); t.addEventListener("pointercancel", up);
-    document.body.append(t); clearTimeout(toastT); toastT = setTimeout(away, action ? 6000 : 2600);
+    document.body.append(t); clearTimeout(toastT); toastT = setTimeout(away, life);
   };
   const choose = ({ eyebrow, title, text, options }) => {
     const v = document.createElement("div"); v.className = "veil";
@@ -10402,10 +10487,42 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
     drawBalPill(); coin.open?.();
     if (S.view === "profile" && me && profileId === me.id) drawProfBal(me.id, true, null);
   };
+  /* входящие монеты: перевод, начисление, приз — красивым уведомлением, и то, что пришло, пока приложение было закрыто */
+  const COIN_IN = ["gift_in", "adjust", "prize", "bonus"];
+  const coinSeenKey = () => "dacha.coinSeen." + me?.id;
+  const coinIncoming = async (r, live) => {
+    if (!r || !me || r.user_id !== me.id || !(r.amount > 0) || !COIN_IN.includes(r.kind)) return;
+    try { const k = coinSeenKey(); if ((localStorage.getItem(k) || "") < r.created_at) localStorage.setItem(k, r.created_at); } catch {}
+    if (r.kind === "gift_in" && r.peer_id && !people.some((x) => x.id === r.peer_id)) { try { await loadPeople(); } catch {} }
+    const n = coinN(r.amount), w = coinWord(r.amount);
+    const from = r.kind === "gift_in" && r.peer_id ? personOf(r.peer_id) : null;
+    const title = `+${n} ${w}`;
+    const sub = from ? `${from.nick} ${live ? "перевёл" : "перевёл тебе, пока тебя не было"}${r.note ? ` · «${r.note}»` : ""}`
+      : r.kind === "prize" ? `Приз месяца${r.note ? ` · ${r.note}` : ""}`
+      : r.kind === "bonus" ? "Бонус за месяц PREMIUM"
+      : `Начисление от DACHA${r.note ? ` · «${r.note}»` : ""}`;
+    haptic("card");
+    $("hubBal")?.classList.add("got");
+    toast(sub, { label: "открыть", run: () => openCoins("hist") }, { kind: "coin", title, ava: from ? avaP(from) : "", life: 7000 });
+  };
+  const coinMissed = async (tries = 0) => {
+    if (!sb || !me) return;
+    const k = coinSeenKey(); let seen = "";
+    try { seen = localStorage.getItem(k) || ""; } catch { return; }
+    if (!seen) { try { localStorage.setItem(k, new Date().toISOString()); } catch {} return; }
+    if (S.view !== "hub" || document.querySelector(".veil, .toast") || document.hidden) { if (tries < 40) setTimeout(() => coinMissed(tries + 1), 1500); return; }
+    const { data } = await sb.from("coin_tx").select("id, user_id, amount, kind, peer_id, note, created_at").eq("user_id", me.id).in("kind", COIN_IN).gt("amount", 0).gt("created_at", seen).order("created_at", { ascending: false }).limit(20);
+    if (!data?.length) return;
+    if (data.length === 1) return coinIncoming(data[0], false);
+    const sum = data.reduce((a, r) => a + r.amount, 0);
+    try { localStorage.setItem(k, data[0].created_at); } catch {}
+    haptic("card"); $("hubBal")?.classList.add("got");
+    toast(`Пока тебя не было: ${data.length} ${plural(data.length, "поступление", "поступления", "поступлений")}`, { label: "открыть", run: () => openCoins("hist") }, { kind: "coin", title: `+${coinN(sum)} ${coinWord(sum)}`, life: 7000 });
+  };
   const subscribeCoins = () => {
     if (coin.chan || !sb || !me) return;
     coin.chan = sb.channel("coins-" + me.id)
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "coin_tx", filter: "user_id=eq." + me.id }, () => { clearTimeout(coin.t); coin.t = setTimeout(coinsChanged, 400); })
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "coin_tx", filter: "user_id=eq." + me.id }, (p) => { coinIncoming(p.new, true); clearTimeout(coin.t); coin.t = setTimeout(coinsChanged, 400); })
       .subscribe();
   };
   const drawBalPill = () => {
@@ -10427,7 +10544,9 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
     shop: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
     hist: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 3"/></svg>',
   };
+  const openCoinsDot = () => $("hubBal")?.classList.remove("got");
   const openCoins = async (tab0 = "main", toId = "") => {
+    openCoinsDot();
     if (!me) return go("auth");
     haptic("tap");
     const v = document.createElement("div"); v.className = "veil bank-veil";
@@ -10559,7 +10678,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
         const { data: rid, error } = await sb.rpc("coin_send", { to_: to, amount: n, note: note || null });
         if (error) return toast(/not enough/.test(error.message) ? "Монет не хватает" : "Не получилось: " + humanErr(error));
         sb.functions.invoke("tg", { body: { action: "coin_notify", tx: rid } }).catch(() => {});
-        haptic("card"); toast(`Передано ${coinN(n)} ${coinWord(n)}: ${who}`);
+        haptic("card"); toast(`${who} получит уведомление в приложении и в боте`, null, { kind: "coin", title: `Передано ${coinN(n)} ${coinWord(n)}` });
         amt = ""; to = ""; await coinsChanged(); goTab("main");
       } });
     });
@@ -10617,6 +10736,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
       const f = e.target, sign = +(e.submitter?.dataset.sign || 1), n = parseInt(f.elements.a.value, 10);
       if (!(n >= 1)) return toast("Сколько монет?");
       const { error } = await sb.rpc("coin_adjust", { u: id, amount: sign * n, note: f.elements.n.value.trim() || null });
+      if (!error && sign > 0) sb.functions.invoke("tg", { body: { action: "coin_notify", adjust_to: id } }).catch(() => {});
       if (error) return toast("Не получилось: " + humanErr(error));
       haptic("card"); toast(`${sign > 0 ? "Начислено" : "Списано"} ${coinN(n)} ${coinWord(n)}: ${p.nick}`); v.remove(); done?.();
     });
@@ -14883,7 +15003,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
     const { data, error } = await sb.rpc("throw_tomato", { to_: toId });
     if (error) return toast(/too fast/.test(error.message) ? "Не так быстро — подожди пару секунд" : /no tomatoes/.test(error.message) ? "Помидоры кончились" : "Не получилось: " + humanErr(error));
     myTomatoes = data; haptic("tap");
-    toast(`🍅 полетел в ${personOf(toId).nick}! Осталось ${data}`);
+    toast(`Помидор полетел в ${personOf(toId).nick}! Осталось ${data}`);
     sb.functions.invoke("tg", { body: { action: "tomato_notify", to: toId } }).catch(() => {});
     if ($("tomatoN")) $("tomatoN").textContent = data;
   };
@@ -15652,7 +15772,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
     subscribeSports();
     loadWallet().then(() => { drawBalPill(); if (S.view === "hub") drawWeek(); if (S.view === "home") drawHomeEvent(); }).catch(() => {});
     subscribeWallet();
-    loadCoins().then(() => { drawBalPill(); setTimeout(() => coinIntro(), 2500); }).catch(() => {});
+    loadCoins().then(() => { drawBalPill(); setTimeout(() => coinIntro(), 2500); setTimeout(() => coinMissed(), 4500); }).catch(() => {});
     loadPremium().then(() => { renderMeBtn(); if (!["auth"].includes(S.view)) go(S.view); }).catch(() => {});
     loadEvents().then(() => { drawHomeEvent(); if (S.view === "hub") { drawWeek(); drawHubGames(); } }).catch(() => {});
     ["ads/ruslan.webp", "ads/boss.webp", "ads/beach.jpg"].forEach((src) => (new Image().src = src));

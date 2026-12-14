@@ -812,21 +812,27 @@ async function coinNotify(req: Request, body: any) {
   let q = admin.from("coin_tx").select("id, user_id, peer_id, amount, kind, item, note").is("notified_at", null).gte("created_at", since);
   if (typeof body.tx === "string") q = q.eq("id", body.tx).eq("kind", "gift_in").eq("peer_id", user.id);
   else if (typeof body.premium_to === "string") q = q.eq("user_id", user.id).eq("kind", "buy").eq("item", "premium").eq("peer_id", body.premium_to);
+  else if (typeof body.adjust_to === "string") q = q.eq("user_id", body.adjust_to).eq("kind", "adjust").gt("amount", 0);
   else return json({ ok: true, sent: 0 });
   const { data: t } = await q.order("created_at", { ascending: false }).limit(1).maybeSingle();
   if (!t) return json({ ok: true, sent: 0 });
   await admin.from("coin_tx").update({ notified_at: new Date().toISOString() }).eq("id", t.id);
-  const toId = t.kind === "gift_in" ? t.user_id : t.peer_id;
+  const toId = t.kind === "buy" ? t.peer_id : t.user_id;
   const [{ data: to }, { data: from }] = await Promise.all([
     admin.from("profiles").select("tg_id").eq("id", toId).maybeSingle(),
     admin.from("profiles").select("nick").eq("id", user.id).maybeSingle(),
   ]);
   if (!to?.tg_id) return json({ ok: true, sent: 0 });
-  const who = from?.nick || "дачник";
+  const who = escHtml(from?.nick || "дачник");
+  const n = Number(t.amount).toLocaleString("ru-RU");
+  const w = (k: number) => { const a = Math.abs(k) % 100, b = a % 10; return a > 10 && a < 20 ? "монет" : b === 1 ? "монета" : b >= 2 && b <= 4 ? "монеты" : "монет"; };
+  const note = t.note ? `\n«${escHtml(String(t.note))}»` : "";
   const text = t.kind === "gift_in"
-    ? `${who} подарил тебе ${t.amount} Dacha Coins${t.note ? `\n«${t.note}»` : ""}\nМонеты уже на твоём счету.`
-    : `${who} подарил тебе DACHA PREMIUM на месяц и 50 помидоров.`;
-  await tgApi("sendMessage", { chat_id: to.tg_id, text, reply_markup: { inline_keyboard: [[{ text: "Открыть DACHA", web_app: { url: APP + (APP.includes("?") ? "&" : "?") + "v=coins" } }]] } });
+    ? `<b>+${n} Dacha Coins</b>\n${who} перевёл тебе ${n} ${w(t.amount)}${note}\n\nМонеты уже на твоём счету.`
+    : t.kind === "adjust"
+    ? `<b>+${n} Dacha Coins</b>\nНачисление от DACHA${note}\n\nМонеты уже на твоём счету.`
+    : `<b>Тебе подарили DACHA PREMIUM</b>\n${who} подарил тебе месяц PREMIUM и 50 помидоров.`;
+  await tgApi("sendMessage", { chat_id: to.tg_id, text, parse_mode: "HTML", reply_markup: { inline_keyboard: [[{ text: t.kind === "buy" ? "Открыть DACHA" : "Мои Dacha Coins", web_app: { url: APP + (APP.includes("?") ? "&" : "?") + "v=coins" } }]] } });
   return json({ ok: true, sent: 1 });
 }
 
