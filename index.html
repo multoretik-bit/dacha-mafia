@@ -5113,6 +5113,30 @@ html.gp-on body:has(.inv-pop) .toast { bottom: calc(236px + env(safe-area-inset-
 .ny-k { font: 700 12px/1 var(--f-body); color: rgba(255,255,255,.66); }
 .ny-h { margin: 0; font: 800 26px/1.05 var(--f-display); letter-spacing: -.02em; } .ny-h span { display: block; } .ny-h span + span { color: #BFD3FF; }
 .ny-p { margin: 0; font: 600 13px/1.4 var(--f-body); color: rgba(255,255,255,.8); }
+.ny-go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 8px; min-height: 44px; }
+.ny-who { display: inline-flex; align-items: center; gap: 8px; min-width: 0; flex: 1 0 auto; padding: 0; border: 0; background: none; color: rgba(255,255,255,.86); font: 600 13px/1.25 var(--f-body); text-align: left; cursor: pointer; }
+.ny-who b { color: #fff; font-weight: 800; }
+.ny-who.none { cursor: default; color: rgba(255,255,255,.66); }
+.ny-who .wk-faces { display: inline-flex; flex: none; }
+.ny-who .wk-faces > .ava, .ny-who .wk-faces > .prem { width: 28px; height: 28px; font-size: 12px; margin-left: -8px; box-shadow: 0 0 0 2px #04123F; border-radius: 50%; }
+.ny-who .wk-faces > .prem > .ava { width: 28px; height: 28px; }
+.ny-who .wk-faces > :first-child { margin-left: 0; }
+.ny-who .prem-ic { display: none !important; }
+.ny-will { flex: none; min-height: 42px; padding: 0 22px; border: 0; border-radius: 99px; background: var(--g); color: var(--n); font: 800 14px/1 var(--f-body); cursor: pointer; box-shadow: 0 10px 20px -12px rgba(255,176,32,.9); }
+.ny-will:active { transform: scale(.97); }
+.ny-in { flex: none; display: inline-flex; align-items: center; gap: 10px; }
+.ny-in b { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 99px; background: rgba(34,197,94,.16); color: #7CF0A6; font: 800 13px/1 var(--f-body); }
+.ny-in b::before { content: ""; width: 9px; height: 5px; border: solid currentColor; border-width: 0 0 2.2px 2.2px; transform: translateY(-2px) rotate(-45deg); }
+.ny-in { margin-left: auto; }
+.ny-out { padding: 6px 2px; border: 0; background: none; color: rgba(255,255,255,.66); font: 700 12.5px/1 var(--f-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ny-list h2 { margin: 6px 0 4px; font: 800 20px/1.15 var(--f-display); color: #0B1B4D; }
+.ny-list > p { margin: 0 0 10px; font: 600 13px/1.4 var(--f-body); color: #6B7392; }
+.ny-ppl { display: grid; gap: 2px; }
+.ny-ppl button { display: flex; align-items: center; gap: 12px; padding: 8px 4px; border: 0; border-radius: 14px; background: none; color: #0B1B4D; text-align: left; cursor: pointer; }
+.ny-ppl button:active { background: #F1F3F8; }
+.ny-ppl .ava, .ny-ppl .prem, .ny-ppl .prem > .ava { width: 40px; height: 40px; font-size: 16px; flex: none; }
+.ny-ppl b { flex: 1; min-width: 0; font: 700 15px/1.2 var(--f-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ny-ppl i { color: #AEB6C8; font: 700 20px/1 var(--f-body); font-style: normal; }
 .ny-ts { display: grid; gap: 10px; padding: 12px; }
 .ny-t { display: grid; padding: 14px; border-radius: 20px; background: #fff; color: var(--n); }
 .ny-th { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; }
@@ -6024,7 +6048,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261214084518"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261214090826"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -9635,6 +9659,38 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
     </svg>`;
   };
   const nyOpen = { std: false, vip: false };
+  const nyGo = { list: [], at: 0, busy: false };
+  const nyMine = () => !!me && nyGo.list.some((x) => x.user_id === me.id);
+  const nyPerson = (x) => ({ ...personOf(x.user_id), ...(x.profiles || {}), id: x.user_id });
+  const nyGoHTML = () => {
+    const L = nyGo.list, n = L.length, mine = nyMine();
+    const faces = L.slice(0, 5).map((x) => avaP(nyPerson(x))).join("");
+    const who = n ? `<button class="ny-who" type="button" data-nywho aria-label="Кто идёт: ${n}"><span class="wk-faces">${faces}</span><span>${mine && n === 1 ? "Пока только ты" : `${plural(n, "Идёт", "Идут", "Идут")} <b>${n}</b> ${plural(n, "человек", "человека", "человек")}`}</span></button>`
+      : `<span class="ny-who none">Отметься первым</span>`;
+    const act = mine ? `<span class="ny-in"><b>Ты идёшь</b><button class="ny-out" type="button" data-nyout>не смогу</button></span>`
+      : `<button class="ny-will" type="button" data-nyjoin>Я буду</button>`;
+    return who + act;
+  };
+  const nyGoDraw = () => { const b = $("nyGo"); if (b) b.innerHTML = nyGoHTML(); };
+  const nyGoLoad = async (force) => {
+    if (!sb || !me || (!force && Date.now() - nyGo.at < 30000)) return;
+    nyGo.at = Date.now();
+    const { data, error } = await sb.from("ny_going").select("user_id, created_at, profiles(id, nick, tg_photo)").order("created_at");
+    if (error) return;
+    nyGo.list = data || []; nyGoDraw();
+  };
+  const nyWhoSheet = () => {
+    const v = document.createElement("div"); v.className = "veil bank-veil";
+    v.innerHTML = `<div class="bank ny-list" role="dialog" aria-modal="true" aria-label="Кто идёт на Новый год">
+      <button class="bank-x" type="button" data-close aria-label="Закрыть">×</button>
+      <h2>Кто идёт на Новый год</h2><p>${nyGo.list.length} ${plural(nyGo.list.length, "человек отметился", "человека отметились", "человек отметились")}. Это не оплата, а примерный список.</p>
+      <div class="ny-ppl">${nyGo.list.map((x) => { const p = nyPerson(x); return `<button type="button" data-prof="${esc(p.id)}">${avaP(p)}<b>${esc(p.nick || "Дачник")}</b><i>›</i></button>`; }).join("")}</div></div>`;
+    v.addEventListener("click", (e) => {
+      if (e.target === v || e.target.closest("[data-close]")) return v.remove();
+      const pr = e.target.closest("[data-prof]"); if (pr) { v.remove(); haptic("tap"); go("profile", pr.dataset.prof); }
+    });
+    document.body.append(v);
+  };
   const nyList = (a) => `<ul class="ny-ul">${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
   const nyHTML = () => {
     const snow = Array.from({ length: 16 }, (_, i) => `<i style="--x:${(i * 37 + 11) % 100}%;--d:${((i * 0.53) % 7).toFixed(2)}s;--t:${(6 + (i * 1.7) % 5).toFixed(1)}s;--s:${2 + (i % 3)}px"></i>`).join("");
@@ -9652,6 +9708,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
         <span class="ny-k">Дача · 31 декабря · Пхукет</span>
         <h2 class="ny-h"><span>Новый год</span> <span>на Пхукете</span></h2>
         <p class="ny-p">Самый большой ивент Дачи за два года. Съезжаются дачники со всех дач: из Москвы, Питера и с Бали.</p>
+        <div class="ny-go" id="nyGo">${nyGoHTML()}</div>
       </div>
       <div class="ny-ts">
         ${card("std", "STANDARD", "6 000", "Вилла на два дня, новогодняя ночь и семейный вечер", "", `
@@ -9670,15 +9727,29 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
   };
   const drawNY = (box) => {
     if (Date.now() > NY_END) { box.innerHTML = ""; box.dataset.h = ""; return; }
-    if (box.dataset.h === "ny") return;
-    box.innerHTML = nyHTML(); box.dataset.h = "ny";
+    if (box.dataset.h !== "ny") { box.innerHTML = nyHTML(); box.dataset.h = "ny"; }
+    nyGoLoad().catch(() => {});
   };
-  const nyClick = (x, card) => {
+  const nyClick = async (x, card) => {
     const pay = x.target.closest("[data-nypay]");
     if (pay) {
       haptic("tap");
       const url = `https://t.me/${NY_PAY}?text=${encodeURIComponent(`Привет! Хочу на Новый год с Дачей на Пхукете, тариф ${pay.dataset.nypay} (${pay.dataset.price} ฿). Как оплатить?`)}`;
       try { tg?.openTelegramLink ? tg.openTelegramLink(url) : window.open(url, "_blank"); } catch { window.open(url, "_blank"); }
+      return;
+    }
+    if (x.target.closest("[data-nywho]")) { haptic("tap"); return nyWhoSheet(); }
+    if (x.target.closest("[data-nyjoin], [data-nyout]")) {
+      haptic("tap");
+      if (!me) return go("auth");
+      if (nyGo.busy) return; nyGo.busy = true;
+      const join = !!x.target.closest("[data-nyjoin]");
+      const { error } = join ? await sb.from("ny_going").insert({ user_id: me.id }) : await sb.from("ny_going").delete().eq("user_id", me.id);
+      nyGo.busy = false;
+      if (error && !/duplicate key/i.test(error.message || "")) return toast("Не получилось: " + humanErr(error));
+      await nyGoLoad(true);
+      if (join) { haptic("card"); toast("Все увидят, что ты будешь. Место закрепит оплата", { label: "оплатить", run: () => card.querySelector(".ny-ts")?.scrollIntoView({ behavior: "smooth", block: "start" }) }, { kind: "ok", title: "Отметил: ты идёшь на Новый год" }); }
+      else toast("Убрал тебя из списка на Новый год", null, { kind: "ok" });
       return;
     }
     const m = x.target.closest("[data-nymore]"); if (!m) return;
