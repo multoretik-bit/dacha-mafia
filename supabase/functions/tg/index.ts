@@ -803,6 +803,33 @@ async function tomatoNotify(req: Request, body: any) {
   return json({ ok: true, sent: 1 });
 }
 
+// Dacha Coins: a gift of coins or of PREMIUM bought with coins → the receiver gets a message in the bot
+async function coinNotify(req: Request, body: any) {
+  const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+  const { data: { user } } = await admin.auth.getUser(jwt);
+  if (!user) return json({ error: "Нужно войти" }, 401);
+  const since = new Date(Date.now() - 2 * 60 * 1000).toISOString();
+  let q = admin.from("coin_tx").select("id, user_id, peer_id, amount, kind, item, note").is("notified_at", null).gte("created_at", since);
+  if (typeof body.tx === "string") q = q.eq("id", body.tx).eq("kind", "gift_in").eq("peer_id", user.id);
+  else if (typeof body.premium_to === "string") q = q.eq("user_id", user.id).eq("kind", "buy").eq("item", "premium").eq("peer_id", body.premium_to);
+  else return json({ ok: true, sent: 0 });
+  const { data: t } = await q.order("created_at", { ascending: false }).limit(1).maybeSingle();
+  if (!t) return json({ ok: true, sent: 0 });
+  await admin.from("coin_tx").update({ notified_at: new Date().toISOString() }).eq("id", t.id);
+  const toId = t.kind === "gift_in" ? t.user_id : t.peer_id;
+  const [{ data: to }, { data: from }] = await Promise.all([
+    admin.from("profiles").select("tg_id").eq("id", toId).maybeSingle(),
+    admin.from("profiles").select("nick").eq("id", user.id).maybeSingle(),
+  ]);
+  if (!to?.tg_id) return json({ ok: true, sent: 0 });
+  const who = from?.nick || "дачник";
+  const text = t.kind === "gift_in"
+    ? `${who} подарил тебе ${t.amount} Dacha Coins${t.note ? `\n«${t.note}»` : ""}\nМонеты уже на твоём счету.`
+    : `${who} подарил тебе DACHA PREMIUM на месяц и 50 помидоров.`;
+  await tgApi("sendMessage", { chat_id: to.tg_id, text, reply_markup: { inline_keyboard: [[{ text: "Открыть DACHA", web_app: { url: APP + (APP.includes("?") ? "&" : "?") + "v=coins" } }]] } });
+  return json({ ok: true, sent: 1 });
+}
+
 async function walletNotify(req: Request, body: any) {
   const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
   const { data: { user } } = await admin.auth.getUser(jwt);
@@ -1086,6 +1113,7 @@ Deno.serve(async (req) => {
   if (body.action === "cevent_decide") return ceventDecide(req, body);
   if (body.action === "wallet_notify") return walletNotify(req, body);
   if (body.action === "tomato_notify") return tomatoNotify(req, body);
+  if (body.action === "coin_notify") return coinNotify(req, body);
   if (body.action === "world_invite") return worldInvite(req, body);
   if (body.action === "invite_cleanup") return inviteCleanup(body);
   if (body.action === "invite_answered") return inviteAnswered(req, body);

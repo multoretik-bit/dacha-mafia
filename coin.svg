@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">
+  <defs>
+    <radialGradient id="dcG" cx="34%" cy="28%" r="78%"><stop offset="0" stop-color="#4C74FF"/><stop offset=".55" stop-color="#1544F2"/><stop offset="1" stop-color="#0B2DBE"/></radialGradient>
+    <clipPath id="dcC"><circle cx="20" cy="20" r="15.6"/></clipPath>
+  </defs>
+  <circle cx="20" cy="20" r="19.6" fill="#0A2A9C"/>
+  <circle cx="20" cy="20" r="17.7" fill="#fff"/>
+  <circle cx="20" cy="20" r="15.6" fill="url(#dcG)"/>
+  <g clip-path="url(#dcC)" fill="#7C9BFF">
+    <path d="M5 14.5c2.4-4 6.6-6.8 11.6-7.2 1.6-.1 2.2 1 1.1 2-1.3 1.2-3.2 1-4.3 2.3-.9 1 .4 2.3-.6 3.4-1.5 1.7-4.4.6-5.6 2.5-.7 1.1-1.9.6-2.2-.6z"/>
+    <path d="M24.2 8.4c3.4.7 6.4 3 7.9 6.2.5 1.1-.6 1.6-1.5.9-1.1-.9-2.4-.4-2.9.8-.6 1.5-2.4 1.7-3.1.2-.6-1.3.7-2.5.1-3.8-.5-1-1.8-1.5-1.6-2.8.1-1 .5-1.7 1.1-1.5z"/>
+    <path d="M10.5 27.2c1.4-1.6 3.8-1.5 4.9.3.9 1.4 2.9 1.3 4 2.6 1 1.2-.2 2.9-1.8 2.7-2.9-.4-5.5-1.8-7.3-3.9-.4-.6-.2-1.3.2-1.7z"/>
+    <path d="M28.5 25.5c1.2-.6 2.6.3 2.4 1.6-.3 1.7-1.6 3-3.2 3.5-1 .3-1.6-.8-1-1.6.6-.9.6-2.6 1.8-3.5z"/>
+  </g>
+  <g transform="translate(5.6 1.2) scale(.9) skewX(-12)">
+    <g fill="#0A2A9C" stroke="#0A2A9C" stroke-width="3.4" stroke-linejoin="round">
+      <rect x="21" y="9.4" width="5.6" height="21" rx="2.5"/>
+      <rect x="11.2" y="15.4" width="13.4" height="15" rx="6.4"/>
+    </g>
+    <g fill="#fff">
+      <rect x="21" y="9.4" width="5.6" height="21" rx="2.5"/>
+      <rect x="11.2" y="15.4" width="13.4" height="15" rx="6.4"/>
+    </g>
+    <rect x="16.2" y="20.3" width="5.6" height="5.2" rx="2.3" fill="#1544F2" stroke="#0A2A9C" stroke-width="1.5"/>
+  </g>
+</svg>
