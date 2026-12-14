@@ -1089,8 +1089,8 @@ async function hook(req: Request) {
   if (msg?.chat?.type === "private") {
     await tgApi("sendMessage", {
       chat_id: msg.chat.id,
-      text: "DACHA — дом вдали от дома\n\nНажми «Дача» и попадёшь в расписание ближайших ивентов, рейтинги и профили друзей. Когда ведущий мафии раздаст роли, карта придёт сюда.",
-      reply_markup: { inline_keyboard: [[{ text: "Дача", web_app: { url: APP } }]] },
+      text: "DACHA — дом вдали от дома\n\nНовое: Dacha Coins — монеты дачи. Они копятся сами за игры, ивенты, новые уровни и места в рейтинге. Трать их на PREMIUM, помидоры, рамки и титулы или дари друзьям.\n\nНажми «Дача» и попадёшь в расписание ближайших ивентов, рейтинги и профили друзей. Когда ведущий мафии раздаст роли, карта придёт сюда.",
+      reply_markup: { inline_keyboard: [[{ text: "Дача", web_app: { url: APP } }], [{ text: "Мои Dacha Coins", web_app: { url: APP + "?v=coins" } }]] },
     });
   }
   return new Response("ok");
