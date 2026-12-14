@@ -5095,59 +5095,66 @@ html.gp-on body:has(.inv-pop) .toast { bottom: calc(236px + env(safe-area-inset-
 @media (prefers-reduced-motion: reduce) { .toast::after, .toast .t-ic, .t-spin { animation: none !important; } }
 
 /* ---------- 14.12: Новый год на Пхукете · ALL STARS ---------- */
-.ny { --g: #FFC83D; --g2: #FFB020; --n: #071B4D; position: relative; margin: 0 0 14px; border-radius: 24px; overflow: hidden; isolation: isolate; color: #fff;
-  background: linear-gradient(180deg, #0A2A8C 0%, #071B4D 100%); box-shadow: 0 22px 40px -22px rgba(7,27,77,.9); }
-.ny-hero { position: relative; display: grid; gap: 8px; width: 100%; padding: 18px 18px 16px; margin: 0; border: 0; border-radius: 0; background: radial-gradient(110% 55% at 85% 72%, rgba(30,91,255,.85) 0%, rgba(30,91,255,0) 62%), linear-gradient(180deg, #050F33 0%, #0A2A8C 100%); color: inherit; text-align: left; cursor: pointer; font: inherit; overflow: hidden; -webkit-tap-highlight-color: transparent; }
-.ny-hero > span:not(.ny-snow):not(.ny-fw) { position: relative; z-index: 2; }
-.ny-k { font: 700 12px/1 var(--f-body); color: rgba(255,255,255,.72); }
-.ny-h { display: grid; font: 800 30px/1 var(--f-display); letter-spacing: -.02em; max-width: 72%; }
-.ny-h span { animation: nyUp .8s cubic-bezier(.2,.7,.2,1) both; } .ny-h span + span { animation-delay: .1s; color: #CFE0FF; }
-.ny-as { display: inline-flex; align-items: center; gap: 7px; justify-self: start; padding: 6px 12px 6px 8px; border-radius: 99px; background: linear-gradient(100deg, var(--g), var(--g2) 50%, var(--g)); background-size: 220% 100%; color: var(--n); font: 600 15px/1 var(--f-code); letter-spacing: .06em; animation: nyShine 4s ease-in-out infinite; box-shadow: 0 6px 16px -8px rgba(255,176,32,.9); }
-.ny-as svg { width: 17px; height: 17px; fill: var(--n); }
-.ny-p { max-width: 74%; font: 600 13px/1.4 var(--f-body); color: rgba(255,255,255,.84); }
-.ny-cta { display: flex; align-items: center; gap: 10px; margin-top: 4px; padding: 7px 8px 7px 16px; border-radius: 99px; background: #fff; color: var(--n); justify-self: stretch; box-shadow: 0 10px 22px -12px rgba(0,0,0,.6); }
-.ny-cta b { font: 800 14px/1 var(--f-body); } .ny-cta small { margin-left: auto; font: 700 12.5px/1 var(--f-body); color: #5B6690; }
-.ny-cta i { width: 30px; height: 30px; border-radius: 50%; background: #0A3BFF; position: relative; flex: none; }
-.ny-cta i::after { content: ""; position: absolute; left: 50%; top: 45%; width: 8px; height: 8px; border: solid #fff; border-width: 0 2.4px 2.4px 0; transform: translate(-50%, -50%) rotate(45deg); transition: transform .3s; }
-.ny.open .ny-cta i::after { transform: translate(-50%, -20%) rotate(-135deg); }
-.ny-palm { position: absolute; right: -14px; bottom: 54px; width: 150px; height: 150px; z-index: 1; fill: #04113A; opacity: .95; transform-origin: 70% 100%; animation: nySway 6s ease-in-out infinite alternate; pointer-events: none; }
-.ny-snow { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.ny { --g: #FFC83D; --g2: #FFB020; --n: #071B4D; position: relative; margin: 0 0 14px; border-radius: 24px; overflow: hidden; isolation: isolate; color: #fff; background: #04123F; box-shadow: 0 22px 40px -22px rgba(7,27,77,.9); }
+.ny-hero { position: relative; aspect-ratio: 400 / 180; max-height: 210px; width: 100%; overflow: hidden; }
+.ny-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ny-fw { transform-box: fill-box; transform-origin: center; opacity: 0; animation: nyFw 3.4s cubic-bezier(.15,.7,.3,1) var(--d) infinite; stroke-width: 2.2; stroke-linecap: round; }
+.ny-fws > g:nth-child(1) .ny-fw { stroke: #FFC83D; fill: #FFE7A3; } .ny-fws > g:nth-child(2) .ny-fw { stroke: #fff; fill: #fff; } .ny-fws > g:nth-child(3) .ny-fw { stroke: #FF9EC4; fill: #FFD3E4; }
+.ny-tw { animation: nyTw 2.6s ease-in-out var(--d) infinite alternate; }
+.ny-rf { opacity: .25; animation: nyRf 3.4s ease-in-out var(--d) infinite; }
+.ny-palm { transform-box: fill-box; transform-origin: 50% 100%; animation: nySway 6s ease-in-out infinite alternate; } .ny-palm.l { animation-duration: 7s; animation-direction: alternate-reverse; }
+.ny-snow { position: absolute; inset: 0; pointer-events: none; }
+.ny-yacht { animation: nyBob 4s ease-in-out infinite alternate; }
+@keyframes nyBob { to { transform: translate(6px, 1px); } }
 .ny-snow i { position: absolute; top: -8px; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: .85; animation: nySnow var(--t) linear var(--d) infinite; }
-.ny-fw { position: absolute; z-index: 1; width: 0; height: 0; pointer-events: none; }
-.ny-fw.f1 { right: 96px; top: 34px; } .ny-fw.f2 { right: 34px; top: 22px; --c: #fff; }
-.ny-fw i { position: absolute; left: -2px; top: -2px; width: 4px; height: 4px; border-radius: 50%; background: var(--c, var(--g)); opacity: 0; animation: nyFw 3.6s cubic-bezier(.15,.7,.3,1) infinite; transform: rotate(var(--a)) translateY(0); }
-.ny-fw.f2 i { animation-delay: 1.5s; }
-.ny-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.3,.8,.3,1); }
-.ny.open .ny-more { grid-template-rows: 1fr; }
-.ny-more-in { min-height: 0; overflow: hidden; display: grid; gap: 12px; padding: 0 12px; }
-.ny.open .ny-more-in { padding-bottom: 12px; }
-.ny-t { display: grid; gap: 6px; padding: 16px; border-radius: 20px; background: #fff; color: var(--n); }
-.ny.open .ny-t { animation: nyUp .5s cubic-bezier(.2,.7,.2,1) both; } .ny.open .ny-vip { animation-delay: .08s; }
-.ny-t header { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 10px; margin-bottom: 4px; }
-.ny-t header b { font: 600 20px/1 var(--f-code); letter-spacing: .04em; } .ny-t header strong { font: 800 20px/1 var(--f-display); letter-spacing: -.02em; }
-.ny-t header small { grid-column: 1 / -1; font: 700 12px/1.2 var(--f-body); color: #5B6690; }
-.ny-t h3 { margin: 8px 0 0; font: 800 13.5px/1.2 var(--f-body); color: #0A3BFF; }
+.ny-as { position: absolute; left: 16px; bottom: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 8px; border-radius: 99px; background: linear-gradient(100deg, var(--g), var(--g2) 50%, var(--g)); background-size: 220% 100%; color: var(--n); font: 600 15px/1 var(--f-code); letter-spacing: .06em; animation: nyShine 4s ease-in-out infinite; box-shadow: 0 6px 16px -6px rgba(0,0,0,.6); }
+.ny-as svg { width: 17px; height: 17px; fill: var(--n); }
+.ny-txt { display: grid; gap: 6px; padding: 14px 18px 4px; }
+.ny-k { font: 700 12px/1 var(--f-body); color: rgba(255,255,255,.66); }
+.ny-h { margin: 0; font: 800 26px/1.05 var(--f-display); letter-spacing: -.02em; } .ny-h span { display: block; } .ny-h span + span { color: #BFD3FF; }
+.ny-p { margin: 0; font: 600 13px/1.4 var(--f-body); color: rgba(255,255,255,.8); }
+.ny-ts { display: grid; gap: 10px; padding: 12px; }
+.ny-t { display: grid; padding: 14px; border-radius: 20px; background: #fff; color: var(--n); }
+.ny-th { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; }
+.ny-tn { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ny-tn b { font: 600 20px/1 var(--f-code); letter-spacing: .05em; }
+.ny-tn em { padding: 4px 8px; border-radius: 99px; background: var(--n); color: var(--g); font: 800 11px/1 var(--f-body); font-style: normal; white-space: nowrap; }
+.ny-th strong { font: 800 21px/1 var(--f-body); letter-spacing: -.01em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ny-th small { grid-column: 1 / -1; font: 600 12.5px/1.35 var(--f-body); color: #5B6690; }
+.ny-det { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.3,.8,.3,1); }
+.ny-t.open .ny-det { grid-template-rows: 1fr; }
+.ny-det-in { min-height: 0; overflow: hidden; display: grid; gap: 6px; }
+.ny-t.open .ny-det-in { padding-top: 6px; }
+.ny-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.ny-mb, .ny-pay { min-height: 44px; border: 0; border-radius: 99px; font: 800 14px/1 var(--f-body); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.ny-mb { background: #EEF2FB; color: var(--n); }
+.ny-mb i { width: 7px; height: 7px; border: solid currentColor; border-width: 0 2.2px 2.2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .3s; }
+.ny-t.open .ny-mb i { transform: translateY(2px) rotate(-135deg); }
+.ny-pay { background: #0A3BFF; color: #fff; box-shadow: 0 10px 20px -12px rgba(10,59,255,.9); }
+.ny-mb:active, .ny-pay:active { transform: scale(.97); }
+.ny-vip { background: linear-gradient(160deg, #FFE08A 0%, var(--g) 45%, var(--g2) 100%); }
+.ny-vip .ny-th small { color: rgba(7,27,77,.72); }
+.ny-vip .ny-mb { background: rgba(255,255,255,.55); }
+.ny-vip .ny-pay { background: var(--n); box-shadow: 0 10px 20px -12px rgba(7,27,77,.9); }
+.ny-t h3 { margin: 6px 0 0; font: 800 13.5px/1.2 var(--f-body); color: #0A3BFF; }
 .ny-ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
 .ny-ul li { position: relative; padding-left: 16px; font: 600 13.5px/1.35 var(--f-body); }
 .ny-ul li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 6px; height: 6px; border-radius: 50%; background: var(--g2); }
 .ny-zl { margin: 6px 0 0; font: 700 12.5px/1.2 var(--f-body); color: #5B6690; }
+.ny-vip .ny-zl { color: rgba(7,27,77,.72); }
 .ny-zones { display: flex; flex-wrap: wrap; gap: 5px; }
-.ny-zones span { padding: 6px 10px; border-radius: 99px; background: #EEF2FB; font: 700 12px/1 var(--f-body); color: var(--n); }
-.ny-pay { margin-top: 10px; min-height: 48px; width: 100%; border: 0; border-radius: 99px; background: #0A3BFF; color: #fff; font: 800 14.5px/1 var(--f-body); box-shadow: 0 12px 22px -12px rgba(10,59,255,.9); cursor: pointer; }
-.ny-pay:active { transform: scale(.98); }
-.ny-vip { background: linear-gradient(160deg, #FFE08A 0%, var(--g) 45%, var(--g2) 100%); }
-.ny-vip header small { color: rgba(7,27,77,.7); }
+.ny-zones span { padding: 6px 10px; border-radius: 99px; background: #EEF2FB; font: 700 12px/1 var(--f-body); }
 .ny-plus { margin: 0; font: 700 13px/1.3 var(--f-body); }
 .ny-big li { font-size: 15px; } .ny-big li::before { background: var(--n); } .ny-big b { font-weight: 800; }
-.ny-vip .ny-pay { background: var(--n); box-shadow: 0 12px 22px -12px rgba(7,27,77,.9); }
-.ny-note { margin: 0; padding: 0 6px 4px; text-align: center; font: 600 12px/1.4 var(--f-body); color: rgba(255,255,255,.75); }
-.ny-hero:focus-visible, .ny-pay:focus-visible { outline: 3px solid var(--g); outline-offset: -3px; }
-@keyframes nyUp { from { opacity: 0; transform: translateY(12px); } }
+.ny-note { margin: 0; padding: 0 6px 2px; text-align: center; font: 600 12px/1.4 var(--f-body); color: rgba(255,255,255,.7); }
+.ny-mb:focus-visible, .ny-pay:focus-visible { outline: 3px solid var(--g); outline-offset: 2px; }
 @keyframes nyShine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
-@keyframes nySway { from { transform: rotate(-1.5deg); } to { transform: rotate(2deg); } }
-@keyframes nySnow { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: .9; } 100% { transform: translate(14px, 330px); opacity: .2; } }
-@keyframes nyFw { 0%, 8% { opacity: 0; transform: rotate(var(--a)) translateY(0); } 12% { opacity: 1; } 40% { opacity: .9; transform: rotate(var(--a)) translateY(-26px); } 55%, 100% { opacity: 0; transform: rotate(var(--a)) translateY(-30px) scale(.4); } }
-@media (prefers-reduced-motion: reduce) { .ny *, .ny { animation: none !important; transition: none !important; } .ny-fw, .ny-snow { display: none; } }
+@keyframes nySway { from { transform: rotate(-1.5deg); } to { transform: rotate(1.8deg); } }
+@keyframes nySnow { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: .9; } 100% { transform: translate(14px, 190px); opacity: .1; } }
+@keyframes nyFw { 0% { opacity: 0; transform: scale(.15); } 6% { opacity: 1; } 38% { opacity: 1; transform: scale(1); } 62%, 100% { opacity: 0; transform: scale(1.12); } }
+@keyframes nyTw { from { opacity: .25; } to { opacity: .95; } }
+@keyframes nyRf { 0%, 100% { opacity: .15; } 20%, 45% { opacity: .7; } }
+@media (prefers-reduced-motion: reduce) { .ny *, .ny { animation: none !important; transition: none !important; } .ny-snow { display: none; } .ny-fw { opacity: 1; } }
 
 /* 8. a tall ticket on a short screen scrolls instead of being cut at the top */
 .dx-open { align-content: safe center; }
@@ -6017,7 +6024,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261214083937"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261214084518"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -9600,39 +9607,65 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
   /* ---------- 14.12: анонс «Новый год на Пхукете · ALL STARS» на месте афиши (до 01.01.2027) ---------- */
   const NY_END = Date.parse("2027-01-01T00:00:00+07:00"), NY_PAY = "erchi_rb";
   const NY_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
-  const NY_PALM = '<svg class="ny-palm" viewBox="0 0 200 200" aria-hidden="true"><path d="M125 74Q116 132 139 200h12Q128 132 133 74z"/><path d="M129 71Q100 55 70 80Q102 66 129 76z"/><path d="M129 71Q104 36 74 42Q106 50 129 74z"/><path d="M129 71Q140 34 172 32Q147 48 131 74z"/><path d="M129 71Q161 57 188 78Q157 66 131 76z"/><path d="M129 73Q153 80 163 110Q146 85 129 78z"/><path d="M129 73Q107 84 98 113Q111 86 129 78z"/></svg>';
-  let nyOpen = false;
+  const NY_PALM = '<path d="M125 74Q116 132 139 200h12Q128 132 133 74z"/><path d="M129 71Q100 55 70 80Q102 66 129 76z"/><path d="M129 71Q104 36 74 42Q106 50 129 74z"/><path d="M129 71Q140 34 172 32Q147 48 131 74z"/><path d="M129 71Q161 57 188 78Q157 66 131 76z"/><path d="M129 73Q153 80 163 110Q146 85 129 78z"/><path d="M129 73Q107 84 98 113Q111 86 129 78z"/>';
+  const nyScene = () => {
+    const fw = (x, y, r, c, d) => `<g transform="translate(${x} ${y})"><g class="ny-fw" style="--d:${d}s">${Array.from({ length: 12 }, (_, i) => {
+      const a = i * Math.PI / 6, c1 = Math.cos(a), s1 = Math.sin(a);
+      return `<line x1="${(c1 * r * .3).toFixed(1)}" y1="${(s1 * r * .3).toFixed(1)}" x2="${(c1 * r * .9).toFixed(1)}" y2="${(s1 * r * .9).toFixed(1)}"/><circle cx="${(c1 * r * 1.08).toFixed(1)}" cy="${(s1 * r * 1.08).toFixed(1)}" r="1.5" stroke="none"/>`;
+    }).join("")}<circle r="${(r * .12).toFixed(1)}"/></g></g>`;
+    const stars = [[22, 18], [64, 34], [110, 12], [150, 40], [188, 20], [236, 30], [318, 16], [372, 30], [96, 62], [176, 74], [30, 70]]
+      .map(([x, y], i) => `<circle class="ny-tw" style="--d:${(i * .37) % 3}s" cx="${x}" cy="${y}" r="${i % 3 ? 1 : 1.5}"/>`).join("");
+    const refl = [[268, 120, 34], [276, 127, 22], [334, 123, 26], [206, 125, 20], [212, 132, 12], [282, 135, 14]]
+      .map(([x, y, w], i) => `<rect class="ny-rf" transform="translate(-40 9)" style="--d:${(i * .45).toFixed(2)}s" x="${x}" y="${y}" width="${w}" height="1.6" rx=".8"/>`).join("");
+    return `<svg class="ny-scene" viewBox="0 0 400 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs><linearGradient id="nySky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030A2A"/><stop offset=".6" stop-color="#10308F"/><stop offset="1" stop-color="#3D6BFF"/></linearGradient>
+        <linearGradient id="nySea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D2E92"/><stop offset="1" stop-color="#04123F"/></linearGradient>
+        <radialGradient id="nyGlow" cx=".55" cy="1" r=".6"><stop offset="0" stop-color="#FFC83D" stop-opacity=".32"/><stop offset="1" stop-color="#FFC83D" stop-opacity="0"/></radialGradient></defs>
+      <rect width="400" height="123" fill="url(#nySky)"/><rect width="400" height="123" fill="url(#nyGlow)"/>
+      <g fill="#fff">${stars}</g>
+      <g class="ny-fws">${fw(214, 44, 30, "", 0)}${fw(292, 28, 19, "", 1.2)}${fw(146, 76, 17, "", 2.2)}</g>
+      <g fill="#071A5C" transform="translate(0 9)"><path d="M0 114V97q7-9 13-5 4-13 12-9 6 7 13 17l10 14z"/><path d="M96 114q6-17 14-19 4-16 14-12 8 4 10 18 6 4 12 13z"/><path d="M258 114q5-9 11-9 4-9 10-5l8 14z"/><path d="M300 114q4-6 9-6 3-5 7-2l5 8z"/></g>
+      <rect y="122" width="400" height="58" fill="url(#nySea)"/>
+      <g fill="#FFC83D">${refl}</g>
+      <g class="ny-yacht"><path fill="#020A26" d="M168 139h58l-7 8h-45z"/><rect fill="#020A26" x="181" y="132" width="27" height="7" rx="2"/><path stroke="#020A26" stroke-width="1.6" d="M194 132V117"/>
+        <g fill="#FFE08A"><circle cx="186" cy="135.5" r="1.1"/><circle cx="191" cy="135.5" r="1.1"/><circle cx="196" cy="135.5" r="1.1"/><circle cx="201" cy="135.5" r="1.1"/><circle cx="194" cy="117" r="1.3"/></g>
+        <g fill="#FFC83D" opacity=".45"><rect x="178" y="151" width="34" height="1.4" rx=".7"/><rect x="186" y="156" width="20" height="1.2" rx=".6"/></g></g>
+      <g class="ny-palm r" fill="#020A26"><g transform="translate(226 -19) scale(.97)">${NY_PALM}</g></g>
+      <g class="ny-palm l" fill="#020A26"><g transform="translate(143 13) scale(-.8 .8)">${NY_PALM}</g></g>
+    </svg>`;
+  };
+  const nyOpen = { std: false, vip: false };
   const nyList = (a) => `<ul class="ny-ul">${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
   const nyHTML = () => {
-    const snow = Array.from({ length: 18 }, (_, i) => `<i style="--x:${(i * 37 + 11) % 100}%;--d:${(i * 0.53) % 7}s;--t:${6 + (i * 1.7) % 5}s;--s:${2 + (i % 3)}px"></i>`).join("");
-    const burst = (cls) => `<span class="ny-fw ${cls}">${Array.from({ length: 10 }, (_, i) => `<i style="--a:${i * 36}deg"></i>`).join("")}</span>`;
+    const snow = Array.from({ length: 16 }, (_, i) => `<i style="--x:${(i * 37 + 11) % 100}%;--d:${((i * 0.53) % 7).toFixed(2)}s;--t:${(6 + (i * 1.7) % 5).toFixed(1)}s;--s:${2 + (i % 3)}px"></i>`).join("");
     const zones = ["Танцпол и несколько диджеев", "Шоу танцоров", "Дед Мороз", "Конкурсы с ведущим", "Настолки", "Бильярд", "PlayStation", "Кальяны", "Чайная церемония", "Таро и предсказания на год"];
-    return `<article class="ny${nyOpen ? " open" : ""}" aria-label="Новый год на Пхукете, ALL STARS">
-      <button class="ny-hero" type="button" data-nytoggle aria-expanded="${nyOpen}" aria-controls="nyMore">
-        <span class="ny-snow" aria-hidden="true">${snow}</span>${NY_PALM}${burst("f1")}${burst("f2")}
+    const card = (k, name, price, sub, tag, det) => `<section class="ny-t ny-${k}${nyOpen[k] ? " open" : ""}" data-nyt="${k}">
+        <div class="ny-th"><span class="ny-tn"><b>${name}</b>${tag ? `<em>${tag}</em>` : ""}</span><strong>${price}&nbsp;฿</strong><small>${sub}</small></div>
+        <div class="ny-det" id="nyDet-${k}"><div class="ny-det-in">${det}</div></div>
+        <div class="ny-btns"><button class="ny-mb" type="button" data-nymore="${k}" aria-expanded="${nyOpen[k]}" aria-controls="nyDet-${k}"><span>${nyOpen[k] ? "Скрыть" : "Что входит"}</span><i aria-hidden="true"></i></button>
+          <button class="ny-pay" type="button" data-nypay="${name}" data-price="${price}">Оплатить</button></div>
+      </section>`;
+    return `<article class="ny" aria-label="Новый год на Пхукете, ALL STARS">
+      <div class="ny-hero">${nyScene()}<span class="ny-snow" aria-hidden="true">${snow}</span>
+        <span class="ny-as">${NY_STAR}ALL STARS</span></div>
+      <div class="ny-txt">
         <span class="ny-k">Дача · 31 декабря · Пхукет</span>
-        <span class="ny-h"><span>Новый год</span><span>на Пхукете</span></span>
-        <span class="ny-as">${NY_STAR}ALL STARS</span>
-        <span class="ny-p">Самый большой ивент Дачи за два года. Съезжаются дачники со всех дач: из Москвы, Питера и с Бали.</span>
-        <span class="ny-cta"><b>${nyOpen ? "Свернуть" : "Выбрать тариф"}</b><small>от 6 000 ฿</small><i aria-hidden="true"></i></span>
-      </button>
-      <div class="ny-more" id="nyMore"><div class="ny-more-in">
-        <section class="ny-t ny-std">
-          <header><b>STANDARD</b><strong>6 000 ฿</strong><small>мест без ограничений</small></header>
+        <h2 class="ny-h"><span>Новый год</span> <span>на Пхукете</span></h2>
+        <p class="ny-p">Самый большой ивент Дачи за два года. Съезжаются дачники со всех дач: из Москвы, Питера и с Бали.</p>
+      </div>
+      <div class="ny-ts">
+        ${card("std", "STANDARD", "6 000", "Вилла на два дня, новогодняя ночь и семейный вечер", "", `
           <h3>Вилла на два дня</h3>${nyList(["Шикарная ёлка", "Бармены и безлимитные напитки: с алкоголем и без", "Официанты", "Еда на оба дня"])}
           <h3>День 1 · новогодняя ночь</h3>${nyList(["Красная дорожка, фотозона и голливудская аллея славы", "Фейерверк", "Снег в полночь", "Бенгальские огни и хлопушки"])}
           <p class="ny-zl">Зоны для пьющих и непьющих</p><div class="ny-zones">${zones.map((z) => `<span>${esc(z)}</span>`).join("")}</div>
           <h3>День 2 · семейный вечер</h3>${nyList(["Новогодний фильм или мультфильм", "Попкорн и пицца", "Запуск фонариков желаний"])}
-          <button class="ny-pay" type="button" data-nypay="STANDARD" data-price="6 000">Оплатить STANDARD · 6 000 ฿</button>
-        </section>
-        <section class="ny-t ny-vip">
-          <header><b>VIP</b><strong>8 000 ฿</strong><small>только 60 мест</small></header>
+          <p class="ny-zl">Мест без ограничений</p>`)}
+        ${card("vip", "VIP", "8 000", "Всё из STANDARD, плюс яхта и диджей Даянч", "60 мест", `
           <p class="ny-plus">Всё, что в STANDARD, и ещё:</p>
           <ul class="ny-ul ny-big"><li><b>Яхта</b> на целый день</li><li><b>Диджей Даянч</b></li><li><b>Еда и напитки</b> весь день</li></ul>
-          <button class="ny-pay" type="button" data-nypay="VIP" data-price="8 000">Оплатить VIP · 8 000 ฿</button>
-        </section>
-        <p class="ny-note">Оплата через @${NY_PAY}: кнопка откроет чат с ним и готовым сообщением.</p>
-      </div></div>
+          <p class="ny-zl">Только 60 мест</p>`)}
+        <p class="ny-note">«Оплатить» откроет чат с @${NY_PAY} с готовым сообщением.</p>
+      </div>
     </article>`;
   };
   const drawNY = (box) => {
@@ -9648,12 +9681,12 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
       try { tg?.openTelegramLink ? tg.openTelegramLink(url) : window.open(url, "_blank"); } catch { window.open(url, "_blank"); }
       return;
     }
-    if (!x.target.closest("[data-nytoggle]")) return;
-    haptic("tap"); nyOpen = !nyOpen;
-    card.classList.toggle("open", nyOpen);
-    const t = card.querySelector("[data-nytoggle]"); t.setAttribute("aria-expanded", nyOpen);
-    t.querySelector(".ny-cta b").textContent = nyOpen ? "Свернуть" : "Выбрать тариф";
-    if (nyOpen) setTimeout(() => card.querySelector(".ny-more")?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" }), 380);
+    const m = x.target.closest("[data-nymore]"); if (!m) return;
+    const k = m.dataset.nymore, t = card.querySelector(`[data-nyt="${k}"]`); if (!t) return;
+    haptic("tap"); nyOpen[k] = !nyOpen[k];
+    t.classList.toggle("open", nyOpen[k]); m.setAttribute("aria-expanded", nyOpen[k]);
+    m.querySelector("span").textContent = nyOpen[k] ? "Скрыть" : "Что входит";
+    if (nyOpen[k]) setTimeout(() => t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" }), 420);
   };
   const drawPoster = () => {
     const box = $("hubPoster"); if (!box) return;
