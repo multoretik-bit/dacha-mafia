@@ -5010,6 +5010,26 @@ html[data-v="host"] .toast, html[data-v="host"] .inv-pop { bottom: calc(112px + 
 .hn-p .hc-a { width: 44px; height: 44px; border-radius: 50%; } .hn-p small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 10.500px/1.1 var(--f-body); }
 .hn-p.on .hc-a { box-shadow: 0 0 0 3px #fff, 0 0 0 5.500px var(--hk, #0B1B4D); } .hn-p.on small { font-weight: 800; }
 .k-maf { --hk: #0B1B4D; } .k-doc { --hk: #16A34A; } .k-man { --hk: #7B3FE4; } .k-kur { --hk: #E5243B; }
+/* 16.12: a player who is not at the table sends the night move from the phone */
+.hn-on { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; padding: 9px 12px; border-radius: 14px; background: #fff; font: 700 13px/1.3 var(--f-body); color: var(--u-ink, #0B1B4D); }
+.hn-on > span { flex: 1 1 150px; min-width: 0; } .hn-on small { display: block; margin-top: 2px; font: 600 11.500px/1.3 var(--f-body); color: var(--muted); }
+.hn-on.new { box-shadow: inset 0 0 0 2px #16A34A; }
+.hn-on .pill { margin: 0; min-height: 42px; padding: 0 16px; } .hn-on .linkish { font-size: 12.500px; }
+.k-chk .hn-ic { background: #0A3BFF; }
+.nx { display: grid; gap: 12px; width: 100%; margin-bottom: 18px; } .nx[hidden] { display: none; }
+.nx-b { display: grid; gap: 14px; padding: 18px 16px; border-radius: 24px; color: #fff; background: radial-gradient(90% 60% at 100% 0%, rgba(255,255,255,.12), transparent 60%), linear-gradient(160deg, #0B1240, #1B2A6B); box-shadow: 0 16px 28px -18px rgba(11,18,64,.9); }
+.nx-h { display: grid; gap: 5px; } .nx-h small { font: 700 13px/1.2 var(--f-body); color: #C6D0F5; } .nx-h b { font: 800 24px/1.1 var(--f-display); letter-spacing: -.02em; }
+.nx-h p { margin: 0; font: 600 13px/1.4 var(--f-body); color: #C6D0F5; }
+.nx-g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.nx-p { position: relative; display: grid; justify-items: center; align-content: start; gap: 6px; min-width: 0; min-height: 84px; padding: 10px 2px 8px; border-radius: 16px; background: rgba(255,255,255,.09); color: #fff; }
+.nx-p small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 11.500px/1.15 var(--f-body); } .nx-p em { font: 700 10px/1 var(--f-body); font-style: normal; color: #FFD15C; }
+.nx-p[aria-pressed="true"] { background: #fff; color: #0B1B4D; } .nx-p[aria-pressed="true"] em { color: #8A5A00; } .nx-p:disabled { opacity: .4; }
+.nx-p .hc-n, .nx-s .hc-n { box-shadow: 0 0 0 2px #1B2A6B; background: #FFD15C; color: #0B1B4D; }
+.nx-go { width: 100%; min-height: 52px; padding: 0 18px; border-radius: 16px; background: #FFD15C; color: #0B1B4D; font: 800 16px/1.15 var(--f-body); } .nx-go:disabled { background: rgba(255,255,255,.14); color: #C6D0F5; }
+.nx-l { justify-self: center; min-height: 40px; padding: 0 14px; color: #C6D0F5; font: 700 13.500px/1 var(--f-body); text-decoration: underline; text-underline-offset: 3px; }
+.nx-s { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 18px; background: rgba(255,255,255,.1); } .nx-s > span:last-child { display: grid; gap: 4px; min-width: 0; } .nx-s b { font: 800 17px/1.15 var(--f-body); overflow-wrap: anywhere; } .nx-s small { font: 600 13px/1.3 var(--f-body); color: #C6D0F5; }
+.nx-s.mafia, .nx-s.kom { background: #C21F33; } .nx-s.clean, .nx-s.notkom { background: #14804A; } .nx-s.mafia small, .nx-s.kom small, .nx-s.clean small, .nx-s.notkom small { color: #fff; }
+.nx-o { display: grid; gap: 8px; padding: 14px 16px; border-radius: 20px; background: #fff; color: var(--u-ink, #0B1B4D); box-shadow: var(--sh); font: 600 13.500px/1.35 var(--f-body); } .nx-o > b { font: 800 15px/1.1 var(--f-display); } .nx-o div { display: flex; justify-content: space-between; gap: 12px; } .nx-o div span:first-child { color: var(--muted); flex: none; } .nx-o div span:last-child { text-align: right; overflow-wrap: anywhere; min-width: 0; }
 /* the morning result */
 .hn-sum { display: grid; gap: 10px; padding: 14px; border-radius: 22px; color: #fff; background: linear-gradient(135deg, #16A34A, #22C55E); box-shadow: 0 14px 26px -18px rgba(22,163,74,.9); }
 .hn-sum.bad { background: linear-gradient(135deg, #B3132A, #E5243B); box-shadow: 0 14px 26px -18px rgba(229,36,59,.9); }
@@ -6133,6 +6153,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
   <!-- PLAYER: MY CARD -->
   <section id="vCard" hidden>
     <div class="col" id="cardEmpty"></div>
+    <div class="col" id="nightCol" hidden><div class="nx" id="nightBox"></div></div>
     <div class="stage" id="cStage" hidden>
       <div class="progress">
         <div class="of" id="cOf"></div>
@@ -6195,7 +6216,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261216092708"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261216115720"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -6870,8 +6891,8 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     let el = $("goPill"); const R = document.documentElement;
     if (!g || !me) { if (el) el.hidden = true; R.classList.remove("gp-on"); return; }
     if (!el) { el = document.createElement("button"); el.id = "goPill"; el.type = "button";
-      el.onclick = () => { haptic("tap"); go(canHost() && S.on.gameId ? "host" : my.seat && !my.seat.seen_at ? "card" : "player"); }; document.body.append(el); }
-    const host = canHost() && S.on.gameId, fresh = !host && my.seat && !my.seat.seen_at, key = `${g.id || ""}|${ph}|${g.round || 0}|${fresh ? 1 : 0}`;
+      el.onclick = () => { haptic("tap"); go(canHost() && S.on.gameId ? "host" : my.seat && (!my.seat.seen_at || nxNeed()) ? "card" : "player"); }; document.body.append(el); }
+    const host = canHost() && S.on.gameId, turn = !host && nxNeed(), fresh = turn || !host && my.seat && !my.seat.seen_at, key = `${g.id || ""}|${ph}|${g.round || 0}|${turn ? 2 : fresh ? 1 : 0}`;
     if (!el.dataset.sw) { el.dataset.sw = "1"; let x0 = null, dx = 0;
       el.addEventListener("pointerdown", (e) => { x0 = e.clientX; dx = 0; el.style.transition = "none"; });
       el.addEventListener("pointermove", (e) => { if (x0 == null) return; dx = e.clientX - x0; el.style.transform = dx > 0 ? `translateX(${dx}px)` : ""; });
@@ -6882,8 +6903,8 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     el.dataset.key = key;
     if (drawGoPill.gone === key) { el.hidden = true; R.classList.remove("gp-on"); return; }
     el.hidden = false; R.classList.add("gp-on"); el.className = `go-pill ${fresh ? "fresh" : ph}`;
-    el.setAttribute("aria-label", fresh ? "Пришла твоя карта — открыть" : "Игра идёт — открыть");
-    el.innerHTML = `<span class="gp-ic">${fresh || ph === "setup" ? IC_CARD : ph === "night" ? IC_MOON : IC_SUN}</span><span class="gp-t"><b>${fresh ? "Пришла твоя карта" : host ? "Ты ведёшь игру" : "Игра идёт"}</b><small>${fresh ? "нажми, чтобы открыть" : esc(phaseText(ph, g.round || 0))}</small></span><em aria-hidden="true">›</em>`;
+    el.setAttribute("aria-label", turn ? "Твой ночной ход — открыть" : fresh ? "Пришла твоя карта — открыть" : "Игра идёт — открыть");
+    el.innerHTML = `<span class="gp-ic">${turn ? IC_MOON : fresh || ph === "setup" ? IC_CARD : ph === "night" ? IC_MOON : IC_SUN}</span><span class="gp-t"><b>${turn ? "Твой ход" : fresh ? "Пришла твоя карта" : host ? "Ты ведёшь игру" : "Игра идёт"}</b><small>${turn ? `Ночь ${g.round || 0}, выбери игрока` : fresh ? "нажми, чтобы открыть" : esc(phaseText(ph, g.round || 0))}</small></span><em aria-hidden="true">›</em>`;
   };
   const drawGameOn = () => {
     const g = canHost() && S.on.gameId && live.game?.id === S.on.gameId ? live.game : my.seat?.games;
@@ -7593,7 +7614,9 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     if (dealing || !sb || !me) return;
     dealing = true; live.finishOnOpen = false; S.on.touched = Date.now(); $("toDeal").disabled = true; $("toDeal").textContent = "запускаю игру…";
     try {
-      const L = S.on.lineup, deck = buildDeck(S.on.counts, L.length), arts = pickArts(deck);
+      const L = S.on.lineup, deck = buildDeck(S.on.counts, L.length);
+      if (S.on.testNext) { const i = L.findIndex((x) => x.u === me.id), j = deck.findIndex((r) => r !== "mir"); if (i >= 0 && j >= 0 && deck[i] === "mir") [deck[i], deck[j]] = [deck[j], deck[i]]; }   // a test must have a night move to try
+      const arts = pickArts(deck);
       const { data: g, error } = await sb.from("games").insert({ host_id: me.id, mafia_sees_family: S.on.mafiaSees }).select().single();
       if (error) throw error;
       const rows = L.map((x, i) => {
@@ -7631,8 +7654,8 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     }
     live.retry = 0;
     if (!game || game.status !== "live") { S.on.gameId = null; S.on.phase = "pick"; save(); return go("host"); }
-    live.game = game; live.seats = seats || [];
-    drawLive();
+    live.game = game; live.seats = seats || []; if (live.n?.gid !== gid) live.n = null;
+    drawLive(); hostNight();
     if (fin) $("liveFinish").onclick();
     if (!live.chan) {
       live.chan = sb.channel("live-" + gid)
@@ -7647,6 +7670,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
           S.on.gameId = null; S.on.test = false; S.on.phase = "pick"; save(); forgetGame(gid);
           toast("Эту игру завершил другой ведущий"); if (S.view === "host") go("host");
         })
+        .on("postgres_changes", { event: "*", schema: "public", table: "night_moves", filter: `game_id=eq.${gid}` }, () => hostNight())
         .subscribe();
     }
   };
@@ -7671,6 +7695,54 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     { k: "kur", label: "Любовница идёт к", who: (s) => s.role_id === "kur" },
     { k: "man", label: "Маньяк убивает", who: (s) => s.role_id === "man" },
   ];
+  /* 16.12: moves sent from the phone by players who are not at the table (night_moves, supabase/night_online.sql) */
+  const NX_CHECK = ["kom", "pat", "don"];
+  const NX_ANS = { mafia: "мафия", clean: "не мафия", kom: "комиссар", notkom: "не комиссар", fail: "ход не сработал" };
+  const nxKinds = (s) => [s.team === "mafia" && "maf", ["don", "kom", "pat", "doc", "kur", "man", "pri"].includes(s.role_id) && s.role_id, /^c_/.test(s.role_id || "") && "own"].filter(Boolean);
+  const hostNight = async () => {
+    const gid = S.on.gameId; if (!gid || !sb) return;
+    const { data, error } = await sb.rpc("night_state", { g: gid });
+    if (error || !data?.host || S.on.gameId !== gid || live.game?.id !== gid) return;
+    const fresh = data.host.moves.filter((m) => !m.seen_at), f = flow();
+    live.n = { gid, online: data.host.online, moves: data.host.moves };
+    if (S.view !== "host") return;
+    if (live.game.phase === "night") data.host.moves.filter((m) => m.round === live.game.round && !NX_CHECK.includes(m.kind)).forEach((m) => {
+      const act = NIGHT.find((x) => x.k === m.kind); if (!act) return;
+      const one = alive().filter(act.who).length === 1;   // the only one with this move: it goes straight into the night; a mafia family is decided by the host
+      f.auto = f.auto || {}; const key = `${m.round}${m.kind}${m.seat}`;
+      if (one && f.auto[key] !== m.sent_at) { f.auto[key] = m.sent_at; f.night[m.kind] = m.target || undefined; save(); }
+    });
+    if (fresh.length) {
+      sb.rpc("night_seen", { ids: fresh.map((m) => m.id) }).then(() => {});
+      const now = fresh.filter((m) => m.round === live.game.round);
+      if (now.length) { haptic("card"); toast(`${seatName(seatBy(now[0].seat) || {})}: ночной ход пришёл`); }
+    }
+    drawConsole();
+  };
+  // a lost socket must not hide a move from the host
+  setInterval(() => { if (S.view === "host" && !document.hidden && live.n?.online?.length && live.game?.phase === "night" && live.game.id === S.on.gameId) hostNight(); }, 7000);
+  const nxMoves = () => (live.n?.gid === S.on.gameId ? live.n.moves.filter((m) => m.round === (live.game?.round || 0)) : []);
+  const nxOnline = (s) => live.n?.gid === S.on.gameId && live.n.online.includes(s.seat);
+  const nxWho = (n) => { const t = seatBy(n); return t ? `${pad(t.seat)} ${seatName(t)}` : ""; };
+  // under a role of the night: what the player sent from the phone
+  const nxRow = (k, actors) => actors.filter(nxOnline).map((s) => {
+    const m = nxMoves().find((x) => x.kind === k && x.seat === s.seat);
+    const same = m && flow().night[k] === (m.target || undefined);
+    return `<div class="hn-on ${m ? "new" : ""}"><span>${esc(seatName(s))} онлайн: ${!m ? "ждём ход" : m.target ? `<b>${esc(nxWho(m.target))}</b>` : "пропускает ход"}</span>${m?.target && !same && NIGHT.some((x) => x.k === k) ? `<button class="pill sm" type="button" data-night="${k}" data-seat="${m.target}">Поставить</button>` : ""}</div>`;
+  }).join("");
+  // checks and other moves the console does not count: they only exist for an online player
+  const nxExtra = () => alive().filter(nxOnline).flatMap((s) => nxKinds(s).filter((k) => !NIGHT.some((x) => x.k === k)).map((k) => {
+    const m = nxMoves().find((x) => x.kind === k && x.seat === s.seat), chk = NX_CHECK.includes(k), t = m?.target ? seatBy(m.target) : null;
+    const truth = t ? (k === "don" ? (t.role_id === "kom" ? "комиссар" : "не комиссар") : t.team === "mafia" ? "мафия" : "не мафия") : "", lover = flow().night.kur === s.seat;
+    const ok = `<button class="${lover ? "linkish" : "pill sm"}" type="button" data-nxans="${m?.id}" data-ok="1">Ответить: ${truth}</button>`, no = `<button class="${lover ? "pill sm" : "linkish"}" type="button" data-nxans="${m?.id}" data-ok="0">Ход не сработал</button>`;
+    return `<div class="hn-act ${chk ? "k-chk" : "k-maf"}"><div class="hn-h"><span class="hn-ic">${icon(/^c_/.test(s.role_id) ? "custom" : s.role_id)}</span><span class="hn-l"><b>${esc(s.role_name)} ${chk ? (k === "don" ? "ищет комиссара" : "проверяет") : "выбирает"}</b><small>${pad(s.seat)} ${esc(seatName(s))} · онлайн</small></span>
+        ${t ? `<span class="hn-pick">${hcAva(t)}<b>${pad(t.seat)}</b></span>` : `<span class="hn-none">${m ? "пропускает" : "ждём ход"}</span>`}</div>
+      ${t ? `<div class="hn-on ${m.answer ? "" : "new"}"><span><b>${esc(nxWho(t.seat))}</b><small>${esc(t.role_name)}${lover ? " · у игрока сегодня любовница" : ""}${m.answer ? ` · ответ отправлен: ${NX_ANS[m.answer]}` : ""}</small></span>
+        ${!chk ? "" : m.answer ? `<button class="linkish" type="button" data-nxans="${m.id}" data-ok="${m.answer === "fail" ? 1 : 0}">${m.answer === "fail" ? `Исправить: ${truth}` : "Исправить: не сработал"}</button>` : lover ? no + ok : ok + no}</div>` : ""}</div>`;
+  })).join("");
+  // what is still open before the morning
+  const nxLeft = () => alive().filter(nxOnline).flatMap((s) => nxKinds(s).map((k) => { const m = nxMoves().find((x) => x.kind === k && x.seat === s.seat);
+    return !m ? `${seatName(s)} ещё не сделал ход` : NX_CHECK.includes(k) && m.target && !m.answer ? `${seatName(s)} ждёт ответа на проверку` : ""; })).filter((x, i, a) => x && a.indexOf(x) === i);
   const flow = () => {
     if (S.on.flow?.gameId !== S.on.gameId) S.on.flow = { gameId: S.on.gameId, night: {}, noms: {}, votes: {}, log: [] };
     return S.on.flow;
@@ -7830,10 +7902,10 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
         const pick = f.night[act.k], t = pick ? seatBy(pick) : null, lbl = act.k === "kur" ? `${actors[0].role_name} идёт к` : act.label;
         return `<div class="hn-act k-${act.k}"><div class="hn-h"><span class="hn-ic">${HN_IC[act.k]}</span><span class="hn-l"><b>${esc(lbl)}</b><small>${actors.map((x) => `${pad(x.seat)} ${esc(hcShort(x))}`).join(" · ")}</small></span>
             ${t ? `<span class="hn-pick">${hcAva(t)}<b>${pad(t.seat)}</b></span>` : `<span class="hn-none">выбери</span>`}</div>
-          <div class="hn-row">${a.map((x) => `<button class="hn-p ${pick === x.seat ? "on" : ""}" type="button" data-night="${act.k}" data-seat="${x.seat}" aria-pressed="${pick === x.seat}" aria-label="${pad(x.seat)} ${esc(seatName(x))}"><span class="hc-a">${hcAva(x)}<i class="hc-n">${x.seat}</i></span><small>${esc(hcShort(x))}</small></button>`).join("")}</div></div>`;
+          <div class="hn-row">${a.map((x) => `<button class="hn-p ${pick === x.seat ? "on" : ""}" type="button" data-night="${act.k}" data-seat="${x.seat}" aria-pressed="${pick === x.seat}" aria-label="${pad(x.seat)} ${esc(seatName(x))}"><span class="hc-a">${hcAva(x)}<i class="hc-n">${x.seat}</i></span><small>${esc(hcShort(x))}</small></button>`).join("")}</div>${nxRow(act.k, actors)}</div>`;
       }).join("");
       const o = nightOutcome(), k = o.victims.length;
-      body = `<div class="hc-sec"><div class="hc-sh">Ночные ходы</div>${rows || `<p class="hc-empty">Ночных ролей не осталось — сразу наступает день.</p>`}</div>
+      body = `<div class="hc-sec"><div class="hc-sh">Ночные ходы</div>${nxExtra() + rows || `<p class="hc-empty">Ночных ролей не осталось — сразу наступает день.</p>`}</div>
         <div class="hn-sum ${k ? "bad" : "ok"}"><div class="hn-sum-h"><small>утром зачитать</small><b>${k ? `${k === 1 ? "Не проснулся" : "Не проснулись"} ${k} ${plural(k, "игрок", "игрока", "игроков")}` : "Все проснулись"}</b></div>
           ${k ? `<div class="hn-v">${o.victims.map((v) => { const x = seatBy(v.seat); return `<span class="hn-vp">${hcAva(x)}<span><b>${pad(x.seat)} ${esc(seatName(x))}</b><small>${esc(v.by)} · ${esc(x.role_name)}</small></span></span>`; }).join("")}</div>` : ""}
           ${o.lines.length ? `<ul class="hn-lines">${o.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}</div>`;
@@ -7893,6 +7965,16 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     if (b.hasAttribute("data-hide")) { live.hideRoles = !live.hideRoles; haptic("tap"); return drawLive(); }
     if (b.hasAttribute("data-hnotes")) { haptic("tap"); return go("notes"); }
     if (b.dataset.night) { const k = b.dataset.night, n = +b.dataset.seat; f.night[k] = f.night[k] === n ? undefined : n; haptic("tap"); save(); return drawConsole(); }
+    if (b.dataset.nxans) {
+      if (consoleAct.ans) return; consoleAct.ans = true; b.disabled = true;
+      const m = live.n?.moves.find((x) => x.id === b.dataset.nxans), { data, error } = await sb.rpc("night_answer", { m: b.dataset.nxans, ok: b.dataset.ok === "1" });
+      consoleAct.ans = false;
+      if (error) { b.disabled = false; return toast("Не получилось: " + humanErr(error)); }
+      if (data?.host) live.n = { gid: g.id, online: data.host.online, moves: data.host.moves };
+      const a = live.n.moves.find((x) => x.id === m?.id), s = m && seatBy(m.seat);
+      if (a && s) logIt(`${s.role_name} проверил ${nxWho(a.target)}: ${NX_ANS[a.answer]}`);
+      haptic("tap"); toast("Ответ отправлен игроку"); return drawConsole();
+    }
     if (b.dataset.nom) { f.noms[b.dataset.nom] = Math.min(2, (f.noms[b.dataset.nom] || 0) + 1); haptic("tap"); save(); return drawConsole(); }
     if (b.dataset.unnom) { delete f.noms[b.dataset.unnom]; delete f.votes[b.dataset.unnom]; save(); return drawConsole(); }
     if (b.dataset.vote) { f.votes[b.dataset.vote] = Math.max(0, (f.votes[b.dataset.vote] || 0) + +b.dataset.d); save(); return drawConsole(); }
@@ -7900,13 +7982,13 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
       return sheet({ eyebrow: "Конец игры", title: "Записать победу?", text: `${TEAM[w].won}. Игра закончится у всех, карты закроются, победа уйдёт в статистику.`, ok: "Да, игра окончена", onOk: () => endGame({ status: "finished", winner: w }, TEAM[w].won) }); }
     if (b.dataset.flow === "night") {
       if (!(await setPhaseDb("night", (g.round || 0) + 1))) return;
-      f.night = {}; logIt("город засыпает"); toast(`Ночь ${g.round}: город засыпает`); return drawLive();
+      f.night = {}; hostNight(); logIt("город засыпает"); toast(`Ночь ${g.round}: город засыпает`); return drawLive();
     }
     if (b.dataset.flow === "day") {
       if (g.phase !== "night") { if (!(await setPhaseDb("day", Math.max(1, g.round || 0)))) return; f.noms = {}; f.votes = {}; logIt("день начался"); return drawLive(); }
       const o = nightOutcome();
       const text = [...o.lines, o.victims.length ? `Убит${o.victims.length > 1 ? "ы" : ""}: ${o.victims.map((v) => `${pad(v.seat)} ${seatName(seatBy(v.seat))} (${v.by})`).join(", ")}` : "Этой ночью никто не погиб"].join(". ");
-      return choose({ eyebrow: `Итог ночи ${g.round}`, title: o.victims.length ? "Кто-то не проснулся" : "Все проснулись", text,
+      return choose({ eyebrow: `Итог ночи ${g.round}`, title: o.victims.length ? "Кто-то не проснулся" : "Все проснулись", text: text + (nxLeft().length ? `. Внимание: ${nxLeft().join(", ")}` : ""),
         options: [{ label: "Подтвердить и начать день", run: async () => {
           if (!(await killSeats(o.victims, "night"))) return;
           if (!(await setPhaseDb("day", g.round))) return;
@@ -8160,7 +8242,83 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     refreshCardUI();
     return changed;
   };
+  /* 16.12: the night of a player who is not at the table: choose a person, the host sees it at once */
+  const NX = { gid: null, on: false, moves: [], roster: [], key: "", at: 0, sel: {}, edit: {}, busy: false, chan: null };
+  const NX_T = { maf: ["Кого убить?", "Стрелять"], man: ["Кого убить?", "Убить"], don: ["Кто комиссар?", "Проверить"], kom: ["Кого проверить?", "Проверить"], pat: ["Кого проверить?", "Проверить"],
+    doc: ["Кого вылечить?", "Лечить"], kur: ["К кому прийти?", "Прийти"], pri: ["Кого выбрать?", "Выбрать"], own: ["Кого выбрать?", "Выбрать"] };
+  const nxMe = () => NX.roster.find((x) => x.seat === my.seat?.seat);
+  const nxLive = () => !!(NX.on && my.seat && NX.gid === my.seat.game_id && my.seat.seen_at);
+  const nxNight = () => nxLive() && my.seat.games?.phase === "night" && nxMe()?.alive !== false;
+  const nxOf = (k, r = my.seat?.games?.round || 0) => NX.moves.find((m) => m.kind === k && m.round === r);
+  const nxNeed = () => nxNight() && nxKinds(my.seat).some((k) => !nxOf(k));
+  const nxLoad = async () => {
+    const s = my.seat; if (!s || !sb) return; const gid = s.game_id; NX.at = Date.now();
+    const [{ data, error }, r] = await Promise.all([sb.rpc("night_state", { g: gid }), sb.rpc("game_roster", { g: gid })]);
+    if (error || !data || my.seat?.game_id !== gid) { NX.key = ""; return; }
+    NX.gid = gid; NX.on = !!data.on; if (!NX.on) return;
+    const was = JSON.stringify([NX.moves, NX.roster]); NX.moves = data.mine || []; if (r.data) NX.roster = r.data;
+    if (!NX.chan) NX.chan = sb.channel("night-" + gid).on("postgres_changes", { event: "*", schema: "public", table: "night_moves", filter: `user_id=eq.${me.id}` }, (p) => {
+      const m = p.new; if (!m?.id || m.game_id !== NX.gid) return; const o = NX.moves.find((x) => x.id === m.id);
+      if (m.answer && m.answer !== o?.answer) { haptic("card"); if (S.view !== "card") popUp({ icon: IC_MOON, title: "Ведущий ответил", sub: "Мафия · открой и посмотри", cta: "Открыть", onClick: () => go("card"), ms: 12000 }); }
+      o ? Object.assign(o, m) : NX.moves.push(m); drawNight(); }).subscribe();
+    if (was !== JSON.stringify([NX.moves, NX.roster])) drawNight();
+  };
+  const nxSync = () => {
+    const s = my.seat;
+    if (NX.gid && s?.game_id !== NX.gid || !s) { if (NX.chan) sb.removeChannel(NX.chan); Object.assign(NX, { gid: null, on: false, moves: [], roster: [], key: "", sel: {}, edit: {}, chan: null }); drawNight(); if (!s) return; }
+    const g = s.games || {}, key = `${s.game_id}|${g.phase}|${g.round}|${s.seen_at ? 1 : 0}`;
+    if (key !== NX.key) {
+      NX.key = key; NX.sel = {}; NX.edit = {};
+      nxLoad().then(() => { drawNight(); drawGameOn(); if (!nxNeed()) return;   // the night has come: the choice opens by itself on the game's own screens
+        if (["player", "notes"].includes(S.view)) go("card"); else if (S.view !== "card" && S.view !== "host") popUp({ icon: IC_MOON, title: `Ночь ${g.round}: твой ход`, sub: `Мафия · ${NX_T[nxKinds(s)[0]][0].toLowerCase()}`, cta: "Открыть", onClick: () => go("card"), ms: 15000 }); });
+    } else if (NX.on && g.phase === "night" && Date.now() - NX.at > 9000) nxLoad();
+    else drawNight();
+  };
+  const nxName = (n) => { const t = NX.roster.find((x) => x.seat === n); return t ? `${pad(n)} ${t.name}` : pad(n); };
+  const nxAva = (n) => { const t = NX.roster.find((x) => x.seat === n) || {}; return `<span class="hc-a">${hcAva({ user_id: t.user_id, guest_name: t.name })}<i class="hc-n">${n}</i></span>`; };
+  const drawNight = () => {
+    const col = $("nightCol"), box = $("nightBox"); if (!col) return;
+    if (S.view !== "card" || !nxLive()) { col.hidden = true; box.innerHTML = ""; return; }
+    const s = my.seat, r = s.games?.round || 0, kinds = nxKinds(s), night = nxNight(), dead = nxMe()?.alive === false, fam = new Set(my.family.map((f) => f.seat));
+    let h = "";
+    if (night) h = kinds.map((k) => {
+      const m = nxOf(k), [q, act] = NX_T[k], chk = NX_CHECK.includes(k);
+      const head = `<div class="nx-h"><small>Ночь ${r}, ${esc(s.role_name)}</small><b>${q}</b>`;
+      if (m && !NX.edit[k]) {
+        const txt = !m.target ? "Ход пропущен" : m.answer ? nxName(m.target) : `${act}: ${nxName(m.target)}`;
+        const st = m.answer === "fail" ? "Этой ночью ход не сработал" : m.answer ? NX_ANS[m.answer][0].toUpperCase() + NX_ANS[m.answer].slice(1) : (m.seen_at ? "Ведущий увидел" : "Отправлено ведущему") + (chk && m.target ? ", ждём ответ" : "");
+        return `<div class="nx-b">${head}</div><div class="nx-s ${m.answer || ""}">${m.target ? nxAva(m.target) : ""}<span><b>${esc(txt)}</b><small>${st}</small></span></div>${m.answer ? "" : `<button class="nx-l" type="button" data-nxedit="${k}">Изменить</button>`}</div>`;
+      }
+      const sel = NX.sel[k], healed = k === "doc" && NX.moves.some((x) => x.kind === "doc" && x.target === s.seat && x.round < r);
+      const L = NX.roster.filter((x) => x.alive !== false && (x.seat !== s.seat || ["doc", "maf", "pri", "own"].includes(k)));
+      const note = k === "maf" && fam.size > 1 ? "Общий выстрел семьи поставит ведущий" : k === "own" ? s.role_desc || "" : k === "doc" && !healed ? "Себя можно вылечить один раз за игру" : "";
+      return `<div class="nx-b">${head}${note ? `<p>${esc(note)}</p>` : ""}</div>
+        <div class="nx-g">${L.map((x) => { const off = x.seat === s.seat && healed; return `<button class="nx-p" type="button" data-nxp="${k}" data-seat="${x.seat}" aria-pressed="${sel === x.seat}" ${off ? "disabled" : ""}>${nxAva(x.seat)}<small>${esc(x.name || "")}</small>${x.seat === s.seat ? `<em>${off ? "уже лечил" : "ты"}</em>` : k === "maf" && fam.has(x.seat) ? "<em>семья</em>" : ""}</button>`; }).join("")}</div>
+        <button class="nx-go" type="button" data-nxgo="${k}" ${sel && !NX.busy ? "" : "disabled"}>${sel ? `${act}: ${esc(nxName(sel))}` : "Выбери игрока"}</button>
+        <button class="nx-l" type="button" data-nxskip="${k}" ${NX.busy ? "disabled" : ""}>Пропустить ход</button></div>`;
+    }).join("");
+    if (dead) h = `<div class="nx-o"><b>Ты выбыл</b><span>Ночных ходов больше нет, игру можно досмотреть.</span></div>`;
+    else if (!night && kinds.length && s.games?.phase !== "day") h = `<div class="nx-o"><b>Играешь онлайн</b><span>Когда ведущий начнёт ночь, здесь появится твой ход.</span></div>`;
+    const old = NX.moves.filter((m) => m.target && (m.round < r || !night));
+    if (old.length) h += `<div class="nx-o"><b>Твои ходы</b>${old.map((m) => `<div><span>Ночь ${m.round}</span><span>${NX_CHECK.includes(m.kind) ? `${esc(nxName(m.target))}: ${m.answer ? NX_ANS[m.answer] : "без ответа"}` : `${NX_T[m.kind][1]}: ${esc(nxName(m.target))}`}</span></div>`).join("")}</div>`;
+    col.hidden = !h; if (box.dataset.h !== h || !box.innerHTML) { box.dataset.h = h; box.innerHTML = h; }
+  };
+  const nxSend = async (k, t) => {
+    if (NX.busy || !my.seat) return; NX.busy = true; drawNight();
+    const { data, error } = await sb.rpc("night_move", { g: my.seat.game_id, k, t });
+    NX.busy = false;
+    if (error) { toast(humanErr(error)); await nxLoad(); return drawNight(); }
+    NX.moves = data?.mine || NX.moves; delete NX.edit[k]; delete NX.sel[k]; haptic("card"); drawNight(); drawGameOn();
+  };
+  $("nightBox").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b || NX.busy) return; haptic("tap");
+    if (b.dataset.nxp) { NX.sel[b.dataset.nxp] = NX.sel[b.dataset.nxp] === +b.dataset.seat ? 0 : +b.dataset.seat; return drawNight(); }
+    if (b.dataset.nxgo) return nxSend(b.dataset.nxgo, NX.sel[b.dataset.nxgo]);
+    if (b.dataset.nxskip) return nxSend(b.dataset.nxskip, null);
+    if (b.dataset.nxedit) { const k = b.dataset.nxedit; NX.edit[k] = true; NX.sel[k] = nxOf(k)?.target || 0; drawNight(); }
+  });
   const refreshCardUI = () => {
+    try { nxSync(); } catch {}
     $("cardDot").hidden = !(my.seat && !my.seat.seen_at);
     try { drawGameOn(); } catch {}
     if (S.view === "card") renderCard();
@@ -8171,7 +8329,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
   const renderCard = () => {
     const empty = $("cardEmpty"), stage = $("cStage");
     if (!me || !my.seat) {
-      stage.hidden = true; empty.hidden = false;
+      stage.hidden = true; empty.hidden = false; drawNight();
       empty.innerHTML = !sb
         ? `<div class="ticket"><div class="ticket-in"><div class="t-body"><h1 class="h1">Нет связи</h1><p class="lead">Карта приходит через интернет. Проверь связь и обнови страницу.</p></div></div></div>`
         : !me
@@ -8182,7 +8340,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
             <div class="stub"><span>Карта придёт сама</span><b>GATE</b></div></div></div>${noAds() ? "" : adHTML("")}`;
       return;
     }
-    empty.hidden = true; stage.hidden = false;
+    empty.hidden = true; stage.hidden = false; drawNight();
     const s = my.seat, r = seatRole(s);
     $("cOf").innerHTML = `${pad(s.seat)}<small>место</small>`;
     $("cHost").textContent = my.hostNick ? `Ведущий: ${my.hostNick}` : "Игра идёт";
@@ -8216,7 +8374,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
       haptic("tap");
       hideAd();
       showFront($("cFront"), seatRole(my.seat), my.seat.seat);
-      if (!my.seat.seen_at) { my.seat.seen_at = new Date().toISOString(); sb.rpc("mark_seen", { seat_id: my.seat.id }).then(() => {}); $("cardDot").hidden = true; }
+      if (!my.seat.seen_at) { my.seat.seen_at = new Date().toISOString(); sb.rpc("mark_seen", { seat_id: my.seat.id }).then(() => {}); $("cardDot").hidden = true; nxSync(); }
     } else setTimeout(() => { if (!my.open) $("cFront").innerHTML = ""; showAd(true); }, 650);
     renderCard();
   });
