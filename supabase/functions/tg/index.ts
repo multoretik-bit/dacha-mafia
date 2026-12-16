@@ -803,6 +803,52 @@ async function tomatoNotify(req: Request, body: any) {
   return json({ ok: true, sent: 1 });
 }
 
+// 16.12 a message on somebody's phone inside DACHA: no text in the bot, and one reminder until they open the chat
+async function phoneNotify(req: Request, body: any) {
+  const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+  const { data: { user } } = await admin.auth.getUser(jwt);
+  if (!user || typeof body.id !== "string") return json({ error: "Нужно войти" }, 401);
+  const { data: m } = await admin.from("dm_messages").select("id, from_id, to_id, game_id, created_at").eq("id", body.id).maybeSingle();
+  if (!m || m.from_id !== user.id || m.game_id || Date.now() - new Date(m.created_at).getTime() > 60000) return json({ ok: true, sent: 0 });
+  await new Promise((r) => setTimeout(r, 8000));   // the app may be open right now
+  const { data: rows } = await admin.from("dm_messages").select("id, tg_msg_id").eq("from_id", m.from_id).eq("to_id", m.to_id).is("game_id", null).is("read_at", null)
+    .gte("created_at", "2026-12-15T17:00:00Z").order("created_at");
+  if (!rows?.some((x: any) => x.id === m.id) || rows.some((x: any) => x.tg_msg_id)) return json({ ok: true, sent: 0 });
+  // claim it: of several quick messages only one reminds
+  const { data: mine } = await admin.from("dm_messages").update({ tg_msg_id: -1 }).eq("id", rows[0].id).is("tg_msg_id", null).select("id");
+  if (!mine?.length) return json({ ok: true, sent: 0 });
+  const [{ data: to }, { data: from }] = await Promise.all([
+    admin.from("profiles").select("tg_id").eq("id", m.to_id).maybeSingle(),
+    admin.from("profiles").select("nick").eq("id", m.from_id).maybeSingle(),
+  ]);
+  if (!to?.tg_id) return json({ ok: true, sent: 0 });
+  await tgApi("sendMessage", { chat_id: to.tg_id, text: `Тебе сообщение на телефон в DACHA. Пишет ${from?.nick || "дачник"}`,
+    reply_markup: { inline_keyboard: [[{ text: "Прочитать", web_app: { url: APP + "?v=phone&u=" + m.from_id } }]] } });
+  return json({ ok: true, sent: 1 });
+}
+// a snowball, a high five, a toast: one message per pair in 6 hours, only when the app was closed
+async function pokeNotify(req: Request, body: any) {
+  const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+  const { data: { user } } = await admin.auth.getUser(jwt);
+  if (!user || typeof body.id !== "string") return json({ error: "Нужно войти" }, 401);
+  const { data: p } = await admin.from("pokes").select("*").eq("id", body.id).maybeSingle();
+  if (!p || p.from_id !== user.id || p.notified_at || Date.now() - new Date(p.created_at).getTime() > 60000) return json({ ok: true, sent: 0 });
+  await new Promise((r) => setTimeout(r, 8000));
+  const { data: recent } = await admin.from("pokes").select("id").eq("from_id", p.from_id).eq("to_id", p.to_id).gte("notified_at", new Date(Date.now() - 6 * 3600 * 1000).toISOString()).limit(1);
+  if (recent?.length) return json({ ok: true, sent: 0 });
+  const { data: mine } = await admin.from("pokes").update({ notified_at: new Date().toISOString() }).eq("id", p.id).is("seen_at", null).is("notified_at", null).select("id");
+  if (!mine?.length) return json({ ok: true, sent: 0 });
+  const [{ data: to }, { data: from }] = await Promise.all([
+    admin.from("profiles").select("tg_id").eq("id", p.to_id).maybeSingle(),
+    admin.from("profiles").select("nick").eq("id", p.from_id).maybeSingle(),
+  ]);
+  if (!to?.tg_id) return json({ ok: true, sent: 0 });
+  const n = from?.nick || "Дачник";
+  const text = p.kind === "snow" ? `В тебя летит снежок. Кидает ${n}` : p.kind === "five" ? `${n} ждёт от тебя «дай пять»` : `${n} поднимает кокос за тебя`;
+  await tgApi("sendMessage", { chat_id: to.tg_id, text, reply_markup: { inline_keyboard: [[{ text: "Ответить в DACHA", web_app: { url: APP } }]] } });
+  return json({ ok: true, sent: 1 });
+}
+
 // Dacha Coins: a gift of coins or of PREMIUM bought with coins → the receiver gets a message in the bot
 async function coinNotify(req: Request, body: any) {
   const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
@@ -1120,6 +1166,8 @@ Deno.serve(async (req) => {
   if (body.action === "wallet_notify") return walletNotify(req, body);
   if (body.action === "tomato_notify") return tomatoNotify(req, body);
   if (body.action === "coin_notify") return coinNotify(req, body);
+  if (body.action === "phone_notify") return phoneNotify(req, body);
+  if (body.action === "poke_notify") return pokeNotify(req, body);
   if (body.action === "world_invite") return worldInvite(req, body);
   if (body.action === "invite_cleanup") return inviteCleanup(body);
   if (body.action === "invite_answered") return inviteAnswered(req, body);

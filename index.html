@@ -5260,6 +5260,138 @@ html.ui2 #vProfile.th-dark .dx-pass { background: rgba(255,255,255,.08); color: 
 .dx-pp-st { position: absolute; right: 2px; bottom: -4px; padding: 5px 9px; border: 2.500px solid #16A34A; border-radius: 10px; color: #16A34A; font: 800 11px/1 var(--f-display); font-style: normal; letter-spacing: .06em; text-transform: uppercase; transform: rotate(-9deg); opacity: .85; background: rgba(255,255,255,.4); }
 .dx-pp-mrz { margin: 2px -2px 0; padding-top: 10px; border-top: 1.500px dashed rgba(11,27,77,.14); font: 700 11.500px/1.45 Menlo, Consolas, monospace; letter-spacing: .08em; color: #3A4256; word-break: break-all; }
 
+/* ========== 16.12 профиль: телефон в шапке, кнопки действий, паспорт одной карточкой ========== */
+.prof-card.pf3 #profStats, .prof-card.pf3 #dxPass, .prof-card.pf3 #pcRow, .prof-card.pf3 .ph-mini { display: none !important; }
+.prof-card.is-locked .pf-dock, .prof-card.is-locked .pf-pass { display: none; }
+.prof-card.pf3 .ph-top { justify-content: space-between; align-items: flex-end; }
+.prof-card.pf3 .ph-name .coin-title { order: 1; } .prof-card.pf3 .ph-name .ph-sub { order: 2; } .prof-card.pf3 .ph-name .coin-chip { order: 3; margin-top: 9px; }
+.prof-card .ph-since:empty { display: none; }
+.pf-fon { position: relative; flex: none; width: 70px; margin: 0 6px -4px 0; padding: 0; background: none; border: 0; transform: rotate(7deg); transform-origin: 50% 90%; transition: transform .25s cubic-bezier(.2,1.4,.4,1); filter: drop-shadow(0 12px 12px rgba(7,27,77,.3)); }
+.pf-fon:empty { display: none; } .pf-fon svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pf-fon:active { transform: rotate(0) scale(.95); }
+.pf-fon.in { animation: fonRing .7s .35s both; }
+@keyframes fonRing { 0%, 100% { transform: rotate(7deg); } 20% { transform: rotate(-5deg); } 40% { transform: rotate(14deg); } 60% { transform: rotate(-1deg); } 80% { transform: rotate(10deg); } }
+
+.pf-dock { display: grid; gap: 10px; padding: 8px 18px 0; } .pf-dock:empty { display: none; }
+.pf-main { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pf-b { --d: #0727B5; display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 9px; min-height: 60px; box-sizing: border-box; padding: 9px 12px 9px 11px; border: 0; border-radius: 20px; background: #0A3BFF; color: #fff; text-align: left; box-shadow: 0 4px 0 var(--d); transition: transform .08s, box-shadow .08s; }
+.pf-b:active, .pf-t:active { transform: translateY(4px); box-shadow: 0 0 0 var(--d); }
+.pf-b svg { width: 34px; height: 34px; } .pf-b span { display: grid; gap: 2px; min-width: 0; }
+.pf-b b, html.ui2 #vProfile.th-dark .pf-b b { font: 800 15.5px/1.15 var(--f-body); color: inherit; } .pf-b small { letter-spacing: -.01em; font: 700 11.5px/1.2 var(--f-body); opacity: .82; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-b.sun { --d: #D79200; background: #FFC533; color: #0B1B4D; } .pf-b.sun .thing > path:first-child { fill: #fff; }
+.pf-b.tom { --d: #F2B6A8; background: #FFE1DA; color: #8E1B0E; } .pf-b i { font-style: normal; }
+.pf-things { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+.pf-t { --d: #D3DCEF; position: relative; display: grid; justify-items: center; gap: 5px; padding: 10px 4px 9px; border: 0; border-radius: 18px; background: #EEF2FB; color: #0B1B4D; box-shadow: 0 4px 0 var(--d); font: 800 12px/1.1 var(--f-body); transition: transform .08s, box-shadow .08s; }
+.pf-t svg { width: 40px; height: 40px; }
+.pf-t.t-tomato { background: #FFE7E1; --d: #F6C8BD; } .pf-t.t-snow { background: #E2F1FF; --d: #BBDCF7; } .pf-t.t-five { background: #FFF1CC; --d: #F2D78E; } .pf-t.t-cheers { background: #E0F6EC; --d: #B5E2CE; }
+.pf-t.t-msg { background: #E3EAFF; --d: #BDCBFA; } .pf-t.t-cards { background: #FFF1CC; --d: #F2D78E; }
+.pf-t i { position: absolute; right: 7px; top: 7px; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 99px; background: #E0221A; color: #fff; font: 800 11px/20px var(--f-body); font-style: normal; text-align: center; } .pf-t i:empty, .pf-t i[hidden] { display: none; }
+.pf-t.t-cards i { background: #0B1B4D; }
+.pf-note { margin: 2px 2px 0; font: 600 12.5px/1.35 var(--f-body); color: var(--muted); }
+html.ui2 #vProfile.th-dark .pf-t { --d: #0E1322; background: #222A40; color: #fff; }
+
+.pf-pass { --ink: #0B1B4D; --muted: #66708E; position: relative; overflow: hidden; margin: 18px 18px 18px; border-radius: 22px; color: #0B1B4D; text-align: left; cursor: pointer;
+  background: repeating-radial-gradient(circle at 108% -12%, rgba(10,59,255,.07) 0 1px, transparent 1px 9px), repeating-radial-gradient(circle at -14% 112%, rgba(229,36,59,.05) 0 1px, transparent 1px 11px), linear-gradient(180deg, #FFFEFA, #F5F1E6);
+  box-shadow: inset 0 0 0 1.5px rgba(11,27,77,.1); transition: transform .12s; }
+.pf-pass:empty { display: none; } .pf-pass:active { transform: scale(.99); }
+.pp-h { display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; padding: 11px 14px 11px 12px; border: 0; background: #0B1B4D; color: #fff; text-align: left; }
+.pp-h img { width: 34px; height: auto; flex: none; } .pp-h b, html.ui2 #vProfile.th-dark .pp-h b { flex: 1; font: 800 14.5px/1.15 var(--f-display); letter-spacing: -.01em; color: #fff; } .pp-h span { font: 600 13px/1 var(--f-code); letter-spacing: .05em; color: #FFC533; }
+.pp-lv { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 13px; align-items: center; width: 100%; box-sizing: border-box; padding: 15px 16px 4px 14px; border: 0; background: none; color: inherit; text-align: left; }
+.pp-seal { display: grid; place-content: center; justify-items: center; gap: 1px; width: 58px; height: 58px; border-radius: 50%; border: 2.5px solid #0A3BFF; box-shadow: inset 0 0 0 2.5px #FFFDF6, inset 0 0 0 3.7px rgba(10,59,255,.45); color: #0A3BFF; transform: rotate(-9deg); }
+.pp-seal b, html.ui2 #vProfile.th-dark .pp-seal b { font: 800 20px/1 var(--f-display); color: #0A3BFF; } .pp-seal small { font: 800 8.5px/1 var(--f-body); }
+.pp-lt { display: grid; gap: 6px; } .pp-lt b { font: 800 15px/1.15 var(--f-body); } .pp-lt i { display: block; height: 9px; border-radius: 99px; background: rgba(11,27,77,.1); overflow: hidden; } .pp-lt em { display: block; height: 100%; border-radius: 99px; background: #FFB21A; transition: width .6s cubic-bezier(.2,.8,.2,1); } .pp-lt small { font: 600 12px/1.2 var(--f-body); color: var(--muted); }
+.pp-st { display: grid; grid-template-columns: repeat(3, 1fr); margin: 12px 16px 0; padding: 11px 0; border-top: 1.5px dashed rgba(11,27,77,.16); border-bottom: 1.5px dashed rgba(11,27,77,.16); }
+.pp-st > div { display: grid; gap: 3px; justify-items: center; } .pp-st b { font: 800 19px/1 var(--f-display); } .pp-st small { font: 700 11.5px/1.2 var(--f-body); color: var(--muted); }
+.pf-pass .ph-ach { display: block; padding: 12px 16px 2px; align-self: auto; } .pf-pass .ph-ach > small { font: 600 12.5px/1.35 var(--f-body); color: var(--muted); }
+.pf-pass .ph-coins { display: flex; flex-wrap: wrap; gap: 8px; } .pf-pass .ph-coins > :nth-child(odd) { transform: rotate(-5deg); } .pf-pass .ph-coins > :nth-child(even) { transform: rotate(4deg); }
+.pp-mrz { padding: 9px 16px 12px; font: 600 12.5px/1.3 var(--f-code); letter-spacing: .17em; color: rgba(11,27,77,.42); white-space: nowrap; overflow: hidden; }
+
+/* полёт предмета в аватарку */
+.pf-fly { position: fixed; z-index: 2147481000; width: 46px; height: 46px; pointer-events: none; will-change: transform; } .pf-fly svg { width: 100%; height: 100%; }
+.pf-burst { position: absolute; left: 54px; top: 54px; width: 150px; height: 150px; margin: -75px 0 0 -75px; pointer-events: none; z-index: 3; animation: pfBurst 2.2s cubic-bezier(.2,1.2,.3,1) both; }
+@keyframes pfBurst { 0% { opacity: 0; transform: scale(.2); } 10% { opacity: 1; transform: scale(1.06); } 16%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(14px); } }
+.prof-card.pf3 .ph-top { position: relative; }
+
+/* ========== телефон на весь экран ========== */
+html.fon-on, html.fon-on body { overflow: hidden; }
+.fon-veil { position: fixed; left: 0; right: 0; top: 0; height: 100dvh; z-index: 48; display: grid; justify-items: center; box-sizing: border-box; padding: calc(34px + env(safe-area-inset-top, 0px)) 8px calc(8px + env(safe-area-inset-bottom, 0px)); background: rgba(7,18,56,.72); animation: fade .18s; }
+.fon-body { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; width: 100%; max-width: 430px; max-height: 880px; height: 100%; min-height: 0; align-self: center; box-sizing: border-box; padding: 24px 11px 0; border-radius: 44px; background: linear-gradient(150deg, var(--c), var(--c2)); box-shadow: inset 0 0 0 2px rgba(255,255,255,.14), 0 30px 60px -20px rgba(0,0,0,.6); animation: fonUp .34s cubic-bezier(.2,1.1,.3,1); }
+@keyframes fonUp { from { transform: translateY(60px) rotate(2deg); opacity: 0; } }
+.fon-top { position: absolute; left: 0; right: 0; top: -28px; height: 46px; pointer-events: none; } .fon-top svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.fon-slit { position: absolute; left: 50%; top: 10px; width: 56px; height: 5px; margin-left: -28px; border-radius: 9px; background: rgba(0,0,0,.28); }
+.fon-scr { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; overflow: hidden; border-radius: 28px; background: #F6F8FD; color: #0B1B4D; box-shadow: inset 0 0 0 1px rgba(7,27,77,.08), 0 0 0 3px rgba(0,0,0,.18); }
+.fon-st { display: flex; align-items: center; justify-content: space-between; padding: 9px 18px 7px; background: linear-gradient(180deg, var(--w1), var(--w2)); color: var(--ik); font: 600 14px/1 var(--f-code); letter-spacing: .03em; } .fon-st svg { width: 46px; height: 13px; }
+.fon-view { display: grid; min-height: 0; overflow: hidden; }
+.fon-keys { display: grid; grid-template-columns: 1fr 62px 1fr; align-items: center; gap: 10px; padding: 10px 6px 12px; }
+.fon-keys button { min-height: 42px; border: 0; border-radius: 99px; background: var(--kb); color: var(--ki); font: 800 13px/1 var(--f-body); position: relative; box-shadow: 0 3px 0 rgba(0,0,0,.2); transition: transform .08s, box-shadow .08s; }
+.fon-keys button:active { transform: translateY(3px); box-shadow: none; } .fon-keys button[aria-pressed="true"] { background: #fff; color: #0B1B4D; }
+.fon-keys .k-home { min-height: 50px; width: 62px; border-radius: 50%; width: 52px; justify-self: center; display: grid; place-items: center; } .fon-keys svg { width: 22px; height: 22px; }
+.fon-keys i { position: absolute; right: 10px; top: -5px; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 99px; background: #E0221A; color: #fff; font: 800 11px/20px var(--f-body); font-style: normal; } .fon-keys i[hidden] { display: none; }
+html.kb .fon-keys { display: none; } html.kb .fon-body { padding-bottom: 10px; }
+.fon-body[data-m="coco"] { border-radius: 72px; padding-left: 13px; padding-right: 13px; } .fon-body[data-m="coco"] .fon-scr { border-radius: 52px 52px 34px 34px; box-shadow: 0 0 0 6px #FFFDF6; } .fon-body[data-m="coco"] .fon-st { padding: 14px 34px 8px; }
+.fon-body[data-m="wave"] { border-radius: 90px 90px 44px 44px; background: linear-gradient(180deg, #fff 0 18px, transparent 18px), linear-gradient(150deg, var(--c), var(--c2)); } .fon-body[data-m="wave"] .fon-scr { border-radius: 64px 64px 26px 26px; } .fon-body[data-m="wave"] .fon-st { padding: 16px 44px 8px; } .fon-body[data-m="wave"] .fon-keys { border-top: 6px solid #FFD15C; margin: 9px -11px 0; padding: 8px 17px 12px; box-shadow: 0 -6px 0 #fff; }
+.fon-body[data-m="flip"] .fon-keys::before { content: ""; position: absolute; left: 26px; right: 26px; height: 10px; border-radius: 9px; margin-top: -60px; background: #B93A74; } .fon-body[data-m="flip"] .fon-keys { padding-top: 20px; }
+.fon-body[data-m="tuk"] { border-radius: 30px 30px 44px 44px; } .fon-body[data-m="tuk"] .fon-keys { border-top: 6px solid #FFC83D; margin: 9px -11px 0; padding: 10px 17px 12px; }
+.fon-body[data-m="ice"] { border-radius: 26px 40px 30px 40px; } .fon-body[data-m="ice"] .fon-scr { border-radius: 20px 30px 22px 30px; }
+.fon-body[data-m="gold"]::after { content: ""; position: absolute; inset: 5px; border-radius: 39px; border: 1.5px solid rgba(255,248,220,.75); pointer-events: none; }
+
+.fon-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 14px 8px 18px; } .fon-h h2 { margin: 0; font: 800 21px/1.1 var(--f-display); letter-spacing: -.02em; }
+.fon-new { min-height: 38px; padding: 0 15px; border: 0; border-radius: 99px; background: var(--ac); color: #fff; font: 800 13.5px/1 var(--f-body); }
+.fon-list { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0 8px 14px; overscroll-behavior: contain; }
+.fon-col { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; }
+.fon-row { display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; gap: 11px; align-items: center; width: 100%; box-sizing: border-box; padding: 9px 10px; border: 0; border-radius: 18px; background: none; color: inherit; text-align: left; } .fon-row:active { background: #E8EDF9; }
+.fon-row .ava, .fon-row .prem { width: 50px; height: 50px; font-size: 21px; } .fon-row .prem .ava { width: 100%; height: 100%; }
+.fon-row span.t { display: grid; gap: 3px; min-width: 0; } .fon-row b { font: 800 15px/1.15 var(--f-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fon-row small { font: 600 13px/1.25 var(--f-body); color: #66708E; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fon-row.un small { color: #0B1B4D; font-weight: 800; }
+.fon-row em { display: grid; justify-items: end; gap: 5px; font: 600 12px/1 var(--f-body); font-style: normal; color: #66708E; } .fon-row em i { min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 6px; border-radius: 99px; background: var(--ac); color: #fff; font: 800 11.5px/20px var(--f-body); font-style: normal; text-align: center; }
+.fon-empty { display: grid; justify-items: center; align-content: center; gap: 8px; padding: 24px 22px; text-align: center; } .fon-empty .duo { display: flex; gap: 2px; margin-bottom: 6px; } .fon-empty .duo svg { width: 66px; height: auto; } .fon-empty .duo svg:first-child { transform: rotate(-8deg); } .fon-empty .duo svg:last-child { transform: rotate(8deg); }
+.fon-empty b { font: 800 17px/1.2 var(--f-body); } .fon-empty p { margin: 0 0 8px; max-width: 30ch; font: 600 14px/1.4 var(--f-body); color: #66708E; }
+
+.fon-chat { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; min-height: 0; }
+.fon-ch { display: grid; grid-template-columns: 38px minmax(0, 1fr) 34px 38px; align-items: center; gap: 6px; padding: 7px 8px 8px; background: #fff; box-shadow: 0 1px 0 rgba(7,27,77,.08); z-index: 1; }
+.fon-ic { width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: none; color: #0B1B4D; } .fon-ic svg { width: 22px; height: 22px; } .fon-ic:active { background: #EEF2FB; }
+.fon-who { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 9px; align-items: center; padding: 0; border: 0; background: none; color: inherit; text-align: left; } .fon-who .ava, .fon-who .prem { width: 40px; height: 40px; font-size: 17px; } .fon-who .prem .ava { width: 100%; height: 100%; }
+.fon-who span.t { display: grid; gap: 2px; min-width: 0; } .fon-who b { font: 800 15px/1.15 var(--f-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fon-who small { font: 600 12px/1.2 var(--f-body); color: #66708E; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fon-ch > .fon { width: 25px; height: 44px; justify-self: center; transform: rotate(7deg); overflow: visible; }
+.fon-ms { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 4px; padding: 12px 12px 10px; } .fon-ms > :first-child { margin-top: auto; }
+.fon-d { align-self: center; margin: 8px 0 6px; font: 700 12px/1 var(--f-body); color: #66708E; }
+.fon-m { max-width: 80%; width: fit-content; box-sizing: border-box; padding: 9px 13px; border-radius: 20px; font: 600 15px/1.35 var(--f-body); white-space: pre-wrap; overflow-wrap: anywhere; background: #fff; box-shadow: 0 1px 2px rgba(7,27,77,.09); align-self: flex-start; border-bottom-left-radius: 7px; }
+.fon-m.me { align-self: flex-end; background: var(--ac); color: #fff; border-radius: 20px; border-bottom-right-radius: 7px; } .fon-m.new { animation: fonMsg .25s cubic-bezier(.2,1.2,.4,1); } @keyframes fonMsg { from { transform: translateY(10px) scale(.94); opacity: 0; } }
+.fon-rd { align-self: flex-end; font: 600 11.5px/1 var(--f-body); color: #66708E; padding: 2px 4px 0; }
+.fon-q { display: flex; align-items: center; gap: 7px; overflow-x: auto; padding: 7px 10px; scrollbar-width: none; } .fon-q::-webkit-scrollbar { display: none; }
+.fon-q button { flex: none; min-height: 36px; padding: 0 13px; border: 0; border-radius: 99px; background: #E8EDF9; color: #0B1B4D; font: 700 13px/1 var(--f-body); white-space: nowrap; } .fon-q button:active { transform: scale(.95); } .fon-q button.o { width: 42px; min-height: 42px; padding: 0; display: grid; place-items: center; background: #fff; box-shadow: 0 1px 2px rgba(7,27,77,.14); } .fon-q .o svg { width: 28px; height: 28px; }
+.fon-f { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 8px; align-items: end; padding: 4px 10px 10px; } .fon-f textarea { box-sizing: border-box; width: 100%; min-height: 44px; max-height: 116px; resize: none; padding: 11px 15px; border: 0; border-radius: 22px; background: #fff; box-shadow: inset 0 0 0 1.5px #D9E0F0; color: #0B1B4D; font: 600 16px/1.35 var(--f-body); outline: none; } .fon-f textarea:focus { box-shadow: inset 0 0 0 2px var(--ac); }
+.fon-f button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--ac); color: #fff; display: grid; place-items: center; } .fon-f button svg { width: 20px; height: 20px; } .fon-f button:active { transform: scale(.92); }
+.fon-stop { margin: 0; padding: 13px 18px 16px; text-align: center; font: 600 13.5px/1.4 var(--f-body); color: #66708E; } .fon-stop button { border: 0; background: none; color: var(--ac); font: 800 13.5px/1.4 var(--f-body); text-decoration: underline; }
+
+.fon-shop { overflow-y: auto; overscroll-behavior: contain; padding: 0 14px 18px; }
+.fon-hero { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 16px; border-radius: 24px; background: linear-gradient(160deg, var(--w1), var(--w2)); color: var(--ik); } .fon-hero > svg { width: 104px; height: auto; overflow: visible; filter: drop-shadow(0 10px 10px rgba(7,27,77,.28)); }
+.fon-hero div { display: grid; gap: 6px; justify-items: start; min-width: 0; } .fon-hero b { font: 800 20px/1.1 var(--f-display); letter-spacing: -.02em; overflow-wrap: anywhere; } .fon-hero p { margin: 0 0 4px; font: 600 13.5px/1.35 var(--f-body); opacity: .88; }
+.fon-buy { display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap; min-height: 44px; padding: 0 17px; border: 0; border-radius: 99px; background: #0B1B4D; color: #fff; font: 800 14px/1 var(--f-body); box-shadow: 0 4px 0 rgba(7,18,56,.35); } .fon-buy:active { transform: translateY(3px); box-shadow: none; } .fon-body[data-m="gold"] .fon-hero .fon-buy:not([disabled]) { background: #FFD976; color: #2A1B00; } .fon-buy .dcoin { width: 21px; height: 21px; } .fon-buy[disabled] { background: rgba(255,255,255,.6); color: #0B1B4D; box-shadow: none; opacity: 1; }
+.fon-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; } .fon-grid button { display: grid; justify-items: center; gap: 5px; min-width: 0; padding: 10px 2px 9px; border: 0; border-radius: 18px; background: #fff; color: #0B1B4D; box-shadow: inset 0 0 0 1.5px #E3E8F4; } .fon-grid button[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px #0A3BFF; } .fon-grid svg.fon { width: 42px; height: 74px; overflow: visible; }
+.fon-hero b.lg { font-size: 15.5px; } .fon-grid b { font: 800 10.5px/1.1 var(--f-body); letter-spacing: -.02em; } .fon-grid small { display: flex; align-items: center; gap: 3px; font: 700 11.5px/1 var(--f-body); color: #66708E; min-height: 14px; } .fon-grid small .dcoin { width: 13px; height: 13px; }
+.fon-hint { margin: 14px 4px 0; font: 600 13px/1.4 var(--f-body); color: #66708E; }
+.fon-bal { display: inline-flex; align-items: center; gap: 6px; font: 800 14px/1 var(--f-body); } .fon-bal .dcoin { width: 22px; height: 22px; }
+.fon-my { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 13px; width: 100%; box-sizing: border-box; margin: 0 0 12px; padding: 10px 16px 10px 14px; border: 0; border-radius: 22px; background: #fff; color: #0B1B4D; text-align: left; box-shadow: var(--sh); } .fon-my > svg { width: 34px; height: 60px; transform: rotate(-7deg); overflow: visible; } .fon-my span { display: grid; gap: 3px; } .fon-my b { font: 800 16px/1.15 var(--f-body); } .fon-my small { font: 600 13px/1.3 var(--f-body); color: var(--muted); } .fon-my em { font: 800 13px/1 var(--f-body); font-style: normal; color: #0A3BFF; }
+.inv-pop > .ip-ic.fonic { flex: 0 0 42px; width: 42px; background: #EEF2FB; } .ip-ic.fonic svg { width: 22px; height: 38px; overflow: visible; }
+
+/* ========== в тебя кинули снежок / дай пять / чокнулись ========== */
+.pokfx { position: fixed; inset: 0; z-index: 2147482500; display: grid; place-items: center; overflow: hidden; background: rgba(7,18,56,.8); animation: fade .2s; }
+.pokfx.out { opacity: 0; transition: opacity .35s; pointer-events: none; }
+.pokfx .tm-who small { color: #0A3BFF; }
+.pf-obj { position: relative; width: min(64vw, 270px); aspect-ratio: 1; padding: 0; border: 0; background: none; z-index: 1; } .pf-obj svg { width: 100%; height: 100%; overflow: visible; }
+.pokfx .spl { position: absolute; left: 50%; top: 46%; width: max(130vw, 92vh); aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; } .pokfx .spl path, .pokfx .spl circle { transform-origin: 50% 50%; }
+.pokfx.k-snow .pf-obj { animation: pkIn .42s cubic-bezier(.5,0,.9,.6) both; } @keyframes pkIn { 0% { transform: translate(34vw, 50vh) scale(.12) rotate(0); opacity: 1; } 92% { transform: scale(1.5) rotate(420deg); opacity: 1; } 100% { transform: scale(1.7) rotate(440deg); opacity: 0; } }
+.pokfx.k-snow .spl { animation: pkSpl .5s .38s cubic-bezier(.2,1.3,.3,1) both; } @keyframes pkSpl { from { opacity: 0; transform: translate(-50%, -50%) scale(.2); } to { opacity: 1; transform: translate(-50%, -50%); } }
+.pokfx.k-snow .drp { animation: pkDrip 6s .9s ease-in both; } @keyframes pkDrip { to { transform: translateY(16%); } }
+.pokfx.k-five .pf-obj { animation: pkFive .55s cubic-bezier(.2,1.5,.4,1) both; } @keyframes pkFive { 0% { transform: translateY(70vh) rotate(34deg) scale(.6); } 70% { transform: translateY(-12px) rotate(-7deg) scale(1.12); } 100% { transform: none; } }
+.pokfx .rays { position: absolute; left: 50%; top: 50%; width: 150vmax; height: 150vmax; margin: -75vmax 0 0 -75vmax; background: repeating-conic-gradient(rgba(255,197,51,.36) 0 9deg, transparent 9deg 22.5deg); -webkit-mask: radial-gradient(circle, #000 12%, transparent 46%); mask: radial-gradient(circle, #000 12%, transparent 46%); animation: pkRay 26s linear infinite, fade .5s .3s both; pointer-events: none; } @keyframes pkRay { to { transform: rotate(360deg); } }
+.pokfx.hit .pf-obj { animation: pkHit .3s cubic-bezier(.3,1.6,.5,1); } @keyframes pkHit { 40% { transform: scale(.8); } }
+.pokfx .clink { position: relative; display: flex; width: min(86vw, 380px); z-index: 1; } .pokfx .clink svg { width: 54%; height: auto; overflow: visible; } .pokfx .clink svg:first-child { margin-right: -8%; animation: pkL .7s cubic-bezier(.3,1.3,.5,1) both; } .pokfx .clink svg:last-child { animation: pkR .7s cubic-bezier(.3,1.3,.5,1) both; }
+@keyframes pkL { 0% { transform: translateX(-90vw) rotate(-20deg); } 70% { transform: translateX(6px) rotate(15deg); } 100% { transform: rotate(9deg); } } @keyframes pkR { 0% { transform: translateX(90vw) rotate(20deg) scaleX(-1); } 70% { transform: translateX(-6px) rotate(-15deg) scaleX(-1); } 100% { transform: rotate(-9deg) scaleX(-1); } }
+.pf-ob { position: absolute; left: 16px; right: 16px; bottom: calc(26px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 10px; justify-items: center; z-index: 2; animation: fade .3s .7s both; } .pf-ob .pf-b { display: flex; justify-content: center; width: min(100%, 360px); font: 800 16px/1 var(--f-body); } .pf-ob .x { min-height: 44px; padding: 0 22px; border: 0; border-radius: 99px; background: rgba(7,18,56,.6); color: #fff; font: 800 14.5px/1 var(--f-body); }
+@media (max-width: 380px) { .pf-t { font-size: 11.2px; letter-spacing: -.02em; } .fon-grid b { font-size: 9.7px; letter-spacing: -.035em; } .fon-hero { grid-template-columns: 86px minmax(0, 1fr); gap: 12px; padding: 13px; } .fon-hero > svg { width: 86px; } .fon-buy { padding: 0 13px; font-size: 13.5px; } }
+@media (prefers-reduced-motion: reduce) { .pf-fon.in, .fon-body, .pokfx .pf-obj, .pokfx .spl, .pokfx .rays, .pokfx .clink svg, .pokfx .drp { animation: none !important; } .pokfx.k-snow .pf-obj { display: none; } .pokfx .clink svg:last-child { transform: scaleX(-1); } }
+
 .dx-pp-v { padding-bottom: 26px; }
 .dx-pp-st { right: 4px; bottom: 0; }
 
@@ -6048,7 +6180,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261214090826"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261216083204"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -6215,7 +6347,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
     }
     return url;
   };
-  const coinFrames = new Map(), coinTitles = new Map();   // 14.12 Dacha Coins: рамки и титулы, купленные за монеты
+  const coinFrames = new Map(), coinTitles = new Map(), coinPhones = new Map();   // 14.12 Dacha Coins: рамки и титулы, купленные за монеты
   const ava = (nick, key, extra = "", photo = "") => `<span class="ava ${avaClass(key || nick)} ${extra}${coinFrames.has(key) && !/\bcf\b/.test(extra) ? " cf cf-" + coinFrames.get(key) : ""}">${esc([...(nick || "?")][0])}${photo ? `<img src="${esc(avaSrc(photo))}" data-ava="${esc(photo)}" alt="" decoding="sync" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</span>`;
   let premiumIds = new Set(), canGrant = false;
   const isPremium = (p) => !!p && premiumIds.has(p.id || p.uid || p.user_id);
@@ -6224,8 +6356,8 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
     if (!sb || !me) return;
     const [{ data: ids }, { data: g }, { data: ic }, { data: lk }, { data: cf }] = await Promise.all([sb.rpc("premium_ids"), sb.rpc("can_grant_premium"),
       sb.from("profiles").select("id, prem_icon").not("prem_icon", "is", null), sb.from("profiles").select("id").eq("locked", true),
-      sb.from("profiles").select("id, coin_frame, coin_title").or("coin_frame.not.is.null,coin_title.not.is.null")]);
-    if (cf) { coinFrames.clear(); coinTitles.clear(); cf.forEach((r) => { if (r.coin_frame) coinFrames.set(r.id, r.coin_frame.replace(/^frame_/, "")); if (r.coin_title) coinTitles.set(r.id, r.coin_title); }); }
+      sb.from("profiles").select("id, coin_frame, coin_title, coin_phone").or("coin_frame.not.is.null,coin_title.not.is.null,coin_phone.not.is.null")]);
+    if (cf) { coinFrames.clear(); coinTitles.clear(); coinPhones.clear(); cf.forEach((r) => { if (r.coin_phone) coinPhones.set(r.id, r.coin_phone); if (r.coin_frame) coinFrames.set(r.id, r.coin_frame.replace(/^frame_/, "")); if (r.coin_title) coinTitles.set(r.id, r.coin_title); }); }
     premiumIds = new Set((ids || []).map((x) => (typeof x === "string" ? x : x.premium_ids)));
     premIcons.clear(); (ic || []).forEach((r) => premIcons.set(r.id, r.prem_icon));
     lockedIds.clear(); (lk || []).forEach((r) => lockedIds.add(r.id));
@@ -6493,11 +6625,12 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
   // the back button walks back through the screens you opened, down to the DACHA main page
   const navStack = [];
   let navBack = false, navReady = false;
-  const goBack = () => { haptic("tap"); if (window.__pcBack) return window.__pcBack(); const t = navStack.pop(); navBack = true; try { go(t ? t.v : "hub", t?.a); } finally { navBack = false; } };
+  const goBack = () => { haptic("tap"); if (window.__pcBack) return window.__pcBack(); if (FN.open) return fonBack(); const t = navStack.pop(); navBack = true; try { go(t ? t.v : "hub", t?.a); } finally { navBack = false; } };
   const FP = { list: [], order: [], pos: 0, on: false, t: 0, d: 0, shuffle: false, repeat: 0, panel: "cover", audio: null, lyr: -1, covers: null, drag: false };
   const FP_BAR = ["hub", "fm", "home", "sport", "sportrate", "sportlist", "profile", "crew", "ratings", "people", "inbox", "events"];
   const fpBar = (view) => { if (FP.list.length) fpSave(true); const show = !!FP.list.length && FP_BAR.includes(view); $("fmMini").hidden = !show; document.body.classList.toggle("fm-mini-on", show); };
   const go = (view, arg) => {
+    if (FN.open) fonClose();
     if (view !== "game") { try { tg?.disableClosingConfirmation?.(); } catch {} }
     // whatever screen DACHA opens on, the map point of those who share it gets refreshed
     if (me && !window.__geoBoot) { window.__geoBoot = 1; setTimeout(() => autoHere(), 2500); setTimeout(() => { try { geoInvite(); } catch {} }, 6000); setTimeout(() => { startInvites().then(() => startDM()).catch(() => startDM()); }, 800); }
@@ -6767,7 +6900,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
     const id = profileId;
     $("profHead").innerHTML = `<div class="wait"><span class="pulse"></span>Загружаю профиль…</div>`;
     $("profStats").innerHTML = ""; $("profRoles").innerHTML = ""; $("profBtns").innerHTML = "";
-    { const a0 = document.getElementById("ui2Acts"); if (a0) a0.innerHTML = ""; }
+    ["pfDock", "pfPass"].forEach((k) => { const a0 = document.getElementById(k); if (a0) a0.innerHTML = ""; });
     if (!sb || !me) return;
     const [{ data: stats }, , { data: sstats }, { data: extra }] = await Promise.all([
       sb.rpc("player_stats", { p: id }), loadPeople(), sb.rpc("sport_stats", { p: id }),
@@ -6795,8 +6928,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
     const badges = [mafHost ? "🎭 ведущий мафии" : "", ...Object.values(SPORTS).filter((x) => sp.hosts.some((h) => h.sport === x.id && h.user_id === id)).map((x) => `${x.emoji} ведущий: ${x.name.toLowerCase()}`)].filter(Boolean);
     const sAll = sstats || [];
     const totG = (+row.games || 0) + sAll.reduce((t, x) => t + +x.games, 0), totW = (+row.wins || 0) + sAll.reduce((t, x) => t + +x.wins, 0);
-    $("profHead").innerHTML = `<div class="ph-top">${avaP({ ...row, id }, "lg")}
-        <div class="ph-ach" id="phAch"></div></div>
+    $("profHead").innerHTML = `<div class="ph-top">${avaP({ ...row, id }, "lg")}<button class="pf-fon" type="button" id="pfFon"></button></div>
       <div class="ph-name"><h1 class="h1">${esc(row.nick)}</h1><span class="lvl-chip" id="phLvl" hidden></span>
         ${coinTitles.get(id) ? `<span class="coin-title">${esc(coinItem(coinTitles.get(id)))}</span>` : ""}<button class="coin-chip" type="button" id="profBal" hidden></button>
         <div class="ph-sub">${handle ? (row.tg_username ? `<a class="tg-line" href="https://t.me/${esc(row.tg_username)}" target="_blank" rel="noopener" data-tglink>${esc(handle)}</a>` : `<span class="tg-line">${esc(handle)}</span>`) : ""}<span class="ph-since" id="phSince"></span><span class="ph-bday" id="phBday" hidden></span></div></div>
@@ -6822,11 +6954,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
     if (isMe) $("phActs")?.insertAdjacentHTML("beforeend", `<button class="pill sm ghost" type="button" id="themeEdit">🎨 стиль</button>`), ($("themeEdit").onclick = () => openThemeEditor(extra?.theme || null));
     if (myTomatoes === null) await loadTomatoes().catch(() => {});
     if (S.view === "profile" && profileId === id) {
-      // own page: everything behind one gear; someone else's: a small tomato to throw
-      $("phAch")?.insertAdjacentHTML("afterend", isMe ? `<button class="ph-mini" type="button" id="phGear" aria-label="Настройки профиля" title="Настройки"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>`
-        : `<button class="ph-mini chat" type="button" id="phChat" hidden aria-label="Написать" title="Написать"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button><button class="ph-mini tm" type="button" id="phTomato" aria-label="Бросить помидор" title="Бросить помидор">🍅<i id="tomatoN">${myTomatoes ?? 0}</i></button>`);
-      if (isMe) { $("phActs")?.classList.add("own"); $("phGear").onclick = () => openProfMenu(); }
-      else $("phTomato").onclick = () => throwTomato(id);
+      if (isMe) $("phActs")?.classList.add("own");
     }
     drawProfBal(id, isMe, row);
     // win rate only from 5 games: fewer games say nothing
@@ -6862,13 +6990,12 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
       document.body.append(v);
     };
     // achievements live in the header, next to the avatar
-    if ($("phAch")) {
-      $("phAch").innerHTML = list.length
+    pfAchAgain = () => { const box = $("phAch"); if (!box || profileId !== id) return;
+      box.innerHTML = list.length
         ? `<div class="ph-coins">${list.map((a, i) => `<button class="ach mini" type="button" data-ach="${i}" aria-label="Ачивка: ${esc(a.achievements.title)}"><span class="coin"><img src="${esc(a.achievements.icon)}" alt=""></span></button>`).join("")}</div>`
-        : `<small>ачивок пока нет</small>`;
-      $("phAch").onclick = $("profAch").onclick;
-      $("profAch").innerHTML = "";
-    }
+        : `<small>${isMe ? "Здесь появятся печати за достижения" : "Печатей за достижения пока нет"}</small>`;
+      box.onclick = $("profAch").onclick; };
+    pfAchAgain(); if ($("phAch")) $("profAch").innerHTML = "";
     $("profStub").textContent = `Вёл игр: ${row.hosted || 0}`;
     const { data: pr } = await sb.from("profiles").select("premium_until").eq("id", id).maybeSingle();
     const until = pr?.premium_until ? new Date(pr.premium_until) : null, active = until && (isNaN(until) || until > new Date());
@@ -8504,13 +8631,14 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
       .on("postgres_changes", { event: "UPDATE", schema: "public", table: "seats", filter: `user_id=eq.${me.id}` }, (p) => { if (p.new.id !== my.seat?.id) mySeatIn(); })
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "promos" }, (p) => onPromo(p.new))
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "tomato_throws", filter: `to_id=eq.${me.id}` }, () => setTimeout(checkTomatoes, 300))
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "pokes", filter: `to_id=eq.${me.id}` }, () => setTimeout(checkPokes, 300))
       .subscribe();
-    setTimeout(checkTomatoes, 2500);
+    setTimeout(checkTomatoes, 2500); setTimeout(checkPokes, 3600);
   };
   // tomatoes thrown while I was away wait for me; one counts as seen only after I wipe it off
   let tmChecking = false;
   const appInFront = () => !document.hidden && tg?.isActive !== false;
-  try { tg?.onEvent?.("activated", () => setTimeout(checkTomatoes, 700)); } catch {}
+  try { tg?.onEvent?.("activated", () => { setTimeout(checkTomatoes, 700); setTimeout(checkPokes, 1500); if (me && FN.on) setTimeout(fonThreads, 900); }); } catch {}
   const checkTomatoes = async () => {
     if (!sb || !me || tmChecking || !appInFront() || document.querySelector(".tomato-fx:not(.out)")) return;
     tmChecking = true;
@@ -8522,7 +8650,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
         () => sb.rpc("tomato_seen", { ids: data.map((x) => x.id) }).then(() => {}));
     } finally { tmChecking = false; }
   };
-  document.addEventListener("visibilitychange", () => { if (me && document.visibilityState === "visible") setTimeout(checkTomatoes, 600); });
+  document.addEventListener("visibilitychange", () => { if (me && document.visibilityState === "visible") { setTimeout(checkTomatoes, 600); setTimeout(checkPokes, 1400); if (FN.on) setTimeout(fonThreads, 800); } });
   // fallback when the phone slept and the socket dropped
   setInterval(() => { if (me && document.visibilityState === "visible" && ["card", "home", "hub", "player", "notes"].includes(S.view)) loadMyCard(); }, 12000);
   document.addEventListener("visibilitychange", () => { if (me && document.visibilityState === "visible") loadMyCard(); });
@@ -8890,25 +9018,8 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
   function ui2Profile(id, isMe, row, ph) {
     if (!ui2On()) return; const card = document.querySelector("#vProfile .prof-card"), U = ui2St(); if (!card) return;
     if (ph === 1) {
-      const st = $("profStats"), bio = $("profBio"); st.hidden = false; if (st.previousElementSibling !== bio) bio.after(st);
-      let lv = document.getElementById("ui2Lvl");
-      if (!lv) { lv = document.createElement("button"); lv.type = "button"; lv.id = "ui2Lvl"; lv.className = "u2r-mine u2p-lvl"; st.after(lv); lv.onclick = () => { haptic("tap"); ui2LvlInfo(lv.dataset.id); }; }
-      lv.dataset.id = id; lv.hidden = true;
-      const who = isMe ? me : { ...row, id };
-      sb.rpc("dacha_xp", { u: id }).then(({ data }) => { if (profileId !== id || !lv.isConnected) return; const L = wLevel(+data || 0); lv.hidden = false;
-        lv.innerHTML = `<span class="u2r-mav">${avaP(who)}<b>${L.lvl}</b></span><span class="u2r-mt"><b>${L.lvl} уровень дачника</b><i><em style="width:${L.pct}%"></em></i><small>${L.xp} XP · до ${L.lvl + 1}-го ещё ${L.left}</small></span><span class="u2r-mgo">из чего?</span>`; }, () => {});
-      let acts = document.getElementById("ui2Acts");
-      if (!acts) {
-        acts = document.createElement("div"); acts.id = "ui2Acts"; acts.className = "u2-acts"; lv.after(acts);
-        acts.onclick = (e) => { const b0 = e.target.closest("[data-a]"); if (!b0) return; haptic("tap"); const a0 = b0.dataset.a, pid = acts.dataset.id;
-          if (a0 === "chat") return go("chat", pid);
-          if (a0 === "call") return worldInvite(pid);
-          if (a0 === "set") { U.setOpen = pid; const sh = document.getElementById("ui2Set"); if (sh) { ui2SetLight(true); sh.hidden = false; sh.scrollTop = 0; } } };
-      }
-      acts.dataset.id = id;
-      acts.innerHTML = isMe ? `<button class="u2-btn wide" type="button" data-a="set">Настройки профиля</button>`
-        : `<button class="u2-btn wide" type="button" data-a="call">Позвать</button>`;
-      return;
+      const st = $("profStats"), bio = $("profBio"); st.hidden = false; if (!st.parentElement.closest(".prof-card")) bio.after(st);
+      pfDraw(id, isMe, row); return;
     }
     const pb = $("profBtns");
     if (!isMe) {   // somebody else's page: what only the owner of DACHA manages — behind one fold
@@ -9409,6 +9520,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
     const put = (t) => { el.innerHTML = `<span class="dx-pass-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9.500" y="4" width="10" height="15" rx="2" transform="rotate(9 14.500 11.500)"/><path d="M7.300 6.200 5.600 6.700a2 2 0 0 0-1.300 2.500l3 9.600a2 2 0 0 0 2.300 1.300"/></svg></span><span class="dx-pass-t"><b>Бумажные карты</b><small>${t}</small></span><span class="dx-pass-go">открыть</span>`; };
     if (!el.innerHTML) put("сфоткай и собери все");
     const { data } = await sb.from("paper_cards").select("card").eq("user_id", me.id), n = (data || []).length;
+    { const q = $("pfPcN"); if (q) q.textContent = n || ""; }
     if (el.isConnected) put(n ? `${n} ${plural(n, "карта", "карты", "карт")} в коллекции` : "сфоткай и собери все");
   };
   const dxPassport = (id, extra) => {
@@ -10636,6 +10748,318 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
     document.body.append(v);
   };
 
+  /* =================== 16.12 профиль, телефоны, «кинуть и поздороваться» =================== */
+  /* телефоны: свой корпус у каждой модели; экран — прямоугольник sc внутри корпуса (viewBox 80×140) */
+  let fonUid = 0;
+  const FON = {
+    brick: { n: "Кирпич", sub: "вечный, ловит даже на яхте", c: "#33457F", c2: "#1E2B57", w: ["#CFE8A9", "#9CC772"], ink: "#21371A" },
+    banana: { n: "Банан", sub: "спелый, но не мнётся", c: "#FFD23F", c2: "#F2A900", w: ["#FFF6D2", "#FFE58A"], ink: "#5A3A00" },
+    coco: { n: "Кокос", sub: "пахнет пляжем", c: "#7A4B2A", c2: "#4E2C15", w: ["#E9FBF3", "#A9E6D2"], ink: "#12453A" },
+    wave: { n: "Сёрф", sub: "держит любую волну", c: "#FF6B57", c2: "#E0432F", w: ["#D6F4FF", "#6CC9F2"], ink: "#073B57" },
+    flip: { n: "Раскладушка", sub: "захлопывается с характером", c: "#FF8FBF", c2: "#E85A97", w: ["#FFF0F7", "#FFC4DE"], ink: "#6B1240" },
+    tuk: { n: "Тук-тук", sub: "двести бат — и ты на связи", c: "#1E6BFF", c2: "#0C3FB8", w: ["#FFF3CF", "#FFD15C"], ink: "#4A2A00" },
+    ice: { n: "Ледяной", sub: "не тает даже на Пхукете", c: "#BFE6FF", c2: "#6DB8EE", w: ["#F3FBFF", "#BFE3FA"], ink: "#0D3C66" },
+    gold: { n: "Золотой", sub: "для тех, кого слушают", c: "#FFD976", c2: "#C98A12", w: ["#16245E", "#0A1440"], ink: "#FFE3A0" },
+  };
+  const fonKey = (v) => { const k = String(v || "").replace(/^phone_/, ""); return FON[k] ? k : "brick"; };
+  const fonSVG = (key, o = {}) => {
+    const k = fonKey(key), f = FON[k], u = "fn" + (++fonUid);
+    const B = `url(#${u}b)`, W = `url(#${u}w)`;
+    const body = {
+      brick: [`<rect x="55" y="2" width="9" height="26" rx="4.500" fill="#1E2B57"/><rect x="10" y="16" width="60" height="120" rx="14" fill="${B}"/><rect x="10" y="16" width="60" height="5" rx="2.500" fill="#fff" opacity=".16"/><rect x="30" y="22.500" width="20" height="3" rx="1.500" fill="#141E40"/>`,
+        [17, 30, 46, 50, 6], `<g fill="#EEF2FB">${[0, 1, 2, 3].map((r) => [0, 1, 2].map((c) => `<rect x="${18 + c * 16}" y="${88 + r * 11}" width="12" height="7.500" rx="3.700"${r === 3 && c === 0 ? ' fill="#5BD08A"' : r === 3 && c === 2 ? ' fill="#FF6B6B"' : ""}/>`).join("")).join("")}</g>`],
+      banana: [`<path d="M33 8c-3-4 1-8 5-7 5 1 6 5 5 9z" fill="#6B4A16"/><path d="M28 10c8-5 18-4 24 2 14 14 22 40 19 70-2 24-12 45-27 54-6 3-13 0-14-6-1-5 2-8 2-14 2-16 1-28-5-44C20 54 16 24 28 10z" fill="${B}"/><path d="M30 131c1 6 8 8 14 5l-2-9c-4 0-8 1-12 4z" fill="#6B4A16"/><path d="M54 18c9 14 13 36 11 60-1 16-6 32-14 43" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" opacity=".5"/>`,
+        [30, 25, 30, 68, 9], `<circle cx="47" cy="103" r="5" fill="#fff" opacity=".85"/><circle cx="47" cy="103" r="2" fill="#F2A900"/>`],
+      coco: [`<path d="M40 14C33 4 22 3 13 8c9 0 15 3 20 9-9-3-18 0-22 8 8-5 17-5 29-5 12 0 21 0 29 5-4-8-13-11-22-8 5-6 11-9 20-9-9-5-20-4-27 6z" fill="#2FAF6A"/><path d="M40 14c-1-5-1-8 0-12" stroke="#1E8A50" stroke-width="3" stroke-linecap="round" fill="none"/><rect x="7" y="18" width="66" height="119" rx="33" fill="${B}"/><g stroke="#A97548" stroke-width="1.600" stroke-linecap="round" opacity=".8"><path d="M12 48l4 3M10 66l4 2M10 86l4-1M13 104l4-3M68 48l-4 3M70 66l-4 2M70 86l-4-1M67 104l-4-3M30 130l1-4M40 133v-4M50 130l-1-4"/></g><rect x="13.500" y="26" width="53" height="102" rx="26" fill="#FFFDF6"/>`,
+        [18, 31, 44, 92, 21], ""],
+      wave: [`<path d="M40 2c20 17 30 44 30 74 0 26-6 47-13 58-3 4-8 4-11 2-4-2-8-2-12 0-3 2-8 2-11-2-7-11-13-32-13-58C10 46 20 19 40 2z" fill="${B}"/><path d="M40 2c7 6 12 13 17 21H23C28 15 33 8 40 2z" fill="#fff"/><path d="M11.500 96h57l-2 12h-53z" fill="#fff" opacity=".92"/><path d="M14 110h52l-1.500 6h-49z" fill="#FFD15C"/>`,
+        [21, 30, 38, 60, 11], `<circle cx="40" cy="124" r="3.600" fill="#fff"/>`],
+      flip: [`<rect x="10" y="4" width="60" height="66" rx="17" fill="${B}"/><rect x="10" y="73" width="60" height="63" rx="17" fill="${B}"/><rect x="16" y="67" width="48" height="9" rx="4.500" fill="#B93A74"/><rect x="33" y="67" width="14" height="9" rx="3" fill="#FFD6E8"/><path d="M18 12c3-3 7-4 12-4" stroke="#fff" stroke-width="2.600" stroke-linecap="round" fill="none" opacity=".7"/>`,
+        [17, 12, 46, 49, 10], `<circle cx="40" cy="90" r="8" fill="#FFF0F7"/><path d="M40 94.500c-3.600-2.400-5-4.200-5-6 0-2.600 3.500-3.400 5-.8 1.500-2.600 5-1.800 5 .8 0 1.800-1.400 3.600-5 6z" fill="#E85A97"/><g fill="#fff" opacity=".92">${[0, 1, 2].map((r) => [0, 1, 2].map((c) => `<rect x="${19 + c * 15}" y="${103 + r * 9}" width="12" height="6" rx="3"/>`).join("")).join("")}</g>`],
+      tuk: [`<path d="M8 22C8 11 18 5 40 5s32 6 32 17v6H8z" fill="#FFC83D"/><path d="M8 28h64v3c-2 4-6 4-8 0-2 4-6 4-8 0-2 4-6 4-8 0-2 4-6 4-8 0-2 4-6 4-8 0-2 4-6 4-8 0-2 4-6 4-8 0-2 4-6 4-8 0z" fill="#E5243B"/><rect x="10" y="30" width="60" height="96" rx="13" fill="${B}"/><rect x="4" y="112" width="12" height="24" rx="6" fill="#131A33"/><rect x="64" y="112" width="12" height="24" rx="6" fill="#131A33"/><rect x="33" y="118" width="14" height="20" rx="6" fill="#131A33"/><rect x="10" y="100" width="60" height="5" fill="#FFC83D"/>`,
+        [17, 37, 46, 58, 8], `<circle cx="22" cy="114" r="5.500" fill="#FFF6D2" stroke="#FFC83D" stroke-width="2"/><circle cx="58" cy="114" r="5.500" fill="#FFF6D2" stroke="#FFC83D" stroke-width="2"/><path d="M8 28h64v3c-2 4-6 4-8 0-2 4-6 4-8 0-2 4-6 4-8 0-2 4-6 4-8 0-2 4-6 4-8 0-2 4-6 4-8 0-2 4-6 4-8 0-2 4-6 4-8 0z" fill="#E5243B"/>`],
+      ice: [`<path d="M22 4h38l12 14v98l-5 6-3 15-4-13-6 4-3 10-4-9-7 1-3 8-4-9-7-1-3 12-5-12-6-3-4-9V16z" fill="${B}"/><path d="M22 4l8 14-22-2zM60 4l-8 14 20 0z" fill="#fff" opacity=".65"/><path d="M8 60l7 10-7 22zM72 44l-7 14 7 26z" fill="#fff" opacity=".5"/><path d="M14 26l4 70" stroke="#fff" stroke-width="2.400" stroke-linecap="round" opacity=".7"/>`,
+        [17, 22, 46, 82, 8], `<path d="M40 108.500v9M36.100 110.700l7.800 4.500M43.900 110.700l-7.800 4.500" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`],
+      gold: [`<rect x="9" y="4" width="62" height="132" rx="17" fill="${B}"/><rect x="11.500" y="6.500" width="57" height="127" rx="14.500" fill="none" stroke="#FFF3C9" stroke-width="1.600"/><path d="M14 108L60 8" stroke="#fff" stroke-width="7" opacity=".28"/>`,
+        [15, 18, 50, 98, 9], `<path d="M33 127.500l-2-8 5 3.500 4-5.500 4 5.500 5-3.500-2 8z" fill="#7A4D00"/><rect x="34" y="10.500" width="12" height="2.800" rx="1.400" fill="#7A4D00" opacity=".6"/>`],
+    }[k];
+    const [x, y, w, h, r] = body[1], cx = x + w / 2;
+    const now = new Date(), t = `${now.getHours()}:${String(now.getMinutes()).padStart(2, "0")}`, big = Math.min(13, w * .3);
+    const scr = `<g font-family="Oswald, sans-serif" text-anchor="middle" fill="${f.ink}"><text x="${cx}" y="${y + Math.min(22, h * .32)}" font-size="${big.toFixed(1)}" font-weight="600">${t}</text></g>
+      ${o.n ? `<g><circle cx="${cx}" cy="${y + h * .68}" r="8.500" fill="#FF3B4E"/><text x="${cx}" y="${y + h * .68 + 3.700}" font-family="Manrope, sans-serif" font-size="10.500" font-weight="800" text-anchor="middle" fill="#fff">${o.n > 9 ? "9+" : o.n}</text></g>`
+        : `<path d="M${cx - 8} ${y + h * .62}h16a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-10l-5 4v-4h-1a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z" fill="${f.ink}" opacity=".26"/>`}`;
+    return `<svg class="fon" viewBox="0 0 80 140" aria-hidden="true"><defs><linearGradient id="${u}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${f.c}"/><stop offset="1" stop-color="${f.c2}"/></linearGradient><linearGradient id="${u}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${f.w[0]}"/><stop offset="1" stop-color="${f.w[1]}"/></linearGradient></defs>
+      ${body[0]}<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${W}"/>${scr}<path d="M${x + r} ${y}h${w * .34}l-${w * .3} ${h * .5}H${x}V${y + r}a${r} ${r} 0 0 1 ${r}-${r}z" fill="#fff" opacity=".14"/>${body[2]}</svg>`;
+  };
+  /* предметы, которыми можно кинуть / поздороваться (48×48) */
+  const THING = {
+    tomato: '<circle cx="24" cy="27" r="17" fill="#F0442A"/><path d="M9 33a17 17 0 0 0 30 2c-8 5-21 5-30-2z" fill="#C92A14"/><ellipse cx="17" cy="20" rx="5" ry="3.200" transform="rotate(-32 17 20)" fill="#fff" opacity=".5"/><path d="M24 13c-3-4-8-5-12-3 3 1 5 3 6 6 2-1 4-1 6 1 2-2 4-2 6-1 1-3 3-5 6-6-4-2-9-1-12 3z" fill="#2FAF6A"/><path d="M24 13c0-3 1-6 3-8" stroke="#1E8A50" stroke-width="2.800" stroke-linecap="round" fill="none"/>',
+    snow: '<circle cx="24" cy="25" r="18" fill="#F4FAFF"/><path d="M7 30a18 18 0 0 0 34 1c-9 7-25 7-34-1z" fill="#B9DBF5"/><path d="M14 15c3-4 7-5 11-5" stroke="#fff" stroke-width="3.400" stroke-linecap="round" fill="none"/><circle cx="31" cy="20" r="2" fill="#D3E9FA"/><circle cx="20" cy="27" r="2.600" fill="#D3E9FA"/><circle cx="33" cy="30" r="2.200" fill="#D3E9FA"/><circle cx="24" cy="25" r="18" fill="none" stroke="#9CC8EA" stroke-width="1.400"/>',
+    five: '<path d="M14 25V13.500a3 3 0 0 1 6 0V10a3 3 0 0 1 6 0v2a3 3 0 0 1 6 0v4a3 3 0 0 1 6 0v15c0 8-5 13-12.500 13-5.500 0-9-2.500-11.500-7l-5.500-9c-1.200-2 .2-4.300 2.500-4 1.300.2 2.200 1 3 2.200z" fill="#FFC83D"/><path d="M20 13.500V24M26 12v12M32 16v8" stroke="#D98A00" stroke-width="1.800" stroke-linecap="round"/><path d="M14 36c2.500 5 6.500 8 11.500 8C33 44 38 39 38 31c-5 7-15 10-24 5z" fill="#F2A900" opacity=".55"/><path d="M6 12l-3-3M10 7L9 2.500M41 10l3.500-3" stroke="#0A3BFF" stroke-width="2.600" stroke-linecap="round"/>',
+    cheers: '<path d="M27 18L33 4" stroke="#E5243B" stroke-width="3" stroke-linecap="round"/><path d="M33 4l6-1" stroke="#E5243B" stroke-width="3" stroke-linecap="round"/><path d="M6 20h36c0 14-7 24-18 24S6 34 6 20z" fill="#7A4B2A"/><path d="M11 34c3 6 8 10 13 10 9 0 15-7 17-17-6 8-19 12-30 7z" fill="#5A3318"/><ellipse cx="24" cy="20" rx="18" ry="5.500" fill="#FFFDF6"/><ellipse cx="24" cy="20.500" rx="13" ry="3.400" fill="#BDEBDC"/><path d="M27 20l1-3" stroke="#E5243B" stroke-width="3" stroke-linecap="round"/><path d="M9 18c-5-5-3-11 3-13 0 2 1 3 3 4 1 4-2 8-6 9z" fill="#FF8FBF"/><circle cx="10.500" cy="12" r="2.300" fill="#FFD15C"/>',
+    call: '<path d="M8 12h32a3 3 0 0 1 3 3v5a4 4 0 0 0 0 8v5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-5a4 4 0 0 0 0-8v-5a3 3 0 0 1 3-3z" fill="#FFC83D"/><path d="M31 12v24" stroke="#D98A00" stroke-width="1.800" stroke-dasharray="2.600 3"/><path d="M18 17.500l2.100 4.200 4.600.7-3.300 3.200.8 4.600-4.200-2.200-4.100 2.200.8-4.600-3.400-3.200 4.700-.7z" fill="#0B1B4D"/>',
+  };
+  const thing = (k) => `<svg class="thing" viewBox="0 0 48 48" aria-hidden="true">${THING[k]}</svg>`;
+  Object.assign(THING, {
+    msg: '<path d="M11 8h26a7 7 0 0 1 7 7v12a7 7 0 0 1-7 7H25l-10 8v-8h-4a7 7 0 0 1-7-7V15a7 7 0 0 1 7-7z" fill="#0A3BFF"/><path d="M4 25v2a7 7 0 0 0 7 7h4v8l10-8h12a7 7 0 0 0 7-7v-2a7 7 0 0 1-7 7H11a7 7 0 0 1-7-7z" fill="#0727B5"/><circle cx="15" cy="20" r="2.700" fill="#fff"/><circle cx="24" cy="20" r="2.700" fill="#fff"/><circle cx="33" cy="20" r="2.700" fill="#fff"/>',
+    msgw: '<path d="M11 8h26a7 7 0 0 1 7 7v12a7 7 0 0 1-7 7H25l-10 8v-8h-4a7 7 0 0 1-7-7V15a7 7 0 0 1 7-7z" fill="#fff"/><circle cx="15" cy="21" r="2.700" fill="#0A3BFF"/><circle cx="24" cy="21" r="2.700" fill="#0A3BFF"/><circle cx="33" cy="21" r="2.700" fill="#0A3BFF"/>',
+    cards: '<rect x="8" y="9" width="21" height="30" rx="4.500" fill="#0B1B4D" transform="rotate(-13 18.500 24)"/><rect x="19" y="8" width="22" height="31" rx="4.500" fill="#fff" stroke="#0B1B4D" stroke-width="2.200" transform="rotate(9 30 23.500)"/><path d="M30.500 16.500c3 3.600 6 5.500 5.600 8.600-.3 2.300-3 3-4.700 1.300l.6 3.800-4.600-.7 1.800-3.400c-2.200 1-4.500-.5-4-2.800.6-3 3.700-3.600 5.300-6.800z" fill="#E5243B"/>',
+    gear: '<path d="M20.500 5h7l1.200 5 3.600 1.500 4.400-2.700 5 5-2.700 4.400 1.500 3.600 5 1.200v7l-5 1.200-1.500 3.600 2.700 4.400-5 5-4.400-2.700-3.600 1.500-1.200 5h-7l-1.200-5-3.600-1.500-4.400 2.700-5-5 2.700-4.400-1.500-3.600-5-1.200v-7l5-1.200 1.500-3.600-2.700-4.400 5-5 4.400 2.700 3.600-1.500z" fill="#7C8AB0" transform="translate(2.400 2.400) scale(.9)"/><circle cx="24" cy="25" r="7" fill="#fff"/>',
+  });
+  const FON_A = { brick: "#2B3C78", banana: "#8F5B00", coco: "#1B7553", wave: "#D13522", flip: "#BF3579", tuk: "#0C3FB8", ice: "#1B6CAB", gold: "#16245E" };   // цвет пузырей и кнопок внутри
+  const FON_K = { brick: ["rgba(255,255,255,.9)", "#1E2B57"], banana: ["#FFF4CC", "#5A3A00"], coco: ["#FFFDF6", "#4E2C15"], wave: ["#fff", "#C2331F"], flip: ["#FFE3EF", "#A12A64"], tuk: ["#FFC83D", "#0B1B4D"], ice: ["#fff", "#1B6CAB"], gold: ["#FFF3C9", "#6B4400"] };
+  const FON_T = {
+    brick: '<svg viewBox="0 0 390 46" preserveAspectRatio="xMaxYMid slice"><rect x="322" y="-4" width="22" height="60" rx="10" fill="#1E2B57"/><rect x="326" y="0" width="5" height="22" rx="2.500" fill="#fff" opacity=".2"/></svg>',
+    banana: '<svg viewBox="0 0 390 46"><path d="M170 32c-8-12-6-30 6-34 16-4 30 4 32 18l4 16z" fill="#6B4A16"/><path d="M180 4c8-2 14 0 18 6" stroke="#9A7330" stroke-width="4" stroke-linecap="round" fill="none"/></svg>',
+    coco: '<svg viewBox="0 0 390 46"><path d="M195 34C172 2 130-4 96 10c32 0 52 8 66 22-30-8-58 0-72 24 26-14 62-16 105-14 43-2 79 0 105 14-14-24-42-32-72-24 14-14 34-22 66-22-34-14-76-8-99 24z" fill="#2FAF6A"/><path d="M195 36c-3-12-3-24 1-36" stroke="#1E8A50" stroke-width="7" stroke-linecap="round" fill="none"/></svg>',
+    wave: "", flip: "",
+    tuk: '<svg viewBox="0 0 390 46" preserveAspectRatio="none"><path d="M4 34C4 10 60-2 195-2s191 12 191 36z" fill="#FFC83D"/><path d="M0 32h390v5' + Array.from({ length: 13 }, () => "c-5 12-25 12-30 0").join("") + 'z" fill="#E5243B"/></svg>',
+    ice: '<svg viewBox="0 0 390 46"><path d="M40 40L58 4l20 36zM92 40l12-22 14 22zM250 40l22-46 24 46zM306 40l14-24 16 24z" fill="#CFEBFF"/><path d="M58 4l20 36H62zM272-6l24 46h-20z" fill="#fff" opacity=".75"/></svg>',
+    gold: '<svg viewBox="0 0 390 46"><path d="M160 32l-9-30 22 14L195-6l22 22 22-14-9 30z" fill="#F2B93B"/><path d="M160 32l-2-7h74l-2 7z" fill="#C98A12"/><circle cx="195" cy="17" r="4" fill="#E5243B"/></svg>',
+  };
+  const FN = { on: false, open: false, tab: "chats", peer: null, threads: [], msgs: [], unread: 0, pick: null, blocks: new Set(), drafts: new Map() };
+  const fonOf = (id) => fonKey(coinPhones.get(id));
+  const fonErr = (e) => { const m = String(e?.message || "");
+    return /closed/.test(m) ? "Телефоны пока открыты не всем" : /you blocked/.test(m) ? "Этот дачник у тебя заблокирован" : /blocked/.test(m) ? "Дачник не принимает от тебя сообщения" : /wait answer/.test(m) ? "Уже пять сообщений без ответа. Подожди, пока ответят"
+      : /wait seen/.test(m) ? "Прошлые ещё не увидели. Подожди, пока человек откроет DACHA" : /too fast/.test(m) ? "Не так быстро, подожди минутку" : /bad person/.test(m) ? "Этому дачнику нельзя написать" : "Не получилось: " + humanErr(e); };
+  const FN_POKE = { snow: ["Снежок", "держи снежок!", (n) => plural(n, "снежок", "снежка", "снежков") + " в тебя"], five: ["Дай пять", "дай пять!", (n) => plural(n, "раз", "раза", "раз") + " «дай пять»"], cheers: ["Чокнуться", "за тебя!", (n) => plural(n, "раз", "раза", "раз") + " за тебя"] };
+  const FN_ICO = { back: '<path d="M15 5l-7 7 7 7"/>', more: '<path d="M5 12h.010M12 12h.010M19 12h.010" stroke-width="4"/>', send: '<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/>', home: '<path d="M6 6l12 12M18 6L6 18"/>' };
+  const fnIc = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${FN_ICO[k]}</svg>`;
+
+  /* --- профиль --- */
+  function pfDraw(id, isMe, row) {
+    const card = document.querySelector("#vProfile .prof-card"), bio = $("profBio"); if (!card || !bio) return;
+    card.classList.add("pf3");
+    let dock = $("pfDock"), pass = $("pfPass");
+    if (!dock) { dock = document.createElement("div"); dock.id = "pfDock"; dock.className = "pf-dock"; dock.onclick = pfClick; }
+    if (!pass) { pass = document.createElement("section"); pass.id = "pfPass"; pass.className = "pf-pass"; pass.setAttribute("aria-label", "Паспорт дачника"); pass.onclick = pfPassClick; }
+    if (bio.nextElementSibling !== dock) bio.after(dock); if (dock.nextElementSibling !== pass) dock.after(pass);
+    dock.dataset.id = pass.dataset.id = id;
+    const t = (k, label, n, a = k) => `<button class="pf-t t-${k}" type="button" data-a="${a}">${thing(k)}<span>${label}</span>${n == null ? "" : `<i${k === "tomato" ? ' id="tomatoN"' : k === "cards" ? ' id="pfPcN"' : ' id="pfFonN"'}>${n || ""}</i>`}</button>`;
+    if (isMe) dock.innerHTML = `<div class="pf-things">${FN.on ? t("msg", "Телефон", FN.unread > 9 ? "9+" : FN.unread, "phone") : ""}${t("cards", "Мои карты", "", "pc")}${t("gear", "Настройки", null, "set")}</div>`;
+    else dock.innerHTML = `<div class="pf-main">${FN.on ? `<button class="pf-b" type="button" data-a="phone">${thing("msgw")}<span><b>Написать</b><small>на «${FON[fonOf(id)].n}»</small></span></button>` : ""}
+        <button class="pf-b sun" type="button" data-a="call">${thing("call")}<span><b>Позвать</b><small>куда угодно</small></span></button>${FN.on ? "" : `<button class="pf-b tom" type="button" data-a="tomato">${thing("tomato")}<span><b>Помидор</b><small>у тебя <i id="tomatoN">${myTomatoes ?? 0}</i></small></span></button>`}</div>
+      ${FN.on ? `<div class="pf-things">${t("tomato", "Помидор", myTomatoes ?? 0)}${t("snow", "Снежок")}${t("five", "Дай пять")}${t("cheers", "Чокнуться")}</div><p class="pf-note">${esc(row.nick)} увидит это на весь экран</p>` : ""}`;
+    const rate = row.games ? Math.round((row.wins / row.games) * 100) : 0, no = "DCH-" + String(id || "").replace(/-/g, "").slice(0, 8).toUpperCase();
+    pass.innerHTML = `<button class="pp-h" type="button" data-pp="open"><img src="logo-dacha-mini.webp?v=2" alt="" draggable="false"><b>Паспорт дачника</b><span>${no}</span></button>
+      <button class="pp-lv" type="button" data-pp="lvl"><span class="pp-seal"><b id="ppLvl">…</b><small>уровень</small></span><span class="pp-lt" id="ppLt"><b>Считаю опыт</b><i><em style="width:0"></em></i><small>&nbsp;</small></span></button>
+      <div class="pp-st"><div><b>${row.games}</b><small>${plural(row.games, "игра", "игры", "игр")} в мафию</small></div><div><b>${row.wins}</b><small>${plural(row.wins, "победа", "победы", "побед")}</small></div><div><b>${row.games >= 5 ? rate + "%" : "—"}</b><small>${row.games >= 5 ? "побед" : "после 5 игр"}</small></div></div>
+      <div class="ph-ach" id="phAch"></div>
+      <div class="pp-mrz" aria-hidden="true">${esc(("DCH" + no.slice(4) + "<DACHA<PHUKET<<<<<<<<<<<<<<<<<<").slice(0, 40))}</div>`;
+    sb.rpc("dacha_xp", { u: id }).then(({ data }) => { const b = $("ppLvl"); if (profileId !== id || !b) return; const L = wLevel(+data || 0); b.textContent = L.lvl;
+      $("ppLt").innerHTML = `<b>${coinN(L.xp)} XP</b><i><em style="width:${L.pct}%"></em></i><small>до ${L.lvl + 1} уровня ещё ${coinN(L.left)}</small>`; }, () => {});
+    pfFon(id, true);
+  }
+  function pfFon(id, ring) {
+    const el = $("pfFon"); if (!el) return; const isMe = id === me?.id;
+    if (!FN.on) { el.innerHTML = ""; return; }
+    el.innerHTML = fonSVG(fonOf(id), { n: isMe ? FN.unread : 0 }); el.classList.toggle("in", !!ring);
+    el.setAttribute("aria-label", isMe ? "Мой телефон" : `Телефон «${FON[fonOf(id)].n}», написать`);
+    el.onclick = () => { haptic("tap"); fonOpen(isMe ? null : id); };
+  }
+  const pfClick = (e) => { const b = e.target.closest("[data-a]"); if (!b) return; haptic("tap"); const a = b.dataset.a, id = $("pfDock").dataset.id;
+    if (a === "phone") return fonOpen(id === me.id ? null : id);
+    if (a === "call") return worldInvite(id);
+    if (a === "pc") return $("pcRow")?.click();
+    if (a === "tomato") return throwTomato(id, b);
+    if (a === "set") { const U = ui2St(), sh = document.getElementById("ui2Set"); U.setOpen = id; if (sh) { ui2SetLight(true); sh.hidden = false; sh.scrollTop = 0; } return; }
+    pokeSend(id, a, b); };
+  const pfPassClick = (e) => { if (e.target.closest("[data-ach]")) return; const id = $("pfPass").dataset.id; haptic("tap"); e.target.closest('[data-pp="lvl"]') ? ui2LvlInfo(id) : dxPassOpen(id); };
+  // предмет летит из кнопки в аватарку и оставляет след
+  const PF_SPLAT = "M75 14c9 0 10 12 18 14s17-9 24-3-2 16 2 23 18 5 19 14-14 10-15 18 12 16 7 24-17 1-24 6-3 19-12 21-11-13-19-14-14 13-22 9-1-17-7-23-20-1-23-9 11-13 10-21-17-12-14-20 17-3 23-8-2-18 5-24 13 4 18 1 4-8 10-8z";
+  const pfFly = (kind, from) => {
+    const ava = document.querySelector("#profHead .ph-top .ava.lg"), host = document.querySelector("#profHead .ph-top"); if (S.view !== "profile" || FN.open || !ava || !from?.isConnected) return false;
+    const a = from.getBoundingClientRect(), z = ava.getBoundingClientRect(); if (z.bottom < 10) return false;
+    const el = document.createElement("div"); el.className = "pf-fly"; el.innerHTML = thing(kind); document.body.append(el);
+    const x0 = a.left + a.width / 2 - 23, y0 = a.top + 8, x1 = z.left + z.width / 2 - 23, y1 = z.top + z.height / 2 - 23, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const land = () => { el.remove(); haptic("card");
+      const b = document.createElement("div"); b.className = "pf-burst";
+      b.innerHTML = kind === "tomato" || kind === "snow" ? `<svg viewBox="0 0 150 150"><path d="${PF_SPLAT}" fill="${kind === "snow" ? "#EAF6FF" : "#E0321F"}"${kind === "snow" ? ' stroke="#A9D2F0" stroke-width="2"' : ""}/><g fill="${kind === "snow" ? "#EAF6FF" : "#E0321F"}"><circle cx="12" cy="38" r="6"/><circle cx="139" cy="52" r="5"/><circle cx="128" cy="126" r="7"/><circle cx="28" cy="132" r="5"/><circle cx="64" cy="5" r="4"/><circle cx="6" cy="92" r="3.500"/></g><path d="M52 50c8-8 18-10 26-8" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".55"/></svg>`
+        : `<svg viewBox="0 0 150 150"><g stroke="${kind === "five" ? "#FFC533" : "#39C79A"}" stroke-width="8" stroke-linecap="round">${Array.from({ length: 10 }, (_, i) => { const r = i * Math.PI / 5; return `<path d="M${(75 + Math.cos(r) * 60).toFixed(1)} ${(75 + Math.sin(r) * 60).toFixed(1)}L${(75 + Math.cos(r) * 72).toFixed(1)} ${(75 + Math.sin(r) * 72).toFixed(1)}"/>`; }).join("")}</g><svg x="35" y="35" width="80" height="80" viewBox="0 0 48 48">${THING[kind]}</svg></svg>`;
+      host.querySelectorAll(".pf-burst").forEach((x) => x.remove()); host.append(b); setTimeout(() => b.remove(), 2300);
+      if (!still) ava.animate([{ transform: "none" }, { transform: "translate(-7px,-5px) rotate(-7deg)" }, { transform: "translate(6px,3px) rotate(5deg)" }, { transform: "none" }], { duration: 380, easing: "ease-out" }); };
+    if (still) return land(), true;
+    el.animate([{ transform: `translate(${x0}px,${y0}px) scale(.9)` }, { transform: `translate(${(x0 + x1) / 2 + 30}px,${Math.min(y0, y1) - 60}px) rotate(200deg) scale(1.35)`, offset: .55, easing: "ease-in" }, { transform: `translate(${x1}px,${y1}px) rotate(360deg) scale(1.5)` }], { duration: 560, easing: "ease-out", fill: "forwards" }).onfinish = land;
+    return true;
+  };
+  const pokeSend = async (to, kind, from) => {
+    const { data, error } = await sb.rpc("poke_send", { to_: to, kind_: kind });
+    if (error) { toast(fonErr(error)); return false; }
+    if (!pfFly(kind, from)) { haptic("card"); toast(`${personOf(to).nick}: ${FN_POKE[kind][0].toLowerCase()}, отправлено`); }
+    sb.functions.invoke("tg", { body: { action: "poke_notify", id: data } }).catch(() => {});
+    return true;
+  };
+
+  /* --- пришло мне --- */
+  let pokeBusy = false;
+  const checkPokes = async () => {
+    if (!sb || !me || pokeBusy || !appInFront() || ["card", "host", "player", "notes", "shron"].includes(S.view) || document.querySelector(".pokfx, .tomato-fx:not(.out)")) return;
+    pokeBusy = true;
+    try {
+      const { data } = await sb.from("pokes").select("id, from_id, kind, created_at").eq("to_id", me.id).is("seen_at", null).order("created_at").limit(100);
+      if (!data?.length) return;
+      if (!FN.on) await loadSocial();
+      if (!people.length) await loadPeople();
+      const last = data[data.length - 1], same = data.filter((x) => x.from_id === last.from_id && x.kind === last.kind).length;
+      pokeShow(last, same, data.length - same, data.map((x) => x.id));
+    } catch {} finally { pokeBusy = false; }
+  };
+  const pokeShow = (p, n = 1, more = 0, ids = []) => {
+    const [, one, many] = FN_POKE[p.kind] || FN_POKE.five, pp = personOf(p.from_id), k = p.kind;
+    const v = document.createElement("div"); v.className = "pokfx k-" + k; v.setAttribute("role", "dialog"); v.setAttribute("aria-label", `${pp.nick}: ${one}`);
+    const blobs = Array.from({ length: 15 }, (_, i) => { const a = i * 2.4, r = 60 + (i * 37) % 34; return `<circle cx="${(100 + Math.cos(a) * r).toFixed(1)}" cy="${(100 + Math.sin(a) * r).toFixed(1)}" r="${3 + (i * 7) % 9}"/>`; }).join("");
+    v.innerHTML = `${k === "snow" ? `<svg class="spl" viewBox="0 0 200 200"><g fill="#F4FAFF">${blobs}</g><g transform="translate(19 19) scale(1.080)"><path d="${PF_SPLAT}" fill="#CFE6F8" transform="translate(3 5)"/><path d="${PF_SPLAT}" fill="#F8FCFF"/></g><g class="drp" fill="#F8FCFF"><rect x="70" y="120" width="9" height="46" rx="4.500"/><rect x="98" y="126" width="12" height="58" rx="6"/><rect x="124" y="118" width="8" height="40" rx="4"/></g></svg>` : '<div class="rays"></div>'}
+      ${k === "cheers" ? `<div class="clink">${thing("cheers")}${thing("cheers")}</div>` : `<button class="pf-obj" type="button" data-hit aria-label="${esc(one)}">${thing(k)}</button>`}
+      <div class="tm-who">${avaP({ ...pp, id: p.from_id })}<span><b>${esc(pp.nick)}</b><small>${n > 1 ? `${n} ${many(n)}` : one}${more ? ` и ещё ${more}` : ""}</small></span></div>
+      <div class="pf-ob"><button class="pf-b sun" type="button" data-back>${k === "snow" ? "Кинуть в ответ" : k === "five" ? "Отбить пять" : "Чокнуться в ответ"}</button><button class="x" type="button" data-x>Закрыть</button></div>`;
+    const close = () => { v.classList.add("out"); setTimeout(() => v.remove(), 380); };
+    const answer = async () => { v.classList.add("hit"); haptic("card"); const ok = await pokeSend(p.from_id, k, null); if (ok) setTimeout(close, 260); else close(); };
+    let busy = false;
+    v.addEventListener("click", (e) => { if (e.target.closest("[data-x]")) return close(); if (busy) return; if (e.target.closest("[data-back]") || (k === "five" && e.target.closest("[data-hit]"))) { busy = true; answer(); } });
+    document.body.append(v); try { navigator.vibrate?.([30, 40, 120]); } catch {} haptic("card");
+    if (ids.length) sb.rpc("poke_seen", { ids }).then(() => {}, () => {});
+  };
+  const loadSocial = async () => {
+    if (!sb || !me) return;
+    const { data } = await sb.rpc("social_on"); FN.on = data === true;
+    if (FN.on) await fonThreads();
+    if (S.view === "profile") { const r = people.find((p) => p.id === profileId); if (r && $("pfDock")?.firstChild) { pfDraw(profileId, profileId === me.id, r); if (profileId === me.id) pcRow(true); pfAchAgain?.(); } }
+  };
+  let pfAchAgain = null;   // печати рисует renderProfile, он же оставляет, чем их перерисовать
+
+  /* --- телефон --- */
+  const fonThreads = async () => {
+    const { data, error } = await sb.rpc("phone_threads"); if (error) return;
+    FN.threads = (data || []).sort((a, b) => String(b.last_at).localeCompare(String(a.last_at)));
+    FN.unread = FN.threads.reduce((t, x) => t + (+x.unread || 0), 0);
+    drawBell(); fonBadges();
+  };
+  const fonBadges = () => { const t = FN.unread > 9 ? "9+" : FN.unread || "";
+    const a = $("pfFonN"); if (a) a.textContent = t;
+    const k = $("fonKeyN"); if (k) { k.textContent = t; k.hidden = !t; }
+    if (S.view === "profile" && profileId === me?.id) pfFon(profileId); if (S.view === "inbox") drawInbox(); };
+  const fonSkin = (key) => { const b = document.querySelector("#fonVeil .fon-body"); if (!b) return; const k = fonKey(key), f = FON[k];
+    b.dataset.m = k; Object.entries({ "--c": f.c, "--c2": f.c2, "--w1": f.w[0], "--w2": f.w[1], "--ik": f.ink, "--ac": FON_A[k], "--kb": FON_K[k][0], "--ki": FON_K[k][1] }).forEach(([p, v]) => b.style.setProperty(p, v));
+    b.querySelector(".fon-top").innerHTML = FON_T[k] || ""; };
+  const fonFit = () => { const v = $("fonVeil"), vv = window.visualViewport; if (!v) return; v.style.height = vv ? vv.height + "px" : ""; v.style.top = vv ? vv.offsetTop + "px" : ""; };
+  window.visualViewport?.addEventListener("resize", () => { if (!FN.open) return; const m = $("fonMs"), low = m && m.scrollHeight - m.scrollTop - m.clientHeight < 80; fonFit(); if (low) m.scrollTop = m.scrollHeight; }); window.visualViewport?.addEventListener("scroll", fonFit);
+  const fonOpen = (peer = null, tab = "chats") => {
+    if (!me) return go("auth");
+    if (!FN.on) return toast("Телефоны пока открыты не всем");
+    let v = $("fonVeil");
+    if (!v) {
+      v = document.createElement("div"); v.id = "fonVeil"; v.className = "fon-veil"; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", "Телефон");
+      v.innerHTML = `<div class="fon-body"><div class="fon-top" aria-hidden="true"></div><span class="fon-slit" aria-hidden="true"></span>
+        <div class="fon-scr"><div class="fon-st"><span id="fonT"></span><svg viewBox="0 0 46 13" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="8" rx="1"/><rect x="10" y="2" width="3" height="11" rx="1"/><rect x="20.700" y="1.700" width="21" height="9.600" rx="3" fill="none" stroke="currentColor" stroke-width="1.400"/><rect x="23" y="4" width="13" height="5" rx="1.300"/><rect x="43" y="4.500" width="2" height="4" rx="1"/></svg></div><div class="fon-view" id="fonView"></div></div>
+        <div class="fon-keys"><button type="button" data-k="chats">Чаты<i id="fonKeyN" hidden></i></button><button class="k-home" type="button" data-k="x" aria-label="Убрать телефон">${fnIc("home")}</button><button type="button" data-k="shop">Телефоны</button></div></div>`;
+      v.addEventListener("click", fonClick); v.addEventListener("submit", fonSubmit);
+      v.addEventListener("input", (e) => { if (e.target.id !== "fonIn") return; e.target.style.height = "auto"; e.target.style.height = Math.min(e.target.scrollHeight, 116) + "px"; if (FN.peer) FN.drafts.set(FN.peer, e.target.value); });
+      v.addEventListener("keydown", (e) => { if (e.key === "Escape") return fonBack(); if (e.target.id === "fonIn" && e.key === "Enter" && !e.shiftKey && !matchMedia("(pointer: coarse)").matches) { e.preventDefault(); $("fonForm").requestSubmit(); } });
+      document.body.append(v); document.documentElement.classList.add("fon-on");
+      sb.from("phone_blocks").select("peer_id").then(({ data }) => { FN.blocks = new Set((data || []).map((x) => x.peer_id)); if (FN.tab === "chat" && FN.blocks.has(FN.peer)) fonDraw(); }, () => {});
+      try { if (inTG) tg?.BackButton?.show(); } catch {}
+    }
+    FN.open = true; FN.peer = peer; FN.tab = peer ? "chat" : tab; FN.pick = null; fonFit(); fonDraw();
+    if (!peer) fonThreads().then(() => { if (FN.open && FN.tab === "chats") fonDraw(); });
+  };
+  const fonClose = () => { FN.open = false; FN.peer = null; $("fonVeil")?.remove(); document.documentElement.classList.remove("fon-on", "kb");
+    try { if (inTG && S.view === "hub") tg?.BackButton?.hide(); } catch {}
+    if (S.view === "profile" && profileId) pfFon(profileId); };
+  const fonBack = () => { if (FN.tab === "chats") return fonClose(); FN.tab = "chats"; FN.peer = null; FN.pick = null; fonDraw(); fonThreads().then(() => { if (FN.open && FN.tab === "chats") fonDraw(); }); };
+  const fonDraw = () => {
+    const box = $("fonView"); if (!box) return; const mine = coinPhones.get(me.id);
+    fonSkin(FN.tab === "shop" && FN.pick ? FN.pick : mine);
+    const n = new Date(); $("fonT").textContent = `${n.getHours()}:${String(n.getMinutes()).padStart(2, "0")}`;
+    document.querySelectorAll("#fonVeil [data-k]").forEach((b) => b.dataset.k !== "x" && b.setAttribute("aria-pressed", b.dataset.k === (FN.tab === "chat" ? "chats" : FN.tab)));
+    fonBadges();
+    if (FN.tab === "shop") return fonShop(box);
+    if (FN.tab === "chat") return fonChat(box);
+    const th = FN.threads;
+    box.innerHTML = `<div class="fon-col"><div class="fon-h"><h2>Сообщения</h2><button class="fon-new" type="button" data-f="new">Написать</button></div>${th.length
+      ? `<div class="fon-list">${th.map((x) => { const p = personOf(x.peer); return `<button class="fon-row${x.unread ? " un" : ""}" type="button" data-peer="${x.peer}">${avaP({ ...p, id: x.peer })}<span class="t"><b>${esc(p.nick)}</b><small>${x.last_from === me.id ? "ты: " : ""}${esc(x.last_body)}</small></span><em>${timeAgo(x.last_at)}${x.unread ? `<i>${x.unread}</i>` : ""}</em></button>`; }).join("")}</div>`
+      : `<div class="fon-empty"><div class="duo">${fonSVG(mine)}${fonSVG(fonKey(mine) === "coco" ? "flip" : "coco")}</div><b>Пока никто не писал</b><p>Напиши дачнику первым: он получит сообщение на свой телефон.</p></div>`}</div>`;
+  };
+  const FN_Q = ["Привет!", "Ты где?", "Идёшь на мафию?", "Сыграем?", "Поехали на пляж", "Спасибо!"];
+  const fonChat = async (box) => {
+    const id = FN.peer, p = personOf(id), bl = FN.blocks.has(id);
+    box.innerHTML = `<div class="fon-chat"><div class="fon-ch"><button class="fon-ic" type="button" data-f="back" aria-label="Назад к чатам">${fnIc("back")}</button>
+        <button class="fon-who" type="button" data-f="prof">${avaP({ ...p, id })}<span class="t"><b>${esc(p.nick)}</b><small>телефон «${FON[fonOf(id)].n}»</small></span></button>${fonSVG(fonOf(id))}
+        <button class="fon-ic" type="button" data-f="more" aria-label="Ещё">${fnIc("more")}</button></div>
+      <div class="fon-ms" id="fonMs" aria-live="polite"><span class="fon-d">Загружаю…</span></div>
+      ${bl ? `<p class="fon-stop">Этот дачник заблокирован. <button type="button" data-f="unblock">Разблокировать</button></p>` : `<div class="fon-q">${["snow", "five", "cheers"].map((k) => `<button class="o" type="button" data-poke="${k}" aria-label="${FN_POKE[k][0]}">${thing(k)}</button>`).join("")}<button class="o" type="button" data-f="call" aria-label="Позвать">${thing("call")}</button>${FN_Q.map((q) => `<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
+      <form class="fon-f" id="fonForm"><textarea id="fonIn" rows="1" maxlength="1000" placeholder="Сообщение" aria-label="Сообщение" enterkeyhint="send">${esc(FN.drafts.get(id) || "")}</textarea><button type="submit" aria-label="Отправить">${fnIc("send")}</button></form>`}</div>`;
+    const { data, error } = await sb.rpc("phone_chat", { peer: id });
+    if (!FN.open || FN.peer !== id || FN.tab !== "chat") return;
+    if (error) { $("fonMs").innerHTML = `<span class="fon-d">Не загрузилось. Проверь интернет и открой чат ещё раз</span>`; return; }
+    FN.msgs = (data || []).slice().reverse(); fonMsgs();
+    if (FN.msgs.some((m) => m.from_id === id && !m.read_at)) sb.rpc("phone_read", { peer: id }).then(fonThreads, () => {});
+  };
+  const fonMsgs = () => {
+    const box = $("fonMs"); if (!box) return; const id = FN.peer;
+    if (!FN.msgs.length) { box.innerHTML = `<div class="fon-empty" style="margin:auto"><div class="duo">${fonSVG(coinPhones.get(me.id))}${fonSVG(fonOf(id))}</div><b>Вы ещё не переписывались</b><p>Напиши пару слов или кинь снежок.</p></div>`; return; }
+    let day = ""; const lastMine = [...FN.msgs].reverse().find((m) => m.from_id === me.id), tail = FN.msgs[FN.msgs.length - 1];
+    box.innerHTML = FN.msgs.map((m) => { const d = new Date(m.created_at).toLocaleDateString("ru-RU", { day: "numeric", month: "long" }), s = d !== day ? `<span class="fon-d">${d === new Date().toLocaleDateString("ru-RU", { day: "numeric", month: "long" }) ? "сегодня" : d}</span>` : ""; day = d; const nw = m._new; m._new = false;
+      return `${s}<div class="fon-m${m.from_id === me.id ? " me" : ""}${nw ? " new" : ""}">${esc(m.body)}</div>`; }).join("") + (lastMine && lastMine === tail ? `<span class="fon-rd">${tail.read_at ? "прочитано" : tail._tmp ? "отправляю" : "доставлено"}</span>` : "");
+    box.scrollTop = box.scrollHeight;
+  };
+  const fonSay = async (t) => {
+    const id = FN.peer; t = String(t || "").trim(); if (!t || !id) return false;
+    const m = { id: "t" + Date.now() + Math.random(), from_id: me.id, to_id: id, body: t, created_at: new Date().toISOString(), _new: true, _tmp: true };
+    FN.msgs.push(m); fonMsgs(); haptic("tap");
+    const { data, error } = await sb.rpc("phone_send", { to_: id, body_: t });
+    if (error) { FN.msgs = FN.msgs.filter((x) => x !== m); if (FN.peer === id) fonMsgs(); toast(fonErr(error)); return false; }
+    m.id = data; m._tmp = false; if (FN.peer === id) fonMsgs();
+    sb.functions.invoke("tg", { body: { action: "phone_notify", id: data } }).catch(() => {});
+    return true;
+  };
+  const fonSubmit = async (e) => { if (e.target.id !== "fonForm") return; e.preventDefault();
+    const inp = $("fonIn"), t = inp.value.trim(), id = FN.peer; if (!t) return; inp.value = ""; inp.style.height = ""; FN.drafts.delete(id);
+    if (!(await fonSay(t)) && FN.peer === id && $("fonIn") && !$("fonIn").value) { $("fonIn").value = t; FN.drafts.set(id, t); } };
+  const fonShop = (box) => {
+    const mine = fonKey(coinPhones.get(me.id)), sel = FN.pick || mine, f = FON[sel], own = new Set(coin.d?.owned || []), has = (k) => k === "brick" || own.has("phone_" + k), pr = (k) => COIN_PRICE["phone_" + k], bal = +(coin.d?.balance ?? 0);
+    const top = box.querySelector(".fon-shop")?.scrollTop || 0;
+    box.innerHTML = `<div class="fon-col"><div class="fon-h"><h2>Телефоны</h2><span class="fon-bal">${COIN_SVG}${coinN(bal)}</span></div><div class="fon-shop">
+      <div class="fon-hero">${fonSVG(sel)}<div><b${f.n.length > 9 ? ' class="lg"' : ""}>${f.n}</b><p>${f.sub}</p>${sel === mine ? `<button class="fon-buy" type="button" disabled>У тебя в руке</button>` : has(sel) ? `<button class="fon-buy" type="button" data-f="wear">Взять в руку</button>` : `<button class="fon-buy" type="button" data-f="buy">${COIN_SVG}Купить за ${coinN(pr(sel))}</button>`}</div></div>
+      <div class="fon-grid">${Object.keys(FON).map((k) => `<button type="button" data-fon="${k}" aria-pressed="${k === sel}" aria-label="Телефон «${FON[k].n}»">${fonSVG(k)}<b>${FON[k].n}</b><small>${k === mine ? "в руке" : has(k) ? "твой" : COIN_SVG + coinN(pr(k))}</small></button>`).join("")}</div><p class="fon-hint">Твой телефон видят все, кто заходит к тебе в профиль.</p></div></div>`;
+    box.querySelector(".fon-shop").scrollTop = top;
+  };
+  const fonGet = async (k) => {
+    const item = "phone_" + k, own = k === "brick" || (coin.d?.owned || []).includes(item);
+    if (own) { const { error } = await sb.rpc("coin_wear", { kind: "phone", item: k === "brick" ? null : item }); if (error) return toast(fonErr(error));
+      haptic("tap"); if (coin.d) coin.d.phone = k === "brick" ? null : item; k === "brick" ? coinPhones.delete(me.id) : coinPhones.set(me.id, item); if (FN.open) fonDraw(); return; }
+    const p = COIN_PRICE[item], left = +(coin.d?.balance ?? 0) - p;
+    if (left < 0) return toast(`Не хватает ${coinN(-left)} ${coinWord(-left)}. Монеты приходят за игры, ивенты и уровни`);
+    sheet({ eyebrow: "Dacha Coins", title: `Купить телефон «${FON[k].n}»?`, text: `Спишется ${coinN(p)} ${coinWord(p)}, останется ${coinN(left)}. Он останется твоим навсегда, его увидят все в твоём профиле.`, ok: "купить", onOk: async () => {
+      const { data, error } = await sb.rpc("coin_buy", { item });
+      if (error) return toast(/not enough/.test(error.message) ? "Монет не хватает" : /already/.test(error.message) ? "Это уже твоё" : "Не получилось: " + humanErr(error));
+      coinApply(data); haptic("card"); drawBalPill(); if (FN.open) fonDraw(); toast(`Теперь у тебя «${FON[k].n}»`); } });
+  };
+  const fonClick = (e) => {
+    const b = e.target.closest("button"); if (!b) return; const id = FN.peer, f = b.dataset.f;
+    if (b.dataset.k) { haptic("tap"); if (b.dataset.k === "x") return fonClose(); FN.tab = b.dataset.k; FN.peer = null; FN.pick = null; if (FN.tab === "shop" && !coin.loaded) loadCoins().then(() => FN.open && fonDraw()).catch(() => {}); return fonDraw(); }
+    if (b.dataset.peer) { haptic("tap"); return fonOpen(b.dataset.peer); }
+    if (b.dataset.fon) { haptic("tap"); FN.pick = b.dataset.fon; return fonDraw(); }
+    if (b.dataset.q) return fonSay(b.dataset.q);
+    if (b.dataset.poke) { haptic("tap"); b.animate?.([{ transform: "none" }, { transform: "translateY(-16px) scale(1.25) rotate(12deg)" }, { transform: "none" }], { duration: 360 }); return pokeSend(id, b.dataset.poke, null); }
+    if (f === "back") return haptic("tap"), fonBack();
+    if (f === "new") return (people.length ? Promise.resolve() : loadPeople()).then(() => pickPerson({ title: "Кому написать?", exclude: [me.id, ...lockedIds], onPick: (u) => fonOpen(u) }));
+    if (f === "prof") { fonClose(); return go("profile", id); }
+    if (f === "call") return worldInvite(id);
+    if (f === "buy" || f === "wear") return fonGet(FN.pick);
+    const block = async (on) => { const { error } = await sb.rpc("phone_block", { peer: id, on_: on }); if (error) return toast(fonErr(error)); on ? FN.blocks.add(id) : FN.blocks.delete(id); toast(on ? "Заблокировано: писать и кидать в тебя нельзя" : "Разблокировано"); if (FN.open && FN.peer === id) fonDraw(); };
+    if (f === "unblock") return block(false);
+    if (f === "more") { const on = FN.blocks.has(id); return choose({ eyebrow: "Телефон", title: personOf(id).nick, text: on ? "Сейчас заблокирован: не может писать и кидать в тебя." : "", options: [{ label: "Открыть профиль", run: () => { fonClose(); go("profile", id); } }, { label: on ? "Разблокировать" : "Заблокировать", cls: on ? "" : "red", run: () => block(!on) }] }); }
+  };
+  const fonIncoming = async (m) => {
+    if (new Date(m.created_at).getTime() < Date.parse("2026-12-15T17:00:00Z")) return;
+    if (!FN.on) { await loadSocial(); if (!FN.on) return; }
+    if (FN.open && FN.tab === "chat" && FN.peer === m.from_id && !document.hidden) { FN.msgs.forEach((x) => { if (x.from_id === me.id && !x.read_at) x.read_at = m.created_at; }); if (!FN.msgs.some((x) => x.id === m.id)) { FN.msgs.push({ ...m, _new: true }); fonMsgs(); haptic("tap"); } sb.rpc("phone_read", { peer: m.from_id }).then(fonThreads, () => {}); return; }
+    if (!people.some((x) => x.id === m.from_id)) { try { await loadPeople(); } catch {} }
+    await fonThreads(); if (FN.open && FN.tab === "chats") fonDraw();
+    if (["card", "host", "player", "notes"].includes(S.view)) return;   // за столом мафии не отвлекаем: останется в колокольчике
+    popUp({ icon: fonSVG(coinPhones.get(me.id), { n: FN.unread || 1 }), tone: "fonpop", title: personOf(m.from_id).nick, sub: m.body, cta: "ответить", onClick: () => fonOpen(m.from_id) });
+  };
+
   /* =================== wallet: one balance for every game =================== */
   const wal = { loaded: false, loading: null, balance: 0, pending: 0, txs: [], charges: [], chan: null };
   const isAnyHost = () => !!me && (canHost() || canGrant || sp.hosts.some((h) => h.user_id === me.id));
@@ -10682,10 +11106,12 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
   const coinN = (n) => (+n || 0).toLocaleString("ru-RU");
   const coinWord = (n) => plural(Math.abs(+n || 0), "монета", "монеты", "монет");
   const COIN_PRICE = { premium: 1500, tomato5: 30, tomato10: 55, tomato30: 150, frame_gold: 400, frame_fire: 600, frame_ice: 600, frame_neon: 800, frame_noir: 800, frame_rainbow: 1200,
-    title_don: 500, title_sheriff: 400, title_doc: 400, title_soul: 300, title_late: 250, title_dark: 350, title_king: 700, title_luck: 300 };
+    title_don: 500, title_sheriff: 400, title_doc: 400, title_soul: 300, title_late: 250, title_dark: 350, title_king: 700, title_luck: 300,
+    phone_banana: 150, phone_coco: 250, phone_wave: 350, phone_flip: 450, phone_tuk: 600, phone_ice: 700, phone_gold: 1500 };
   const COIN_NAME = { premium: "PREMIUM на месяц", tomato5: "5 помидоров", tomato10: "10 помидоров", tomato30: "30 помидоров",
     frame_gold: "Золото", frame_fire: "Огонь", frame_ice: "Лёд", frame_neon: "Неон", frame_noir: "Нуар", frame_rainbow: "Радуга",
-    title_don: "Дон", title_sheriff: "Шериф", title_doc: "Доктор", title_soul: "Душа компании", title_late: "Вечно опаздывает", title_dark: "Тёмная лошадка", title_king: "Король дачи", title_luck: "Везунчик" };
+    title_don: "Дон", title_sheriff: "Шериф", title_doc: "Доктор", title_soul: "Душа компании", title_late: "Вечно опаздывает", title_dark: "Тёмная лошадка", title_king: "Король дачи", title_luck: "Везунчик",
+    phone_banana: "Телефон «Банан»", phone_coco: "Телефон «Кокос»", phone_wave: "Телефон «Сёрф»", phone_flip: "Телефон «Раскладушка»", phone_tuk: "Телефон «Тук-тук»", phone_ice: "Телефон «Ледяной»", phone_gold: "Телефон «Золотой»" };
   const coinItem = (k) => COIN_NAME[k] || k || "";
   const coinApply = (d) => {
     if (!d || !me) return;
@@ -10693,6 +11119,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
     if (typeof d.tomatoes === "number") myTomatoes = d.tomatoes;
     if (d.frame) coinFrames.set(me.id, d.frame.replace(/^frame_/, "")); else coinFrames.delete(me.id);
     if (d.title) coinTitles.set(me.id, d.title); else coinTitles.delete(me.id);
+    if (d.phone) coinPhones.set(me.id, d.phone); else coinPhones.delete(me.id);
   };
   const loadCoins = () => coin.loading || (coin.loading = (async () => {
     if (!sb || !me) return;
@@ -10807,6 +11234,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
         <div class="cs-frames">${fr.map((k) => `<button type="button" data-cbuy="${k}" aria-pressed="${d.frame === k}">${ava(me.nick, me.id, "cf cf-" + k.slice(6), me.tg_photo)}<b>${coinItem(k)}</b>${state(k)}</button>`).join("")}</div>
         <h3>Титул под ником <small>в твоём профиле</small></h3>
         <div class="cs-titles">${ti.map((k) => `<button type="button" data-cbuy="${k}" aria-pressed="${d.title === k}"><b>${coinItem(k)}</b>${state(k)}</button>`).join("")}</div>
+        ${FN.on ? `<button class="cs-gift" type="button" data-cfon>Телефоны: банан, кокос, тук-тук и другие</button>` : ""}
         ${o.size ? `<p class="bio-meta" style="margin:4px 2px 0">Нажми на надетое ещё раз, чтобы снять.</p>` : ""}
         ${back}</div>`;
     };
@@ -10881,6 +11309,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
       if (b.dataset.c === "pick") { amt = v.querySelector("[name=a]")?.value || amt; return pickPerson({ title: "Кому передать монеты?", exclude: [me.id], onPick: (u) => { to = u; draw(); } }); }
       if (b.dataset.c) { haptic("tap"); return goTab(b.dataset.c); }
       if (b.dataset.camt) { amt = b.dataset.camt; haptic("tap"); const i = v.querySelector("[name=a]"); if (i) i.value = amt; v.querySelectorAll("[data-camt]").forEach((x) => x.setAttribute("aria-pressed", x === b)); return; }
+      if (b.hasAttribute("data-cfon")) { close(); return fonOpen(null, "shop"); }
       if (b.dataset.cbuy) return buy(b.dataset.cbuy);
       if (b.hasAttribute("data-cgift")) return pickPerson({ title: "Кому подарить PREMIUM?", sub: `${coinN(COIN_PRICE.premium)} монет`, exclude: [me.id], onPick: (u) => buy("premium", u) });
     });
@@ -14899,7 +15328,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
     if (!me) return 0;
     const inv = INV.list.filter((x) => x.to_id === me.id && x.status === "pending" && nfFresh(x.created_at)).length + INV.list.filter((x) => x.from_id === me.id && x.status !== "pending" && nfFresh(x.answered_at) && !INV.seen?.has(x.id + x.status)).length;
     const games = W.games.filter((g) => (gInv(g) || (g.status === "active" && g.turn === me.id)) && nfFresh(g.updated_at)).length;
-    return inv + games + DM.threads.filter((x) => nfFresh(x.last_at)).reduce((t, x) => t + (+x.unread || 0), 0);
+    return inv + games + FN.unread + DM.threads.filter((x) => nfFresh(x.last_at)).reduce((t, x) => t + (+x.unread || 0), 0);
   };
   const drawBell = () => { const b = $("bellN"); if (!b) return; const n = bellCount(); b.hidden = !n; b.textContent = n > 9 ? "9+" : n; $("goInbox")?.classList.toggle("ring", n > 0); try { ui2Badge(n); } catch {} };
   const refreshBell = async () => { if (!me) return; await Promise.all([loadThreads(), loadInvites(), loadMyGames()]); drawBell(); drawOnlineBadge(); };
@@ -14910,7 +15339,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
     document.querySelector(".inv-pop")?.remove();
     const b = document.createElement("button"); b.type = "button"; b.className = `inv-pop ${tone}`;
     const pp = uid ? personOf(uid) : null;
-    b.innerHTML = `${icon ? `<span class="ip-ic">${icon}</span>` : avaP({ ...pp, id: uid })}<span><b>${esc(title)}</b><small>${esc(sub || "")}</small></span><em>${esc(cta || "›")}</em>`;
+    b.innerHTML = `${icon ? `<span class="ip-ic${tone === "fonpop" ? " fonic" : ""}">${icon}</span>` : avaP({ ...pp, id: uid })}<span><b>${esc(title)}</b><small>${esc(sub || "")}</small></span><em>${esc(cta || "›")}</em>`;
     let x0 = null, dx = 0, gone = false;
     const away = () => { if (gone) return; gone = true; b.classList.add("out"); setTimeout(() => b.remove(), 420); };
     b.addEventListener("pointerdown", (e) => { x0 = e.clientX; dx = 0; b.style.transition = "none"; });
@@ -15038,7 +15467,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
   const startDM = () => {
     if (!sb || !me || DM.chan) return;
     DM.chan = sb.channel("dm-" + me.id).on("postgres_changes", { event: "INSERT", schema: "public", table: "dm_messages", filter: `to_id=eq.${me.id}` }, async (p0) => {
-      const m = p0.new; if (!m.game_id) return;
+      const m = p0.new; if (!m.game_id) return fonIncoming(m);
       if (S.view === "game" && GC.gid === m.game_id && !document.hidden) { m._new = true; if (gcAdd(m)) { drawGameChat(); gcIncoming(m); } if (GC.seen) sb.rpc("dm_read_game", { g: m.game_id }).then(() => {}); return; }
       await loadThreads(); drawBell(); if (S.view === "inbox") drawInbox();
       popBanner({ uid: m.from_id, title: `${personOf(m.from_id).nick} · в игре`, sub: m.body, cta: "ответить", onClick: () => go("game", m.game_id) });
@@ -15063,9 +15492,11 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
       ...inc.map((x) => ({ at: x.created_at, html: `<button class="nf-row hot" type="button" data-nfinv="${x.id}">${avaP({ ...personOf(x.from_id), id: x.from_id })}<span><b>${esc(personOf(x.from_id).nick)} зовёт тебя</b><small>${esc(invWhat(x.what))}</small></span><em>ответить</em></button>` })),
       ...ans.map((x) => ({ at: x.answered_at, html: `<button class="nf-row" type="button" data-nfinv="${x.id}">${avaP({ ...personOf(x.to_id), id: x.to_id })}<span><b>${esc(personOf(x.to_id).nick)} ${x.status === "accepted" ? "придёт ✅" : x.status === "declined" ? "не сможет" : "ответил 💬"}</b><small>${esc(invWhat(x.what))}${x.reply ? ` · «${esc(x.reply)}»` : ""}</small></span><i>${timeAgo(x.answered_at)}</i></button>` })),
       ...DM.threads.filter((t) => nfFresh(t.last_at)).map((t) => ({ at: t.last_at, html: `<button class="nf-row hot" type="button" data-nfgame="${t.game}">${avaP({ ...personOf(t.peer), id: t.peer })}<span><b>${esc(personOf(t.peer).nick)} написал в игре</b><small>${esc(t.last_body)}</small></span><i>${timeAgo(t.last_at)}<b class="nf-n">${t.unread}</b></i></button>` })),
+      ...(FN.on ? FN.threads.filter((t) => t.unread) : []).map((t) => ({ at: t.last_at, html: `<button class="nf-row hot" type="button" data-nffon="${t.peer}">${avaP({ ...personOf(t.peer), id: t.peer })}<span><b>${esc(personOf(t.peer).nick)} пишет на телефон</b><small>${esc(t.last_body)}</small></span><i>${timeAgo(t.last_at)}<b class="nf-n">${t.unread}</b></i></button>` })),
       ...games.map((g) => { const opp = gOpp(g); return { at: g.updated_at, html: `<button class="nf-row hot" type="button" data-nfgame="${g.id}">${avaP({ ...personOf(opp), id: opp })}<span><b>${GAMES_W[g.kind].name} · ${esc(personOf(opp).nick)}</b><small>${g.status === "invite" ? "зовёт тебя сыграть" : "твой ход"}</small></span><em>${g.status === "invite" ? "играть" : "ходить"}</em></button>` }; }),
     ].sort((a, b) => String(b.at).localeCompare(String(a.at)));
     box.innerHTML = `<div class="sec-title" style="margin:2px 2px 10px">Уведомления</div>
+      ${FN.on ? `<button class="fon-my" type="button" data-nffon="">${fonSVG(coinPhones.get(me.id), { n: FN.unread })}<span><b>Мой телефон</b><small>${FN.unread ? `${FN.unread} ${plural(FN.unread, "новое сообщение", "новых сообщения", "новых сообщений")}` : "переписка с дачниками"}</small></span><em>открыть</em></button>` : ""}
       ${news.length ? `<div class="nf-card">${news.map((x) => x.html).join("")}</div>` : `<div class="nf-empty">Новых уведомлений нет</div>`}
 `;
     try { ui2Inbox(); } catch {}
@@ -15113,6 +15544,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.nfinv) return openInvite(b.dataset.nfinv);
     if (b.dataset.nfgame) return go("game", b.dataset.nfgame);
+    if (b.dataset.nffon != null) { haptic("tap"); return fonOpen(b.dataset.nffon || null); }
     if (b.dataset.nfchat) return go("chat", b.dataset.nfchat);
     if (b.hasAttribute("data-nfnew")) return pickPerson({ title: "Кому написать?", exclude: [me.id], onPick: (u) => go("chat", u) });
   });
@@ -15215,13 +15647,13 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
       if (error) return toast(/not enough/.test(error.message) ? "Монет не хватает: они приходят за игры, ивенты и уровни" : "Не получилось: " + humanErr(error));
       coinApply(data); haptic("card"); toast(`Теперь у тебя ${data.tomatoes} помидоров`); drawBalPill(); if (S.view === "profile") renderProfile();
     } })) });
-  const throwTomato = async (toId) => {
+  const throwTomato = async (toId, from) => {
     if (myTomatoes === null) await loadTomatoes();
     if (!myTomatoes) return buyTomatoes();
     const { data, error } = await sb.rpc("throw_tomato", { to_: toId });
     if (error) return toast(/too fast/.test(error.message) ? "Не так быстро — подожди пару секунд" : /no tomatoes/.test(error.message) ? "Помидоры кончились" : "Не получилось: " + humanErr(error));
     myTomatoes = data; haptic("tap");
-    toast(`Помидор полетел в ${personOf(toId).nick}! Осталось ${data}`);
+    if (!pfFly("tomato", from)) toast(`Помидор полетел в ${personOf(toId).nick}! Осталось ${data}`);
     sb.functions.invoke("tg", { body: { action: "tomato_notify", to: toId } }).catch(() => {});
     if ($("tomatoN")) $("tomatoN").textContent = data;
   };
@@ -15991,6 +16423,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
     loadWallet().then(() => { drawBalPill(); if (S.view === "hub") drawWeek(); if (S.view === "home") drawHomeEvent(); }).catch(() => {});
     subscribeWallet();
     loadCoins().then(() => { drawBalPill(); setTimeout(() => coinIntro(), 2500); setTimeout(() => coinMissed(), 4500); }).catch(() => {});
+    loadSocial().catch(() => {});
     loadPremium().then(() => { renderMeBtn(); if (!["auth"].includes(S.view)) go(S.view); }).catch(() => {});
     loadEvents().then(() => { drawHomeEvent(); if (S.view === "hub") { drawWeek(); drawHubGames(); } }).catch(() => {});
     ["ads/ruslan.webp", "ads/boss.webp", "ads/beach.jpg"].forEach((src) => (new Image().src = src));
@@ -16008,6 +16441,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
     if (sp.chan) { sb.removeChannel(sp.chan); sp.chan = null; }
     if (wal.chan) { sb.removeChannel(wal.chan); wal.chan = null; }
     Object.assign(wal, { loaded: false, balance: 0, pending: 0, txs: [], charges: [] }); Object.assign(coin, { loaded: false, at: 0, d: null }); if (coin.chan) { sb.removeChannel(coin.chan); coin.chan = null; } drawBalPill();
+    if (FN.open) fonClose(); Object.assign(FN, { on: false, threads: [], msgs: [], unread: 0, blocks: new Set(), drafts: new Map() });
     sp.events = []; sp.hosts = []; sp.loaded = false; sp.board = {};
     my.seat = null; people = []; S.on.gameId = null; stopLive(); renderMeBtn(); $("cardDot").hidden = true; save();
   };
@@ -16043,6 +16477,7 @@ html.blk-on[data-v="hub"] #mkPlus { display: none !important; }
     if (deep === "fm") startView = "fm";
     if (deep === "premium" || deep === "requests") startView = deep;
     if (deep === "coins" || deep === "fund" || deep === "pay") { const t0 = Date.now(); const soon = () => (me ? openCoins() : Date.now() - t0 < 15000 && setTimeout(soon, 500)); setTimeout(soon, 1200); }
+    if (deep === "phone") { const pu = new URLSearchParams(location.search).get("u"), t0 = Date.now(); const soon = () => (me && FN.on && people.length ? fonOpen(people.some((x) => x.id === pu) ? pu : null) : Date.now() - t0 < 15000 && setTimeout(soon, 500)); setTimeout(soon, 1200); }
     if (deep === "cevent") { const qe = new URLSearchParams(location.search).get("e"); if (qe) { startView = "cevent"; ceId = qe; } }
     if (SPORTS[deep]) { startView = "sport"; sportId = deep; }
     if (deep === "game") { const qg = new URLSearchParams(location.search).get("g"); if (qg) { startView = "game"; gameId = qg; } }
