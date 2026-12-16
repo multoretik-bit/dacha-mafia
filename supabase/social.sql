@@ -1,6 +1,5 @@
 -- 16.12.2026 Взаимодействие на профиле: телефоны (личные сообщения), снежок / «дай пять» / «чокнуться»
--- Пока закрыто для всех, кроме владельца и тех, кому он сам написал/кинул: social_on().
--- Открыть всем:  update app_flags set on_ = true where key = 'social';
+-- 16.12.2026 вечером открыто всем: app_flags.social = true (закрыть обратно — false).
 
 create table if not exists public.app_flags (key text primary key, on_ boolean not null default false);
 alter table public.app_flags enable row level security;

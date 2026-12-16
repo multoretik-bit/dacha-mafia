@@ -6216,7 +6216,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261216115720"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261216130627"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -8806,17 +8806,20 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
       .subscribe();
     setTimeout(checkTomatoes, 2500); setTimeout(checkPokes, 3600);
   };
-  // tomatoes thrown while I was away wait for me; one counts as seen only after I wipe it off
-  let tmChecking = false;
+  // tomatoes thrown while I was away wait for me; one counts as seen when it is wiped off or has faded by itself
+  let tmChecking = false; const tmShown = new Set();
   const appInFront = () => !document.hidden && tg?.isActive !== false;
   try { tg?.onEvent?.("activated", () => { setTimeout(checkTomatoes, 700); setTimeout(checkPokes, 1500); if (me && FN.on) setTimeout(fonThreads, 900); }); } catch {}
   const checkTomatoes = async () => {
     if (!sb || !me || tmChecking || !appInFront() || document.querySelector(".tomato-fx:not(.out)")) return;
     tmChecking = true;
     try {
-      const { data } = await sb.from("tomato_throws").select("id, from_id, created_at, from:profiles!tomato_throws_from_id_fkey(nick, tg_photo)").eq("to_id", me.id).is("seen_at", null).order("created_at");
-      if (!data?.length || !appInFront()) return;
+      const { data: all } = await sb.from("tomato_throws").select("id, from_id, created_at, from:profiles!tomato_throws_from_id_fkey(nick, tg_photo)").eq("to_id", me.id).is("seen_at", null).order("created_at");
+      const data = (all || []).filter((x) => !tmShown.has(x.id));   // показанный второй раз не прилетит, даже если отметка не дошла
+      if (!data.length || !appInFront()) return;
       const last = data[data.length - 1], names = [...new Set(data.map((x) => x.from?.nick || personOf(x.from_id).nick))];
+      if (document.querySelector(".pokfx")) return;   // сначала уйдёт то, что уже на экране
+      data.forEach((x) => tmShown.add(x.id));
       splatTomato(last.from_id, data.length, { nick: last.from?.nick, photo: last.from?.tg_photo, names },
         () => sb.rpc("tomato_seen", { ids: data.map((x) => x.id) }).then(() => {}));
     } finally { tmChecking = false; }
@@ -11110,15 +11113,17 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
   };
 
   /* --- пришло мне --- */
-  let pokeBusy = false;
+  let pokeBusy = false; const pkShown = new Set();
   const checkPokes = async () => {
     if (!sb || !me || pokeBusy || !appInFront() || ["card", "host", "player", "notes", "shron"].includes(S.view) || document.querySelector(".pokfx, .tomato-fx:not(.out)")) return;
     pokeBusy = true;
     try {
-      const { data } = await sb.from("pokes").select("id, from_id, kind, created_at").eq("to_id", me.id).is("seen_at", null).order("created_at").limit(100);
-      if (!data?.length) return;
+      const { data: all } = await sb.from("pokes").select("id, from_id, kind, created_at").eq("to_id", me.id).is("seen_at", null).order("created_at").limit(100);
+      const data = (all || []).filter((x) => !pkShown.has(x.id)); if (!data.length) return;
       if (!FN.on) await loadSocial();
       if (!people.length) await loadPeople();
+      if (document.querySelector(".tomato-fx:not(.out)")) return;
+      data.forEach((x) => pkShown.add(x.id));
       const last = data[data.length - 1], same = data.filter((x) => x.from_id === last.from_id && x.kind === last.kind).length;
       pokeShow(last, same, data.length - same, data.map((x) => x.id));
     } catch {} finally { pokeBusy = false; }
@@ -11131,11 +11136,13 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
       ${k === "cheers" ? `<div class="clink">${thing("cheers")}${thing("cheers")}</div>` : `<button class="pf-obj" type="button" data-hit aria-label="${esc(one)}">${thing(k)}</button>`}
       <div class="tm-who">${avaP({ ...pp, id: p.from_id })}<span><b>${esc(pp.nick)}</b><small>${n > 1 ? `${n} ${many(n)}` : one}${more ? ` и ещё ${more}` : ""}</small></span></div>
       <div class="pf-ob"><button class="pf-b sun" type="button" data-back>${k === "snow" ? "Кинуть в ответ" : k === "five" ? "Отбить пять" : "Чокнуться в ответ"}</button><button class="x" type="button" data-x>Закрыть</button></div>`;
-    const close = () => { v.classList.add("out"); setTimeout(() => v.remove(), 380); };
-    const answer = async () => { v.classList.add("hit"); haptic("card"); const ok = await pokeSend(p.from_id, k, null); if (ok) setTimeout(close, 260); else close(); };
+    let fade = 0, shut = false;
+    const close = () => { if (shut) return; shut = true; clearTimeout(fade); v.classList.add("out"); setTimeout(() => v.remove(), 380); setTimeout(() => { checkTomatoes(); checkPokes(); }, 800); };
+    const fadeSoon = () => { clearTimeout(fade); fade = setTimeout(() => appInFront() ? close() : fadeSoon(), 4000); };   // 16.12: само пропадает
+    const answer = async () => { clearTimeout(fade); v.classList.add("hit"); haptic("card"); const ok = await pokeSend(p.from_id, k, null); if (ok) setTimeout(close, 260); else close(); };
     let busy = false;
     v.addEventListener("click", (e) => { if (e.target.closest("[data-x]")) return close(); if (busy) return; if (e.target.closest("[data-back]") || (k === "five" && e.target.closest("[data-hit]"))) { busy = true; answer(); } });
-    document.body.append(v); try { navigator.vibrate?.([30, 40, 120]); } catch {} haptic("card");
+    document.body.append(v); fadeSoon(); try { navigator.vibrate?.([30, 40, 120]); } catch {} haptic("card");
     if (ids.length) sb.rpc("poke_seen", { ids }).then(() => {}, () => {});
   };
   const loadSocial = async () => {
@@ -15566,7 +15573,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
   const timeAgo = (t) => { const d = (Date.now() - new Date(t).getTime()) / 60000; if (d < 1) return "сейчас"; if (d < 60) return Math.floor(d) + " мин"; if (d < 1440) return Math.floor(d / 60) + " ч";
     return new Date(t).toLocaleDateString("ru-RU", { day: "numeric", month: "short" }); };
   // anything new: a card slides in at the bottom from the side; a tap takes you there, a swipe to the right sends it away
-  const popUp = ({ uid, icon, title, sub, cta, onClick, ms = 8000, tone = "" }) => {
+  const popUp = ({ uid, icon, title, sub, cta, onClick, ms = 4000, tone = "" }) => {
     document.querySelector(".inv-pop")?.remove();
     const b = document.createElement("button"); b.type = "button"; b.className = `inv-pop ${tone}`;
     const pp = uid ? personOf(uid) : null;
@@ -15580,7 +15587,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     b.onclick = () => { if (Math.abs(dx) > 8 || gone) return; gone = true; b.remove(); document.querySelector(".dx-gate")?.remove(); onClick?.(); };
     document.body.append(b);
     try { navigator.vibrate?.([40, 60, 40]); } catch {} haptic("card");
-    setTimeout(away, ms);
+    const leave = () => x0 != null ? setTimeout(leave, 600) : away(); setTimeout(leave, ms);   // палец на карточке — не убегает
   };
   const popBanner = ({ uid, title, sub, cta, onClick }) => popUp({ uid, title, sub, cta, onClick });
   // ---------- the table chat: everybody at the table sees everything; it lives outside the board, so a move never wipes what you type ----------
@@ -15790,7 +15797,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     for (let i = 0; i < n; i++) { const p0 = pts[i], p1 = pts[(i + 1) % n], mx = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2; d += ` Q${p0[0].toFixed(1)},${p0[1].toFixed(1)} ${mx.toFixed(1)},${my.toFixed(1)}`; }
     return d + "Z";
   };
-  // the splat is painted on a canvas: it drips, stays until wiped off with a finger (or 30 s pass)
+  // the splat is painted on a canvas: it drips; wipe it off with a finger or it fades by itself in 3.5 s
   const splatTomato = (fromId, count = 1, who = {}, onSeen = null) => {
     if (document.hidden) return false;
     document.querySelector(".tomato-fx")?.remove();
@@ -15829,23 +15836,23 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
       drips.forEach((d) => { if (t < d.delay || d.h >= d.max) { more = more || d.h < d.max; return; } const nh = Math.min(d.max, d.h + d.v * 0.016 * (1 + t * 0.4)); const [x, y] = P(d.x, 330 + d.h); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y - 2, d.w * k, (nh - d.h) * k + 4, (d.w * k) / 2) : ctx.rect(x, y - 2, d.w * k, (nh - d.h) * k + 4); ctx.fill(); if (nh >= d.max) { ctx.beginPath(); ctx.arc(x + (d.w * k) / 2, y + (nh - d.h) * k, (d.w * k) * 0.75, 0, 7); ctx.fill(); } d.h = nh; more = true; });
       if (more && t < 8) raf = requestAnimationFrame(drip);
     };
-    setTimeout(() => { fx.querySelector(".tm-fly")?.remove(); drawSplat(); ready = true; cv.classList.add("on"); try { navigator.vibrate?.([30, 40, 120]); } catch {} haptic("card"); raf = requestAnimationFrame(drip); }, 420);
+    setTimeout(() => { fx.querySelector(".tm-fly")?.remove(); drawSplat(); ready = true; cv.classList.add("on"); try { navigator.vibrate?.([30, 40, 120]); } catch {} haptic("card"); raf = requestAnimationFrame(drip); fadeSoon(); }, 420);
     // wipe with a finger
     let last = null, moves = 0, gone = false, ready = false;
     const left = () => { const img = ctx.getImageData(0, 0, cv.width, cv.height).data; let n = 0, all = 0; for (let i = 3; i < img.length; i += 4 * 97) { all++; if (img[i] > 40) n++; } return n / all; };
-    const finish = (wiped) => { if (gone) return; gone = true; cancelAnimationFrame(raf); fx.classList.add("out"); setTimeout(() => fx.remove(), 900); if (wiped === true) onSeen?.(); };
+    const finish = (wiped) => { if (gone) return; gone = true; cancelAnimationFrame(raf); fx.classList.add("out"); setTimeout(() => fx.remove(), 900); if (wiped === true) onSeen?.(); setTimeout(() => { checkTomatoes(); checkPokes(); }, 1300); };
+    let fade = 0; const fadeSoon = () => { clearTimeout(fade); fade = setTimeout(() => appInFront() ? finish(true) : fadeSoon(), 3500); };   // 16.12: само пропадает; пока стирают — ждёт
     const rub = (x, y) => {
       if (!ready) return;
       ctx.globalCompositeOperation = "destination-out"; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = 64;
       ctx.beginPath(); ctx.moveTo(...(last || [x, y])); ctx.lineTo(x, y); ctx.stroke();
-      last = [x, y];
+      last = [x, y]; fadeSoon();
       if (++moves % 12 === 0 && left() < 0.12) finish(true);
     };
-    cv.addEventListener("pointerdown", (e) => { e.preventDefault(); last = null; touched = true; rub(e.clientX, e.clientY); fx.querySelector(".tm-from").classList.add("hide"); });
+    cv.addEventListener("pointerdown", (e) => { e.preventDefault(); last = null; rub(e.clientX, e.clientY); fx.querySelector(".tm-from").classList.add("hide"); });
     cv.addEventListener("pointermove", (e) => { if (e.buttons || e.pointerType === "touch") rub(e.clientX, e.clientY); });
     cv.addEventListener("pointerup", () => { last = null; if (ready && left() < 0.12) finish(true); });
     cv.addEventListener("pointercancel", () => { last = null; });
-    let touched = false; void touched;   // stays on the screen until wiped off
     return true;
   };
   const openProfMenu = () => {
