@@ -5681,14 +5681,14 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
 #blk .blk-out { margin-top: 10px; padding: 8px 14px; color: rgba(255,255,255,.45); font: 700 14px/1 var(--f-body); text-decoration: underline; text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { #blk .blk-t i { animation: none; } }
 /* ========== 21.12 Ёлка желаний ========== */
-#vTree:not([hidden]) { position: fixed; inset: 0; z-index: 70; display: grid; grid-template-rows: auto auto minmax(0, 1fr); overflow: hidden; color: #fff; background: var(--tr-sky, #0A3BFF); }
+#vTree:not([hidden]) { position: fixed; inset: 0; z-index: 70; display: grid; grid-template-rows: auto auto minmax(0, 1fr); overflow: hidden; color: #0B1B4D; background: var(--tr-sky, #FEC231); }
 .tr-top { position: relative; z-index: 3; display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 10px; padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 4px 12px; }
-.tr-back { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(8,20,80,.3); color: #fff; }
+.tr-back { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #0B1B4D; color: #fff; }
 .tr-back svg { width: 22px; height: 22px; }
 .tr-ttl { display: grid; gap: 3px; min-width: 0; }
-.tr-ttl b { font: 800 21px/1.05 var(--f-display); letter-spacing: -.02em; text-shadow: 0 2px 10px rgba(0,20,120,.35); }
-.tr-ttl small { font: 600 13px/1.25 var(--f-body); color: rgba(255,255,255,.9); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tr-stage { position: relative; min-height: 0; background: var(--tr-sky, #0A3BFF); }
+.tr-ttl b { font: 800 21px/1.05 var(--f-display); letter-spacing: -.02em; color: #0B1B4D; }
+.tr-ttl small { font: 700 13px/1.25 var(--f-body); color: rgba(11,27,77,.78); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tr-stage { position: relative; min-height: 0; background: var(--tr-sky, #FEC231); }
 .tr-stage { overflow: hidden; }
 .tr-stage > svg.tr-scene { position: absolute; left: 50%; bottom: 0; width: min(100%, calc((100dvh - 150px) * .74)); height: auto; aspect-ratio: 2 / 3; transform: translateX(-50%); display: block; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
 .tr-stage.placing > svg.tr-scene { touch-action: none; cursor: crosshair; }
@@ -5707,26 +5707,28 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
 .tr-toy.dim { opacity: .35; }
 .tr-ghost > .tr-sw { animation: none; }
 .tr-ring { fill: rgba(255,255,255,.14); stroke-width: 1.8; stroke-dasharray: 4 3; }
-.tr-ring.ok { stroke: #fff; } .tr-ring.bad { stroke: #FF5A5A; fill: rgba(255,90,90,.18); }
+.tr-ring.ok { stroke: #fff; } .tr-ring.bad { stroke: #FF3B3B; fill: rgba(255,60,60,.22); }
 .tr-gift.me > .tr-hop { animation: trHop 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
 @keyframes trHop { 0%, 70%, 100% { transform: none; } 80% { transform: translateY(-5px); } 90% { transform: translateY(0) scaleY(.96); } }
 .tr-bar { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; height: 74px; box-sizing: border-box; padding: 8px 14px 10px; }
 .tr-bar.one { grid-template-columns: minmax(0, 1fr); }
-.tr-go { min-height: 54px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; border: 0; border-radius: 99px; background: #FFC533; color: #0B1B4D; font: 800 16px/1 var(--f-body); white-space: nowrap; box-shadow: 0 12px 22px -12px rgba(0,10,80,.8); }
+.tr-go { min-height: 54px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; border: 2.5px solid #0B1B4D; border-radius: 99px; background: #0A3BFF; color: #fff; font: 800 16px/1 var(--f-body); white-space: nowrap; box-shadow: 0 4px 0 #0B1B4D; }
+.tr-sheet .tr-go { border: 0; background: #FFC533; color: #0B1B4D; box-shadow: 0 10px 24px -10px rgba(255,197,51,.8); }
 .tr-go .tr-timg { width: 30px; height: 37px; object-fit: contain; flex: none; margin: -6px 0 -6px -4px; }
 .tr-go:disabled { background: rgba(255,255,255,.16); color: rgba(255,255,255,.55); box-shadow: none; }
 .tr-go.ghost { background: rgba(255,255,255,.14); color: #fff; box-shadow: none; }
-.tr-gifts { position: relative; min-height: 54px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 18px 0 10px; border: 0; border-radius: 99px; background: #fff; color: #0B1B4D; font: 800 15.5px/1 var(--f-body); white-space: nowrap; box-shadow: 0 12px 22px -12px rgba(0,10,80,.8); }
+.tr-gifts { position: relative; min-height: 54px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 18px 0 10px; border: 2.5px solid #0B1B4D; border-radius: 99px; background: #fff; color: #0B1B4D; font: 800 15.5px/1 var(--f-body); white-space: nowrap; box-shadow: 0 4px 0 #0B1B4D; }
 .tr-gifts .tr-gimg { width: 32px; height: 39px; object-fit: contain; flex: none; margin: -6px 0; }
-.tr-gifts i { position: absolute; top: -5px; right: -3px; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; display: grid; place-items: center; border-radius: 99px; background: #E5243B; color: #fff; font: 800 12px/1 var(--f-body); font-style: normal; box-shadow: 0 0 0 2px #fff; }
+.tr-gifts i { position: absolute; top: -8px; right: -5px; min-width: 24px; height: 24px; padding: 0 6px; box-sizing: border-box; display: grid; place-items: center; border-radius: 99px; border: 2px solid #0B1B4D; background: #E5243B; color: #fff; font: 800 12px/1 var(--f-body); font-style: normal; }
 .tr-hint { display: flex; align-items: center; gap: 10px; min-width: 0; margin: 0; }
 .tr-hint span { display: grid; gap: 3px; min-width: 0; }
 .tr-hint .tr-timg { width: 34px; height: 42px; object-fit: contain; flex: none; }
 .tr-hint b { font: 800 15px/1.2 var(--f-body); }
-.tr-hint small { font: 600 13px/1.3 var(--f-body); color: rgba(255,255,255,.88); }
-.tr-hint small.bad { color: #FFD9D9; }
-.tr-x { min-height: 48px; padding: 0 18px; border: 0; border-radius: 99px; background: rgba(8,20,80,.38); color: #fff; font: 800 14.5px/1 var(--f-body); }
-.tr-who { position: absolute; left: 14px; right: 14px; top: 6px; display: grid; grid-template-columns: 44px minmax(0, 1fr) 40px; align-items: center; gap: 12px; padding: 10px 10px 10px 12px; border-radius: 22px; background: #fff; color: #0B1B4D; box-shadow: 0 18px 34px -16px rgba(0,10,60,.7); animation: rise .25s cubic-bezier(.2,.8,.2,1); }
+.tr-hint small { font: 700 13px/1.3 var(--f-body); color: rgba(11,27,77,.78); }
+.tr-sheet .tr-hint small { color: rgba(226,234,255,.75); }
+.tr-hint small.bad { color: #B3001B; }
+.tr-x { min-height: 48px; padding: 0 18px; border: 0; border-radius: 99px; background: #0B1B4D; color: #fff; font: 800 14.5px/1 var(--f-body); }
+.tr-who { position: absolute; left: 14px; right: 14px; top: 6px; display: grid; grid-template-columns: 44px minmax(0, 1fr) 40px; align-items: center; gap: 12px; padding: 10px 10px 10px 12px; border: 2.5px solid #0B1B4D; border-radius: 22px; background: #fff; color: #0B1B4D; box-shadow: 0 4px 0 #0B1B4D; animation: rise .25s cubic-bezier(.2,.8,.2,1); }
 .tr-who > .ava, .tr-who > .prem, .tr-who > .prem > .ava { width: 44px; height: 44px; font-size: 18px; }
 .tr-who span { display: grid; gap: 2px; min-width: 0; }
 .tr-who b { font: 800 15px/1.2 var(--f-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -5746,7 +5748,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
 .tr-sh-f { padding: 10px 20px calc(14px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid rgba(255,255,255,.08); display: grid; gap: 8px; }
 .tr-sh-f .tr-go { width: 100%; }
 .tr-lab { margin: 0 0 8px; font: 700 13px/1 var(--f-body); color: rgba(226,234,255,.72); }
-.tr-prev { position: relative; height: 176px; display: grid; place-items: start center; padding-top: 26px; box-sizing: border-box; border-radius: 22px; overflow: hidden; background: #12703F url(tree/scene.webp?v=1) 50% 56% / 340% auto no-repeat; }
+.tr-prev { position: relative; height: 176px; display: grid; place-items: start center; padding-top: 26px; box-sizing: border-box; border-radius: 22px; overflow: hidden; background: #12703F url(tree/scene.webp?v=2) 50% 56% / 340% auto no-repeat; }
 .tr-prev .tr-timg { height: 96px; width: auto; transform-origin: 50% 0; filter: drop-shadow(0 6px 7px rgba(0,30,15,.5)); transition: height .2s; animation: trSway 3.4s ease-in-out infinite alternate; }
 .tr-prev.s1 .tr-timg { height: 68px; } .tr-prev.s3 .tr-timg { height: 128px; }
 .tr-prev b { position: absolute; left: 10px; bottom: 10px; padding: 7px 12px; border-radius: 99px; background: rgba(8,20,80,.72); font: 800 13px/1 var(--f-body); }
@@ -5814,21 +5816,21 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
 .tr-from .ava, .tr-from .prem, .tr-from .prem > .ava { width: 34px; height: 34px; font-size: 14px; }
 .tr-from i { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #0B1B4D; color: #FFC533; font: 800 16px/1 var(--f-display); font-style: normal; }
 /* плитка на главной */
-.tr-tile { position: relative; width: 100%; display: block; aspect-ratio: 2 / 1; max-height: 240px; margin: 0 0 14px; padding: 0; border: 0; border-radius: 26px; overflow: hidden; isolation: isolate; background: var(--tr-sky, #0A3BFF); color: #fff; text-align: left; box-shadow: 0 16px 30px -18px rgba(5,14,54,.9); box-sizing: border-box; }
-.tr-tl-art { position: absolute; inset: 0; display: block; transform-origin: 80% 55%; animation: trZoom 14s ease-in-out infinite alternate; }
-@keyframes trZoom { to { transform: scale(1.07); } }
+.tr-tile { position: relative; width: 100%; display: block; aspect-ratio: 2 / 1; max-height: 240px; margin: 0 0 14px; padding: 0; border: 0; border-radius: 26px; overflow: hidden; isolation: isolate; background: #FEC231; color: #0B1B4D; text-align: left; box-shadow: 0 16px 30px -18px rgba(120,70,0,.7); box-sizing: border-box; }
+.tr-tl-art { position: absolute; inset: 0; display: block; transform-origin: 78% 55%; animation: trZoom 14s ease-in-out infinite alternate; }
+@keyframes trZoom { to { transform: scale(1.06); } }
 .tr-tl-art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
 .tr-tl-art > u { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: radial-gradient(circle, #fff 0, rgba(255,233,163,.75) 30%, rgba(255,197,51,0) 70%); mix-blend-mode: screen; animation: trBulb var(--t) ease-in-out var(--d) infinite alternate; }
-.tr-tl-art > u.st { width: 70px; height: 70px; margin: -35px 0 0 -35px; animation: trGlow 3.2s ease-in-out infinite alternate; }
-.tr-tl-tx { position: absolute; left: 18px; top: 0; bottom: 0; width: 60%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 6px; }
-.tr-tl-tx b { font: 800 21px/1.05 var(--f-display); letter-spacing: -.02em; text-shadow: 0 2px 10px rgba(0,20,120,.55); }
-.tr-tl-tx small { max-width: 21ch; font: 600 13.5px/1.35 var(--f-body); color: #fff; text-shadow: 0 1px 8px rgba(0,20,120,.7); }
-.tr-tl-tx em { position: relative; margin-top: 6px; min-height: 42px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 99px; background: #FFC533; color: #0B1B4D; font: 800 14.5px/1 var(--f-body); font-style: normal; white-space: nowrap; box-shadow: 0 10px 20px -10px rgba(0,0,0,.55); }
-.tr-tl-tx em i { position: absolute; top: -7px; right: -7px; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; display: grid; place-items: center; border-radius: 99px; background: #E5243B; color: #fff; font: 800 12px/1 var(--f-body); font-style: normal; box-shadow: 0 0 0 2px #fff; }
-.tr-tl-n { position: absolute; right: 12px; bottom: 10px; padding: 6px 10px; border-radius: 99px; background: rgba(8,20,80,.62); font: 700 11.5px/1 var(--f-body); white-space: nowrap; }
+.tr-tl-art > u.st { width: 64px; height: 64px; margin: -32px 0 0 -32px; animation: trGlow 3.2s ease-in-out infinite alternate; }
+.tr-tl-tx { position: absolute; left: 18px; top: 0; bottom: 0; width: 56%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 5px; }
+.tr-tl-logo { height: 40px; width: auto; margin: 0 0 2px -3px; filter: drop-shadow(0 2px 0 rgba(11,27,77,.18)); }
+.tr-tl-tx b { font: 800 18px/1.05 var(--f-display); letter-spacing: -.03em; color: #0B1B4D; white-space: nowrap; }
+.tr-tl-tx small { max-width: 22ch; font: 700 13px/1.3 var(--f-body); color: rgba(11,27,77,.82); }
+.tr-tl-tx em { position: relative; margin-top: 5px; min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border: 2.5px solid #0B1B4D; border-radius: 99px; background: #0A3BFF; color: #fff; font: 800 14px/1 var(--f-body); font-style: normal; white-space: nowrap; box-shadow: 0 3px 0 #0B1B4D; }
+.tr-tl-tx em i { position: absolute; top: -9px; right: -9px; min-width: 22px; height: 22px; padding: 0 5px; box-sizing: border-box; display: grid; place-items: center; border-radius: 99px; border: 2px solid #0B1B4D; background: #E5243B; color: #fff; font: 800 12px/1 var(--f-body); font-style: normal; }
 .tr-closed { grid-row: 2 / -1; display: grid; place-items: center; align-content: center; gap: 12px; padding: 24px; text-align: center; }
-.tr-closed p { margin: 0; max-width: 30ch; font: 600 15px/1.45 var(--f-body); color: #fff; }
-@media (max-width: 370px) { .tr-tl-tx { left: 14px; } .tr-tl-tx b { font-size: 18px; } .tr-tl-tx small { font-size: 12.5px; } .tr-tl-tx em { padding: 0 14px; font-size: 13.5px; } .tr-go { font-size: 14.5px; padding: 0 12px; gap: 6px; } .tr-gifts { padding: 0 14px 0 8px; font-size: 14.5px; } .tr-bar { gap: 8px; padding: 8px 12px 10px; } .tr-kinds .tr-timg { height: 54px; } }
+.tr-closed p { margin: 0; max-width: 30ch; font: 700 15px/1.45 var(--f-body); color: #0B1B4D; }
+@media (max-width: 370px) { .tr-tl-tx { left: 14px; } .tr-tl-logo { height: 28px; } .tr-tl-tx b { font-size: 16px; } .tr-tl-tx small { font-size: 12px; } .tr-tl-tx em { min-height: 38px; padding: 0 13px; font-size: 13px; } .tr-go { font-size: 14.5px; padding: 0 12px; gap: 6px; } .tr-gifts { padding: 0 14px 0 8px; font-size: 14.5px; } .tr-bar { gap: 8px; padding: 8px 12px 10px; } .tr-kinds .tr-timg { height: 54px; } }
 @media (prefers-reduced-motion: reduce) { .tr-snow, .tr-sw, .tr-bulb, .tr-star-g, .tr-gift.me > .tr-hop, .tr-toy.new > .tr-sw, .tr-tl-art, .tr-tl-art > u, .tr-prev .tr-timg, .tr-open.op .tr-obox .tr-gimg { animation: none !important; } .tr-snow { display: none; } .tr-obox { transition: none; } .tr-open.op .tr-obox .tr-gimg { height: 96px; } .tr-card { animation: none; } }
 </style>
 </head>
@@ -6368,7 +6370,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261221113718"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261221123449"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -16915,24 +16917,24 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
   // v2: ёлка, игрушки и подарки нарисованы (tree/scene.webp, tree/toys.webp); стеклянные игрушки и коробки перекрашиваются в два цвета на лету
   const TRE = { on: null, toys: [], st: null, chan: null, place: null, sel: null, skew: 0, tile: 0, busy: false, im: null, imP: null };
   const TR_END = Date.parse("2027-01-15T00:00:00+07:00");   // после праздников ёлка уходит с главной
-  const TR_G = {"w":400,"h":600,"sky":"#0035E5","ground":"#FEFEFE","cx":199.8,"prof":[[95.8,2.8],[117.4,19.2],[139.1,32.8],[160.7,38.2],[182.4,54.2],[204.0,52.2],[225.7,69.8],[247.3,74.8],[268.9,82.8],[290.6,100.8],[312.2,99.2],[333.9,113.8],[355.5,124.2],[377.2,122.2],[398.8,136.2],[420.4,148.2],[442.1,137.8]],"lamps":[[199.2,337.8],[198.0,408.0],[177.8,269.0],[199.8,209.8],[139.5,401.0],[120.2,319.5],[262.5,401.0],[139.8,329.2],[108.8,390.5],[85.5,376.5],[285.0,316.8],[316.8,376.2],[295.2,390.5],[258.0,330.5],[218.8,274.0],[132.0,252.2],[238.5,269.2],[198.2,153.5],[186.5,151.5],[167.5,204.2],[266.2,254.2],[228.8,143.8],[254.2,262.5],[173.0,145.0],[213.5,151.5],[232.2,204.0],[245.5,197.2],[153.5,197.0],[295.2,309.0],[278.8,396.2],[247.5,404.2],[266.0,327.2],[120.8,395.5],[238.5,201.2],[138.8,257.5],[273.5,323.8]],"star":[200.0,67.2,52.2],"snow":[494.5,589.0],"banner":{"lamps":[[81.5,71.2],[73.0,70.3],[70.6,62.8],[73.6,65.9],[87.9,54.8],[63.5,62.2],[77.2,44.4],[84.8,57.0],[74.0,45.0],[99.2,65.4],[90.6,50.8],[96.2,67.8],[80.7,27.0],[80.1,41.5],[67.1,63.4],[93.2,47.8],[83.8,24.1],[77.4,26.9],[61.1,58.9],[71.0,42.4],[96.1,46.4],[68.5,41.1],[74.0,12.2],[90.2,37.8],[75.5,25.0],[84.4,36.7],[74.5,52.6],[76.6,68.3],[77.5,76.2],[69.1,49.2]],"star":[80.9,11.2]}};
+  const TR_G = {"w":400,"h":600,"sky":"#FEC231","ground":"#FEFEFE","cx":197.5,"prof":[[162.3,1.5],[181.3,25.5],[200.2,44.5],[219.2,37.5],[238.1,51.5],[257.1,71.5],[276.0,63.5],[295.0,75.5],[313.9,95.0],[332.9,86.0],[351.8,92.5],[370.8,111.5],[389.7,118.5],[408.7,109.0],[427.6,124.5],[446.5,143.0],[465.5,135.0]],"lamps":[[175.8,396.2],[222.2,396.2],[130.8,390.0],[87.8,376.8],[63.8,444.2],[151.8,464.5],[198.8,466.2],[111.2,313.8],[244.2,326.8],[106.2,457.5],[291.2,457.5],[245.5,464.5],[199.0,331.2],[267.0,390.2],[309.5,376.8],[333.2,444.5],[285.8,314.0],[153.5,326.5],[176.0,266.5],[133.5,255.5],[222.0,266.8],[264.0,255.8],[158.2,198.8],[240.2,199.0],[199.5,209.0]],"star":[200,128,44],"snow":[513.5,589.0],"banner":{"lamps":[[76.8,47.6],[80.0,28.2],[78.4,19.8],[73.0,20.6],[82.3,40.6],[66.9,63.3],[76.0,22.2],[72.5,75.3],[76.2,64.6],[74.2,76.5],[73.2,19.5],[84.1,72.8]],"star":[75.8,8.3]}};
   const TR_PAL = ["#E5243B", "#FF7A1A", "#FFC533", "#F3E2B3", "#7ED957", "#13A36B", "#19B5C9", "#4DA3FF", "#2A4BFF", "#8A4DFF", "#FF5FA8", "#FFFFFF", "#C9D1DE", "#0B1B4D"];
   const TR_GLASS = [["ball", "Шар"], ["drop", "Капля"], ["icicle", "Сосулька"], ["star", "Звезда"], ["bell", "Колокольчик"], ["cone", "Шишка"], ["heart", "Сердце"], ["lantern", "Фонарик"]];
-  const TR_DACHA = [["pineapple", "Ананас"], ["coconut", "Кокос"], ["palm", "Пальма"], ["flamingo", "Фламинго"], ["tuktuk", "Тук-тук"], ["flipflops", "Шлёпанцы"], ["surf", "Сёрф"], ["house", "Домик"], ["mask", "Маска"], ["tomato", "Помидор"], ["coin", "Монета"], ["snowman", "Снеговик"]];
+  const TR_DACHA = [["pineapple", "Ананас"], ["coconut", "Кокос"], ["palm", "Пальма"], ["flamingo", "Фламинго"], ["tuktuk", "Тук-тук"], ["flipflops", "Шлёпанцы"], ["surf", "Сёрф"], ["house", "Домик"], ["mask", "Маска"], ["tomato", "Помидор"], ["globe", "Глобус"], ["ticket", "Талон"]];
   const TR_KIND = [...TR_GLASS, ...TR_DACHA];
   const TR_PAT = [["none", "Гладкий"], ["stripe", "Полоски"], ["snow", "Снежинки"], ["dots", "Горошек"], ["zig", "Зигзаг"]];
   const TR_SIZE = [[1, "Маленькая"], [2, "Средняя"], [3, "Большая"]];
-  const TR_R = { 1: 9, 2: 12, 3: 16 };
+  const TR_R = { 1: 8, 2: 11, 3: 14 };
   // порядок клеток в tree/toys.webp: 12 перекрашиваемых, 12 дачных в своих цветах, 6 коробок
   const TR_SPR = ["ball", "ball_stripe", "ball_snow", "ball_dots", "ball_zig", "drop", "icicle", "star", "bell", "cone", "heart", "lantern", ...TR_DACHA.map((k) => k[0]), "gift0", "gift1", "gift2", "gift3", "gift4", "gift5"];
-  const TR_AT = { src: "tree/toys.webp?v=1", cw: 144, ch: 176, cols: 6 };
+  const TR_AT = { src: "tree/toys.webp?v=2", cw: 144, ch: 176, cols: 6 };
   const trHex = (c, d) => (/^#[0-9a-f]{6}$/i.test(c || "") ? c.toUpperCase() : d);
   const trHash = (s) => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
   const trNow = () => Date.now() + TRE.skew;
   const trHW = (y) => { const P = TR_G.prof; if (y < P[0][0] || y > P[P.length - 1][0]) return -1;
     for (let i = 1; i < P.length; i++) if (y <= P[i][0]) { const [y0, w0] = P[i - 1], [y1, w1] = P[i]; return w0 + (w1 - w0) * (y - y0) / (y1 - y0); } return -1; };
   const trInside = (x, y) => Math.abs(x - TR_G.cx) <= trHW(y) - .5;
-  const trFree = (x, y, size, skip) => TRE.toys.every((t) => t.id === skip || Math.hypot(t.x - x, t.y - y) >= 0.8 * (TR_R[size] + (TR_R[t.size] || 12)));
+  const trFree = (x, y, size, skip) => TRE.toys.every((t) => t.id === skip || Math.hypot(t.x - x, t.y - y) >= 0.8 * (TR_R[size] + (TR_R[t.size] || 11)));
   const trPaintable = (kind) => TR_GLASS.some((k) => k[0] === kind);
   const trKindName = (kind) => (TR_KIND.find((k) => k[0] === kind) || TR_KIND[0])[1];
 
@@ -16959,11 +16961,14 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
       }
       cx.putImageData(d, 0, 0);
     }
-    const u = cv.toDataURL("image/png"); trTint.set(key, u); return u;
+    const o = document.createElement("canvas"); o.width = cw; o.height = ch; const ox = o.getContext("2d");
+    for (let k = 0; k < 16; k++) ox.drawImage(cv, Math.cos(k * Math.PI / 8) * 3.2, Math.sin(k * Math.PI / 8) * 3.2);
+    ox.globalCompositeOperation = "source-in"; ox.fillStyle = "#fff"; ox.fillRect(0, 0, cw, ch); ox.globalCompositeOperation = "source-over"; ox.drawImage(cv, 0, 0);
+    const u = o.toDataURL("image/png"); trTint.set(key, u); return u;
   };
   const trToyKey = (t) => t.kind === "ball" ? (t.pat && t.pat !== "none" ? "ball_" + t.pat : "ball") : (TR_SPR.indexOf(t.kind) > 0 && TR_SPR.indexOf(t.kind) < 24 ? t.kind : "ball");
   const trToySrc = (t) => trSprite(trToyKey(t), trHex(t.c1, "#E5243B"), trHex(t.c2, "#FFFFFF"));
-  const trToyG = (t, cls = "") => { const h = trHash(t.id || "x"), H = (TR_R[t.size] || 12) * 3.4, W = H * TR_AT.cw / TR_AT.ch;
+  const trToyG = (t, cls = "") => { const h = trHash(t.id || "x"), H = (TR_R[t.size] || 11) * 3.3, W = H * TR_AT.cw / TR_AT.ch;
     return `<g class="tr-toy${cls}" data-toy="${esc(t.id || "")}" transform="translate(${(+t.x).toFixed(1)} ${(+t.y).toFixed(1)})"><g class="tr-sw" style="--d:${-(h % 50) / 10}s;--t:${(3 + (h % 19) / 10).toFixed(1)}s"><image href="${trToySrc(t)}" x="${(-W / 2).toFixed(1)}" y="${(-H / 2).toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}"/></g></g>`; };
   const trMini = (t) => `<img class="tr-timg" src="${trToySrc(t)}" alt="" draggable="false">`;
   const trGiftSrc = (w, r, seed) => trSprite("gift" + (trHash(seed) % 6), trHex(w, "#E5243B"), trHex(r, "#FFC533"));
@@ -17016,7 +17021,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     TRE.place = null; TRE.sel = null;
     box.style.setProperty("--tr-sky", TR_G.sky); box.style.setProperty("--tr-snow", TR_G.ground);
     if (!$("trScene")) box.innerHTML = `${trHead("Загружаю ёлку…")}<div class="tr-bar one" id="trBar"></div>
-      <div class="tr-stage" id="trStage"><svg class="tr-scene" id="trScene" viewBox="0 0 ${TR_G.w} ${TR_G.h}" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Ёлка желаний"><image href="tree/scene.webp?v=1" width="${TR_G.w}" height="${TR_G.h}" preserveAspectRatio="none"/><g id="trFx">${trFxSVG()}</g><g id="trGifts"></g><g id="trToys"></g><g id="trGhost"></g></svg><div class="tr-snow" aria-hidden="true">${trSnowHTML()}</div></div>`;
+      <div class="tr-stage" id="trStage"><svg class="tr-scene" id="trScene" viewBox="0 0 ${TR_G.w} ${TR_G.h}" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Ёлка желаний"><image href="tree/scene.webp?v=2" width="${TR_G.w}" height="${TR_G.h}" preserveAspectRatio="none"/><g id="trFx">${trFxSVG()}</g><g id="trGifts"></g><g id="trToys"></g><g id="trGhost"></g></svg><div class="tr-snow" aria-hidden="true">${trSnowHTML()}</div></div>`;
     $("trStage")?.classList.remove("placing");
     try { await Promise.all([trLoad(), trAssets()]); } catch (e) { const b = $("trBar"); if (b) b.innerHTML = `<p class="tr-hint"><b>Ёлка не загрузилась</b><small>${esc(humanErr(e))}</small></p>`; return; }
     if (S.view !== "tree") return;
@@ -17069,7 +17074,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     const pt = trPt(e); if (!pt) return;
     if (TRE.place) { e.preventDefault(); trDrag = true; TRE.place.x = pt[0]; TRE.place.y = pt[1]; trGhost(); return; }
     let best = null, bd = 1e9;
-    TRE.toys.forEach((t) => { const d = Math.hypot(t.x - pt[0], t.y - pt[1]); if (d < (TR_R[t.size] || 12) + 9 && d < bd) { bd = d; best = t; } });
+    TRE.toys.forEach((t) => { const d = Math.hypot(t.x - pt[0], t.y - pt[1]); if (d < (TR_R[t.size] || 11) + 9 && d < bd) { bd = d; best = t; } });
     if (best) { haptic("tap"); TRE.sel = TRE.sel === best.id ? null : best.id; trPaint(); }
     else if (TRE.sel) { TRE.sel = null; trPaint(); }
   };
@@ -17227,9 +17232,9 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     if (S.view !== "hub" || !TRE.st?.on) return;
     const forMe = (TRE.st.mine || []).filter((g) => !g.opened).length, open = TRE.st.open, B = TR_G.banner;
     const fx = B.lamps.map(([x, y], i) => `<u style="left:${x}%;top:${y}%;--d:${-((i * .41) % 3).toFixed(2)}s;--t:${(1.3 + (i % 4) * .4).toFixed(2)}s"></u>`).join("") + `<u class="st" style="left:${B.star[0]}%;top:${B.star[1]}%"></u>`;
-    const html = `<button class="tr-tile" type="button" data-trgo><span class="tr-tl-art" aria-hidden="true"><img src="tree/banner.webp?v=1" alt="" draggable="false">${fx}<span class="tr-snow">${trSnowHTML(12)}</span></span>
-      <span class="tr-tl-tx"><b>Ёлка желаний</b><small>${open ? (forMe ? `Тебе ${forMe} ${plural(forMe, "подарок", "подарка", "подарков")}. Открой!` : "Подарки открылись") : (trMine().length ? `Твоя игрушка уже на ёлке. Положи подарок другу` : `Повесь свою игрушку и положи подарок другу`)}</small>
-      <em>${open && forMe ? "Открыть подарки" : "Украсить ёлку"}${forMe ? `<i aria-label="Тебе подарков: ${forMe}">${forMe}</i>` : ""}</em></span><span class="tr-tl-n">${trCount(TRE.toys.length)} на ёлке</span></button>`;
+    const html = `<button class="tr-tile" type="button" data-trgo><span class="tr-tl-art" aria-hidden="true"><img src="tree/banner.webp?v=2" alt="" draggable="false">${fx}<span class="tr-snow">${trSnowHTML(12)}</span></span>
+      <span class="tr-tl-tx"><img class="tr-tl-logo" src="logo-dacha-mini.webp?v=2" alt="DACHA" draggable="false"><b>Ёлка желаний</b><small>${open ? (forMe ? `Тебе ${forMe} ${plural(forMe, "подарок", "подарка", "подарков")}. Открой!` : "Подарки открылись") : (trMine().length ? `Твоя игрушка уже на ёлке. Положи подарок другу` : `Повесь свою игрушку. Уже ${trCount(TRE.toys.length)}`)}</small>
+      <em>${open && forMe ? "Открыть подарки" : "Украсить ёлку"}${forMe ? `<i aria-label="Тебе подарков: ${forMe}">${forMe}</i>` : ""}</em></span></button>`;
     if (box.dataset.h !== html) { box.innerHTML = html; box.dataset.h = html; }
   };
   $("hubTree").addEventListener("click", (e) => { if (e.target.closest("[data-trgo]")) { haptic("tap"); go("tree"); } });

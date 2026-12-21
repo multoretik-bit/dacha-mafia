@@ -7,7 +7,7 @@ insert into app_flags (key, on_) values ('tree', false) on conflict do nothing;
 create table if not exists public.tree_toys (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references profiles(id) on delete cascade,
-  kind text not null check (kind in ('ball', 'drop', 'icicle', 'star', 'bell', 'cone', 'heart', 'lantern', 'pineapple', 'coconut', 'palm', 'flamingo', 'tuktuk', 'flipflops', 'surf', 'house', 'mask', 'tomato', 'coin', 'snowman')),
+  kind text not null check (kind in ('ball', 'drop', 'icicle', 'star', 'bell', 'cone', 'heart', 'lantern', 'pineapple', 'coconut', 'palm', 'flamingo', 'tuktuk', 'flipflops', 'surf', 'house', 'mask', 'tomato', 'globe', 'ticket')),
   size smallint not null check (size between 1 and 3),
   c1 text not null check (c1 ~ '^#[0-9A-Fa-f]{6}$'),
   c2 text not null check (c2 ~ '^#[0-9A-Fa-f]{6}$'),
@@ -55,13 +55,13 @@ end $$;
 
 -- контур ёлки по рисунку tree/scene.webp в координатах 400×600: высота → полуширина (из исходники карт/tree/geo.json)
 create or replace function public.tree_inside(x real, y real) returns boolean language sql immutable as $$
-  with p(i, py, pw) as (values (1, 95.8, 2.8), (2, 117.4, 19.2), (3, 139.1, 32.8), (4, 160.7, 38.2), (5, 182.4, 54.2), (6, 204.0, 52.2), (7, 225.7, 69.8), (8, 247.3, 74.8), (9, 268.9, 82.8), (10, 290.6, 100.8), (11, 312.2, 99.2), (12, 333.9, 113.8), (13, 355.5, 124.2), (14, 377.2, 122.2), (15, 398.8, 136.2), (16, 420.4, 148.2), (17, 442.1, 137.8))
-  select coalesce((select abs(x - 199.8) <= a.pw + (b.pw - a.pw) * (y - a.py) / (b.py - a.py) from p a join p b on b.i = a.i + 1 where y >= a.py and y <= b.py order by a.i limit 1), false)
+  with p(i, py, pw) as (values (1, 162.3, 1.5), (2, 181.3, 25.5), (3, 200.2, 44.5), (4, 219.2, 37.5), (5, 238.1, 51.5), (6, 257.1, 71.5), (7, 276.0, 63.5), (8, 295.0, 75.5), (9, 313.9, 95.0), (10, 332.9, 86.0), (11, 351.8, 92.5), (12, 370.8, 111.5), (13, 389.7, 118.5), (14, 408.7, 109.0), (15, 427.6, 124.5), (16, 446.5, 143.0), (17, 465.5, 135.0))
+  select coalesce((select abs(x - 197.5) <= a.pw + (b.pw - a.pw) * (y - a.py) / (b.py - a.py) from p a join p b on b.i = a.i + 1 where y >= a.py and y <= b.py order by a.i limit 1), false)
 $$;
 
 create or replace function public.tree_hang(kind_ text, size_ int, c1_ text, c2_ text, pat_ text, x_ real, y_ real, id_ uuid default null) returns uuid
 language plpgsql security definer set search_path to 'public' as $$
-declare me_ uuid := auth.uid(); r_ real := case size_ when 1 then 9 when 2 then 12 else 16 end; out_ uuid;
+declare me_ uuid := auth.uid(); r_ real := case size_ when 1 then 8 when 2 then 11 else 14 end; out_ uuid;
 begin
   if not tree_on() then raise exception 'closed'; end if;
   if now() >= tree_close_at() then raise exception 'too late'; end if;
@@ -70,7 +70,7 @@ begin
   if id_ is not null and not exists (select 1 from tree_toys where id = id_ and user_id = me_) then raise exception 'not yours'; end if;
   if id_ is null and exists (select 1 from tree_toys where user_id = me_) then raise exception 'three max'; end if;   -- одна игрушка на человека
   if exists (select 1 from tree_toys t where t.id is distinct from id_
-      and sqrt(power(t.x - x_, 2) + power(t.y - y_, 2)) < 0.8 * (r_ + case t.size when 1 then 9 when 2 then 12 else 16 end)) then raise exception 'busy place'; end if;
+      and sqrt(power(t.x - x_, 2) + power(t.y - y_, 2)) < 0.8 * (r_ + case t.size when 1 then 8 when 2 then 11 else 14 end)) then raise exception 'busy place'; end if;
   if id_ is null then
     insert into tree_toys (user_id, kind, size, c1, c2, pat, x, y) values (me_, kind_, size_, c1_, c2_, pat_, x_, y_) returning id into out_;
   else
