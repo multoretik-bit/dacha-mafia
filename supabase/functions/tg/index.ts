@@ -826,6 +826,47 @@ async function phoneNotify(req: Request, body: any) {
     reply_markup: { inline_keyboard: [[{ text: "Прочитать", web_app: { url: APP + "?v=phone&u=" + m.from_id } }]] } });
   return json({ ok: true, sent: 1 });
 }
+// 21.12 Ёлка желаний: подарок под ёлкой → получателю одно сообщение в 12 часов; 31.12 утром (pg_cron) — «подарки открылись»
+const treeOn = async () => { const { data } = await admin.from("app_flags").select("on_").eq("key", "tree").maybeSingle(); return data?.on_ === true; };
+const TREE_OPEN = Date.parse("2026-12-31T00:00:00+07:00"), TREE_CLOSE = Date.parse("2027-01-01T00:00:00+07:00");
+async function treeGiftNotify(req: Request, body: any) {
+  const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+  const { data: { user } } = await admin.auth.getUser(jwt);
+  if (!user || typeof body.id !== "string") return json({ error: "Нужно войти" }, 401);
+  if (!(await treeOn())) return json({ ok: true, sent: 0 });
+  const { data: g } = await admin.from("tree_gifts").select("id, from_id, to_id, updated_at").eq("id", body.id).maybeSingle();
+  if (!g || g.from_id !== user.id || Date.now() - new Date(g.updated_at).getTime() > 60000) return json({ ok: true, sent: 0 });
+  const { data: recent } = await admin.from("tree_gifts").select("id").eq("to_id", g.to_id).gte("notified_at", new Date(Date.now() - 12 * 3600 * 1000).toISOString()).limit(1);
+  if (recent?.length) return json({ ok: true, sent: 0 });
+  const { data: mine } = await admin.from("tree_gifts").update({ notified_at: new Date().toISOString() }).eq("id", g.id).is("notified_at", null).select("id");
+  if (!mine?.length) return json({ ok: true, sent: 0 });
+  const { data: to } = await admin.from("profiles").select("tg_id").eq("id", g.to_id).maybeSingle();
+  if (!to?.tg_id) return json({ ok: true, sent: 0 });
+  const open = Date.now() >= TREE_OPEN;
+  await tgApi("sendMessage", { chat_id: to.tg_id, text: open ? "Тебе подарок под Ёлкой желаний в DACHA. Открой и прочитай пожелание" : "Тебе положили подарок под Ёлку желаний в DACHA. Пожелание откроется 31 декабря",
+    reply_markup: { inline_keyboard: [[{ text: open ? "Открыть подарок" : "Посмотреть ёлку", web_app: { url: APP + "?v=tree" } }]] } });
+  return json({ ok: true, sent: 1 });
+}
+async function treeOpenNotify(body: any) {
+  const { data: k } = await admin.from("app_secrets").select("value").eq("name", "cron_key").maybeSingle();
+  if (!k?.value || body.key !== k.value) return json({ error: "no" }, 403);
+  if (!(await treeOn()) || Date.now() < TREE_OPEN || Date.now() >= TREE_CLOSE) return json({ ok: true, sent: 0 });
+  const { data: rows } = await admin.from("tree_gifts").select("to_id").is("opened_at", null);
+  const n = new Map<string, number>(); (rows || []).forEach((x: any) => n.set(x.to_id, (n.get(x.to_id) || 0) + 1));
+  if (!n.size) return json({ ok: true, sent: 0 });
+  const { data: ps } = await admin.from("profiles").select("id, tg_id").in("id", [...n.keys()]);
+  let sent = 0;
+  for (const p of (ps || []) as any[]) {
+    if (!p.tg_id) continue;
+    const c = n.get(p.id) || 0, w = c % 10 === 1 && c % 100 !== 11 ? "подарок" : [2, 3, 4].includes(c % 10) && ![12, 13, 14].includes(c % 100) ? "подарка" : "подарков";
+    const r: any = await tgApi("sendMessage", { chat_id: p.tg_id, text: `С наступающим! Подарки под Ёлкой желаний открылись. Тебе ${c} ${w} с пожеланиями на 2027 год`,
+      reply_markup: { inline_keyboard: [[{ text: "Открыть подарки", web_app: { url: APP + "?v=tree" } }]] } });
+    if (r?.ok) sent++;
+    await new Promise((res) => setTimeout(res, 60));
+  }
+  return json({ ok: true, sent });
+}
+
 // a snowball, a high five, a toast: one message per pair in 6 hours, only when the app was closed
 async function pokeNotify(req: Request, body: any) {
   const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
@@ -1168,6 +1209,8 @@ Deno.serve(async (req) => {
   if (body.action === "coin_notify") return coinNotify(req, body);
   if (body.action === "phone_notify") return phoneNotify(req, body);
   if (body.action === "poke_notify") return pokeNotify(req, body);
+  if (body.action === "tree_gift_notify") return treeGiftNotify(req, body);
+  if (body.action === "tree_open_notify") return treeOpenNotify(body);
   if (body.action === "world_invite") return worldInvite(req, body);
   if (body.action === "invite_cleanup") return inviteCleanup(body);
   if (body.action === "invite_answered") return inviteAnswered(req, body);

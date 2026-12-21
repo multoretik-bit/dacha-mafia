@@ -5680,6 +5680,151 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
 #blk .blk-n b { color: #fff; font-weight: 800; }
 #blk .blk-out { margin-top: 10px; padding: 8px 14px; color: rgba(255,255,255,.45); font: 700 14px/1 var(--f-body); text-decoration: underline; text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { #blk .blk-t i { animation: none; } }
+/* ========== 21.12 Ёлка желаний ========== */
+#vTree:not([hidden]) { position: fixed; inset: 0; z-index: 70; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; color: #fff; background: radial-gradient(90% 45% at 50% 92%, #2A55C9 0%, rgba(42,85,201,0) 70%), linear-gradient(180deg, #040B2E 0%, #0A1A55 52%, #13307F 100%); }
+html[data-v="tree"] .toast { z-index: 95; bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
+html[data-v="tree"] .inv-pop { bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
+.tr-top { position: relative; z-index: 3; display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 10px; padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 4px 12px; }
+.tr-back { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; }
+.tr-back svg { width: 22px; height: 22px; }
+.tr-ttl { display: grid; gap: 3px; min-width: 0; }
+.tr-ttl b { font: 800 21px/1.05 var(--f-display); letter-spacing: -.02em; }
+.tr-ttl small { font: 600 13px/1.25 var(--f-body); color: rgba(226,234,255,.74); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tr-stage { position: relative; min-height: 0; }
+.tr-stage > svg.tr-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.tr-stage.placing > svg.tr-scene { touch-action: none; cursor: crosshair; }
+.tr-snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.tr-snow i { position: absolute; top: -10px; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: .8; animation: trSnow var(--t) linear var(--d) infinite; }
+@keyframes trSnow { to { transform: translate(var(--dx), 110vh); } }
+.tr-star-g { transform-box: fill-box; transform-origin: center; animation: trGlow 3.2s ease-in-out infinite alternate; }
+@keyframes trGlow { from { opacity: .55; transform: scale(.9); } to { opacity: 1; transform: scale(1.08); } }
+.tr-tw { animation: trTw 2.8s ease-in-out var(--d) infinite alternate; }
+@keyframes trTw { from { opacity: .25; } to { opacity: 1; } }
+.tr-bulb { animation: trBulb var(--t) ease-in-out var(--d) infinite alternate; }
+@keyframes trBulb { 0% { opacity: .35; } 60% { opacity: 1; } 100% { opacity: .85; } }
+.tr-sw { transform-box: fill-box; transform-origin: 50% 0; animation: trSway var(--t) ease-in-out var(--d) infinite alternate; }
+@keyframes trSway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+.tr-toy.new > .tr-sw { animation: trDrop .9s cubic-bezier(.3,1.5,.5,1) both, trSway var(--t) ease-in-out .9s infinite alternate; }
+@keyframes trDrop { 0% { transform: translateY(-60px) rotate(-30deg); opacity: 0; } 30% { opacity: 1; } 100% { transform: rotate(-5deg); } }
+.tr-toy.sel > .tr-sw { filter: drop-shadow(0 0 3px #FFE27A) drop-shadow(0 0 7px rgba(255,226,122,.8)); }
+.tr-toy.dim { opacity: .35; }
+.tr-ghost > .tr-sw { animation: none; }
+.tr-ring { fill: none; stroke-width: 1.6; stroke-dasharray: 3 3; }
+.tr-ring.ok { stroke: #8CFFB4; } .tr-ring.bad { stroke: #FF8A8A; }
+.tr-gift.me { animation: trHop 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes trHop { 0%, 70%, 100% { transform: none; } 80% { transform: translateY(-5px); } 90% { transform: translateY(0) scaleY(.96); } }
+.tr-bar { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(180deg, rgba(9,22,74,0), rgba(9,22,74,.85) 30%); }
+.tr-bar.one { grid-template-columns: minmax(0, 1fr); }
+.tr-go { min-height: 54px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 18px; border: 0; border-radius: 99px; background: #FFC533; color: #0B1B4D; font: 800 16px/1 var(--f-body); box-shadow: 0 10px 24px -10px rgba(255,197,51,.8); }
+.tr-go svg { width: 22px; height: 22px; flex: none; }
+.tr-go:disabled { background: rgba(255,255,255,.16); color: rgba(255,255,255,.55); box-shadow: none; }
+.tr-go.ghost { background: rgba(255,255,255,.14); color: #fff; box-shadow: none; }
+.tr-gifts { position: relative; min-height: 54px; display: inline-flex; align-items: center; gap: 8px; padding: 0 18px 0 12px; border: 0; border-radius: 99px; background: rgba(255,255,255,.14); color: #fff; font: 800 15px/1 var(--f-body); }
+.tr-gifts svg { width: 30px; height: 30px; flex: none; }
+.tr-gifts i { position: absolute; top: -4px; right: -2px; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; display: grid; place-items: center; border-radius: 99px; background: #E5243B; color: #fff; font: 800 12px/1 var(--f-body); font-style: normal; box-shadow: 0 0 0 2px #0A1A55; }
+.tr-hint { display: grid; gap: 3px; min-width: 0; }
+.tr-hint b { font: 800 15px/1.2 var(--f-body); }
+.tr-hint small { font: 600 13px/1.3 var(--f-body); color: rgba(226,234,255,.75); }
+.tr-hint small.bad { color: #FFB1B1; }
+.tr-x { min-height: 48px; padding: 0 18px; border: 0; border-radius: 99px; background: rgba(255,255,255,.14); color: #fff; font: 800 14.5px/1 var(--f-body); }
+.tr-who { display: grid; grid-template-columns: 44px minmax(0, 1fr) 40px; align-items: center; gap: 12px; padding: 10px 10px 10px 12px; border-radius: 22px; background: #fff; color: #0B1B4D; box-shadow: 0 18px 34px -16px rgba(0,0,0,.6); animation: rise .25s cubic-bezier(.2,.8,.2,1); }
+.tr-who > .ava, .tr-who > .prem, .tr-who > .prem > .ava { width: 44px; height: 44px; font-size: 18px; }
+.tr-who span { display: grid; gap: 2px; min-width: 0; }
+.tr-who b { font: 800 15px/1.2 var(--f-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tr-who small { font: 600 12.5px/1.25 var(--f-body); color: #6B7392; }
+.tr-who .tr-wx { width: 40px; height: 40px; border: 0; border-radius: 50%; background: #F1F3F8; color: #0B1B4D; font: 700 20px/1 var(--f-body); }
+.tr-acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.tr-acts button { flex: 1 1 0; min-height: 44px; min-width: 0; padding: 0 12px; border: 0; border-radius: 99px; background: #EEF2FB; color: #0B1B4D; font: 800 14px/1 var(--f-body); white-space: nowrap; }
+.tr-acts button.main { background: #0A3BFF; color: #fff; }
+.tr-acts button.red { background: #FDECEE; color: #C81E33; }
+/* шторки ёлки */
+.tr-veil { position: fixed; inset: 0; z-index: 85; display: flex; align-items: flex-end; justify-content: center; background: rgba(3,8,32,.6); animation: fade .2s; }
+.tr-sheet { position: relative; width: 100%; max-width: 480px; max-height: 92dvh; display: flex; flex-direction: column; box-sizing: border-box; border-radius: 28px 28px 0 0; background: #0E1F5C; color: #fff; box-shadow: 0 -20px 50px -20px rgba(0,0,0,.6); animation: rise .3s cubic-bezier(.2,.8,.2,1); }
+.tr-sh-h { display: grid; grid-template-columns: minmax(0, 1fr) 40px; align-items: center; gap: 10px; padding: 18px 16px 8px 20px; }
+.tr-sh-h h2 { margin: 0; font: 800 20px/1.1 var(--f-display); letter-spacing: -.02em; }
+.tr-sh-x { width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; font: 700 22px/1 var(--f-body); }
+.tr-sh-b { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 4px 20px 12px; display: grid; gap: 16px; align-content: start; }
+.tr-sh-f { padding: 10px 20px calc(14px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid rgba(255,255,255,.08); display: grid; gap: 8px; }
+.tr-sh-f .tr-go { width: 100%; }
+.tr-lab { margin: 0 0 8px; font: 700 13px/1 var(--f-body); color: rgba(226,234,255,.72); }
+.tr-prev { position: relative; height: 158px; border-radius: 22px; background: radial-gradient(70% 90% at 50% 20%, #1E3C9E, #0A1747); overflow: hidden; }
+.tr-prev svg { width: 100%; height: 100%; display: block; }
+.tr-kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tr-kinds button { min-height: 76px; display: grid; justify-items: center; align-content: center; gap: 2px; padding: 6px 4px 8px; border: 0; border-radius: 16px; background: rgba(255,255,255,.08); color: #fff; font: 700 12.5px/1.1 var(--f-body); min-width: 0; }
+.tr-kinds button span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.tr-kinds svg { width: 30px; height: 40px; overflow: visible; }
+.tr-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 4px; border-radius: 99px; background: rgba(255,255,255,.08); }
+.tr-seg button { min-height: 42px; border: 0; border-radius: 99px; background: none; color: rgba(255,255,255,.8); font: 800 13.5px/1 var(--f-body); }
+.tr-seg button[aria-pressed="true"] { background: #fff; color: #0B1B4D; }
+.tr-kinds button[aria-pressed="true"], .tr-pats button[aria-pressed="true"] { background: #fff; color: #0B1B4D; }
+.tr-sw7 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.tr-sw7 button { aspect-ratio: 1; min-height: 36px; padding: 0; border: 0; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.22); }
+.tr-sw7 button[aria-pressed="true"] { box-shadow: 0 0 0 2.5px #0E1F5C, 0 0 0 5px #FFC533; }
+.tr-pats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.tr-pats button { display: grid; justify-items: center; gap: 4px; padding: 8px 2px 7px; border: 0; border-radius: 16px; background: rgba(255,255,255,.08); color: #fff; font: 700 11px/1.1 var(--f-body); min-width: 0; }
+.tr-pats svg { width: 30px; height: 30px; }
+.tr-tabs { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; margin: 0 20px 6px; border-radius: 99px; background: rgba(255,255,255,.08); }
+.tr-tabs button { min-height: 40px; border: 0; border-radius: 99px; background: none; color: rgba(255,255,255,.8); font: 800 13.5px/1 var(--f-body); white-space: nowrap; }
+.tr-tabs button[aria-selected="true"] { background: #fff; color: #0B1B4D; }
+.tr-wait { display: grid; justify-items: center; gap: 10px; padding: 8px 0 4px; text-align: center; }
+.tr-wait svg { width: min(100%, 300px); height: auto; overflow: visible; }
+.tr-wait b { font: 800 22px/1.15 var(--f-display); letter-spacing: -.02em; }
+.tr-wait p { margin: 0; max-width: 32ch; font: 600 14px/1.45 var(--f-body); color: rgba(226,234,255,.8); }
+.tr-days { display: inline-flex; align-items: baseline; gap: 8px; padding: 10px 18px; border-radius: 18px; background: rgba(255,197,51,.14); color: #FFD66B; font: 700 14px/1 var(--f-body); }
+.tr-days strong { font: 800 30px/1 var(--f-display); color: #FFC533; }
+.tr-ppl-s { width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 16px; border: 0; border-radius: 16px; background: rgba(255,255,255,.1); color: #fff; font: 600 15px/1 var(--f-body); }
+.tr-ppl-s::placeholder { color: rgba(226,234,255,.55); }
+.tr-ppl { display: grid; gap: 2px; }
+.tr-ppl button { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 56px; padding: 6px 8px; border: 0; border-radius: 16px; background: none; color: #fff; text-align: left; }
+.tr-ppl button:active { background: rgba(255,255,255,.08); }
+.tr-ppl .ava, .tr-ppl .prem, .tr-ppl .prem > .ava { width: 42px; height: 42px; font-size: 16px; }
+.tr-ppl b { font: 700 15px/1.2 var(--f-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tr-ppl em { font: 700 12px/1 var(--f-body); font-style: normal; color: #FFC533; white-space: nowrap; }
+.tr-ppl small { grid-column: 2 / -1; margin-top: -6px; font: 600 12.5px/1.3 var(--f-body); color: rgba(226,234,255,.65); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tr-to { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.tr-to .ava, .tr-to .prem, .tr-to .prem > .ava { width: 46px; height: 46px; font-size: 18px; }
+.tr-to b { font: 800 16px/1.2 var(--f-body); } .tr-to small { display: block; font: 600 12.5px/1.3 var(--f-body); color: rgba(226,234,255,.65); }
+.tr-to button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 99px; background: rgba(255,255,255,.12); color: #fff; font: 800 13px/1 var(--f-body); }
+.tr-ta { width: 100%; box-sizing: border-box; min-height: 120px; padding: 14px 16px; border: 0; border-radius: 18px; background: #fff; color: #0B1B4D; font: 600 16px/1.45 var(--f-body); resize: vertical; }
+.tr-cnt { margin: 6px 2px 0; text-align: right; font: 600 12px/1 var(--f-body); color: rgba(226,234,255,.55); }
+.tr-wrapline { display: grid; gap: 10px; }
+.tr-wrapline > svg { justify-self: center; width: 92px; height: 92px; overflow: visible; }
+
+.tr-chk { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,.07); cursor: pointer; }
+.tr-chk input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: #FFC533; }
+.tr-chk b { display: block; font: 700 14.5px/1.3 var(--f-body); } .tr-chk small { display: block; margin-top: 2px; font: 600 12.5px/1.35 var(--f-body); color: rgba(226,234,255,.65); }
+.tr-drop { min-height: 44px; border: 0; border-radius: 99px; background: none; color: #FFB1B1; font: 800 14px/1 var(--f-body); }
+.tr-sent { display: grid; gap: 2px; }
+.tr-sent button { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 60px; padding: 6px 8px; border: 0; border-radius: 16px; background: none; color: #fff; text-align: left; }
+.tr-sent .ava, .tr-sent .prem, .tr-sent .prem > .ava { width: 42px; height: 42px; font-size: 16px; }
+.tr-sent span { display: grid; gap: 3px; min-width: 0; } .tr-sent b { font: 700 15px/1.2 var(--f-body); } .tr-sent small { font: 600 12.5px/1.3 var(--f-body); color: rgba(226,234,255,.65); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tr-sent em { font: 700 12px/1 var(--f-body); font-style: normal; color: rgba(226,234,255,.6); white-space: nowrap; } .tr-sent em.ok { color: #8CFFB4; }
+.tr-boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.tr-boxes button { display: grid; justify-items: center; gap: 6px; padding: 12px 4px 10px; border: 0; border-radius: 18px; background: rgba(255,255,255,.08); color: #fff; font: 700 12.5px/1.2 var(--f-body); }
+.tr-boxes button svg { width: 64px; height: 64px; overflow: visible; }
+.tr-boxes button.done { background: rgba(255,255,255,.04); color: rgba(226,234,255,.65); }
+.tr-open { display: grid; justify-items: center; gap: 14px; text-align: center; }
+.tr-open > svg { width: 170px; height: 170px; overflow: visible; }
+.tr-lid { transition: transform .7s cubic-bezier(.3,1.4,.5,1), opacity .5s .35s; transform-box: fill-box; transform-origin: 50% 100%; }
+.tr-open.op .tr-lid { transform: translate(34px, -70px) rotate(28deg); opacity: 0; }
+.tr-card { width: 100%; box-sizing: border-box; display: grid; gap: 14px; padding: 20px 18px; border-radius: 22px; background: #FFFDF5; color: #0B1B4D; text-align: left; animation: rise .5s .25s cubic-bezier(.2,.8,.2,1) both; }
+.tr-card p { margin: 0; font: 600 17px/1.5 var(--f-body); white-space: pre-wrap; overflow-wrap: anywhere; }
+.tr-from { display: flex; align-items: center; gap: 10px; } .tr-from span { display: grid; gap: 2px; } .tr-from small { font: 600 12px/1.2 var(--f-body); color: #6B7392; } .tr-from b { font: 800 15px/1.2 var(--f-body); color: #0B1B4D; }
+.tr-from .ava, .tr-from .prem, .tr-from .prem > .ava { width: 34px; height: 34px; font-size: 14px; }
+.tr-from i { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #0B1B4D; color: #FFC533; font: 800 16px/1 var(--f-display); font-style: normal; }
+/* плитка на главной */
+.tr-tile { position: relative; width: 100%; display: grid; grid-template-columns: 86px minmax(0, 1fr); align-items: center; gap: 12px; margin: 0 0 14px; padding: 10px 16px 10px 8px; border: 0; border-radius: 26px; background: radial-gradient(80% 120% at 10% 100%, #2349B8, transparent 70%), linear-gradient(160deg, #0A1A55, #050E36); color: #fff; text-align: left; box-shadow: 0 16px 30px -18px rgba(5,14,54,.9); overflow: hidden; box-sizing: border-box; }
+.tr-tile > svg { width: 86px; height: 104px; overflow: visible; }
+.tr-tile span { display: grid; gap: 4px; min-width: 0; }
+.tr-tile b { font: 800 17px/1.1 var(--f-display); letter-spacing: -.02em; }
+.tr-tile small { font: 600 13px/1.35 var(--f-body); color: rgba(226,234,255,.78); }
+.tr-tile em { justify-self: start; margin-top: 6px; min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 99px; background: #FFC533; color: #0B1B4D; font: 800 14px/1 var(--f-body); font-style: normal; }
+.tr-tile i { position: absolute; top: 10px; left: 62px; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; display: grid; place-items: center; border-radius: 99px; background: #E5243B; color: #fff; font: 800 12px/1 var(--f-body); font-style: normal; }
+@media (max-width: 374px) { .tr-l2 { display: none; } }
+.tr-closed { display: grid; place-items: center; align-content: center; gap: 12px; padding: 24px; text-align: center; }
+.tr-closed p { margin: 0; max-width: 30ch; font: 600 15px/1.45 var(--f-body); color: rgba(226,234,255,.8); }
+@media (max-width: 370px) { .tr-tile { grid-template-columns: 70px minmax(0, 1fr); gap: 10px; } .tr-tile > svg { width: 70px; height: 88px; } .tr-tile i { left: 50px; } .tr-tile em { padding: 0 12px; } .tr-tile b { font-size: 16px; } .tr-go { font-size: 15px; padding: 0 14px; } .tr-gifts { padding: 0 14px 0 10px; } }
+@media (prefers-reduced-motion: reduce) { .tr-snow, .tr-sw, .tr-bulb, .tr-tw, .tr-star-g, .tr-gift.me, .tr-toy.new > .tr-sw { animation: none !important; } .tr-snow { display: none; } .tr-lid { transition: none; } .tr-card { animation: none; } }
 </style>
 </head>
 <body>
@@ -5732,6 +5877,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     <div id="hubActs" class="ha" hidden></div>
     <div id="hubSoon" hidden></div>
     <div id="hubPoster"></div>
+    <div id="hubTree"></div>
     <div id="hubBdays" hidden></div>
     <button class="game-tile g-fm" id="goFm" type="button"><span class="fm-rec" aria-hidden="true"><span class="fm-vinyl"><span class="fm-label"><img src="logo-dacha-mini.webp?v=2" alt=""></span></span><svg class="fm-arm" viewBox="0 0 60 100"><path d="M50 8L44 58 22 86" fill="none" stroke="#F2F4FA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="9" r="8" fill="#F2F4FA"/><path d="M15 80l11 9-7 8-10-9z" fill="#FFC83D"/></svg></span><span class="gt-code"><span class="fm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>РАДИО ДАЧИ</span><b class="gt-name">DACHA FM</b><small class="gt-next">Музыка и подкасты дачников</small><span class="fm-soon">новый альбом · Дача Мафия</span></button>
     <div class="sec-title">Ивенты</div>
@@ -5756,6 +5902,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
   </section>
 
   <section id="vFmP" hidden></section>
+  <section id="vTree" hidden></section>
 
   <!-- ALL RATINGS (from «Дачники») -->
   <section id="vRat" class="col" hidden>
@@ -6216,7 +6363,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261216130627"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261221104418"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -6647,7 +6794,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
   });
 
   /* ---------- navigation ---------- */
-  const VIEWS = ["vFmP", "vFm", "vShron", "vInbox", "vChat", "vOnline", "vGame", "vWorld", "vRat", "vCev", "vReq", "vPremium", "vPay", "vHub", "vCrew", "vSport", "vHome", "vAuth", "vProfile", "vPeople", "vMonth", "vDeck", "vPick", "vCount", "vRoles", "vLive", "vDeal", "vDone", "vCard", "vNotes", "vEvents", "vPlayer"];
+  const VIEWS = ["vFmP", "vTree", "vFm", "vShron", "vInbox", "vChat", "vOnline", "vGame", "vWorld", "vRat", "vCev", "vReq", "vPremium", "vPay", "vHub", "vCrew", "vSport", "vHome", "vAuth", "vProfile", "vPeople", "vMonth", "vDeck", "vPick", "vCount", "vRoles", "vLive", "vDeal", "vDone", "vCard", "vNotes", "vEvents", "vPlayer"];
   let profileId = null;
   const online = () => S.hostMode === "online";
   const hostView = () => {
@@ -6690,17 +6837,18 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     if (view === "pay" && S.view !== "pay") payFrom = S.view;
     if (view === "profile" && !profileId) view = "auth";
     S.view = view;
-    const id = { fmplayer: "vFmP", fm: "vFm", shron: "vShron", inbox: "vInbox", chat: "vChat", online: "vOnline", game: "vGame", world: "vWorld", ratings: "vRat", cevent: "vCev", sportlist: "vSport", sportrate: "vSport", sportorg: "vSport", requests: "vReq", premium: "vPremium", pay: "vPay", hub: "vHub", crew: "vCrew", sport: "vSport", home: "vHome", auth: "vAuth", profile: "vProfile", people: "vPeople", month: "vMonth", deck: "vDeck", host: null, card: "vCard", notes: "vNotes", events: "vEvents", player: "vPlayer" }[view] || hostView();
+    const id = { tree: "vTree", fmplayer: "vFmP", fm: "vFm", shron: "vShron", inbox: "vInbox", chat: "vChat", online: "vOnline", game: "vGame", world: "vWorld", ratings: "vRat", cevent: "vCev", sportlist: "vSport", sportrate: "vSport", sportorg: "vSport", requests: "vReq", premium: "vPremium", pay: "vPay", hub: "vHub", crew: "vCrew", sport: "vSport", home: "vHome", auth: "vAuth", profile: "vProfile", people: "vPeople", month: "vMonth", deck: "vDeck", host: null, card: "vCard", notes: "vNotes", events: "vEvents", player: "vPlayer" }[view] || hostView();
     VIEWS.forEach((v) => ($(v).hidden = v !== id));
-    $("topbar").hidden = view === "hub" || view === "fmplayer";
+    $("topbar").hidden = view === "hub" || view === "fmplayer" || view === "tree";
     fpBar(view);
     if (typeof checkBlock === "function") try { checkBlock(); } catch {}
     try { if (inTG && tg?.BackButton) view === "hub" ? tg.BackButton.hide() : tg.BackButton.show(); } catch {}
     renderTabs(view);
     try { ui2Nav(view); } catch {}
     if (id !== "vLive") stopLive();
+    if (id !== "vTree") try { trStop(); } catch {}
     ({
-      vFmP: renderFmP, vFm: renderFm, vShron: renderShron, vInbox: () => renderInbox(), vChat: () => renderChat(), vOnline: () => drawHubOnline(), vGame: () => renderGame(), vWorld: () => renderWorld(), vRat: renderRat, vCev: renderCev, vReq: renderReq, vPremium: renderPremium, vPay: renderPay, vHub: renderHub, vCrew: renderCrew, vSport: () => renderSport(),
+      vTree: renderTree, vFmP: renderFmP, vFm: renderFm, vShron: renderShron, vInbox: () => renderInbox(), vChat: () => renderChat(), vOnline: () => drawHubOnline(), vGame: () => renderGame(), vWorld: () => renderWorld(), vRat: renderRat, vCev: renderCev, vReq: renderReq, vPremium: renderPremium, vPay: renderPay, vHub: renderHub, vCrew: renderCrew, vSport: () => renderSport(),
       vHome: renderHome, vAuth: renderAuth, vProfile: renderProfile, vPeople: renderPeople, vMonth: () => { boardMonth = null; drawMonth(); }, vDeck: renderDeck,
       vPick: renderPick, vCount: renderCount, vRoles: renderRoles, vLive: renderLive, vDeal: renderDeal, vDone: renderDone,
       vCard: renderCard, vNotes: () => renderNotes(false), vEvents: renderEvents, vPlayer: renderPlayer,
@@ -9855,7 +10003,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     $("hubHello").innerHTML = me ? "" : loginPrompt();
     try { ui2Home(); } catch {}
     setTimeout(autoHere, 2500);
-    drawCrewBtn(); drawWeek(); drawHubGames(); drawBalPill(); drawHubOnline(); startInvites().then(() => { drawHubInvites(); startDM(); refreshBell(); });
+    drawCrewBtn(); drawWeek(); drawHubGames(); drawBalPill(); drawHubOnline(); drawTreeTile().catch(() => {}); startInvites().then(() => { drawHubInvites(); startDM(); refreshBell(); });
     $("hubPrem").hidden = !me || isPremium(me);
     if (!me) return;
     const need = [];
@@ -16714,6 +16862,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     if (deep === "events") startView = "events";
     if (deep === "mafia") startView = "home";
     if (deep === "fm") startView = "fm";
+    if (deep === "tree") startView = "tree";
     if (deep === "premium" || deep === "requests") startView = deep;
     if (deep === "coins" || deep === "fund" || deep === "pay") { const t0 = Date.now(); const soon = () => (me ? openCoins() : Date.now() - t0 < 15000 && setTimeout(soon, 500)); setTimeout(soon, 1200); }
     if (deep === "phone") { const pu = new URLSearchParams(location.search).get("u"), t0 = Date.now(); const soon = () => (me && FN.on && people.length ? fonOpen(people.some((x) => x.id === pu) ? pu : null) : Date.now() - t0 < 15000 && setTimeout(soon, 500)); setTimeout(soon, 1200); }
@@ -16757,6 +16906,370 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     if (startView !== "hub") navStack.push({ v: "hub" });
     if (startView === "fmplayer") navStack.push({ v: "fm" });
   };
+  /* =================== 21.12 Ёлка желаний: общая ёлка с игрушками дачников и подарки-пожелания, которые откроются 31 декабря =================== */
+  const TRE = { on: null, toys: [], st: null, chan: null, place: null, sel: null, skew: 0, tile: 0, busy: false };
+  const TR_END = Date.parse("2027-01-15T00:00:00+07:00");   // после праздников ёлка уходит с главной
+  const TR_PAL = ["#E5243B", "#FF7A1A", "#FFC533", "#F3E2B3", "#7ED957", "#13A36B", "#19B5C9", "#4DA3FF", "#2A4BFF", "#8A4DFF", "#FF5FA8", "#FFFFFF", "#C9D1DE", "#0B1B4D"];
+  const TR_KIND = [["ball", "Шар"], ["drop", "Капля"], ["icicle", "Сосулька"], ["star", "Звезда"], ["bell", "Колокольчик"], ["cone", "Шишка"]];
+  const TR_PAT = [["none", "Гладкий"], ["stripe", "Полоски"], ["dots", "Горошек"], ["snow", "Снежинки"], ["zig", "Зигзаг"]];
+  const TR_SIZE = [[1, "Маленькая"], [2, "Средняя"], [3, "Большая"]];
+  const TR_R = { 1: 7, 2: 10, 3: 14 };
+  const trHex = (c, d) => (/^#[0-9a-f]{6}$/i.test(c || "") ? c : d);
+  const trHash = (s) => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
+  const trNow = () => Date.now() + TRE.skew;
+  const trInside = (x, y) => y >= 104 && y <= 596 && Math.abs(x - 200) <= 10 + (y - 96) * 158 / 504;
+  const trFree = (x, y, size, skip) => TRE.toys.every((t) => t.id === skip || Math.hypot(t.x - x, t.y - y) >= 0.8 * (TR_R[size] + TR_R[t.size]));
+  const trStarPath = (ro, ri, cy = 0) => Array.from({ length: 10 }, (_, i) => { const a = (-90 + i * 36) * Math.PI / 180, r = i % 2 ? ri : ro; return `${i ? "L" : "M"}${(Math.cos(a) * r).toFixed(2)} ${(cy + Math.sin(a) * r).toFixed(2)}`; }).join("") + "Z";
+  const TR_SHAPE = { ball: "M10 0A10 10 0 1 1 -10 0A10 10 0 1 1 10 0Z", drop: "M0 -15C4 -9.5 10 -3 10 3.5A10 10 0 0 1 -10 3.5C-10 -3 -4 -9.5 0 -15Z", icicle: "M-5.5 -11.5H5.5L3 4 0 21 -3 4Z",
+    star: trStarPath(12.5, 5.4, 1), bell: "M-8 6.5C-8 -2 -6 -9.5 0 -9.5S8 -2 8 6.5L10.5 9H-10.5Z", cone: "M0 -12C7 -10.5 9.5 -1 7 7.5 5.5 12.5 -5.5 12.5 -7 7.5 -9.5 -1 -7 -10.5 0 -12Z" };
+  const TR_TOP = { ball: -10, drop: -15, icicle: -11.5, star: -11.5, bell: -9.5, cone: -12 };
+  const trDefs = () => {
+    let d = document.getElementById("trDefs"); if (d) return d.querySelector("defs");
+    d = document.createElementNS("http://www.w3.org/2000/svg", "svg"); d.id = "trDefs"; d.setAttribute("aria-hidden", "true"); d.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+    d.innerHTML = `<defs><radialGradient id="trShade" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></radialGradient>
+      <linearGradient id="trCap" x1="0" x2="1"><stop offset="0" stop-color="#8A6A1E"/><stop offset=".45" stop-color="#FFE59A"/><stop offset="1" stop-color="#9C7A26"/></linearGradient>
+      <linearGradient id="trTierG" x1="0" x2="1"><stop offset="0" stop-color="#27B877"/><stop offset=".48" stop-color="#138A55"/><stop offset="1" stop-color="#0A5536"/></linearGradient>
+      <linearGradient id="trTrunk" x1="0" x2="1"><stop offset="0" stop-color="#8C5A33"/><stop offset="1" stop-color="#4A2A15"/></linearGradient>
+      <linearGradient id="trGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F9FF"/><stop offset="1" stop-color="#B7CFEE"/></linearGradient>
+      <radialGradient id="trGlow"><stop offset="0" stop-color="#FFE27A" stop-opacity=".95"/><stop offset=".35" stop-color="#FFC533" stop-opacity=".45"/><stop offset="1" stop-color="#FFC533" stop-opacity="0"/></radialGradient>
+      <linearGradient id="trStarG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1B0"/><stop offset=".5" stop-color="#FFC533"/><stop offset="1" stop-color="#E08A00"/></linearGradient></defs>`;
+    document.body.append(d); return d.querySelector("defs");
+  };
+  const trFill = (t) => {
+    const c1 = trHex(t.c1, "#E5243B"), c2 = trHex(t.c2, "#FFFFFF");
+    if (!t.pat || t.pat === "none") return c1;
+    const id = `tp-${t.pat}-${c1.slice(1)}-${c2.slice(1)}`, defs = trDefs();
+    if (!defs.querySelector("#" + id)) defs.insertAdjacentHTML("beforeend", {
+      stripe: `<pattern id="${id}" patternUnits="userSpaceOnUse" width="20" height="7" patternTransform="rotate(-24)"><rect width="20" height="7" fill="${c1}"/><rect width="20" height="2.6" fill="${c2}"/></pattern>`,
+      dots: `<pattern id="${id}" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" fill="${c1}"/><circle cx="3" cy="3" r="1.35" fill="${c2}"/></pattern>`,
+      snow: `<pattern id="${id}" patternUnits="userSpaceOnUse" width="10" height="10"><rect width="10" height="10" fill="${c1}"/><path d="M5 2.2v5.6M2.6 3.6l4.8 2.8M2.6 6.4l4.8-2.8" stroke="${c2}" stroke-width=".85" stroke-linecap="round"/></pattern>`,
+      zig: `<pattern id="${id}" patternUnits="userSpaceOnUse" width="8" height="7"><rect width="8" height="7" fill="${c1}"/><path d="M0 4.6l2-2.4 2 2.4 2-2.4 2 2.4" fill="none" stroke="${c2}" stroke-width="1.4" stroke-linejoin="round"/></pattern>`,
+    }[t.pat] || "");
+    return `url(#${id})`;
+  };
+  // игрушка в своих координатах: центр (0,0), размер «средней» = 10; сверху колпачок, петля и нитка к ветке
+  const trBody = (t) => {
+    const k = TR_SHAPE[t.kind] ? t.kind : "ball", d = TR_SHAPE[k], top = TR_TOP[k], c2 = trHex(t.c2, "#FFFFFF");
+    const extra = k === "bell" ? `<circle cx="0" cy="10.6" r="2.4" fill="${c2}"/>`
+      : k === "cone" ? `<path d="M-3.5 -8.5q3.5 2.2 7 0M-5.6 -3.8q5.6 3 11.2 0M-6.6 1.2q6.6 3.4 13.2 0M-5.8 6.2q5.8 3.2 11.6 0" fill="none" stroke="${c2}" stroke-width="1.15" stroke-linecap="round" opacity=".9"/>`
+      : k === "star" ? `<path d="${trStarPath(5.6, 2.4, 1)}" fill="${c2}" opacity=".92"/>`
+      : k === "icicle" ? `<path d="M-4.6 -6.5l9.2 3M-3.4 -1.5l6.8 2.4M-2.2 3.6l4.4 1.6" stroke="${c2}" stroke-width="1.3" stroke-linecap="round" opacity=".85"/>` : "";
+    const hy = k === "drop" ? -1 : -3.8;
+    const hl = k === "icicle" ? `<path d="M-3.4 -9.6L-1.3 4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>` : k === "star" ? `<path d="M-2 -7.5l1.6-3" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".6"/>`
+      : `<ellipse cx="-3.7" cy="${hy}" rx="2.7" ry="1.6" transform="rotate(-35 -3.7 ${hy})" fill="#fff" opacity=".62"/>`;
+    return `<path d="M0 ${top - 5.6}V${top - 12}" stroke="#DCE6F8" stroke-width=".7" opacity=".85"/><circle cx="0" cy="${top - 4.3}" r="1.5" fill="none" stroke="#E8C766" stroke-width=".9"/>`
+      + `<rect x="-2.9" y="${top - 3.3}" width="5.8" height="3.9" rx="1" fill="url(#trCap)"/><path d="${d}" fill="${trFill(t)}"/>${extra}<path d="${d}" fill="url(#trShade)"/>${hl}`;
+  };
+  const trToyG = (t, cls = "", sc = null) => { const h = trHash(t.id || "x");
+    return `<g class="tr-toy${cls}" data-toy="${esc(t.id || "")}" transform="translate(${(+t.x).toFixed(1)} ${(+t.y).toFixed(1)})"><g class="tr-sw" style="--d:${-(h % 50) / 10}s;--t:${(3 + (h % 19) / 10).toFixed(1)}s"><g transform="scale(${(sc || TR_R[t.size] / 10 || 1).toFixed(2)})">${trBody(t)}</g></g></g>`; };
+  const trMini = (t) => `<svg viewBox="-17 -24 34 44" aria-hidden="true"><g transform="translate(0 3) scale(1.3)">${trBody(t)}</g></svg>`;
+
+  // ---------- ёлка: ярусы с зубчатым низом, снег на лапах, гирлянда, звезда, ствол, сугроб ----------
+  const TR_TIERS = [[64, 196, 68, 4], [126, 298, 106, 5], [204, 400, 136, 6], [288, 504, 160, 7], [378, 612, 186, 8]];
+  const trTips = (y1, w, n) => Array.from({ length: n + 1 }, (_, i) => [200 - w + (2 * w / n) * i, y1 + 4 + 7 * Math.sin(Math.PI * i / n)]);
+  const trTierPath = ([y0, y1, w, n]) => {
+    const T = trTips(y1, w, n), h = y1 - y0;
+    let d = `M200 ${y0}C${200 - w * .22} ${y0 + h * .3} ${200 - w * .86} ${y1 - h * .22} ${T[0][0].toFixed(1)} ${T[0][1].toFixed(1)}`;
+    for (let i = 1; i <= n; i++) { const m = (T[i - 1][0] + T[i][0]) / 2; d += `Q${m.toFixed(1)} ${(y1 - 9).toFixed(1)} ${T[i][0].toFixed(1)} ${T[i][1].toFixed(1)}`; }
+    return d + `C${200 + w * .86} ${y1 - h * .22} ${200 + w * .22} ${y0 + h * .3} 200 ${y0}Z`;
+  };
+  const trHW = (y) => 10 + (y - 96) * 158 / 504;
+  const trTreeSVG = () => {
+    const tiers = TR_TIERS.map((t) => {
+      const [y0, y1, w, n] = t, d = trTierPath(t), T = trTips(y1, w, n);
+      const veins = T.map(([x, y], j) => j === 0 || j === n ? "" : `<path d="M${(200 + (x - 200) * .18).toFixed(1)} ${(y0 + (y1 - y0) * .42).toFixed(1)}Q${(200 + (x - 200) * .55).toFixed(1)} ${(y1 - (y1 - y0) * .16).toFixed(1)} ${x.toFixed(1)} ${(y - 8).toFixed(1)}"/>`).join("");
+      const snow = T.slice(1).map(([x, y], j) => { const [px, py] = T[j], m = (px + x) / 2; return `<path d="M${(px + 3).toFixed(1)} ${(py - 6).toFixed(1)}Q${m.toFixed(1)} ${(y1 - 15).toFixed(1)} ${(x - 3).toFixed(1)} ${(y - 6).toFixed(1)}" opacity="${m < 200 ? ".95" : ".7"}"/>`; }).join("");
+      return { d, body: `<path d="${d}" fill="url(#trTierG)"/><g fill="none" stroke="#3CCB85" stroke-width="2.2" stroke-linecap="round" opacity=".3">${veins}</g><g fill="none" stroke="#F4FAFF" stroke-width="4.2" stroke-linecap="round">${snow}</g>` };
+    });
+    let out = "";
+    for (let i = tiers.length - 1; i >= 0; i--) { if (i < tiers.length - 1) out += `<path d="${tiers[i].d}" transform="translate(0 8)" fill="#032A19" opacity=".55"/>`; out += tiers[i].body; }
+    // гирлянда: провисающие нити с лампочками
+    const BULB = ["#FFD34D", "#FF5A5A", "#5AC8FF", "#9BFF7A", "#FF8AE2"];
+    let gar = "", bi = 0;
+    [[168, -1], [262, 1], [356, -1], [454, 1], [552, -1]].forEach(([y, dir]) => {
+      const yl = y - 12 * dir, yr = y + 12 * dir, xl = 200 - trHW(yl) * .98, xr = 200 + trHW(yr) * .98, cy = (yl + yr) / 2 + 34;
+      gar += `<path d="M${xl.toFixed(1)} ${yl}Q200 ${cy} ${xr.toFixed(1)} ${yr}" fill="none" stroke="#0D2A1B" stroke-width="1.1" opacity=".75"/>`;
+      const n = Math.max(4, Math.round((xr - xl) / 26));
+      for (let k = 1; k < n; k++) { const t = k / n, x = (1 - t) * (1 - t) * xl + 2 * t * (1 - t) * 200 + t * t * xr, yy = (1 - t) * (1 - t) * yl + 2 * t * (1 - t) * cy + t * t * yr, c = BULB[bi++ % BULB.length];
+        gar += `<g class="tr-bulb" style="--d:${-((bi * 0.37) % 3).toFixed(2)}s;--t:${(1.4 + (bi % 5) * .35).toFixed(2)}s"><circle cx="${x.toFixed(1)}" cy="${(yy + 3).toFixed(1)}" r="7" fill="${c}" opacity=".22"/><circle cx="${x.toFixed(1)}" cy="${(yy + 3).toFixed(1)}" r="3" fill="${c}"/><circle cx="${(x - .9).toFixed(1)}" cy="${(yy + 2).toFixed(1)}" r=".9" fill="#fff" opacity=".85"/></g>`; }
+    });
+    const stars = Array.from({ length: 40 }, (_, i) => { const x = (i * 97 + 13) % 400, y = 26 + ((i * 53) % 360); if (y > 60 && Math.abs(x - 200) < trHW(y) + 26) return ""; return `<circle class="tr-tw" style="--d:${-(i % 9) * .4}s" cx="${x}" cy="${y}" r="${((i % 3) * .5 + .8).toFixed(1)}" fill="#fff"/>`; }).join("");
+    return `${stars}
+      <path d="M-40 640C40 612 120 626 200 618C280 610 350 624 440 608V800H-40Z" fill="url(#trGround)"/>
+      <path d="M-40 640C40 612 120 626 200 618C280 610 350 624 440 608" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+      <ellipse cx="200" cy="628" rx="120" ry="12" fill="#9DB8DE" opacity=".55"/>
+      <path d="M184 596H216L219 632Q200 638 181 632Z" fill="url(#trTrunk)"/>
+      ${out}<g>${gar}</g>
+      <g class="tr-star-g"><circle cx="200" cy="52" r="40" fill="url(#trGlow)"/></g>
+      <path d="${trStarPath(24, 10.5)}" transform="translate(200 54)" fill="url(#trStarG)" stroke="#FFF3C4" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M-5 -10L-2 -17" transform="translate(200 54)" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>`;
+  };
+  // ---------- подарки ----------
+  const trBox = (w, h, wrap, rib, lidCls = "") => { const W = trHex(wrap, "#E5243B"), R = trHex(rib, "#FFC533");
+    return `<ellipse cx="0" cy="1" rx="${(w * .62).toFixed(1)}" ry="3.5" fill="#000" opacity=".16"/><rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}" rx="2.5" fill="${W}"/><rect x="${(w / 2 - w * .3).toFixed(1)}" y="${-h}" width="${(w * .3).toFixed(1)}" height="${h}" fill="#000" opacity=".16"/>`
+      + `<rect x="-2.8" y="${-h}" width="5.6" height="${h}" fill="${R}"/>`
+      + `<g class="${lidCls}"><rect x="${-w / 2 - 2.5}" y="${-h - 8}" width="${w + 5}" height="9" rx="2.5" fill="${W}"/><rect x="${-w / 2 - 2.5}" y="${-h - 8}" width="${w + 5}" height="3" rx="1.5" fill="#fff" opacity=".22"/><rect x="${(w / 2 - w * .28).toFixed(1)}" y="${-h - 8}" width="${(w * .28 + 2.5).toFixed(1)}" height="9" fill="#000" opacity=".12"/>`
+      + `<rect x="-2.8" y="${-h - 8}" width="5.6" height="9" fill="${R}"/>`
+      + `<path d="M0 ${-h - 8}C-6 ${-h - 19} -15 ${-h - 15} -11 ${-h - 9}C-8 ${-h - 6} -4 ${-h - 7} 0 ${-h - 8}ZM0 ${-h - 8}C6 ${-h - 19} 15 ${-h - 15} 11 ${-h - 9}C8 ${-h - 6} 4 ${-h - 7} 0 ${-h - 8}Z" fill="${R}"/><circle cx="0" cy="${-h - 8}" r="2.8" fill="${R}"/><circle cx="-.8" cy="${-h - 8.8}" r="1" fill="#fff" opacity=".5"/></g>`; };
+  const TR_SLOTS = (() => { const a = []; [[640, 8, 46], [676, 7, 52], [716, 6, 58]].forEach(([y, n, gap], row) => { for (let i = 0; i < n; i++) a.push({ x: 200 + (i - (n - 1) / 2) * gap + (row % 2 ? 8 : -6), y, row }); }); return a.sort((p, q) => p.row - q.row || Math.abs(p.x - 200) - Math.abs(q.x - 200)); })();
+  const trGiftsSVG = () => {
+    const u = (TRE.st?.under || []).slice(0, TR_SLOTS.length), pick = u.map((g, i) => ({ g, s: TR_SLOTS[i], h: trHash(i + (g.w || "") + (g.r || "")) }));
+    return pick.sort((a, b) => a.s.y - b.s.y).map(({ g, s, h }) => { const w = 28 + h % 14, hh = 22 + (h >> 4) % 12;
+      return `<g class="tr-gift${g.me ? " me" : ""}" transform="translate(${s.x.toFixed(1)} ${s.y})">${trBox(w, hh, g.w, g.r)}${g.me ? `<path d="M${w / 2 - 2} ${-hh - 18}l2.2 4.4 4.8.7-3.5 3.4.8 4.8-4.3-2.3-4.3 2.3.8-4.8-3.5-3.4 4.8-.7z" fill="#FFE27A"/>` : ""}</g>`; }).join("")
+      + ((TRE.st?.total || 0) > TR_SLOTS.length ? `<g transform="translate(352 744)"><rect x="-26" y="-14" width="52" height="24" rx="12" fill="#0B1B4D" opacity=".85"/><text x="0" y="3" text-anchor="middle" fill="#fff" font-size="12" font-weight="800" font-family="Manrope, sans-serif">+${TRE.st.total - TR_SLOTS.length}</text></g>` : "");
+  };
+  const TR_IC = {
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+    hang: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v4"/><rect x="9.5" y="6" width="5" height="3" rx="1" fill="currentColor" stroke="none"/><circle cx="12" cy="15" r="6.5"/><path d="M8.5 13.5c1.5-1.5 4-1.8 5.5-.8"/></svg>',
+    gift: (w = "#E5243B", r = "#FFC533") => `<svg viewBox="-24 -40 48 44" aria-hidden="true">${trBox(30, 22, w, r)}</svg>`,
+  };
+  const trCount = (n) => `${n} ${plural(n, "игрушка", "игрушки", "игрушек")}`;
+  const trDaysLeft = () => Math.max(0, Math.ceil((Date.parse(TRE.st?.open_at || "2026-12-31T00:00:00+07:00") - trNow()) / 86400000));
+  const trLate = () => trNow() >= Date.parse(TRE.st?.close_at || "2027-01-01T00:00:00+07:00");
+  const trErr = (e) => { const m = e?.message || "";
+    return /closed/.test(m) ? "Ёлка пока закрыта" : /too late/.test(m) ? "2026 год закончился: ёлку уже нарядили" : /not on tree/.test(m) ? "Повесь игрушку на саму ёлку" : /three max/.test(m) ? "У тебя уже 3 игрушки. Перевесь или сними одну"
+      : /busy place/.test(m) ? "Тут уже висит игрушка. Выбери место посвободнее" : /empty/.test(m) ? "Напиши пожелание" : /bad person/.test(m) ? "Этому дачнику подарок положить нельзя" : /too fast/.test(m) ? "Не так быстро, подожди минуту"
+      : /cannot/.test(m) ? "Подарок уже открыли, его не забрать" : /not yours/.test(m) ? "Это не твоя игрушка" : "Не получилось: " + humanErr(e); };
+
+  // ---------- данные ----------
+  const trOn = async () => { if (TRE.on !== null) return TRE.on; if (!sb || !me) return false; const { data } = await sb.rpc("tree_on"); TRE.on = data === true; return TRE.on; };
+  const trLoad = async () => {
+    const [{ data: st, error: e1 }, { data: toys, error: e2 }] = await Promise.all([sb.rpc("tree_state"), sb.from("tree_toys").select("id, user_id, kind, size, c1, c2, pat, x, y, created_at").order("created_at")]);
+    if (e1 || e2) throw e1 || e2;
+    TRE.st = st || { on: false }; TRE.on = !!TRE.st.on; TRE.toys = toys || [];
+    if (st?.now) TRE.skew = Date.parse(st.now) - Date.now();
+  };
+  const trStop = () => { if (TRE.chan) { try { sb.removeChannel(TRE.chan); } catch {} TRE.chan = null; } TRE.place = null; TRE.sel = null; document.querySelectorAll(".tr-veil").forEach((x) => x.remove()); };
+  const trListen = () => {
+    if (TRE.chan || !sb) return;
+    let t = 0; const again = (fresh) => { clearTimeout(t); t = setTimeout(async () => { if (S.view !== "tree") return; const was = new Set(TRE.toys.map((x) => x.id)); try { await trLoad(); } catch { return; } trPaint(fresh ? TRE.toys.filter((x) => !was.has(x.id)).map((x) => x.id) : []); }, 400); };
+    TRE.chan = sb.channel("tree-toys").on("postgres_changes", { event: "*", schema: "public", table: "tree_toys" }, (p) => again(p.eventType === "INSERT")).subscribe();
+  };
+
+  // ---------- экран ----------
+  const trSnowHTML = () => Array.from({ length: 22 }, (_, i) => `<i style="--x:${(i * 41 + 7) % 100}%;--d:${-((i * 0.83) % 9).toFixed(2)}s;--t:${(8 + (i * 1.3) % 6).toFixed(1)}s;--s:${2 + (i % 3)}px;--dx:${(i % 2 ? 1 : -1) * (10 + i % 20)}px"></i>`).join("");
+  const renderTree = async () => {
+    const box = $("vTree"); if (!box) return;
+    if (!me) return go("auth");
+    trDefs(); TRE.place = null; TRE.sel = null;
+    if (!$("trScene")) box.innerHTML = `<div class="tr-top"><button class="tr-back" type="button" data-trback aria-label="Назад">${TR_IC.back}</button><div class="tr-ttl"><b>Ёлка желаний</b><small>Загружаю ёлку…</small></div></div>
+      <div class="tr-stage" id="trStage"><div class="tr-snow" aria-hidden="true">${trSnowHTML()}</div>
+        <svg class="tr-scene" id="trScene" viewBox="0 20 400 740" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Ёлка желаний"><g id="trTree">${trTreeSVG()}</g><g id="trGifts"></g><g id="trToys"></g><g id="trGhost"></g></svg></div>
+      <div class="tr-bar one" id="trBar"></div>`;
+    $("trStage")?.classList.remove("placing");
+    try { await trLoad(); } catch (e) { const b = $("trBar"); if (b) b.innerHTML = `<p class="tr-hint"><b>Ёлка не загрузилась</b><small>${esc(humanErr(e))}</small></p>`; return; }
+    if (S.view !== "tree") return;
+    if (!TRE.st.on) { box.innerHTML = `<div class="tr-top"><button class="tr-back" type="button" data-trback aria-label="Назад">${TR_IC.back}</button><div class="tr-ttl"><b>Ёлка желаний</b></div></div><div class="tr-closed"><p>Ёлку ещё наряжают. Скоро она появится здесь у всех.</p></div><div></div>`; return; }
+    trPaint(); trListen();
+  };
+  const trPaint = (fresh = []) => {
+    if (S.view !== "tree" || !$("trToys")) return;
+    const sub = document.querySelector("#vTree .tr-ttl small"); if (sub) sub.textContent = `${trCount(TRE.toys.length)} · ${TRE.st?.open ? "подарки открылись" : "подарки откроются 31 декабря"}`;
+    $("trToys").innerHTML = [...TRE.toys].sort((a, b) => a.y - b.y).map((t) => trToyG(t, `${fresh.includes(t.id) ? " new" : ""}${TRE.sel === t.id ? " sel" : ""}${TRE.place?.id === t.id ? " dim" : ""}`)).join("");
+    $("trGifts").innerHTML = trGiftsSVG();
+    trGhost(); trBar();
+  };
+  const trMine = () => TRE.toys.filter((t) => t.user_id === me?.id);
+  const trBar = () => {
+    const bar = $("trBar"); if (!bar) return;
+    const st = TRE.st || {}, late = trLate(), mineN = trMine().length, forMe = (st.mine || []).filter((g) => !g.opened).length;
+    if (TRE.place) {
+      const p = TRE.place, ok = p.x != null && trInside(p.x, p.y) && trFree(p.x, p.y, p.t.size, p.id);
+      bar.className = "tr-bar";
+      bar.innerHTML = p.x == null ? `<p class="tr-hint"><b>Нажми на ёлку, куда повесить</b><small>Потом можно сдвинуть пальцем</small></p><button class="tr-x" type="button" data-trcancel>Отмена</button>`
+        : ok ? `<button class="tr-go" type="button" data-trhere>${TR_IC.hang}Повесить сюда</button><button class="tr-x" type="button" data-trcancel>Отмена</button>`
+        : `<p class="tr-hint"><b>Сюда не получится</b><small class="bad">${trInside(p.x, p.y) ? "Тут уже висит игрушка. Сдвинь чуть в сторону" : "Повесь на ветки ёлки"}</small></p><button class="tr-x" type="button" data-trcancel>Отмена</button>`;
+      return;
+    }
+    if (TRE.sel) {
+      const t = TRE.toys.find((x) => x.id === TRE.sel); if (!t) { TRE.sel = null; return trBar(); }
+      const p = personOf(t.user_id), mine = t.user_id === me?.id, kind = (TR_KIND.find((k) => k[0] === t.kind) || TR_KIND[0])[1];
+      const day = new Date(t.created_at).toLocaleDateString("ru-RU", { day: "numeric", month: "long", timeZone: "Asia/Bangkok" });
+      bar.className = "tr-bar one";
+      bar.innerHTML = `<div class="tr-who">${avaP({ ...p, id: t.user_id })}<span><b>${mine ? "Твоя игрушка" : esc(p.nick || "Дачник")}</b><small>${esc(kind)} · на ёлке с ${day}</small></span><button class="tr-wx" type="button" data-trunsel aria-label="Закрыть">×</button>
+        <div class="tr-acts">${mine && !late ? `<button class="main" type="button" data-tredit>Изменить</button><button type="button" data-trmove>Перевесить</button><button class="red" type="button" data-trdel>Снять</button>`
+          : `<button class="main" type="button" data-trprof="${esc(t.user_id)}">Профиль</button>${canGrant && !mine ? `<button class="red" type="button" data-trdel>Снять</button>` : ""}`}</div></div>`;
+      return;
+    }
+    bar.className = late ? "tr-bar one" : "tr-bar";
+    const gifts = `<button class="tr-gifts" type="button" data-trgifts aria-label="Подарки${forMe ? `, тебе ${forMe}` : ""}"${late ? ' style="justify-content:center"' : ""}>${TR_IC.gift()}Подарки${forMe ? `<i>${forMe}</i>` : ""}</button>`;
+    bar.innerHTML = late ? gifts
+      : `${mineN >= 3 ? `<p class="tr-hint"><b>Твои 3 игрушки на ёлке</b><small>Нажми на свою, чтобы изменить</small></p>` : `<button class="tr-go" type="button" data-trnew>${TR_IC.hang}${mineN ? "Ещё игрушка" : `Повесить<span class="tr-l2"> игрушку</span>`}</button>`}${gifts}`;
+  };
+  const trGhost = () => {
+    const g = $("trGhost"); if (!g) return;
+    const p = TRE.place; if (!p || p.x == null) { g.innerHTML = ""; return; }
+    const ok = trInside(p.x, p.y) && trFree(p.x, p.y, p.t.size, p.id), r = TR_R[p.t.size] * 1.9;
+    g.innerHTML = `<circle class="tr-ring ${ok ? "ok" : "bad"}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r.toFixed(1)}"/>${trToyG({ ...p.t, id: "ghost", x: p.x, y: p.y }, " tr-ghost")}`;
+  };
+  const trPt = (e) => { const sv = $("trScene"), m = sv?.getScreenCTM(); if (!m) return null; const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()); return [q.x, q.y]; };
+  let trDrag = false;
+  const trDown = (e) => {
+    const pt = trPt(e); if (!pt) return;
+    if (TRE.place) { e.preventDefault(); trDrag = true; TRE.place.x = pt[0]; TRE.place.y = pt[1]; trGhost(); return; }
+    let best = null, bd = 1e9;
+    TRE.toys.forEach((t) => { const d = Math.hypot(t.x - pt[0], t.y - pt[1]); if (d < TR_R[t.size] + 9 && d < bd) { bd = d; best = t; } });
+    if (best) { haptic("tap"); TRE.sel = TRE.sel === best.id ? null : best.id; trPaint(); }
+    else if (TRE.sel) { TRE.sel = null; trPaint(); }
+  };
+  const trMoveP = (e) => { if (!TRE.place || !trDrag) return; const pt = trPt(e); if (!pt) return; TRE.place.x = pt[0]; TRE.place.y = pt[1]; trGhost(); };
+  const trUp = () => { if (!TRE.place || !trDrag) return; trDrag = false; trBar(); };
+  const trHang = async () => {
+    const p = TRE.place; if (!p || TRE.busy) return; TRE.busy = true;
+    const { data, error } = await sb.rpc("tree_hang", { kind_: p.t.kind, size_: p.t.size, c1_: p.t.c1, c2_: p.t.c2, pat_: p.t.pat, x_: +p.x.toFixed(1), y_: +p.y.toFixed(1), id_: p.id || null });
+    TRE.busy = false;
+    if (error) return toast(trErr(error));
+    haptic("card"); TRE.place = null; $("trStage")?.classList.remove("placing");
+    try { await trLoad(); } catch {}
+    trPaint([data]); toast(p.id ? "Игрушка перевешена" : "Игрушка на ёлке");
+  };
+  const trStartPlace = (t, id = null) => { TRE.sel = null; TRE.place = { t, id, x: null, y: null }; $("trStage")?.classList.add("placing"); trPaint(); };
+
+  // ---------- шторки ----------
+  const trSheet = (title, body, foot) => {
+    document.querySelectorAll(".tr-veil").forEach((x) => x.remove());
+    const v = document.createElement("div"); v.className = "tr-veil";
+    v.innerHTML = `<div class="tr-sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="tr-sh-h"><h2>${esc(title)}</h2><button class="tr-sh-x" type="button" data-trshx aria-label="Закрыть">×</button></div><div class="tr-sh-b">${body}</div><div class="tr-sh-f"${foot ? "" : " hidden"}>${foot || ""}</div></div>`;
+    v.addEventListener("click", (e) => { if (e.target === v || e.target.closest("[data-trshx]")) v.remove(); });
+    document.body.append(v); return v;
+  };
+  // ---------- редактор игрушки ----------
+  const trEditor = (base = null) => {
+    const ed = base ? { kind: base.kind, size: base.size, c1: base.c1, c2: base.c2, pat: base.pat } : { kind: "ball", size: 2, c1: TR_PAL[trHash(me.id) % 11], c2: "#FFFFFF", pat: "none" };
+    const sw = (k) => `<div class="tr-sw7" role="radiogroup" aria-label="${k === "c1" ? "Цвет" : "Второй цвет"}">${TR_PAL.map((c) => `<button type="button" role="radio" data-tred="${k}" data-v="${c}" style="--c:${c}" aria-pressed="${ed[k] === c}" aria-checked="${ed[k] === c}" aria-label="${c}"></button>`).join("")}</div>`;
+    const body = () => { const s = TR_R[ed.size] / 10 * 1.7;
+      return `<div class="tr-prev"><svg viewBox="-60 -40 120 80" aria-hidden="true"><path d="M-70 -34Q0 -22 70 -36" stroke="#138A55" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-70 -34Q0 -24 70 -37" stroke="#3CCB85" stroke-width="2" fill="none" opacity=".5"/>
+        ${trToyG({ ...ed, id: "prev", x: 0, y: -29 + (-TR_TOP[ed.kind] + 12) * s }, "", s)}</svg></div>
+      <div><p class="tr-lab">Форма</p><div class="tr-kinds">${TR_KIND.map(([k, l]) => `<button type="button" data-tred="kind" data-v="${k}" aria-pressed="${ed.kind === k}">${trMini({ ...ed, kind: k })}<span>${l}</span></button>`).join("")}</div></div>
+      <div><p class="tr-lab">Размер</p><div class="tr-seg">${TR_SIZE.map(([k, l]) => `<button type="button" data-tred="size" data-v="${k}" aria-pressed="${ed.size === k}">${l}</button>`).join("")}</div></div>
+      <div><p class="tr-lab">Цвет</p>${sw("c1")}</div>
+      <div><p class="tr-lab">Узор</p><div class="tr-pats">${TR_PAT.map(([k, l]) => `<button type="button" data-tred="pat" data-v="${k}" aria-pressed="${ed.pat === k}"><svg viewBox="-11 -11 22 22" aria-hidden="true"><circle r="10" fill="${trFill({ ...ed, pat: k })}"/><circle r="10" fill="url(#trShade)"/></svg>${l}</button>`).join("")}</div></div>
+      <div><p class="tr-lab">Второй цвет</p>${sw("c2")}</div>`; };
+    const foot = base ? `<button class="tr-go" type="button" data-trsave>Сохранить</button>` : `<button class="tr-go" type="button" data-trpick>${TR_IC.hang}Выбрать место на ёлке</button>`;
+    const v = trSheet(base ? "Твоя игрушка" : "Новая игрушка", body(), foot);
+    const b = v.querySelector(".tr-sh-b");
+    v.addEventListener("click", async (e) => {
+      const o = e.target.closest("[data-tred]");
+      if (o) { haptic("tap"); const k = o.dataset.tred; ed[k] = k === "size" ? +o.dataset.v : o.dataset.v; const top = b.scrollTop; b.innerHTML = body(); b.scrollTop = top; return; }
+      if (e.target.closest("[data-trpick]")) { v.remove(); trStartPlace({ ...ed }); return; }
+      if (e.target.closest("[data-trsave]")) {
+        if (TRE.busy) return; TRE.busy = true;
+        const { error } = await sb.rpc("tree_hang", { kind_: ed.kind, size_: ed.size, c1_: ed.c1, c2_: ed.c2, pat_: ed.pat, x_: base.x, y_: base.y, id_: base.id });
+        TRE.busy = false;
+        if (error) { if (/busy place/.test(error.message || "")) { v.remove(); toast("Большая тут не помещается. Выбери новое место"); return trStartPlace({ ...ed }, base.id); } return toast(trErr(error)); }
+        v.remove(); haptic("card"); try { await trLoad(); } catch {} TRE.sel = base.id; trPaint(); toast("Игрушка обновлена");
+      }
+    });
+  };
+
+  // ---------- подарки: мне / подарить / я подарил ----------
+  const trGiftSheet = (tab0 = null) => {
+    const st = TRE.st || {}, mine = st.mine || [], sent = st.sent || [];
+    let tab = tab0 || (mine.length ? "mine" : "give"), q = "", to = null, form = null;
+    const tabs = () => `<div class="tr-tabs" role="tablist">${[["mine", `Мне${mine.length ? " " + mine.length : ""}`], ["give", "Подарить"], ["sent", `От меня${sent.length ? " " + sent.length : ""}`]].map(([k, l]) => `<button type="button" role="tab" data-trtab="${k}" aria-selected="${tab === k}">${l}</button>`).join("")}</div>`;
+    const mineHTML = () => {
+      if (!mine.length) return `<div class="tr-wait"><svg viewBox="-60 -50 120 60" aria-hidden="true"><g opacity=".3">${trBox(40, 30, "#FFFFFF", "#FFFFFF")}</g></svg><b>Пока пусто</b><p>Подарки от дачников появятся здесь. Положи подарок кому-нибудь сам: так обычно и начинается.</p></div>`;
+      if (!st.open) { const d = trDaysLeft(), xs = mine.slice(0, 5);
+        return `<div class="tr-wait"><svg viewBox="${-29 * xs.length - 8} -58 ${58 * xs.length + 16} 66" aria-hidden="true">${xs.map((g, i) => `<g transform="translate(${(i - (xs.length - 1) / 2) * 58} 0)">${trBox(40 + (i % 2) * 6, 30 + (i % 3) * 4, g.w, g.r)}</g>`).join("")}</svg>
+          <b>${mine.length} ${plural(mine.length, "подарок ждёт", "подарка ждут", "подарков ждут")} тебя</b><span class="tr-days"><strong>${d}</strong>${plural(d, "день", "дня", "дней")} до 31 декабря</span><p>Пожелания откроются 31 декабря. До этого их не видит никто, кроме тех, кто их написал.</p></div>`; }
+      return `<div class="tr-boxes">${mine.map((g) => `<button type="button" data-tropen="${esc(g.id)}" class="${g.opened ? "done" : ""}"><svg viewBox="-34 -58 68 64" aria-hidden="true">${trBox(40, 30, g.w, g.r)}</svg>${g.opened ? (g.from ? esc(personOf(g.from).nick) : "Тайный дачник") : "Открыть"}</button>`).join("")}</div>`;
+    };
+    const sentHTML = () => sent.length ? `<div class="tr-sent">${sent.map((g) => { const p = personOf(g.to); return `<button type="button" data-trto="${esc(g.to)}">${avaP({ ...p, id: g.to })}<span><b>${esc(p.nick || "Дачник")}</b><small>${esc(g.body)}</small></span><em class="${g.opened ? "ok" : ""}">${g.opened ? "открыто" : st.open ? "не открыто" : "ждёт 31-го"}</em></button>`; }).join("")}</div>`
+      : `<div class="tr-wait"><b>От тебя пока нет подарков</b><p>Выбери дачника во вкладке «Подарить» и напиши пожелание на 2027 год.</p></div>`;
+    const giveList = () => {
+      const has = new Set(sent.map((g) => g.to)), s = q.trim().toLowerCase();
+      const list = people.filter((p) => p.id !== me.id && !lockedIds.has(p.id) && (!s || String(p.nick || "").toLowerCase().includes(s) || String(p.tg_username || "").toLowerCase().includes(s)))
+        .sort((a, b) => (b.games || 0) - (a.games || 0)).slice(0, 80);
+      return `<input class="tr-ppl-s" type="search" placeholder="Найти дачника" value="${esc(q)}" data-trq aria-label="Найти дачника"><div class="tr-ppl">${list.map((p) => `<button type="button" data-trto="${esc(p.id)}">${avaP(p)}<b>${esc(p.nick || "Дачник")}</b>${has.has(p.id) ? "<em>подарок лежит</em>" : "<em></em>"}</button>`).join("") || `<p class="tr-hint"><small>Никого не нашёл</small></p>`}</div>`;
+    };
+    const formHTML = () => { const p = personOf(to);
+      return `<div class="tr-to">${avaP({ ...p, id: to })}<span><b>${esc(p.nick || "Дачник")}</b><small>${st.open ? "Откроет сразу" : "Откроет 31 декабря"}</small></span><button type="button" data-trother>Другой</button></div>
+        <div><textarea class="tr-ta" maxlength="400" placeholder="Что ты пожелаешь на 2027 год?" data-trbody aria-label="Пожелание">${esc(form.body)}</textarea><p class="tr-cnt" id="trCnt">${form.body.length} / 400</p></div>
+        <div class="tr-wrapline"><svg viewBox="-34 -62 68 68" aria-hidden="true" id="trWrapPrev">${trBox(44, 34, form.w, form.r)}</svg><div><p class="tr-lab">Упаковка</p><div class="tr-sw7">${TR_PAL.map((c) => `<button type="button" data-trw="w" data-v="${c}" style="--c:${c}" aria-pressed="${form.w === c}" aria-label="${c}"></button>`).join("")}</div>
+          <p class="tr-lab" style="margin-top:12px">Лента</p><div class="tr-sw7">${TR_PAL.map((c) => `<button type="button" data-trw="r" data-v="${c}" style="--c:${c}" aria-pressed="${form.r === c}" aria-label="${c}"></button>`).join("")}</div></div></div>
+        <label class="tr-chk"><input type="checkbox" data-tranon ${form.anon ? "checked" : ""}><span><b>Не подписывать</b><small>${esc(p.nick || "Дачник")} увидит, что подарок от Тайного дачника</small></span></label>
+        ${form.had ? `<button class="tr-drop" type="button" data-trdrop>Забрать подарок</button>` : ""}`;
+    };
+    const v = trSheet("Подарки под ёлкой", "", "");
+    const sh = v.querySelector(".tr-sheet"), b = v.querySelector(".tr-sh-b"), f = v.querySelector(".tr-sh-f");
+    sh.querySelector(".tr-sh-h").insertAdjacentHTML("afterend", tabs());
+    const draw = () => {
+      sh.querySelector(".tr-tabs").outerHTML = tabs();
+      b.innerHTML = tab === "mine" ? mineHTML() : tab === "sent" ? sentHTML() : trLate() ? `<div class="tr-wait"><b>2026 год закончился</b><p>Новые подарки положить уже нельзя.</p></div>` : to ? formHTML() : giveList();
+      f.innerHTML = tab === "give" && to && !trLate() ? `<button class="tr-go" type="button" data-trsend>${form.had ? "Сохранить подарок" : "Положить под ёлку"}</button>` : ""; f.hidden = !f.innerHTML; b.scrollTop = 0;
+    };
+    const pickTo = (id) => { to = id; const g = sent.find((x) => x.to === id); form = g ? { body: g.body, w: g.w, r: g.r, anon: !!g.anon, had: true } : { body: "", w: TR_PAL[trHash(id) % 11], r: "#FFC533", anon: false, had: false }; };
+    v.addEventListener("input", (e) => {
+      if (e.target.matches("[data-trq]")) { q = e.target.value; const pos = e.target.selectionStart; b.innerHTML = giveList(); const i = b.querySelector("[data-trq]"); i.focus(); try { i.setSelectionRange(pos, pos); } catch {} }
+      if (e.target.matches("[data-trbody]")) { form.body = e.target.value; const c = $("trCnt"); if (c) c.textContent = `${form.body.length} / 400`; }
+      if (e.target.matches("[data-tranon]")) form.anon = e.target.checked;
+    });
+    v.addEventListener("click", async (e) => {
+      const t = e.target.closest("[data-trtab]"); if (t) { haptic("tap"); tab = t.dataset.trtab; to = null; return draw(); }
+      const p = e.target.closest("[data-trto]"); if (p) { haptic("tap"); tab = "give"; pickTo(p.dataset.trto); return draw(); }
+      if (e.target.closest("[data-trother]")) { to = null; return draw(); }
+      const w = e.target.closest("[data-trw]"); if (w) { haptic("tap"); form[w.dataset.trw] = w.dataset.v; w.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === w)); $("trWrapPrev").innerHTML = trBox(44, 34, form.w, form.r); return; }
+      if (e.target.closest("[data-trsend]")) {
+        if (TRE.busy) return; if (!form.body.trim()) { toast("Напиши пожелание"); return b.querySelector("[data-trbody]")?.focus(); }
+        TRE.busy = true; const { data, error } = await sb.rpc("tree_gift_send", { to_: to, body_: form.body, wrap_: form.w, ribbon_: form.r, anon_: form.anon }); TRE.busy = false;
+        if (error) return toast(trErr(error));
+        haptic("card"); sb.functions.invoke("tg", { body: { action: "tree_gift_notify", id: data } }).catch(() => {});
+        const nick = personOf(to).nick, had = form.had; try { await trLoad(); } catch {} v.remove(); trPaint(); toast(had ? "Подарок обновлён" : `Подарок под ёлкой. ${nick} ${TRE.st?.open ? "уже может открыть" : "откроет 31 декабря"}`); return;
+      }
+      if (e.target.closest("[data-trdrop]")) {
+        const { error } = await sb.rpc("tree_gift_drop", { to_: to }); if (error) return toast(trErr(error));
+        try { await trLoad(); } catch {} v.remove(); trPaint(); toast("Подарок забран"); return;
+      }
+      const o = e.target.closest("[data-tropen]"); if (o) return trOpenGift(mine.find((g) => g.id === o.dataset.tropen), v);
+    });
+    draw();
+  };
+  const trOpenGift = (g, v) => {
+    if (!g) return;
+    const b = v.querySelector(".tr-sh-b"), f = v.querySelector(".tr-sh-f"), from = g.from ? personOf(g.from) : null;
+    b.innerHTML = `<div class="tr-open${g.opened ? " op" : ""}"><svg viewBox="-60 -100 120 110" aria-hidden="true">${trBox(70, 52, g.w, g.r, "tr-lid")}</svg>
+      ${g.opened ? "" : `<button class="tr-go" type="button" data-trunwrap style="width:100%">Открыть подарок</button>`}
+      <div class="tr-card"${g.opened ? "" : " hidden"}><p>${esc(g.body || "")}</p><div class="tr-from">${from ? `${avaP({ ...from, id: g.from })}<span><small>От кого</small><b>${esc(from.nick || "Дачник")}</b></span>` : `<i>?</i><span><small>От кого</small><b>Тайный дачник</b></span>`}</div></div></div>`;
+    f.innerHTML = `<button class="tr-go ghost" type="button" data-trtab="mine">Все подарки</button>`; f.hidden = false;
+    const u = b.querySelector("[data-trunwrap]");
+    if (u) u.onclick = () => { haptic("card"); u.remove(); b.querySelector(".tr-open").classList.add("op"); setTimeout(() => { const c = b.querySelector(".tr-card"); if (c) c.hidden = false; }, 380); g.opened = new Date().toISOString(); sb.rpc("tree_gift_open", { id_: g.id }).then(() => { if (S.view === "tree") trBar(); }, () => {}); };
+  };
+
+  // ---------- нажатия на экране ёлки ----------
+  $("vTree").addEventListener("pointerdown", (e) => { if (e.target.closest("#trScene")) trDown(e); });
+  $("vTree").addEventListener("pointermove", (e) => { if (TRE.place && trDrag) trMoveP(e); });
+  $("vTree").addEventListener("pointerup", trUp); $("vTree").addEventListener("pointercancel", trUp);
+  $("vTree").addEventListener("click", async (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.hasAttribute("data-trback")) return goBack();
+    if (b.hasAttribute("data-trnew")) { haptic("tap"); return trEditor(); }
+    if (b.hasAttribute("data-trgifts")) { haptic("tap"); if (!people.length) await loadPeople().catch(() => {}); return trGiftSheet(); }
+    if (b.hasAttribute("data-trcancel")) { TRE.place = null; $("trStage")?.classList.remove("placing"); return trPaint(); }
+    if (b.hasAttribute("data-trhere")) return trHang();
+    if (b.hasAttribute("data-trunsel")) { TRE.sel = null; return trPaint(); }
+    if (b.hasAttribute("data-trprof")) return go("profile", b.dataset.trprof);
+    const t = TRE.toys.find((x) => x.id === TRE.sel); if (!t) return;
+    if (b.hasAttribute("data-tredit")) return trEditor(t);
+    if (b.hasAttribute("data-trmove")) return trStartPlace({ kind: t.kind, size: t.size, c1: t.c1, c2: t.c2, pat: t.pat }, t.id);
+    if (b.hasAttribute("data-trdel")) return choose({ eyebrow: "Ёлка желаний", title: t.user_id === me.id ? "Снять игрушку?" : "Снять чужую игрушку?", text: t.user_id === me.id ? "Место освободится, потом можно повесить новую." : "Она пропадёт с ёлки у всех.", options: [{ label: "Снять", cls: "red", run: async () => {
+      const { error } = await sb.rpc("tree_unhang", { id_: t.id }); if (error) return toast(trErr(error));
+      TRE.sel = null; try { await trLoad(); } catch {} trPaint(); toast("Игрушка снята"); } }] });
+  });
+
+  // ---------- плитка на главной ----------
+  const trTileArt = () => { let o = ""; for (let i = TR_TIERS.length - 1; i >= 0; i--) o += `<path d="${trTierPath(TR_TIERS[i])}" fill="url(#trTierG)"/>`;
+    return `<svg viewBox="0 20 400 640" aria-hidden="true">${o}<path d="M184 596H216L219 632Q200 638 181 632Z" fill="url(#trTrunk)"/>${[[170, 190, "#FF5A5A"], [232, 250, "#FFD34D"], [176, 330, "#5AC8FF"], [252, 400, "#FF8AE2"], [128, 470, "#9BFF7A"], [214, 520, "#FFD34D"], [300, 566, "#FF5A5A"], [100, 572, "#5AC8FF"], [200, 140, "#9BFF7A"], [140, 400, "#FFD34D"], [262, 300, "#9BFF7A"]].map(([x, y, c], i) => `<g class="tr-bulb" style="--d:${-i * .4}s;--t:${1.5 + (i % 3) * .4}s"><circle cx="${x}" cy="${y}" r="18" fill="${c}" opacity=".25"/><circle cx="${x}" cy="${y}" r="9" fill="${c}"/></g>`).join("")}<g class="tr-star-g"><circle cx="200" cy="52" r="50" fill="url(#trGlow)"/></g><path d="${trStarPath(32, 14)}" transform="translate(200 56)" fill="url(#trStarG)"/></svg>`; };
+  const drawTreeTile = async () => {
+    const box = $("hubTree"); if (!box) return;
+    if (!me || Date.now() > TR_END || !(await trOn())) { box.innerHTML = ""; box.dataset.h = ""; return; }
+    trDefs();
+    if (!TRE.st || Date.now() - TRE.tile > 60000) { try { await trLoad(); TRE.tile = Date.now(); } catch { return; } }
+    if (S.view !== "hub" || !TRE.st?.on) return;
+    const forMe = (TRE.st.mine || []).filter((g) => !g.opened).length, open = TRE.st.open;
+    const html = `<button class="tr-tile" type="button" data-trgo>${trTileArt()}${forMe ? `<i aria-label="Тебе подарков: ${forMe}">${forMe}</i>` : ""}<span><b>Ёлка желаний</b><small>${open ? (forMe ? `Тебе ${forMe} ${plural(forMe, "подарок", "подарка", "подарков")}. Открой!` : "Подарки открылись") : "Повесь игрушку и подари пожелание"}</small><em>${open && forMe ? "Открыть подарки" : "Украсить ёлку"}</em></span></button>`;
+    if (box.dataset.h !== html) { box.innerHTML = html; box.dataset.h = html; }
+  };
+  $("hubTree").addEventListener("click", (e) => { if (e.target.closest("[data-trgo]")) { haptic("tap"); go("tree"); } });
   start();
 })();
 </script>
