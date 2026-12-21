@@ -132,3 +132,7 @@ revoke execute on function public.tree_open_at(), public.tree_close_at(), public
   public.tree_unhang(uuid), public.tree_gift_send(uuid, text, text, text, boolean), public.tree_gift_drop(uuid), public.tree_state(), public.tree_gift_open(uuid) from public, anon;
 grant execute on function public.tree_open_at(), public.tree_close_at(), public.tree_on(), public.tree_inside(real, real), public.tree_hang(text, int, text, text, text, real, real, uuid),
   public.tree_unhang(uuid), public.tree_gift_send(uuid, text, text, text, boolean), public.tree_gift_drop(uuid), public.tree_state(), public.tree_gift_open(uuid) to authenticated, service_role;
+
+-- 31.12 в 09:00 по Пхукету бот пишет всем, кому лежат подарки (функция сама молчит, если флаг выключен или дата не та):
+-- select cron.schedule('dacha-tree-open', '0 2 31 12 *', $$ select net.http_post(url := '.../functions/v1/tg', headers := '{"Content-Type": "application/json"}'::jsonb,
+--   body := jsonb_build_object('action', 'tree_open_notify', 'key', (select value from public.app_secrets where name = 'cron_key'))); $$);
