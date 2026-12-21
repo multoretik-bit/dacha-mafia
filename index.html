@@ -5879,10 +5879,10 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
       <div class="week-h"><h2 class="h2" id="weekTitle">Сегодня</h2><span id="weekSub"></span></div>
       <div class="week-list" id="weekList"></div>
     </div></div>
+    <div id="hubTree"></div>
     <div id="hubActs" class="ha" hidden></div>
     <div id="hubSoon" hidden></div>
     <div id="hubPoster"></div>
-    <div id="hubTree"></div>
     <div id="hubBdays" hidden></div>
     <button class="game-tile g-fm" id="goFm" type="button"><span class="fm-rec" aria-hidden="true"><span class="fm-vinyl"><span class="fm-label"><img src="logo-dacha-mini.webp?v=2" alt=""></span></span><svg class="fm-arm" viewBox="0 0 60 100"><path d="M50 8L44 58 22 86" fill="none" stroke="#F2F4FA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="9" r="8" fill="#F2F4FA"/><path d="M15 80l11 9-7 8-10-9z" fill="#FFC83D"/></svg></span><span class="gt-code"><span class="fm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>РАДИО ДАЧИ</span><b class="gt-name">DACHA FM</b><small class="gt-next">Музыка и подкасты дачников</small><span class="fm-soon">новый альбом · Дача Мафия</span></button>
     <div class="sec-title">Ивенты</div>
@@ -6368,7 +6368,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261221112946"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261221113718"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -16988,7 +16988,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
   const trDaysLeft = () => Math.max(0, Math.ceil((Date.parse(TRE.st?.open_at || "2026-12-31T00:00:00+07:00") - trNow()) / 86400000));
   const trLate = () => trNow() >= Date.parse(TRE.st?.close_at || "2027-01-01T00:00:00+07:00");
   const trErr = (e) => { const m = e?.message || "";
-    return /closed/.test(m) ? "Ёлка пока закрыта" : /too late/.test(m) ? "2026 год закончился: ёлку уже нарядили" : /not on tree/.test(m) ? "Повесь игрушку на саму ёлку" : /three max/.test(m) ? "У тебя уже 3 игрушки. Перевесь или сними одну"
+    return /closed/.test(m) ? "Ёлка пока закрыта" : /too late/.test(m) ? "2026 год закончился: ёлку уже нарядили" : /not on tree/.test(m) ? "Повесь игрушку на саму ёлку" : /three max/.test(m) ? "У каждого одна игрушка. Свою можно изменить или перевесить"
       : /busy place/.test(m) ? "Тут уже висит игрушка. Выбери место посвободнее" : /empty/.test(m) ? "Напиши пожелание" : /bad person/.test(m) ? "Этому дачнику подарок положить нельзя" : /too fast/.test(m) ? "Не так быстро, подожди минуту"
       : /cannot/.test(m) ? "Подарок уже открыли, его не забрать" : /not yours/.test(m) ? "Это не твоя игрушка" : "Не получилось: " + humanErr(e); };
 
@@ -17055,7 +17055,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     bar.className = late ? "tr-bar one" : "tr-bar two";
     const gifts = `<button class="tr-gifts" type="button" data-trgifts aria-label="Подарки${forMe ? `, тебе ${forMe}` : ""}">${trGiftImg({ w: "#E5243B", r: "#FFC533" }, "bar")}Подарки${forMe ? `<i>${forMe}</i>` : ""}</button>`;
     bar.innerHTML = late ? gifts
-      : `${mineN >= 3 ? `<p class="tr-hint"><span><b>Твои 3 игрушки на ёлке</b><small>Нажми на свою, чтобы изменить</small></span></p>` : `<button class="tr-go" type="button" data-trnew>${trMini({ kind: "ball", pat: "snow", c1: "#E5243B", c2: "#FFFFFF" })}${mineN ? "Ещё игрушка" : "Повесить игрушку"}</button>`}${gifts}`;
+      : `${mineN ? `<button class="tr-go" type="button" data-trmy>${trMini(trMine()[0])}Моя игрушка</button>` : `<button class="tr-go" type="button" data-trnew>${trMini({ kind: "ball", pat: "snow", c1: "#E5243B", c2: "#FFFFFF" })}Повесить игрушку</button>`}${gifts}`;
   };
   const trGhost = () => {
     const g = $("trGhost"); if (!g) return;
@@ -17205,6 +17205,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     const b = e.target.closest("button"); if (!b) return;
     if (b.hasAttribute("data-trback")) return goBack();
     if (b.hasAttribute("data-trnew")) { haptic("tap"); return trEditor(); }
+    if (b.hasAttribute("data-trmy")) { haptic("tap"); TRE.sel = trMine()[0]?.id || null; return trPaint(); }
     if (b.hasAttribute("data-trgifts")) { haptic("tap"); if (!people.length) await loadPeople().catch(() => {}); return trGiftSheet(); }
     if (b.hasAttribute("data-trcancel")) { TRE.place = null; $("trStage")?.classList.remove("placing"); return trPaint(); }
     if (b.hasAttribute("data-trhere")) return trHang();
@@ -17227,7 +17228,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     const forMe = (TRE.st.mine || []).filter((g) => !g.opened).length, open = TRE.st.open, B = TR_G.banner;
     const fx = B.lamps.map(([x, y], i) => `<u style="left:${x}%;top:${y}%;--d:${-((i * .41) % 3).toFixed(2)}s;--t:${(1.3 + (i % 4) * .4).toFixed(2)}s"></u>`).join("") + `<u class="st" style="left:${B.star[0]}%;top:${B.star[1]}%"></u>`;
     const html = `<button class="tr-tile" type="button" data-trgo><span class="tr-tl-art" aria-hidden="true"><img src="tree/banner.webp?v=1" alt="" draggable="false">${fx}<span class="tr-snow">${trSnowHTML(12)}</span></span>
-      <span class="tr-tl-tx"><b>Ёлка желаний</b><small>${open ? (forMe ? `Тебе ${forMe} ${plural(forMe, "подарок", "подарка", "подарков")}. Открой!` : "Подарки открылись") : `Повесь свою игрушку и положи подарок другу`}</small>
+      <span class="tr-tl-tx"><b>Ёлка желаний</b><small>${open ? (forMe ? `Тебе ${forMe} ${plural(forMe, "подарок", "подарка", "подарков")}. Открой!` : "Подарки открылись") : (trMine().length ? `Твоя игрушка уже на ёлке. Положи подарок другу` : `Повесь свою игрушку и положи подарок другу`)}</small>
       <em>${open && forMe ? "Открыть подарки" : "Украсить ёлку"}${forMe ? `<i aria-label="Тебе подарков: ${forMe}">${forMe}</i>` : ""}</em></span><span class="tr-tl-n">${trCount(TRE.toys.length)} на ёлке</span></button>`;
     if (box.dataset.h !== html) { box.innerHTML = html; box.dataset.h = html; }
   };

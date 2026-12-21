@@ -1,4 +1,4 @@
--- 21.12.2026 Ёлка желаний: каждый вешает до 3 игрушек, дарит любому дачнику пожелание под ёлку.
+-- 21.12.2026 Ёлка желаний: каждый вешает одну игрушку, дарит любому дачнику пожелание под ёлку.
 -- Пожелание видит только получатель и только с 31.12.2026 00:00 (Пхукет). Пока открыто владельцу: tree_on().
 -- Открыть всем:  update app_flags set on_ = true where key = 'tree';
 
@@ -68,7 +68,7 @@ begin
   if not tree_inside(x_, y_) then raise exception 'not on tree'; end if;
   perform pg_advisory_xact_lock(hashtext('tree'));
   if id_ is not null and not exists (select 1 from tree_toys where id = id_ and user_id = me_) then raise exception 'not yours'; end if;
-  if id_ is null and (select count(*) from tree_toys where user_id = me_) >= 3 then raise exception 'three max'; end if;
+  if id_ is null and exists (select 1 from tree_toys where user_id = me_) then raise exception 'three max'; end if;   -- одна игрушка на человека
   if exists (select 1 from tree_toys t where t.id is distinct from id_
       and sqrt(power(t.x - x_, 2) + power(t.y - y_, 2)) < 0.8 * (r_ + case t.size when 1 then 9 when 2 then 12 else 16 end)) then raise exception 'busy place'; end if;
   if id_ is null then
