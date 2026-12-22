@@ -101,7 +101,7 @@ export const NPC = {
 };
 // сюжет: по шагам, чтобы новичок не потерялся
 export const STORY = [
-  { t: "Поговори с Тренером Мячом на пляже Найхарн", k: "talk", v: "coach", rw: { pearl: 20, water: 2 } },
+  { t: "Поговори с Тренером Мячом", k: "talk", v: "coach", rw: { pearl: 20, water: 2 } },
   { t: "Добудь дерево: бей по пальмам и деревьям", k: "get", v: "wood", n: 8, rw: { leaf: 8, cloth: 4, bamboo: 4 } },
   { t: "Выбери место и поставь палатку: «Магазин», раздел «Дом»", k: "plot", rw: { v_bike: 1, pearl: 30 } },
   { t: "Собери веник: «Магазин», раздел «Оружие»", k: "craft", v: "broom", rw: { pearl: 20 }, give: { leaf: 6, bamboo: 3 } },
