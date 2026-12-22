@@ -55,13 +55,13 @@ end $$;
 
 -- контур ёлки по рисунку tree/scene.webp в координатах 400×600: высота → полуширина (из исходники карт/tree/geo.json)
 create or replace function public.tree_inside(x real, y real) returns boolean language sql immutable as $$
-  with p(i, py, pw) as (values (1, 162.3, 1.5), (2, 181.3, 25.5), (3, 200.2, 44.5), (4, 219.2, 37.5), (5, 238.1, 51.5), (6, 257.1, 71.5), (7, 276.0, 63.5), (8, 295.0, 75.5), (9, 313.9, 95.0), (10, 332.9, 86.0), (11, 351.8, 92.5), (12, 370.8, 111.5), (13, 389.7, 118.5), (14, 408.7, 109.0), (15, 427.6, 124.5), (16, 446.5, 143.0), (17, 465.5, 135.0))
-  select coalesce((select abs(x - 197.5) <= a.pw + (b.pw - a.pw) * (y - a.py) / (b.py - a.py) from p a join p b on b.i = a.i + 1 where y >= a.py and y <= b.py order by a.i limit 1), false)
+  with p(i, py, pw) as (values (1, 113.6, 30.4), (2, 135.8, 59.9), (3, 158.1, 52.2), (4, 180.4, 64.5), (5, 202.6, 93.5), (6, 224.9, 72.9), (7, 247.2, 86.0), (8, 269.4, 116.9), (9, 291.7, 105.1), (10, 314.0, 95.4), (11, 336.2, 97.1), (12, 358.5, 129.9), (13, 380.8, 110.0), (14, 403.0, 123.9), (15, 425.3, 169.0), (16, 447.6, 162.4), (17, 469.8, 139.4))
+  select coalesce((select abs(x - 199.5) <= a.pw + (b.pw - a.pw) * (y - a.py) / (b.py - a.py) from p a join p b on b.i = a.i + 1 where y >= a.py and y <= b.py order by a.i limit 1), false)
 $$;
 
 create or replace function public.tree_hang(kind_ text, size_ int, c1_ text, c2_ text, pat_ text, x_ real, y_ real, id_ uuid default null) returns uuid
 language plpgsql security definer set search_path to 'public' as $$
-declare me_ uuid := auth.uid(); r_ real := case size_ when 1 then 8 when 2 then 11 else 14 end; out_ uuid;
+declare me_ uuid := auth.uid(); r_ real := case size_ when 1 then 10 when 2 then 13 else 16 end; out_ uuid;
 begin
   if not tree_on() then raise exception 'closed'; end if;
   if now() >= tree_close_at() then raise exception 'too late'; end if;
@@ -70,7 +70,7 @@ begin
   if id_ is not null and not exists (select 1 from tree_toys where id = id_ and user_id = me_) then raise exception 'not yours'; end if;
   if id_ is null and exists (select 1 from tree_toys where user_id = me_) then raise exception 'three max'; end if;   -- одна игрушка на человека
   if exists (select 1 from tree_toys t where t.id is distinct from id_
-      and sqrt(power(t.x - x_, 2) + power(t.y - y_, 2)) < 0.8 * (r_ + case t.size when 1 then 8 when 2 then 11 else 14 end)) then raise exception 'busy place'; end if;
+      and sqrt(power(t.x - x_, 2) + power(t.y - y_, 2)) < 0.8 * (r_ + case t.size when 1 then 10 when 2 then 13 else 16 end)) then raise exception 'busy place'; end if;
   if id_ is null then
     insert into tree_toys (user_id, kind, size, c1, c2, pat, x, y) values (me_, kind_, size_, c1_, c2_, pat_, x_, y_) returning id into out_;
   else
