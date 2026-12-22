@@ -5,7 +5,7 @@ export const RES = {
   plank: ["Доска", "Собирается из дерева"], rope: ["Верёвка", "Плетётся из листьев"], gear: ["Шестерёнка", "Собирается из железок"], seed: ["Семена", "В траве, гнёздах и у Тётушки Нок"], rod: ["Удочка", "Рыбачь у любой воды"],
 };
 // еда: [название, подпись, здоровье, сытость, вода]
-export const FOOD = { water: ["Вода", "Утоляет жажду", 0, 0, 60], coconut: ["Кокос", "И попить, и поесть", 10, 12, 35], mango: ["Манго", "Сладкий перекус", 12, 20, 10], egg: ["Яйцо", "Берут у куриц", 8, 14, 0], fish: ["Сырая рыба", "Лучше пожарить на костре", 2, 10, 0], meatcan: ["Тушёнка", "Из старых запасов", 20, 42, 0], fish2: ["Жареная рыба", "Сытный ужин с моря", 45, 50, 0], padthai: ["Пад тай", "Еда на полдня", 90, 65, 15], shash: ["Шашлык", "Главное блюдо Дачи", 160, 90, 0], tom: ["Том ям", "Полное здоровье", 9999, 60, 60] };
+export const FOOD = { water: ["Вода", "Утоляет жажду", 0, 0, 60], coconut: ["Кокос", "И попить, и поесть", 10, 12, 35], mango: ["Манго", "Сладкий перекус", 12, 20, 10], egg: ["Яйцо", "Берут у куриц", 8, 14, 0], fish: ["Сырая рыба", "Лучше пожарить на костре", 2, 10, 0], toastie: ["Тост из 7-Дачи", "Горячий, с сыром", 14, 38, 0], icetea: ["Тайский чай", "Сладкий, со льдом", 6, 8, 50], kebab: ["Шашлычок Алишки", "С огня, по рецепту Али", 60, 55, 0], meatcan: ["Тушёнка", "Из старых запасов", 20, 42, 0], fish2: ["Жареная рыба", "Сытный ужин с моря", 45, 50, 0], padthai: ["Пад тай", "Еда на полдня", 90, 65, 15], shash: ["Шашлык", "Главное блюдо Дачи", 160, 90, 0], tom: ["Том ям", "Полное здоровье", 9999, 60, 60] };
 // dmg урон, cd пауза между ударами, r дальность; shot — кидает
 export const WEAP = {
   fist: { n: "Кулаки", d: "Всегда с собой", dmg: 6, cd: 0.42, r: 2.1 },
@@ -38,6 +38,8 @@ export const RECIPES = [
   { id: "chair", lv: 1, need: { wood: 4, cloth: 2 } }, { id: "table", lv: 1, need: { wood: 6 } }, { id: "fence", lv: 1, need: { bamboo: 3 } }, { id: "lamp", lv: 2, need: { bamboo: 2, slime: 2 } }, { id: "pot", lv: 2, need: { leaf: 4, stone: 3 } }, { id: "hammock", lv: 3, need: { cloth: 6, bamboo: 4 } }, { id: "flag", lv: 3, need: { cloth: 6, wood: 3 } }, { id: "bbq", lv: 4, need: { stone: 10, scrap: 4 } }, { id: "tree", lv: 4, need: { leaf: 20, shell: 8, slime: 4 } }, { id: "sofa", lv: 6, need: { wood: 10, cloth: 12 } }, { id: "net", lv: 6, need: { bamboo: 8, cloth: 10 } }, { id: "mafia", lv: 9, need: { wood: 24, cloth: 10, badge: 1 } }, { id: "dj", lv: 12, need: { scrap: 24, slime: 14, badge: 1 } }, { id: "pool", lv: 10, need: { stone: 40, scrap: 10, shell: 12 } },
 ];
 export const SHOP = { water: 5, mango: 10, meatcan: 18, padthai: 34, seed: 8, wood: 6, bamboo: 7, stone: 7, cloth: 10, scrap: 16, rope: 9, gear: 45, broom: 90, volley: 240, duck: 180, gnome: 200, sign: 260 };
+// что где продают, цена в жемчуге; order — доставка
+export const MENU = { seven: { water: 5, icetea: 9, toastie: 15, egg: 6, meatcan: 17, mango: 9 }, ali: { kebab: 26, shash: 62, water: 5, icetea: 9 }, food: { padthai: 32, fish2: 22, egg: 6, water: 5 }, shake: { icetea: 8, coconut: 9, mango: 8 }, order: { toastie: 21, padthai: 40, kebab: 34, icetea: 14, tom: 120 } };
 export const SELL = { wood: 1, leaf: 1, bamboo: 1, stone: 1, shell: 3, cloth: 2, scrap: 4, slime: 3, coconut: 2, mango: 3, fish: 6, egg: 3, badge: 60 };
 // дом растёт на выбранном месте: палатка → особняк
 export const HOUSE = [null, { n: "Палатка", cozy: 5, need: { wood: 8, leaf: 6 }, pearl: 0, lv: 1 }, { n: "Шалаш", cozy: 15, need: { wood: 25, leaf: 25, bamboo: 10 }, pearl: 60, lv: 2 }, { n: "Бунгало", cozy: 35, need: { plank: 25, rope: 10, stone: 20 }, pearl: 250, lv: 5 }, { n: "Дом с террасой", cozy: 70, need: { plank: 60, stone: 60, cloth: 25 }, pearl: 900, lv: 9 }, { n: "Вилла", cozy: 140, need: { plank: 120, stone: 150, gear: 12, badge: 3 }, pearl: 2800, lv: 14 }, { n: "Особняк", cozy: 260, need: { plank: 260, stone: 320, gear: 30, badge: 10 }, pearl: 8000, lv: 22 }];
@@ -56,7 +58,7 @@ export const VEH = {
 export const PETS = { cat: "Кошка", dog: "Собака" };
 export const BEAST = { chicken: "Курица", cat: "Кошка", dog: "Собака", monkey: "Обезьяна", buffalo: "Буйвол", elephant: "Слон", monitor: "Варан", crab: "Краб", seagull: "Чайка", turtle: "Черепаха", butterfly: "Бабочка" };
 // задания дня: за каждое — Dacha Coins
-export const TASKS = [["kill", null, 25, "Разгони зомби"], ["get", "wood", 40, "Собери дерево"], ["get", "stone", 25, "Собери камень"], ["fish", null, 3, "Поймай рыбу"], ["nest", null, 1, "Разрушь гнездо зомби"], ["wavec", null, 5, "Пройди волны во дворах"], ["night", null, 1, "Переживи ночь"], ["drive", null, 2500, "Проедь на транспорте, метров"], ["dig", null, 4, "Раскопай красные кресты"], ["feed", null, 3, "Покорми животных"], ["cook", null, 3, "Приготовь еду на костре"], ["boss", null, 1, "Победи любого босса"], ["ram", null, 12, "Сбей зомби транспортом"]];
+export const TASKS = [["kill", null, 25, "Разгони зомби"], ["get", "wood", 40, "Собери дерево"], ["get", "stone", 25, "Собери камень"], ["fish", null, 3, "Поймай рыбу"], ["nest", null, 1, "Разрушь гнездо зомби"], ["wavec", null, 5, "Пройди волны во дворах"], ["night", null, 1, "Переживи ночь"], ["drive", null, 2500, "Проедь на транспорте, метров"], ["dig", null, 4, "Раскопай красные кресты"], ["feed", null, 3, "Покорми животных"], ["cook", null, 3, "Приготовь еду на костре"], ["boss", null, 1, "Победи любого босса"], ["ram", null, 12, "Сбей зомби транспортом"], ["job", null, 2, "Отвези заказы курьером"]];
 // зомби: hp, dmg, скорость, жемчуг, вид
 export const ZOMB = {
   dacha: { n: "Дачный зомби", hp: 26, dmg: 7, sp: 2.7, pearl: 3, xp: 6 },
@@ -99,7 +101,7 @@ export const STORY = [
   { t: "Найди и разрушь гнездо зомби", k: "nest", rw: { pearl: 120, gear: 2 } },
   { t: "Построй бунгало", k: "house", n: 3, rw: { lamp: 2, pearl: 150 } },
   { t: "Найди Тётушку Нок в Старом городе", k: "talk", v: "nok", rw: { pearl: 100, seed: 5 } },
-  { t: "Победи Дона Гниляка у кафе в Кату", k: "boss", v: "don", rw: { mafia: 1, pearl: 250 } },
+  { t: "Победи Дона Гниляка у Алишки в Кату", k: "boss", v: "don", rw: { mafia: 1, pearl: 250 } },
   { t: "Победи Диджея Тухляка в Патонге", k: "boss", v: "dj", rw: { pearl: 400, badge: 2 } },
   { t: "Доберись до Аэропорта HKT", k: "visit", v: "airport", rw: { ticket: 1, pearl: 200 } },
   { t: "Победи Кокосового короля в джунглях", k: "boss", v: "king", rw: { globe: 1, pearl: 800 } },
