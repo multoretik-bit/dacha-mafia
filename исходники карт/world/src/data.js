@@ -65,6 +65,9 @@ export const VEH = {
   trol: { n: "Тележка с ракетой", d: "Кнопка удара включает ракету", price: 150, top: 19, acc: 13, turn: 2.6, off: 0.6, rad: 0.95, dmg: 1, box: 1, gun: { k: "boost", cd: 2.2 } }, tub: { n: "Ванна на колёсах", d: "Стреляет надувными фламинго", price: 350, top: 16, acc: 11, turn: 2.4, off: 0.7, rad: 1.2, dmg: 1.1, box: 1, gun: { k: "shell", g: "duck", dmg: 16, cd: 0.42, r: 18, y: 1.5, s: 0.4 } },
   flam: { n: "Огромный фламинго", d: "Скачет по суше и плывёт по морю", price: 600, top: 17, acc: 10, turn: 2.2, off: 0.9, rad: 1.6, dmg: 1.2, box: 1, amph: 1 }, tank: { n: "Кокосовый танк", d: "Стреляет кокосами, его не перевернуть", price: 2500, top: 13, acc: 9, turn: 1.8, off: 0.95, rad: 1.8, dmg: 4, box: 1, gun: { k: "shell", g: "coconut", dmg: 70, boom: 4, cd: 1.3, r: 26, y: 1.75, s: 1 } },
   plane: { n: "Кукурузник", d: "Взлетает с разгона, кнопка удара сбрасывает арбузы", price: 3000, top: 34, acc: 12, turn: 1.5, off: 1, rad: 1.7, dmg: 1.5, box: 1, air: 1, gun: { k: "drop", g: "wmelon", dmg: 60, boom: 4.5, cd: 0.5, s: 1.1 } }, ufo: { n: "Летающая тарелка", d: "Летит над всем, луч бьёт вниз", price: 5000, top: 26, acc: 18, turn: 3, off: 1, rad: 1.8, dmg: 1.4, box: 1, air: 2, gun: { k: "beam", dmg: 34, boom: 3.4, cd: 0.8 } },
+  jeep: { n: "Пляжный джип", d: "Без крыши, вся компания на виду", price: 800, top: 22, acc: 13, turn: 2, off: 0.95, rad: 1.6, dmg: 1.8, box: 1 }, van: { n: "Минивэн", d: "Увозит с вечеринки сразу всех", price: 1100, top: 20, acc: 9, turn: 1.7, off: 0.75, rad: 1.7, dmg: 2, box: 1 },
+  bus: { n: "Автобус Дачи", d: "Самый большой: открытый верх и гирлянды", price: 2200, top: 17, acc: 6, turn: 1.3, off: 0.7, rad: 2, dmg: 3, box: 1 }, limo: { n: "Лимузин мафии", d: "Длинный, как партия без ведущего", price: 3500, top: 27, acc: 11, turn: 1.4, off: 0.6, rad: 1.7, dmg: 1.6, box: 1 },
+  banana: { n: "Надувной банан", d: "Катает компанию по морю", price: 500, top: 18, acc: 9, turn: 1.9, off: 1, rad: 1.4, dmg: 0.8, sea: 1, box: 1 },
   // чужой транспорт с дороги: купить нельзя, только угнать на время
   grab: { n: "Мопед курьера", npc: 1, top: 17, acc: 12, turn: 2.6, off: 0.7, rad: 0.8, dmg: 0.8 }, bigbike: { n: "Мотоцикл", npc: 1, top: 26, acc: 17, turn: 2.1, off: 0.55, rad: 0.8, dmg: 1 }, saleng: { n: "Мопед с коляской", npc: 1, top: 13, acc: 9, turn: 2, off: 0.7, rad: 1.25, dmg: 1.1, box: 1 }, songthaew: { n: "Сонгтео", npc: 1, top: 18, acc: 8, turn: 1.6, off: 0.75, rad: 1.65, dmg: 2.2, box: 1 },
 };
@@ -121,4 +124,6 @@ export const STORY = [
   { t: "Построй особняк", k: "house", n: 6, rw: { pearl: 2000, badge: 5 } },
 ];
 export const nameOf = (k) => k === "pearl" ? "Жемчуг" : k === "coin" ? "Dacha Coins" : k.startsWith("v_") ? VEH[k.slice(2)].n : (RES[k] || FOOD[k] || DECO[k] || BUILD[k])?.[0] || WEAP[k]?.n || k;
+// первая буква строчная, а имена внутри остаются: «автобус Дачи»
+export const low1 = (s) => s[0].toLowerCase() + s.slice(1);
 export const xpNeed = (l) => Math.round(40 * Math.pow(l, 1.45));

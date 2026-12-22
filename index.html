@@ -6626,7 +6626,7 @@ body:has(> #dw) > .veil, body:has(> #dw) > .shr-veil { z-index: 99994; } body:ha
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261222174042"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261222183344"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -11787,7 +11787,7 @@ ${!u3On() ? "" : (() => { const live = e.status === "open" && stillOn(e), L = ro
     title_don: 500, title_sheriff: 400, title_doc: 400, title_soul: 300, title_late: 250, title_dark: 350, title_king: 700, title_luck: 300,
     phone_banana: 150, phone_coco: 250, phone_wave: 350, phone_flip: 450, phone_tuk: 600, phone_ice: 700, phone_gold: 1500 };
   const COIN_NAME = { premium: "PREMIUM на месяц", tomato5: "5 помидоров", tomato10: "10 помидоров", tomato30: "30 помидоров", snow5: "5 снежков", snow15: "15 снежков", snow50: "50 снежков", perk_noads: "Без рекламы на неделю", perk_look: "Тёмный профиль на неделю",
-    veh_bike: "Велосипед", veh_scooter: "Скутер", veh_tuktuk: "Тук-тук", veh_buggy: "Багги", veh_boat: "Лодка", veh_pickup: "Пикап", veh_sport: "Спорткар", veh_trol: "Тележка с ракетой", veh_tub: "Ванна на колёсах", veh_flam: "Огромный фламинго", veh_tank: "Кокосовый танк", veh_plane: "Кукурузник", veh_ufo: "Летающая тарелка", veh_w_swordf: "Рыба-меч", veh_w_blast: "Водяной бластер", veh_w_guitar: "Электрогитара", veh_w_melon: "Арбузная базука",
+    veh_bike: "Велосипед", veh_scooter: "Скутер", veh_tuktuk: "Тук-тук", veh_buggy: "Багги", veh_boat: "Лодка", veh_pickup: "Пикап", veh_sport: "Спорткар", veh_trol: "Тележка с ракетой", veh_tub: "Ванна на колёсах", veh_flam: "Огромный фламинго", veh_tank: "Кокосовый танк", veh_plane: "Кукурузник", veh_ufo: "Летающая тарелка", veh_banana: "Надувной банан", veh_jeep: "Пляжный джип", veh_van: "Минивэн", veh_bus: "Автобус Дачи", veh_limo: "Лимузин мафии", veh_w_swordf: "Рыба-меч", veh_w_blast: "Водяной бластер", veh_w_guitar: "Электрогитара", veh_w_melon: "Арбузная базука",
     frame_gold: "Золото", frame_fire: "Огонь", frame_ice: "Лёд", frame_neon: "Неон", frame_noir: "Нуар", frame_rainbow: "Радуга",
     title_don: "Дон", title_sheriff: "Шериф", title_doc: "Доктор", title_soul: "Душа компании", title_late: "Вечно опаздывает", title_dark: "Тёмная лошадка", title_king: "Король дачи", title_luck: "Везунчик",
     phone_banana: "Телефон «Банан»", phone_coco: "Телефон «Кокос»", phone_wave: "Телефон «Сёрф»", phone_flip: "Телефон «Раскладушка»", phone_tuk: "Телефон «Тук-тук»", phone_ice: "Телефон «Ледяной»", phone_gold: "Телефон «Золотой»" };
@@ -17767,7 +17767,7 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
     haptic("tap"); live.u3o = u3NightOpen(alive()) === h.dataset.hnopen ? "none" : h.dataset.hnopen; drawConsole(); });
   u3Warm(); u3Words(true); { const x = $("goList")?.querySelector("span"); if (x) x.textContent = "Все даты"; }
   /* ---------- 22.12 Dacha World: игра на острове. Открыта всем: средняя вкладка сразу ведёт на остров, все мини-игры внутри ---------- */
-  const DW_V="10"; const DWG = { g: null, busy: false, fail: false, board: null, was: null, seen: new Set() };
+  const DW_V="11"; const DWG = { g: null, busy: false, fail: false, board: null, was: null, seen: new Set() };
   const dwCan = () => !!me && !!sb;
   const dwCard = () => { const box = $("hubOnline"); if (!box || !u3On() || !me) return; box.querySelector(".dw-card")?.remove();
     if (dwCan()) box.insertAdjacentHTML("afterbegin", `<button class="dw-card" type="button" data-dw><img src="world/icon.webp?v=${DW_V}" alt="" draggable="false"><b>Dacha World</b><small>Домик на Пхукете, дачные зомби и друзья рядом</small><i>Играть</i></button>`); };

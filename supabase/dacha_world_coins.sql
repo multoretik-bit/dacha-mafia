@@ -24,7 +24,8 @@ create or replace function dw_cars(u uuid) returns jsonb language sql stable sec
 $$;
 create or replace function dw_veh_price(p_item text) returns int language sql immutable set search_path = public as $$
   select case p_item when 'veh_bike' then 60 when 'veh_scooter' then 200 when 'veh_tuktuk' then 450 when 'veh_buggy' then 700 when 'veh_boat' then 800 when 'veh_pickup' then 900 when 'veh_sport' then 1800
-    when 'veh_trol' then 150 when 'veh_tub' then 350 when 'veh_flam' then 600 when 'veh_tank' then 2500 when 'veh_plane' then 3000 when 'veh_ufo' then 5000 when 'veh_w_swordf' then 250 when 'veh_w_blast' then 400 when 'veh_w_guitar' then 700 when 'veh_w_melon' then 1200 end
+    when 'veh_trol' then 150 when 'veh_tub' then 350 when 'veh_flam' then 600 when 'veh_tank' then 2500 when 'veh_plane' then 3000 when 'veh_ufo' then 5000 when 'veh_w_swordf' then 250 when 'veh_w_blast' then 400 when 'veh_w_guitar' then 700 when 'veh_w_melon' then 1200
+    when 'veh_banana' then 500 when 'veh_jeep' then 800 when 'veh_van' then 1100 when 'veh_bus' then 2200 when 'veh_limo' then 3500 end
 $$;
 -- сколько снежков сейчас: 3 бесплатных на день плюс купленные
 create or replace function dw_snow_left(u uuid) returns jsonb language sql stable security definer set search_path = public as $$

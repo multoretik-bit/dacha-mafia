@@ -1,5 +1,5 @@
 // Транспорт в игре: готовые части из models.bin, колёса крутятся, руль поворачивает, корпус кренится. Перёд — +z, земля — y = 0
-import { THREE, mesh, MAT, clamp } from "./kit.js"; import { PART } from "./reg.js"; import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { THREE, mesh, MAT, clamp } from "./kit.js"; import { PART } from "./reg.js"; import { MORE } from "./cars_more.js"; import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 const RED = "#F0503F", TEAL = "#1FB6AE", BLUE = "#0A3BFF", GOLD = "#FFC533", WHITE = "#FFF6E6", CORAL = "#FF7A59", VIO = "#7FA4FF", GREEN = "#43C463";
 // w: [часть, x, y, z, поворачивается]; f: вилка [y, z] с колесом
 export const CARS = {
@@ -20,6 +20,7 @@ export const CARS = {
   flam: { c: ["#FF6FA5", CORAL, GOLD, VIO, TEAL, WHITE], len: 3.6, wid: 3, tall: 2.9, rad: 1.6, r: 1, pose: "sit", seat: [0, 0.42, -0.35], w: [], soft: 1, sway: 0.6 },
   tub: { c: ["#EAF3FF", TEAL, CORAL, VIO, GOLD, RED], len: 3.4, wid: 1.7, tall: 2.8, rad: 1.2, r: 0.36, pose: "sit", seat: [0, 0.72, -0.5], w: [["wh_sco", 0.68, 0.36, 0.88, 1], ["wh_sco", -0.68, 0.36, 0.88, 1], ["wh_sco", 0.68, 0.36, -0.88], ["wh_sco", -0.68, 0.36, -0.88]], sway: 1 },
   trol: { c: [RED, BLUE, GOLD, TEAL, GREEN, VIO], len: 2.9, wid: 1.3, tall: 1.8, rad: 0.95, r: 0.36, pose: "sit", seat: [0, 0.78, -0.1], w: [["wh_tuk", 0.42, 0.36, 0.72, 1], ["wh_tuk", -0.42, 0.36, 0.72, 1], ["wh_tuk", 0.42, 0.36, -0.72], ["wh_tuk", -0.42, 0.36, -0.72]], sway: 1.1 },
+  ...MORE,
 };
 const paints = new Map(), paint = (c) => { let m = paints.get(c); if (!m) { m = MAT.clone(); m.onBeforeCompile = MAT.onBeforeCompile; m.color.set(c); paints.set(c, m); } return m; };
 const color = (D, c) => (c == null || c === "" ? D.c[0] : typeof c === "number" || /^\d+$/.test(c) ? D.c[+c % D.c.length] : c);
@@ -28,7 +29,7 @@ export class Car {
     const add = (to, k) => { for (const [n, mat] of [[k, MAT], [k + "_p", m]]) if (PART[n]) to.add(mesh(PART[n], mat)); }; add(B, "car_" + kind); const wheel = (to, k, x, y, z, s) => { const p = new THREE.Group(), w = mesh(PART[k]); p.position.set(x, y, z); p.add(w); to.add(p); this.wheels.push([p, w, s]); };
     if (D.f) { const F = (this.fork = new THREE.Group()); F.position.set(D.f[2] || 0, D.f[0], D.f[1]); F.rotation.order = "XYZ"; add(F, "car_" + (D.fk || kind + "f")); wheel(F, D.w[0][0], 0, 0, 0); this.root.add(F); } for (const [k, x, y, z, s] of D.w) wheel(this.root, k, x, y, z, s); if (D.prop) { this.prop = mesh(PART.wh_prop); this.prop.position.set(...D.prop); if (D.ps) this.prop.scale.setScalar(D.ps); B.add(this.prop); } }
   update(dt, speed = 0, steer = 0) { const D = this.D, k = Math.min(1, dt * 9); this.t += dt; this.a += (speed * dt) / D.r; this.st += (clamp(steer, -1, 1) - this.st) * k; this.acc += (clamp((speed - this.v) / Math.max(dt, 0.001) / 20, -1, 1) - this.acc) * Math.min(1, dt * 5); this.v = speed; for (const [p, w, s] of this.wheels) { w.rotation.x = this.a; if (s) p.rotation.y = this.st * 0.5; } if (this.fork) this.fork.rotation.y = this.st * 0.5;
-    const sp = Math.min(1, Math.abs(speed) / 14), B = this.body; if (D.sea) { this.root.children[0].position.y = 0; this.prop.rotation.z += dt * (3 + speed * 3); B.rotation.set(-sp * 0.03 + Math.sin(this.t * 1.3) * 0.012, 0, Math.sin(this.t * 1.1) * 0.03 - this.st * sp * 0.1); return; }
+    const sp = Math.min(1, Math.abs(speed) / 14), B = this.body; if (D.sea) { this.root.children[0].position.y = 0; if (this.prop) this.prop.rotation.z += dt * (3 + speed * 3); B.rotation.set(-sp * 0.03 + Math.sin(this.t * 1.3) * 0.012, 0, Math.sin(this.t * 1.1) * 0.03 - this.st * sp * 0.1); return; }
     if (this.prop) this.prop.rotation.z += dt * (this.on ? 26 : 4 + Math.abs(speed) * 2); if (D.spin) B.rotation.y += dt * (0.5 + Math.abs(speed) * 0.12); const bob = Math.sin(this.t * 17) * 0.012 * sp + Math.sin(this.t * 31) * 0.004; if (D.pose === "sit") { B.position.y = bob; B.rotation.set(-this.acc * 0.045 * D.sway, B.rotation.y, this.st * sp * 0.06 * D.sway); if (D.soft) { const q = Math.sin(this.t * 9) * 0.03 * (0.3 + sp); B.scale.set(1 + q, 1 - q, 1 + q); } } }
   dispose() {}
 }
