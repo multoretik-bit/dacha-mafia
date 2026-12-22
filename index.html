@@ -6066,6 +6066,22 @@ html .dwg .g-title { padding-top: 0; } html .dwg .g-title b { display: none; } h
 html.ui3 #gameBox .g-board { box-sizing: border-box; max-width: 100%; } .dwg-b.app { min-height: 0; padding-top: 14px; padding-bottom: 40px; } html.ui3 .dwg [data-gworld] { display: none; }
 body:has(> #dw) > .veil, body:has(> #dw) > .shr-veil { z-index: 99994; } body:has(> #dw) > .toast { z-index: 99996; }
 @media (prefers-reduced-motion: reduce) { .dwg, .dw-go, .dw-go img { animation: none; } }
+/* общий чат дачников */
+.veil.chv { align-items: flex-end; padding: 0; } .chv-s { display: flex; flex-direction: column; gap: 11px; width: 100%; max-width: 520px; height: min(94%, 860px); box-sizing: border-box; padding: 16px 14px calc(14px + env(safe-area-inset-bottom, 0px)); border-radius: 30px 30px 0 0; background: #fff; animation: rise .28s cubic-bezier(.2,.8,.2,1); }
+.chv .gc2-h .u3s { width: 46px; height: 46px; } .chv .gc2-t b { font: 800 20px/1.1 var(--f-display); letter-spacing: -.03em; } .chv .gc2-list { flex: 1; min-height: 60px; max-height: none; } .chv .gc2-list > :first-child { margin-top: auto; } .chv .gc2-av { padding: 0; border: 0; background: none; cursor: pointer; } .chv .ch-msg[data-cm] { cursor: pointer; }
+.chv-d { align-self: center; margin: 10px 0 2px; font: 700 12px/1 var(--f-body); color: #55619A; }
+.chv-v { flex: none; display: grid; gap: 12px; padding: 14px; border-radius: 24px; color: #0B1A5E; background-color: #FFC533; background-image: linear-gradient(45deg, #FFCB47 25%, transparent 25% 75%, #FFCB47 75%), linear-gradient(45deg, #FFCB47 25%, transparent 25% 75%, #FFCB47 75%); background-size: 40px 40px; background-position: 0 0, 20px 20px; }
+.chv-vh { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .chv-vh span { min-width: 0; display: grid; gap: 4px; } .chv-vh b { font: 800 17px/1.1 var(--f-display); letter-spacing: -.03em; } .chv-vh small { font: 600 13px/1.25 var(--f-body); }
+.chv-b { flex: none; padding: 14px 20px; border: 0; border-radius: 99px; background: #0A3BFF; color: #fff; font: 800 15px/1 var(--f-display); cursor: pointer; } .chv-b.red { background: #fff; color: #D3122C; } .chv-b:disabled { opacity: .55; }
+.chv-f { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 4px 0 2px; } .chv-f button { flex: none; width: 78px; display: grid; justify-items: center; gap: 4px; padding: 0; border: 0; background: none; color: inherit; } .chv-f .ava, .chv-f .prem { width: 48px; height: 48px; } .chv-f .prem-ic { display: none; } .chv-f button > :first-child { border-radius: 50%; box-shadow: 0 0 0 3px #fff; transition: box-shadow .15s; } .chv-f button.tk > :first-child { box-shadow: 0 0 0 5px #18B663; } .chv-f button.mt > :first-child { opacity: .45; }
+.chv-f b { max-width: 76px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 12.5px/1.2 var(--f-body); } .chv-f small { font: 600 11.5px/1 var(--f-body); }
+.chv-m { padding: 14px; border: 0; border-radius: 99px; background: #0B1A5E; color: #fff; font: 800 15px/1 var(--f-display); cursor: pointer; } .chv-m.on { background: #18B663; }
+#chPill { position: fixed; z-index: 45; left: 14px; bottom: calc(104px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 10px; padding: 7px 18px 7px 7px; border-radius: 99px; background: #fff; box-shadow: 0 10px 26px -10px rgba(11,26,94,.5); } #chPill button { border: 0; background: none; padding: 0; text-align: left; color: #0B1A5E; cursor: pointer; display: grid; gap: 3px; } #chPill b { font: 800 14px/1 var(--f-display); letter-spacing: -.03em; } #chPill small { font: 600 12px/1 var(--f-body); color: #55619A; }
+#chPill [data-m] { width: 44px; height: 44px; border-radius: 50%; background: #C9D0E8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Crect x='8.500' y='3.500' width='7' height='11' rx='3.500'/%3E%3Cpath d='M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3' fill='none' stroke='%23fff' stroke-width='2.400' stroke-linecap='round'/%3E%3C/svg%3E") center/26px no-repeat; } #chPill [data-m].on { background-color: #18B663; }
+#u3Seg.s4 { grid-template-columns: repeat(4, 1fr); } #u3Seg.s4 button { position: relative; gap: 3px; padding: 0 2px; font-size: 13px; letter-spacing: -.02em; } #u3Seg.s4 .u3s { width: 24px; height: 24px; } #u3Seg em { position: absolute; right: 2px; top: -3px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 99px; background: #E3263A; color: #fff; font: 800 11.5px/20px var(--f-body); text-align: center; } #u3Seg em[hidden] { display: none; }
+@media (min-width: 760px) { .veil.chv { align-items: center; } .chv-s { border-radius: 30px; height: min(88%, 760px); } }
+@media (max-height: 520px) { .chv-s { gap: 7px; padding-top: 9px; height: 100%; border-radius: 0; } .chv-v { padding: 9px 12px; gap: 7px; } .chv .gc2-h .u3s { width: 34px; height: 34px; } }
+@media (prefers-reduced-motion: reduce) { .chv-s { animation: none; } }
 /* 22.12 магазин Dacha Coins с заработком в Dacha World: карточка игры, снежки, возможности на неделю */
 .cw-card { position: relative; display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; gap: 4px 14px; width: 100%; padding: 16px 16px 16px 10px; border: 0; border-radius: 26px; overflow: hidden; text-align: left; color: #0B1A5E; cursor: pointer; background-color: #FFC533; background-image: linear-gradient(45deg, #FFCF55 25%, transparent 25% 75%, #FFCF55 75%), linear-gradient(-45deg, #FFCF55 25%, transparent 25% 75%, #FFCF55 75%); background-size: 56px 56px; transition: transform .18s; }
 .cw-card:active { transform: scale(.975); } .cw-card img { grid-row: 1 / 3; width: 128px; height: 112px; object-fit: contain; }
@@ -6614,7 +6630,7 @@ body:has(> #dw) > .veil, body:has(> #dw) > .shr-veil { z-index: 99994; } body:ha
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261222163452"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261222170305"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -7028,11 +7044,12 @@ body:has(> #dw) > .veil, body:has(> #dw) > .shr-veil { z-index: 99994; } body:ha
   // the back button walks back through the screens you opened, down to the DACHA main page
   const navStack = [];
   let navBack = false, navReady = false;
-  const goBack = () => { haptic("tap"); if (window.__dw?.g && (dwBoardOff() || window.__dw.g.back())) return; if (window.__pcBack) return window.__pcBack(); if (FN.open) return fonBack(); const t = navStack.pop(); navBack = true; try { go(t ? t.v : "hub", t?.a); } finally { navBack = false; } };
+  const goBack = () => { haptic("tap"); if (CH.box) return CH.off(); if (window.__dw?.g && (dwBoardOff() || window.__dw.g.back())) return; if (window.__pcBack) return window.__pcBack(); if (FN.open) return fonBack(); const t = navStack.pop(); navBack = true; try { go(t ? t.v : "hub", t?.a); } finally { navBack = false; } };
   const FP = { list: [], order: [], pos: 0, on: false, t: 0, d: 0, shuffle: false, repeat: 0, panel: "cover", audio: null, lyr: -1, covers: null, drag: false };
   const FP_BAR = ["hub", "plans", "fm", "home", "sport", "sportrate", "sportlist", "profile", "crew", "ratings", "people", "inbox", "events"];
   const fpBar = (view) => { if (FP.list.length) fpSave(true); const show = !!FP.list.length && FP_BAR.includes(view); $("fmMini").hidden = !show; document.body.classList.toggle("fm-mini-on", show); };
   const go = (view, arg) => {
+    if (CH.box && view !== "game") CH.off?.();
     if (dwGo(view, arg)) return;
     if (FN.open) fonClose();
     if (view !== "game") { try { tg?.disableClosingConfirmation?.(); } catch {} }
@@ -9264,7 +9281,7 @@ body:has(> #dw) > .veil, body:has(> #dw) > .shr-veil { z-index: 99994; } body:ha
   const busy = () => my.open || isOpen || !!document.querySelector(".veil") || !!document.activeElement?.matches?.("input, textarea, select")
     || (S.view === "host" && !!S.on.gameId) || !!my.seat || S.view === "game" || S.view === "notes"
     || !!(sp.editing || sp.seriesEdit || ev.editing || soRows?.dirty);
-  const applyUpdate = () => { if (updateReady && !window.__dw && !busy()) location.reload(); };
+  const applyUpdate = () => { if (updateReady && !window.__dw && !CH.box && !V.on && !busy()) location.reload(); };
   const checkUpdate = async () => {
     if (updateReady || BUILD === "dev" || !location.protocol.startsWith("http")) return applyUpdate();
     try {
@@ -17579,11 +17596,11 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
   const u3Seg = () => {
     const v = S.view; let el = $("u3Seg"); if (!u3On() || !me || !["crew", "ratings"].includes(v)) { el?.remove(); return; }
     if (!el) { el = document.createElement("div"); el.id = "u3Seg"; el.setAttribute("role", "tablist");
-      el.onclick = (e) => { const b = e.target.closest("[data-s]"); if (!b || b.getAttribute("aria-selected") === "true") return; haptic("tap"); const k = b.dataset.s, U = ui2St();
+      el.onclick = (e) => { const b = e.target.closest("[data-s]"); if (!b || b.getAttribute("aria-selected") === "true") return; haptic("tap"); if (b.dataset.s === "chat") return chOpen(); const k = b.dataset.s, U = ui2St();
         if (k !== "rat") { crewTab = k; if (S.view === "crew") return renderCrew(); }
         else U.rk = null;
         U.u3seg = true; navBack = true; try { go(k === "rat" ? "ratings" : "crew"); } finally { navBack = false; U.u3seg = false; } }; }
-    const cur = v === "ratings" ? "rat" : crewTab, h = [["list", "Люди", "faces"], ["rat", "Рейтинг", "cup"], ["map", "Карта", "map"]].map(([k, l, i]) => `<button type="button" role="tab" data-s="${k}" aria-selected="${k === cur}">${stk(i)}${l}</button>`).join("");
+    const cur = v === "ratings" ? "rat" : crewTab, h = [["list", "Люди", "faces"], ["rat", "Рейтинг", "cup"], ["map", "Карта", "map"]].map(([k, l, i]) => `<button type="button" role="tab" data-s="${k}" aria-selected="${k === cur}">${stk(i)}${l}</button>`).join("") + `<button type="button" data-s="chat" aria-haspopup="dialog">${stk("chat")}Чат<em data-chn${CH.un ? "" : " hidden"}>${CH.un > 9 ? "9+" : CH.un || ""}</em></button>`; el.className = "s4"; chStart();
     if (el.innerHTML !== h) el.innerHTML = h; const host = $(v === "crew" ? "vCrew" : "vRat"); if (host.firstElementChild !== el) host.prepend(el);
   };
   // значки на вкладках: где ждут моего хода; у владельца — новые запросы
@@ -17754,7 +17771,7 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
     haptic("tap"); live.u3o = u3NightOpen(alive()) === h.dataset.hnopen ? "none" : h.dataset.hnopen; drawConsole(); });
   u3Warm(); u3Words(true); { const x = $("goList")?.querySelector("span"); if (x) x.textContent = "Все даты"; }
   /* ---------- 22.12 Dacha World: игра на острове. Открыта всем: средняя вкладка сразу ведёт на остров, все мини-игры внутри ---------- */
-  const DW_V="7"; const DWG = { g: null, busy: false, fail: false, board: null, was: null, seen: new Set() };
+  const DW_V="8"; const DWG = { g: null, busy: false, fail: false, board: null, was: null, seen: new Set() };
   const dwCan = () => !!me && !!sb;
   const dwCard = () => { const box = $("hubOnline"); if (!box || !u3On() || !me) return; box.querySelector(".dw-card")?.remove();
     if (dwCan()) box.insertAdjacentHTML("afterbegin", `<button class="dw-card" type="button" data-dw><img src="world/icon.webp?v=${DW_V}" alt="" draggable="false"><b>Dacha World</b><small>Домик на Пхукете, дачные зомби и друзья рядом</small><i>Играть</i></button>`); };
@@ -17765,11 +17782,11 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
     // жёлтое поле с ромбами раскрывается из карточки, под ним подгружается игра
     const r = from?.getBoundingClientRect(), v = document.createElement("div"); v.className = "dw-go"; v.style.setProperty("--x", (r ? r.left + r.width / 2 : innerWidth / 2) + "px"); v.style.setProperty("--y", (r ? r.top + r.height / 2 : innerHeight / 2) + "px");
     v.innerHTML = `<img src="world/logo.webp" alt="Dacha World">`; document.body.append(v);
-    const done = () => { dwBoardOff(true); const bad = DWG.bad; DWG.bad = false; DWG.g = null; window.__dw = null; try { coinsChanged(); } catch {} if (dwFull.mine) { dwFull.mine = false; if (dwFull.on()) dwFull.set(false); } try { if (inTG && (S.view === "hub" || document.documentElement.classList.contains("u3-root"))) tg?.BackButton?.hide(); } catch {} try { if (updateReady) applyUpdate(); } catch {} if (bad && !DWG.again) { DWG.fail = true; if (S.view !== "online") go("online"); navStack.length = 0; } DWG.again = false; };
+    const done = () => { dwBoardOff(true); const bad = DWG.bad; DWG.bad = false; DWG.g = null; window.__dw = null; try { coinsChanged(); } catch {} if (dwFull.mine) { dwFull.mine = false; if (dwFull.on()) dwFull.set(false); } try { if (inTG && (S.view === "hub" || document.documentElement.classList.contains("u3-root"))) tg?.BackButton?.hide(); } catch {} CH.off?.(); vPill(); try { if (updateReady) applyUpdate(); } catch {} if (bad && !DWG.again) { DWG.fail = true; if (S.view !== "online") go("online"); navStack.length = 0; } DWG.again = false; };
     try { const [m] = await Promise.all([import("./world/world.js?v=" + DW_V), new Promise((ok) => setTimeout(ok, 620))]);
-      const p = m.open({ sb, me: { id: me.id, nick: me.nick, tg_photo: me.tg_photo }, esc, haptic, logo: "logo-dacha-hub.webp", full: dwPC ? dwFull : null, onClose: done, onError: (e) => console.warn("dw", e), games: dwGames, onFail: () => { DWG.bad = true; }, onRetry: () => { setTimeout(() => dwOpen(null, tab), 80); }, onAgain: () => { DWG.again = true; },
+      const p = m.open({ sb, me: { id: me.id, nick: me.nick, tg_photo: me.tg_photo }, esc, haptic, logo: "logo-dacha-hub.webp", full: dwPC ? dwFull : null, onClose: done, onError: (e) => console.warn("dw", e), games: dwGames, chat: dwChat, onFail: () => { DWG.bad = true; }, onRetry: () => { setTimeout(() => dwOpen(null, tab), 80); }, onAgain: () => { DWG.again = true; },
         invite: async (to) => { const { data, error } = await sb.functions.invoke("tg", { body: { action: "world_invite", to, what: "в игру Dacha World" } }); if (error || data?.error) throw error || new Error(data.error); } });
-      window.__dw = DWG; try { if (inTG) tg?.BackButton?.show(); } catch {} requestAnimationFrame(() => v.remove()); DWG.g = await p; if (!document.getElementById("dw")) done(); else if (!DWG.bad) { DWG.fail = false; dwNews(); if (tab) DWG.g.games(tab); }
+      window.__dw = DWG; vPill(); try { if (inTG) tg?.BackButton?.show(); } catch {} requestAnimationFrame(() => v.remove()); DWG.g = await p; if (!document.getElementById("dw")) done(); else if (!DWG.bad) { DWG.fail = false; dwNews(); if (tab) DWG.g.games(tab); }
     } catch (e) { v.remove(); DWG.bad = true; done(); toast("Остров не открылся. Проверь интернет"); } finally { DWG.busy = false; } };
   $("hubOnline").addEventListener("click", (e) => { const b = e.target.closest("[data-dw]"); if (b) dwOpen(b); });
   // мини-игры внутри острова: игра просит, приложение даёт свои партии, ботов и доску
@@ -17801,6 +17818,87 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
       if (DWG.board || window.event?.type === "click") { const w = DWG.g; dwBoardOff(true); w.close(); } return false; }
     if (view !== "online" || !navReady || navBack || DWG.fail || !u3On() || !dwCan() || DWG.busy) return false;
     dwOpen(document.querySelector('#ui2Tab [data-t="2"]'), S.view === "game" ? "all" : ""); return true; };
+  /* ---------- 22.12 общий чат дачников: текст и живой голос. Один и тот же на острове и в приложении ---------- */
+  const CH = { msgs: [], un: 0, box: null, subs: new Set(), key: () => "chatSeen:" + me.id };
+  const chTell = (k, m) => { CH.subs.forEach((f) => { try { f(k, m); } catch (e) { console.warn("chat", e); } }); };
+  const chSeen = () => { let v = 0; try { v = +localStorage.getItem(CH.key()) || 0; } catch {} return v; };
+  const chRead = () => { const l = CH.msgs.at(-1)?.id || 0; CH.un = 0; try { if (l > chSeen()) localStorage.setItem(CH.key(), l); } catch {} chBadge(); };
+  const chBadge = () => { document.querySelectorAll("[data-chn]").forEach((e) => { e.hidden = !CH.un; e.textContent = CH.un > 9 ? "9+" : CH.un; }); chTell("un"); };
+  const chPut = (m) => { if (CH.msgs.some((x) => x.id === m.id)) return false; CH.msgs = CH.msgs.filter((x) => !(x.tmp && x.user_id === m.user_id && x.body === m.body)); CH.msgs.push(m); CH.msgs.sort((a, b) => (a.tmp ? 1 : 0) - (b.tmp ? 1 : 0) || a.id - b.id); if (CH.msgs.length > 200) CH.msgs.shift(); return true; };
+  const chLoad = async () => { if (!sb || !me || CH.busy) return; CH.busy = true; const was = CH.for === me.id ? CH.msgs.filter((m) => !m.tmp).at(-1)?.id || 0 : 0;
+    try { if (!people.length) await loadPeople(); const { data, error } = await sb.from("chat_msgs").select("id,user_id,body,created_at").order("id", { ascending: false }).limit(80); CH.err = !!error; if (error) return; CH.msgs = [...(data || []).reverse(), ...CH.msgs.filter((m) => m.tmp)]; CH.for = me.id; const s = chSeen();
+      if (!s && !CH.box && CH.msgs.length) CH.un = 0, localStorage.setItem(CH.key(), CH.msgs.at(-1).id); else CH.un = CH.box ? 0 : CH.msgs.filter((m) => m.id > s && m.user_id !== me.id).length;
+      if (was) CH.msgs.filter((m) => m.id > was && m.user_id !== me.id).slice(-3).forEach(chNew); chDraw(); CH.box ? chRead() : chBadge(); } catch { CH.err = true; chDraw(); } finally { CH.busy = false; } };
+  const chNew = (m) => chTell("msg", { u: m.user_id, n: personOf(m.user_id).nick, t: m.body });
+  const chStart = () => { if (!sb || !me) return; if (CH.chan && CH.uid === me.id) return; if (CH.chan) sb.removeChannel(CH.chan); CH.uid = me.id; let first = true;
+    CH.chan = sb.channel("chat").on("postgres_changes", { event: "*", schema: "public", table: "chat_msgs" }, (p) => {
+      if (p.eventType === "DELETE") { CH.msgs = CH.msgs.filter((m) => m.id !== p.old.id); return chDraw(); }
+      const m = p.new; if (!m?.id || !chPut(m)) return; if (m.user_id !== me.id) { chNew(m); if (CH.box) haptic("tap"); else CH.un++; } chDraw(); CH.box ? chRead() : chBadge(); })
+      .subscribe((s) => { if (s === "SUBSCRIBED") { if (!first) chLoad(); first = false; } }); chLoad(); };
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && CH.chan) chLoad(); });
+
+  // ---- голос: каждый соединён с каждым напрямую, сервер только знакомит
+  const V = { on: false, mic: false, sid: "", track: null, stream: null, peers: new Map(), users: [], mute: new Set(), ch: null, max: 10 };
+  const V_ICE = [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] }, { urls: "stun:stun.cloudflare.com:3478" }];
+  const vSend = (to, d) => V.ch?.send({ type: "broadcast", event: "s", payload: { to, f: V.sid, d } });
+  const vTell = () => { vDraw(); vPill(); chTell("voice"); };
+  const vDrop = (sid) => { const p = V.peers.get(sid); if (!p) return; V.peers.delete(sid); clearTimeout(p.gt); try { p.pc.close(); } catch {} p.el?.remove(); };
+  const vPeer = (sid) => { let p = V.peers.get(sid); if (p) return p; const pc = new RTCPeerConnection({ iceServers: V_ICE }); p = { pc, q: [], tries: 0, el: null, tx: null }; V.peers.set(sid, p);
+    pc.onicecandidate = (e) => { if (e.candidate) vSend(sid, { c: e.candidate.toJSON() }); };
+    pc.ontrack = (e) => { p.el?.remove(); const a = (p.el = document.createElement("audio")); a.autoplay = true; a.setAttribute("playsinline", ""); a.hidden = true; a.srcObject = new MediaStream([e.track]); a.muted = V.mute.has(vWho(sid)); document.body.append(a); a.play().catch(() => {}); };
+    pc.onconnectionstatechange = () => { if (V.peers.get(sid) !== p) return; if (pc.connectionState === "failed" && V.sid > sid && p.tries++ < 3) vOffer(sid, true).catch(() => {}); if (pc.connectionState === "connected") p.tries = 0; vTell(); };
+    return p; };
+  const vWho = (sid) => V.users.find((u) => u.sid === sid)?.u;
+  const vOffer = async (sid, again) => { const p = vPeer(sid); if (!p.tx) { p.tx = p.pc.addTransceiver("audio", { direction: "sendrecv" }); if (V.track) await p.tx.sender.replaceTrack(V.track); } const o = await p.pc.createOffer({ iceRestart: !!again }); await p.pc.setLocalDescription(o); vSend(sid, { o: p.pc.localDescription.sdp }); };
+  const vFlush = async (p) => { for (const c of p.q.splice(0)) await p.pc.addIceCandidate(c).catch(() => {}); };
+  const vSignal = async ({ to, f, d }) => { if (!V.on || to !== V.sid || !f || !d) return; try {
+    if (d.r && V.sid > f) { vDrop(f); return await vOffer(f); }
+    if (d.o) { let p = V.peers.get(f); if (p && !/a=ice-ufrag/.test(d.o)) return; if (p && p.pc.signalingState !== "stable") { vDrop(f); p = null; } p = vPeer(f); await p.pc.setRemoteDescription({ type: "offer", sdp: d.o }); p.tx = p.pc.getTransceivers()[0]; p.tx.direction = "sendrecv"; await p.tx.sender.replaceTrack(V.track); await p.pc.setLocalDescription(await p.pc.createAnswer()); vSend(f, { a: p.pc.localDescription.sdp }); return await vFlush(p); }
+    const p = V.peers.get(f); if (d.a && p?.pc.signalingState === "have-local-offer") { await p.pc.setRemoteDescription({ type: "answer", sdp: d.a }); return await vFlush(p); }
+    if (d.c) { const q = p || vPeer(f); q.pc.remoteDescription ? await q.pc.addIceCandidate(d.c).catch(() => {}) : q.q.push(d.c); } } catch (e) { console.warn("voice", e); } };
+  const vSync = () => { const st = V.ch?.presenceState() || {}, L = []; for (const [sid, a] of Object.entries(st)) { const c = a[a.length - 1]; if (c?.u) L.push({ sid, u: c.u, m: !!c.m }); } L.sort((a, b) => (a.sid < b.sid ? -1 : 1)); V.users = L;
+    if (V.on) { const now = new Set(L.map((x) => x.sid)); for (const { sid } of L) { if (sid === V.sid) continue; const p = V.peers.get(sid); if (p) { clearTimeout(p.gt); p.gt = 0; } else if (V.sid > sid) vOffer(sid).catch((e) => console.warn("voice", e)); else setTimeout(() => { if (V.on && !V.peers.get(sid)?.pc.remoteDescription && V.users.some((x) => x.sid === sid)) vSend(sid, { r: 1 }); }, 6000); }
+      for (const [sid, p] of V.peers) if (!now.has(sid) && !p.gt) p.gt = setTimeout(() => { vDrop(sid); vTell(); }, 8000); } vTell(); };
+  // комната закрытая: сервер пускает в неё только дачников
+  const vRoom = () => (V.ready ??= new Promise((ok, no) => { V.sid = me.id.slice(0, 8) + Math.random().toString(36).slice(2, 10); const t = setTimeout(() => no(new Error("slow")), 12000);
+    V.ch = sb.channel("dvoice", { config: { private: true, broadcast: { self: false }, presence: { key: V.sid } } }).on("presence", { event: "sync" }, vSync).on("broadcast", { event: "s" }, ({ payload }) => vSignal(payload || {}));
+    V.ch.subscribe((s) => { if (s === "SUBSCRIBED") { clearTimeout(t); if (V.on) V.ch.track({ u: me.id, m: V.mic }); ok(); } else if (s === "CHANNEL_ERROR" || s === "TIMED_OUT") { V.bad = true; if (!V.on) { clearTimeout(t); no(new Error(s)); } } }); }));
+  const vClose = () => { if (V.on || CH.box || !V.ch) return; const c = V.ch; V.ch = null; V.ready = null; V.users = []; sb.removeChannel(c); };
+  const vMicOn = async () => { if (V.track) return true; if (!navigator.mediaDevices?.getUserMedia) return false; try { V.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); V.track = V.stream.getAudioTracks()[0]; V.track.onended = () => { V.track = null; if (V.on) { V.mic = false; V.ch?.track({ u: me.id, m: false }); vTell(); } }; for (const p of V.peers.values()) await p.tx?.sender.replaceTrack(V.track).catch(() => {}); return true; } catch { return false; } };
+  const V_NOMIC = "Нет доступа к микрофону. Ты слышишь других, а чтобы говорить, разреши микрофон в настройках";
+  const vJoin = async () => { if (V.on || V.wait) return; if (!window.RTCPeerConnection) return toast("Здесь голос не работает. Открой DACHA в обычном браузере"); if (V.users.length >= V.max) return toast(`В голосовом уже ${V.max} человек, это максимум`); V.wait = true; vDraw();
+    const mic = await vMicOn(); try { await vRoom(); V.on = true; V.mic = mic; if (V.track) V.track.enabled = mic; await V.ch.track({ u: me.id, m: mic }); haptic("card"); if (!mic) toast(V_NOMIC); clearInterval(V.tick); V.tick = setInterval(vLevels, 250); } catch { vOff(); V.ready = null; if (V.ch) { sb.removeChannel(V.ch); V.ch = null; } toast("Голосовой не подключился. Проверь интернет"); } V.wait = false; vTell(); };
+  const vOff = () => { V.on = V.mic = false; clearInterval(V.tick); [...V.peers.keys()].forEach(vDrop); V.stream?.getTracks().forEach((t) => t.stop()); V.stream = V.track = null; };
+  const vLeave = () => { vOff(); try { V.ch?.untrack(); } catch {} haptic("tap"); vTell(); setTimeout(vClose, 400); };
+  const vMic = async () => { if (!V.on) return; haptic("tap"); if (!V.mic && !(await vMicOn())) return toast(V_NOMIC); V.mic = !V.mic; if (V.track) V.track.enabled = V.mic; V.ch?.track({ u: me.id, m: V.mic }); vTell(); };
+  // кто говорит прямо сейчас
+  const vLevels = () => { let ch = 0; for (const [sid, p] of V.peers) { let l = 0; try { l = p.pc.getReceivers()[0]?.getSynchronizationSources?.()[0]?.audioLevel || 0; } catch {} if (l > 0.015) p.tk = Date.now() + 450; const on = p.tk > Date.now(); if (on !== p.on) { p.on = on; ch = 1; } } if (ch) document.querySelectorAll("[data-vsid]").forEach((e) => e.classList.toggle("tk", !!V.peers.get(e.dataset.vsid)?.on)); };
+  addEventListener("pagehide", () => { if (V.on) { try { V.ch?.untrack(); } catch {} vOff(); } });
+
+  // ---- окно чата
+  const vDraw = () => { const b = CH.box?.querySelector(".chv-v"); if (!b) return; const n = V.users.length, names = V.users.map((u) => (u.u === me.id ? "ты" : personOf(u.u).nick));
+    b.classList.toggle("on", V.on); b.innerHTML = `<div class="chv-vh"><span><b>Голосовой чат</b><small>${V.wait ? "Подключаюсь" : !n ? "Сейчас никого. Зайди, и остальные увидят" : V.on ? (n === 1 ? "Пока только ты. Остальные видят, что ты здесь" : `В разговоре: ${n}`) : `Там ${esc(names.slice(0, 3).join(", "))}${n > 3 ? ` и ещё ${n - 3}` : ""}`}</small></span>${V.on ? `<button class="chv-b red" type="button" data-vleave>Выйти</button>` : `<button class="chv-b" type="button" data-vjoin ${V.wait ? "disabled" : ""}>Зайти</button>`}</div>${n ? `<div class="chv-f">${V.users.map((u) => { const p = V.peers.get(u.sid), mine = u.sid === V.sid && V.on, st = V.on && !mine && p && p.pc.connectionState !== "connected", mt = V.mute.has(u.u); return `<button type="button" data-vsid="${u.sid}" ${mine || !V.on ? "disabled" : `data-vmute="${u.u}"`} class="${p?.on ? "tk" : ""}${mt ? " mt" : ""}">${avaP({ ...personOf(u.u), id: u.u })}<b>${mine ? "Ты" : esc(personOf(u.u).nick)}</b><small>${mt ? "Не слышно" : st ? (p.pc.connectionState === "failed" ? "Нет связи" : "Соединяю") : u.m ? "Говорит" : "Слушает"}</small></button>`; }).join("")}</div>` : ""}${V.on ? `<button class="chv-m${V.mic ? " on" : ""}" type="button" data-vmic>${V.mic ? "Выключить микрофон" : "Включить микрофон"}</button>` : ""}`; };
+  const chDay = (d) => { const a = new Date(d), n = new Date(); return a.toDateString() === n.toDateString() ? "Сегодня" : a.toDateString() === new Date(n - 864e5).toDateString() ? "Вчера" : a.toLocaleDateString("ru-RU", { day: "numeric", month: "long" }); };
+  const chDraw = () => { const l = CH.box?.querySelector(".gc2-list"); if (!l) return; const low = l.scrollHeight - l.scrollTop - l.clientHeight < 90; let prev = null, day = "";
+    l.innerHTML = CH.msgs.length ? CH.msgs.map((m) => { const mine = m.user_id === me.id, dd = chDay(m.created_at), nd = dd !== day; day = dd; const first = nd || prev !== m.user_id; prev = m.user_id;
+      return `${nd ? `<div class="chv-d">${dd}</div>` : ""}<div class="gc2-row ${mine ? "me" : ""} ${first ? "first" : ""}">${mine ? "" : `<button type="button" class="gc2-av" ${first ? `data-cp="${m.user_id}" aria-label="${esc(personOf(m.user_id).nick)}"` : "tabindex=\"-1\""}>${first ? avaP({ ...personOf(m.user_id), id: m.user_id }) : ""}</button>`}<div class="ch-msg ${mine ? "me" : ""}"${(mine || canGrant) && !m.tmp ? ` data-cm="${m.id}"` : ""}>${!mine && first ? `<b class="gc2-nm">${esc(personOf(m.user_id).nick)}</b>` : ""}${esc(m.body)}<i>${m.tmp ? "отправляю" : new Date(m.created_at).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })}</i></div></div>`; }).join("") : `<div class="gc-empty">${CH.err ? "Чат не загрузился. Проверь интернет" : "Здесь пока тихо. Напиши первым, увидят все дачники"}</div>`;
+    if (low || CH.jump) { CH.jump = false; l.scrollTop = l.scrollHeight; } };
+  const chFit = () => { const v = CH.box, vv = window.visualViewport; if (v && vv) { v.style.height = vv.height + "px"; v.style.top = vv.offsetTop + "px"; v.style.bottom = "auto"; } };
+  window.visualViewport?.addEventListener("resize", chFit); window.visualViewport?.addEventListener("scroll", chFit);
+  const chOpen = (onClose) => { if (!me || !sb) return go("auth"); if (CH.box) return; chStart(); const v = (CH.box = document.createElement("div")); v.className = "veil chv";
+    v.innerHTML = `<div class="chv-s" role="dialog" aria-modal="true" aria-label="Чат дачников"><div class="gc2-h">${stk("chat")}<span class="gc2-t"><b>Чат дачников</b><small>Видят все, кто в DACHA</small></span><button class="gc-x" type="button" data-cx aria-label="Закрыть чат">×</button></div><div class="chv-v"></div><div class="gc2-list"></div><form class="gc2-bar"><input maxlength="300" placeholder="Сообщение" autocomplete="off" enterkeyhint="send" aria-label="Сообщение"><button type="submit" aria-label="Отправить"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3.400 20.400 21.500 12 3.400 3.600 3.400 10 15 12 3.400 14z"/></svg></button></form></div>`;
+    const off = () => { if (CH.box !== v) return; CH.box = null; v.remove(); vClose(); vPill(); onClose?.(); }; CH.off = off;
+    v.addEventListener("click", (e) => { const q = (s) => e.target.closest(s); let x; if (e.target === v || q("[data-cx]")) { haptic("tap"); return off(); } if (q("[data-vjoin]")) return vJoin(); if (q("[data-vleave]")) return vLeave(); if (q("[data-vmic]")) return vMic();
+      if ((x = q("[data-vmute]"))) { const u = x.dataset.vmute, m = !V.mute.has(u); m ? V.mute.add(u) : V.mute.delete(u); V.users.filter((k) => k.u === u).forEach((k) => { const a = V.peers.get(k.sid)?.el; if (a) a.muted = m; }); haptic("tap"); toast(m ? `${personOf(u).nick}: звук выключен только у тебя` : `${personOf(u).nick}: звук включён`); return vDraw(); }
+      if ((x = q("[data-cp]"))) { if (window.__dw) return; off(); return go("profile", x.dataset.cp); }
+      if ((x = q("[data-cm]"))) { const id = +x.dataset.cm; return sheet({ eyebrow: "Чат дачников", title: "Удалить сообщение?", text: "Оно исчезнет у всех.", ok: "Удалить", okClass: "red", onOk: async () => { const { data, error } = await sb.rpc("chat_del", { m: id }); if (error || !data) return toast("Не получилось удалить"); CH.msgs = CH.msgs.filter((m) => m.id !== id); chDraw(); } }); } });
+    v.querySelector("form").onsubmit = async (e) => { e.preventDefault(); const i = v.querySelector("input"), t = i.value.trim().replace(/\s+/g, " "); if (!t) return; i.value = ""; const tmp = { id: Date.now() * 1e3, tmp: 1, user_id: me.id, body: t, created_at: new Date().toISOString() }; CH.msgs.push(tmp); CH.jump = true; chDraw(); haptic("tap");
+      const { data, error } = await sb.rpc("chat_say", { t }).catch((x) => ({ error: x })); CH.msgs = CH.msgs.filter((m) => m !== tmp); if (error) { chDraw(); if (!i.value) i.value = t; return toast(/too fast/.test(error.message) ? "Слишком быстро. Подожди немного" : "Не отправилось. Проверь интернет"); } chPut({ ...tmp, id: data, tmp: 0 }); chTell("msg", { u: me.id, n: me.nick, t }); CH.jump = true; chDraw(); chRead(); };
+    document.body.append(v); CH.jump = true; chDraw(); vDraw(); chFit(); vPill(); chRead(); chLoad(); vRoom().then(vSync).catch(() => { V.ready = null; if (V.ch && !V.on) { sb.removeChannel(V.ch); V.ch = null; } }); };
+  // пока идёт разговор, маленькая плашка напоминает о нём в приложении
+  const vPill = () => { let p = document.getElementById("chPill"); const show = V.on && !CH.box && !window.__dw; if (!show) return p?.remove(); if (!p) { p = document.createElement("div"); p.id = "chPill"; p.onclick = (e) => (e.target.closest("[data-m]") ? vMic() : chOpen()); document.body.append(p); } p.innerHTML = `<button type="button" data-m class="${V.mic ? "on" : ""}" aria-label="${V.mic ? "Выключить микрофон" : "Включить микрофон"}"></button><button type="button"><b>Голосовой чат</b><small>${V.users.length > 1 ? `В разговоре: ${V.users.length}` : "Пока только ты"}</small></button>`; };
+  // то, что игра берёт из приложения
+  const dwChat = { img: "ui3/chat.webp?v=1", open: (f) => chOpen(f), unread: () => CH.un, voice: () => ({ on: V.on, mic: V.mic, n: V.users.length }), mic: () => vMic(), talk: (u) => V.on && V.users.some((x) => x.u === u && V.peers.get(x.sid)?.on), sub: (f) => { CH.subs.add(f); chStart(); return () => CH.subs.delete(f); } };
   /* ---------- 22.12 магазин для тех, у кого открыт Dacha World (coin_my.dw): цены с сервера, снежки с запасом, возможности на неделю ---------- */
   const COIN_BASE = { ...COIN_PRICE }, dwPerks = { noads: new Set(), look: new Set() };
   const coinDw = () => !!coin.d?.dw;
