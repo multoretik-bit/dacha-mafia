@@ -5832,6 +5832,97 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
 .tr-closed p { margin: 0; max-width: 30ch; font: 700 15px/1.45 var(--f-body); color: #0B1B4D; }
 @media (max-width: 370px) { .tr-tl-tx { left: 14px; } .tr-tl-logo { height: 28px; } .tr-tl-tx b { font-size: 16px; } .tr-tl-tx small { font-size: 12px; } .tr-tl-tx em { min-height: 38px; padding: 0 13px; font-size: 13px; } .tr-go { font-size: 14.5px; padding: 0 12px; gap: 6px; } .tr-gifts { padding: 0 14px 0 8px; font-size: 14.5px; } .tr-bar { gap: 8px; padding: 8px 12px 10px; } .tr-kinds .tr-timg { height: 54px; } }
 @media (prefers-reduced-motion: reduce) { .tr-snow, .tr-sw, .tr-bulb, .tr-star-g, .tr-gift.me > .tr-hop, .tr-toy.new > .tr-sw, .tr-tl-art, .tr-tl-art > u, .tr-prev .tr-timg, .tr-open.op .tr-obox .tr-gimg { animation: none !important; } .tr-snow { display: none; } .tr-obox { transition: none; } .tr-open.op .tr-obox .tr-gimg { height: 96px; } .tr-card { animation: none; } }
+/* ========== 22.12 UI3: пересборка приложения в стиле логотипа (золото, ромбы, наклейки с синим контуром). Пока только у владельца: html.ui3 ========== */
+#u3Seg, .u3-kinds, .u3-games, #u3Me, #u3Turn { box-sizing: border-box; }
+html.ui3 { --o: #0B1B4D; --stk: 0 4px 0 #0B1B4D; --u3-dia: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 3 53 28 28 53 3 28z' fill='%23fff' opacity='.17'/%3E%3C/svg%3E"); }
+/* шапка: одно золото на всех экранах; только сама игра, стол и бункер остаются со своим фоном */
+html.ui3:not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]):not([data-v="fmplayer"]) { --sky1: #FFC533 !important; --sky2: #FFC533 !important; --sky-ink: #0B1B4D !important; }
+html.ui3:not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]) body:not(.pdark) .ground { background: var(--u3-dia) 50% 0 / 56px 56px, linear-gradient(180deg, #FFC533, #FBB21C) !important; }
+html.win.ui2.ui3:not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]) body:not(.pdark) .topbar { background: url(win/lights.svg) 50% -4px / 120px 26px repeat-x, var(--u3-dia) 50% 0 / 56px 56px, #FFC533 !important; }
+html.ui3:not(.win):not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]) body:not(.pdark) .topbar { background: var(--u3-dia) 50% 0 / 56px 56px, #FFC533 !important; }
+html.ui3:not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]) body:not(.pdark) .top-title { color: #0B1B4D !important; }
+html.ui3:not([data-v="hub"]) .ground > .w-snow { display: none !important; }
+html.ui3 .back-btn { border: 2.5px solid var(--o); box-shadow: 0 3px 0 var(--o) !important; }
+html.ui3 .back-btn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--o) !important; }
+html.ui3[data-v="plans"] .back-btn, html.ui3.u3-root .back-btn { display: none; }
+html.ui3[data-v="plans"] #meBtn { display: none; }
+/* главная */
+html.ui3[data-v="hub"]:not(.dx-away) .ground { background: var(--u3-dia) 50% 0 / 56px 56px, linear-gradient(180deg, #FFC533 0 46%, #FFD666 74%, #F3F5FA 95%) !important; }
+html.ui3 #vHub > .sec-title, html.ui3 #vHub > #hubCev, html.ui3 #vHub > #hubGames, html.ui3 #goFmMini { display: none !important; }
+html.ui3:not(.dx-away) .dx-pg { color: #0B1B4D; } html.ui3:not(.dx-away) .dx-sl.cur .dx-hello { color: #0B1B4D; text-shadow: none; }
+html.ui3 .hub-top .top-cap { border: 2.5px solid var(--o); box-shadow: 0 3px 0 var(--o); }
+html.ui3 #mkTop { display: none; } html.ui3.mk-on[data-v="plans"] .topbar #mkTop { display: inline-flex; border: 2.5px solid var(--o); box-shadow: 0 3px 0 var(--o); }
+html.ui3 #mkTop:active { transform: translateY(3px); box-shadow: none; }
+html.ui3 #mkTop .mk-n, html.ui3 #hubActs .mk-n, html.ui3 .mk2-more .mk-req, html.ui3 .mk2-more .mk-lab { display: none; }
+/* наклейки: контур и твёрдая тень у всего, что можно нажать или открыть целиком */
+html.ui3 .ha button, html.ui3 .u2r-tile, html.ui3 #vHome .mode, html.ui3 #vPlayer .mode, html.ui3 #vSport .mode { border: 2.5px solid var(--o); box-shadow: var(--stk); transition: transform .09s, box-shadow .09s; }
+html.ui3 #vHome .mode, html.ui3 #vPlayer .mode, html.ui3 #vSport .mode { border-radius: 26px; background: #fff; overflow: hidden; } html.ui3 .mode .ticket, html.ui3 .mode .ticket-in { filter: none; box-shadow: none; }
+html.ui3 .ha button:active, html.ui3 .u2r-tile:active, html.ui3 .mode:active { transform: translateY(4px); box-shadow: 0 0 0 var(--o); }
+html.ui3 .sr-l, html.ui3 .u2-set-list { border: 2.5px solid var(--o); box-shadow: none; }
+html.ui3 .sr .sr-go { background: #0A3BFF; color: #fff; }
+html.ui3 .topbar { min-height: 68px; box-sizing: border-box; } html.ui3 .topbar .top-title { font-size: 22px !important; } html.ui3:not(.u3-root) .topbar .top-title { font-size: 20px !important; }
+html.ui3 .wk-ic.u3 svg { width: 28px; height: 28px; color: #fff; }
+html.ui3 #vHub .wk { box-shadow: none !important; }
+html.ui3 .hs-h { font-size: 21px; } html.ui3 .hs-h + * { margin-top: 0; }
+.u3-all { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin-top: 12px; border: 2.5px solid #0B1B4D; border-radius: 99px; background: #fff; color: #0B1B4D; font: 800 15px/1 var(--f-body); box-shadow: 0 3px 0 #0B1B4D; transition: transform .09s, box-shadow .09s; }
+.u3-all:active { transform: translateY(3px); box-shadow: 0 0 0 #0B1B4D; } .u3-all.blue { background: #0A3BFF; color: #fff; }
+.u3-all svg { width: 19px; height: 19px; }
+#u3Turn { display: grid; gap: 8px; } #u3Turn[hidden] { display: none; }
+.u3-turn { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 9px 14px 9px 10px; border: 2.5px solid #0B1B4D; border-radius: 22px; background: #0A3BFF; color: #fff; text-align: left; box-shadow: 0 4px 0 #0B1B4D; }
+.u3-turn:active { transform: translateY(4px); box-shadow: 0 0 0 #0B1B4D; } .u3-turn .u2-emb { width: 42px; height: 42px; flex: none; } .u3-turn span { flex: 1; min-width: 0; display: grid; gap: 3px; } .u3-turn b { font: 800 16px/1.15 var(--f-body); } .u3-turn small { font: 600 13px/1.2 var(--f-body); opacity: .85; } .u3-turn > svg:last-child { width: 20px; height: 20px; flex: none; }
+/* нижняя панель */
+html.ui3 .u2-tab { border: 2.5px solid #fff; box-shadow: 0 10px 22px -12px rgba(11,27,77,.8); background: #0B1B4D; height: 68px; }
+html.ui3 .u2-tab button { font-size: 11px; color: #C3CEF2; } html.ui3 .u2-tab button[aria-current="page"] { color: #0B1B4D; }
+.u2-tab em.y { background: #FFC533; color: #0B1B4D; }
+/* Ивенты */
+#vPlans { gap: 18px; }
+.u3-kinds { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.u3-kinds button { display: grid; justify-items: center; gap: 7px; min-width: 0; padding: 0; border: 0; background: none; color: #0B1B4D; font: 800 11.5px/1 var(--f-body); letter-spacing: -.02em; }
+.u3-kinds i { box-sizing: border-box; display: grid; place-items: center; width: 100%; max-width: 72px; aspect-ratio: 1; border: 2.5px solid #0B1B4D; border-radius: 20px; background: var(--gc); color: #fff; box-shadow: 0 4px 0 #0B1B4D; transition: transform .09s, box-shadow .09s; }
+.u3-kinds button:active i { transform: translateY(4px); box-shadow: 0 0 0 #0B1B4D; } .u3-kinds svg { width: 56%; height: 56%; }
+.u3-none { display: grid; justify-items: center; gap: 6px; padding: 24px 20px 22px; border: 2.5px solid #0B1B4D; border-radius: 24px; background: #fff; text-align: center; color: #0B1B4D; }
+.u3-none b { font: 800 18px/1.2 var(--f-display); } .u3-none p { margin: 0; max-width: 30ch; font: 600 14px/1.45 var(--f-body); color: #4E5A82; } .u3-none .u3-all { width: auto; padding: 0 22px; margin-top: 10px; }
+/* Игры */
+html.ui3 #hubOnline { display: flex; flex-direction: column; } html.ui3 #hubOnline > .w-gtiles { display: none !important; } html.ui3 #hubOnline > .ticket { order: -1; margin: 0 0 18px !important; } html.ui3 #hubOnline > .ticket .eyebrow { font: 800 19px/1.1 var(--f-display); letter-spacing: -.02em; text-transform: none; color: #0B1B4D; }
+.u3-games { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+.u3-g { position: relative; display: grid; align-content: end; aspect-ratio: 1.12; padding: 14px; border: 2.5px solid #0B1B4D; border-radius: 24px; background: #0A3BFF 88% 50% / cover no-repeat; color: #fff; text-align: left; overflow: hidden; box-shadow: 0 4px 0 #0B1B4D; transition: transform .09s, box-shadow .09s; }
+.u3-g:active { transform: translateY(4px); box-shadow: 0 0 0 #0B1B4D; } .u3-g::before { content: ""; position: absolute; inset: 38% 0 0; background: linear-gradient(0deg, rgba(4,12,60,.9), rgba(4,12,60,0)); }
+.u3-g b { position: relative; font: 800 17px/1.1 var(--f-display); letter-spacing: -.02em; } .u3-g small { position: relative; margin-top: 4px; font: 700 12.5px/1.2 var(--f-body); }
+.u3-g:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 2.3; }
+.u3-gs { display: grid; gap: 14px; } .u3-gs > div > .u2-btn { width: 100%; box-sizing: border-box; } .u3-gs-art { height: 132px; margin: -4px 0 0; border: 2.5px solid #0B1B4D; border-radius: 22px; background: center / cover no-repeat; } .u3-gs h2 { margin: 0; font: 800 24px/1.1 var(--f-display); letter-spacing: -.02em; color: #0B1B4D; } .u3-gs p { margin: -6px 0 0; font: 600 15px/1.45 var(--f-body); color: #4E5A82; }
+/* Дачники: три вкладки сверху */
+html.ui3 .crew-tabs { display: none !important; }
+#u3Seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin-bottom: 14px; border: 2.5px solid #0B1B4D; border-radius: 20px; background: #fff; }
+#u3Seg button { min-height: 42px; border-radius: 14px; color: #0B1B4D; font: 800 14.5px/1 var(--f-body); transition: background .16s, color .16s; } #u3Seg button[aria-selected="true"] { background: #0A3BFF; color: #fff; }
+/* Я */
+#u3Me { display: grid; gap: 22px; padding-top: 4px; } #u3Me .hs-h { margin: 0 2px 10px; } #vProfile.th-dark #u3Me .hs-h { color: #fff; }
+html.ui3 #vProfile .prof-card .stub { display: none; }
+#u3Me .u2-set-row { width: 100%; box-sizing: border-box; } #u3Me .u2-set-row > .mk-n { position: static; }
+#u3Me .u2-set-row.main .ic { background: #0A3BFF; color: #fff; }
+.u3-sp { padding: 12px 16px 14px; border-top: 1px solid #ECEEF3; } .u3-sp > small { display: block; margin-bottom: 9px; font: 700 13px/1.3 var(--f-body); color: #4E5A82; } .u3-sp div { display: flex; flex-wrap: wrap; gap: 8px; }
+.u3-sp button { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 14px 0 11px; border-radius: 99px; background: #EEF2FB; color: #0B1B4D; font: 800 14px/1 var(--f-body); } .u3-sp button svg { width: 18px; height: 18px; color: #0A3BFF; } .u3-sp button:active { transform: scale(.96); }
+.pf-cor.u3 { width: auto; padding: 0 12px 0 7px; display: inline-flex; align-items: center; gap: 6px; color: #fff; font: 800 13px/1 var(--f-body); } .pf-cor.u3 svg { width: 25px; height: 25px; }
+/* страница игры: сначала «ты идёшь» и оплата, потом «позвать» */
+html.ui3 article.ev .ticket-in { display: flex; flex-direction: column; } html.ui3 article.ev .ev-act.ea:has(.ea-l) { display: contents; }
+html.ui3 article.ev .ea-l { order: 1; margin: 2px 16px 12px; } html.ui3 article.ev .wk-pay { order: 2; } html.ui3 article.ev .ev-act.ea:has(.ea-l) > .pill { order: 3; margin: 0 16px 16px; background: #EAF0FF; color: #0A3BFF; }
+html.ui3[data-v="card"] #vCard .stub b { display: none; }
+html.ui3 article.ev { border: 2.5px solid #0B1B4D; border-radius: 26px; overflow: hidden; filter: none; box-shadow: none; } html.ui3 article.ev .ticket-in { box-shadow: none; border-radius: 0; }
+html.ui3 .ev-act.ea .ea-l { order: -1; }
+html.ui3[data-v="sportorg"] .pill.pm-btn { background: #0A3BFF; color: #fff; }
+html.ui3[data-v="sportorg"] #spHero > * { background: #0B1B4D !important; }
+html.ui3[data-v="sport"] #goList { display: none; }
+html.ui3 .nf-empty { display: none; }
+.u3-nf { margin-bottom: 16px; }
+html .pm-money { display: grid; gap: 12px; } html .pm-money[hidden] { display: none; }
+.pm-tiles span svg { width: 26px; height: 26px; }
+/* движение: вкладка едет в ту сторону, куда нажали; глубже — вперёд, назад — обратно */
+html.ui3 .app > section.u2-in { animation: none; }
+html.ui3[data-mv="r"] .app > section.u2-in, html.ui3[data-mv="fwd"] .app > section.u2-in { animation: u3R .24s cubic-bezier(.2,.8,.2,1); }
+html.ui3[data-mv="l"] .app > section.u2-in, html.ui3[data-mv="back"] .app > section.u2-in { animation: u3L .24s cubic-bezier(.2,.8,.2,1); }
+@keyframes u3R { from { opacity: 0; transform: translateX(26px); } } @keyframes u3L { from { opacity: 0; transform: translateX(-26px); } }
+@media (max-width: 379px) { html.ui3 .ha button { gap: 7px; padding: 9px 6px 9px 8px; } html.ui3 .ha-i { width: 34px; height: 34px; } html.ui3 .ha-t b { font-size: 14.5px; } html.ui3 .ha-t small { font-size: 12px; } }
+@media (max-width: 370px) { .u3-kinds { gap: 6px; } .u3-kinds button { font-size: 10.4px; } #u3Seg button { font-size: 13.5px; } }
+@media (prefers-reduced-motion: reduce) { html.ui3 .app > section.u2-in { animation: none !important; } html.ui3 *, .u3-all, .u3-g { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -5892,7 +5983,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     <button class="online-row v2" id="goOnline" type="button"><span class="or-top"><b>Онлайн-игры</b><em class="or-n" id="onlineN" hidden></em><span class="or-go">›</span></span><span class="or-sub">Играй с дачниками прямо в телефоне</span><span class="or-games" id="orGames"></span></button>
     <div class="sec-title" id="ceTitle">Ивенты дачников</div>
     <div id="hubCev"></div>
-    <button class="pm-card" type="button" id="hubPrem" hidden><span class="pm-mark">DACHA <b>PREMIUM</b></span><span class="pm-card-t">50 🍅 каждый месяц, без рекламы, своя иконка</span><span class="pm-card-p">от 400 ฿ / мес ›</span></button>
+    <button class="pm-card" type="button" id="hubPrem" hidden><span class="pm-mark">DACHA <b>PREMIUM</b></span><span class="pm-card-t">50 помидоров каждый месяц, без рекламы, своя иконка</span><span class="pm-card-p">от 400 ฿ / мес ›</span></button>
     <div data-ad-slot></div>
     <div class="row-btns">
       <button class="pill dark sm ic-pill" id="goReq" type="button" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>Запросы</button>
@@ -5910,6 +6001,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
 
   <section id="vFmP" hidden></section>
   <section id="vTree" hidden></section>
+  <section id="vPlans" class="col" hidden></section>
 
   <!-- ALL RATINGS (from «Дачники») -->
   <section id="vRat" class="col" hidden>
@@ -6370,7 +6462,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261221123449"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261222072222"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -6553,6 +6645,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     lockedIds.clear(); (lk || []).forEach((r) => lockedIds.add(r.id));
     canGrant = !!g;
     try { ui2Set(canGrant); } catch {}
+    try { if (typeof g === "boolean") ui3Set(g); } catch {}
     try { dxBoot(); } catch {}
   };
   const CASH = '<i class="cash">💵</i><i class="cash">💸</i><i class="cash">💵</i><i class="cash">💰</i>';
@@ -6682,7 +6775,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
   let adShownAt = 0, adHideT = 0;
   const PREM_AD = { id: "prem", label: "DACHA PREMIUM", vars: "" };
   const premInner = () => `<button class="ad-x" type="button" aria-label="Скрыть рекламу">×</button>
-      <button class="pm-card ad-pm" type="button" data-adprem><span class="pm-mark">DACHA <b>PREMIUM</b></span><span class="pm-card-t">50 🍅 каждый месяц, без рекламы, своя иконка</span><span class="pm-card-p">от 400 ฿ / мес ›</span><i class="ad-pm-shine" aria-hidden="true"></i></button>`;
+      <button class="pm-card ad-pm" type="button" data-adprem><span class="pm-mark">DACHA <b>PREMIUM</b></span><span class="pm-card-t">50 помидоров каждый месяц, без рекламы, своя иконка</span><span class="pm-card-p">от 400 ฿ / мес ›</span><i class="ad-pm-shine" aria-hidden="true"></i></button>`;
   // never over an open role card or a dialog
   const adBlocked = () => my.open || isOpen || !!document.querySelector(".veil, .u2-geo, .inv-pop, .go-pill:not([hidden])");
   const hideAd = () => {
@@ -6801,7 +6894,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
   });
 
   /* ---------- navigation ---------- */
-  const VIEWS = ["vFmP", "vTree", "vFm", "vShron", "vInbox", "vChat", "vOnline", "vGame", "vWorld", "vRat", "vCev", "vReq", "vPremium", "vPay", "vHub", "vCrew", "vSport", "vHome", "vAuth", "vProfile", "vPeople", "vMonth", "vDeck", "vPick", "vCount", "vRoles", "vLive", "vDeal", "vDone", "vCard", "vNotes", "vEvents", "vPlayer"];
+  const VIEWS = ["vFmP", "vTree", "vPlans", "vFm", "vShron", "vInbox", "vChat", "vOnline", "vGame", "vWorld", "vRat", "vCev", "vReq", "vPremium", "vPay", "vHub", "vCrew", "vSport", "vHome", "vAuth", "vProfile", "vPeople", "vMonth", "vDeck", "vPick", "vCount", "vRoles", "vLive", "vDeal", "vDone", "vCard", "vNotes", "vEvents", "vPlayer"];
   let profileId = null;
   const online = () => S.hostMode === "online";
   const hostView = () => {
@@ -6817,7 +6910,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
   let navBack = false, navReady = false;
   const goBack = () => { haptic("tap"); if (window.__pcBack) return window.__pcBack(); if (FN.open) return fonBack(); const t = navStack.pop(); navBack = true; try { go(t ? t.v : "hub", t?.a); } finally { navBack = false; } };
   const FP = { list: [], order: [], pos: 0, on: false, t: 0, d: 0, shuffle: false, repeat: 0, panel: "cover", audio: null, lyr: -1, covers: null, drag: false };
-  const FP_BAR = ["hub", "fm", "home", "sport", "sportrate", "sportlist", "profile", "crew", "ratings", "people", "inbox", "events"];
+  const FP_BAR = ["hub", "plans", "fm", "home", "sport", "sportrate", "sportlist", "profile", "crew", "ratings", "people", "inbox", "events"];
   const fpBar = (view) => { if (FP.list.length) fpSave(true); const show = !!FP.list.length && FP_BAR.includes(view); $("fmMini").hidden = !show; document.body.classList.toggle("fm-mini-on", show); };
   const go = (view, arg) => {
     if (FN.open) fonClose();
@@ -6841,10 +6934,11 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     if (view === "shron") SH.page = arg === "host" ? "host" : "player";
     if (view === "chat") { view = "inbox"; arg = undefined; }   // 14.11: personal chats are closed, the chat lives only at online tables
     if (view === "world") { view = "crew"; crewTab = "map"; }
+    if (view === "player" && u3On()) view = "card";
     if (view === "pay" && S.view !== "pay") payFrom = S.view;
     if (view === "profile" && !profileId) view = "auth";
     S.view = view;
-    const id = { tree: "vTree", fmplayer: "vFmP", fm: "vFm", shron: "vShron", inbox: "vInbox", chat: "vChat", online: "vOnline", game: "vGame", world: "vWorld", ratings: "vRat", cevent: "vCev", sportlist: "vSport", sportrate: "vSport", sportorg: "vSport", requests: "vReq", premium: "vPremium", pay: "vPay", hub: "vHub", crew: "vCrew", sport: "vSport", home: "vHome", auth: "vAuth", profile: "vProfile", people: "vPeople", month: "vMonth", deck: "vDeck", host: null, card: "vCard", notes: "vNotes", events: "vEvents", player: "vPlayer" }[view] || hostView();
+    const id = { tree: "vTree", plans: "vPlans", fmplayer: "vFmP", fm: "vFm", shron: "vShron", inbox: "vInbox", chat: "vChat", online: "vOnline", game: "vGame", world: "vWorld", ratings: "vRat", cevent: "vCev", sportlist: "vSport", sportrate: "vSport", sportorg: "vSport", requests: "vReq", premium: "vPremium", pay: "vPay", hub: "vHub", crew: "vCrew", sport: "vSport", home: "vHome", auth: "vAuth", profile: "vProfile", people: "vPeople", month: "vMonth", deck: "vDeck", host: null, card: "vCard", notes: "vNotes", events: "vEvents", player: "vPlayer" }[view] || hostView();
     VIEWS.forEach((v) => ($(v).hidden = v !== id));
     $("topbar").hidden = view === "hub" || view === "fmplayer" || view === "tree";
     fpBar(view);
@@ -6855,7 +6949,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     if (id !== "vLive") stopLive();
     if (id !== "vTree") try { trStop(); } catch {}
     ({
-      vTree: renderTree, vFmP: renderFmP, vFm: renderFm, vShron: renderShron, vInbox: () => renderInbox(), vChat: () => renderChat(), vOnline: () => drawHubOnline(), vGame: () => renderGame(), vWorld: () => renderWorld(), vRat: renderRat, vCev: renderCev, vReq: renderReq, vPremium: renderPremium, vPay: renderPay, vHub: renderHub, vCrew: renderCrew, vSport: () => renderSport(),
+      vTree: renderTree, vPlans: () => renderPlans(), vFmP: renderFmP, vFm: renderFm, vShron: renderShron, vInbox: () => renderInbox(), vChat: () => renderChat(), vOnline: () => drawHubOnline(), vGame: () => renderGame(), vWorld: () => renderWorld(), vRat: renderRat, vCev: renderCev, vReq: renderReq, vPremium: renderPremium, vPay: renderPay, vHub: renderHub, vCrew: renderCrew, vSport: () => renderSport(),
       vHome: renderHome, vAuth: renderAuth, vProfile: renderProfile, vPeople: renderPeople, vMonth: () => { boardMonth = null; drawMonth(); }, vDeck: renderDeck,
       vPick: renderPick, vCount: renderCount, vRoles: renderRoles, vLive: renderLive, vDeal: renderDeal, vDone: renderDone,
       vCard: renderCard, vNotes: () => renderNotes(false), vEvents: renderEvents, vPlayer: renderPlayer,
@@ -7198,7 +7292,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     const v2q = (sel) => $("profBtns").querySelector(sel);
     const qrUrlOf = (n) => (n === 1 ? extra?.pay_qr : extra?.pay_qr2) || null;
     document.querySelector("#vProfile .prof-card").classList.toggle("is-prem", isPremium({ id }));
-    const premCard = isMe ? `<button class="pm-card" type="button" data-p="premium"><span class="pm-mark">DACHA <b>PREMIUM</b></span><span class="pm-card-t">${isPremium(me) ? "PREMIUM активен · продлить" : "50 🍅 каждый месяц, без рекламы, своя иконка"}</span><span class="pm-card-p">${isPremium(me) ? "›" : "от 400 ฿ / мес ›"}</span></button>` : "";
+    const premCard = isMe ? `<button class="pm-card" type="button" data-p="premium"><span class="pm-mark">DACHA <b>PREMIUM</b></span><span class="pm-card-t">${isPremium(me) ? "PREMIUM активен · продлить" : "50 помидоров каждый месяц, без рекламы, своя иконка"}</span><span class="pm-card-p">${isPremium(me) ? "›" : "от 400 ฿ / мес ›"}</span></button>` : "";
     const curIc = premIcons.get(me?.id) || "", curI = curIc.startsWith("i:") ? curIc.slice(2) : EMO_IC[curIc];
     const iconPick = isMe && isPremium(me) ? `<div class="ticket" style="width:100%"><div class="ticket-in"><div class="t-body" style="gap:10px">
         <div class="eyebrow">◆ PREMIUM · твоя иконка</div><p class="lead">Она будет на твоей аватарке во всех списках.</p>
@@ -7228,7 +7322,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
       </div></div></div>` : ""}${canGrant ? `<div class="pm-grant">
         <div class="pm-mark">DACHA <b>PREMIUM</b> · выдаёшь ты</div>
         <h2>${active ? `PREMIUM ${forever ? "навсегда" : premLine}` : "Без PREMIUM"}</h2>
-        <p>Без рекламы, 50 🍅 за каждый выданный месяц, своя иконка и тёмный профиль.</p>
+        <p>Без рекламы, 50 помидоров за каждый выданный месяц, своя иконка и тёмный профиль.</p>
         <div class="pm-opts">
           <button type="button" data-prem="1"><b>+1</b><small>месяц</small></button>
           <button type="button" data-prem="3"><b>+3</b><small>месяца</small></button>
@@ -9188,7 +9282,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
 
   /* ---------- hub ---------- */
   /* ========== UI2 — новый дизайн «жёлтое небо, белый лист». Пока только у владельца (can_grant_premium). ========== */
-  document.documentElement.classList.add("ui2"); try { localStorage.removeItem("dachaUi2"); } catch {}
+  document.documentElement.classList.add("ui2"); try { localStorage.removeItem("dachaUi2"); if (localStorage.getItem("dachaUi3") === "1") document.documentElement.classList.add("ui3"); } catch {}
   function ui2On() { return document.documentElement.classList.contains("ui2"); }
   function ui2St() { return (window.__ui2 = window.__ui2 || {}); }
   function ui2Set() { document.documentElement.classList.add("ui2"); document.getElementById("ui2Toggle")?.remove(); }
@@ -9199,7 +9293,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     ["ratings", "Рейтинг", '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>'],
     ["profile", "Я", ""],
   ];
-  const U2_SHOW = ["hub", "home", "player", "crew", "online", "inbox", "ratings", "profile", "fm", "sport", "sportlist", "sportrate", "cevent", "premium", "people", "month", "deck", "events", "requests"];
+  const U2_SHOW = ["hub", "plans", "home", "player", "crew", "online", "inbox", "ratings", "profile", "fm", "sport", "sportlist", "sportrate", "cevent", "premium", "people", "month", "deck", "events", "requests"];
   function ui2Nav(view) {
     const R = document.documentElement, U = ui2St(); R.dataset.v = view; try { drawGameOn(); } catch {}
     if (["sport", "sportlist", "sportrate", "sportorg"].includes(view)) R.dataset.s = sportId || ""; else delete R.dataset.s;
@@ -9207,10 +9301,11 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     let bar = document.getElementById("ui2Tab");
     if (!ui2On()) { if (bar) bar.hidden = true; R.classList.remove("u2-tabs"); return; }
     if (!bar) {
-      bar = document.createElement("nav"); bar.id = "ui2Tab"; bar.className = "u2-tab"; bar.setAttribute("aria-label", "Разделы");
-      bar.innerHTML = `<span class="u2-ind" aria-hidden="true"></span>` + U2_TABS.map(([v, l, d], i) => `<button type="button" data-t="${i}" aria-label="${l}">${d ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>` : `<span class="u2-meava" id="ui2MeAva"></span>`}<small>${l}</small>${v === "crew" ? `<em id="ui2Bell" hidden></em>` : ""}</button>`).join("");
+      bar = document.createElement("nav"); bar.id = "ui2Tab"; bar.className = "u2-tab"; if (u3On()) bar.dataset.u3 = "1"; bar.setAttribute("aria-label", "Разделы");
+      bar.innerHTML = `<span class="u2-ind" aria-hidden="true"></span>` + u2Tabs().map(([v, l, d], i) => `<button type="button" data-t="${i}" aria-label="${l}">${d ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>` : `<span class="u2-meava" id="ui2MeAva"></span>`}<small>${l}</small>${v === "crew" ? `<em id="ui2Bell" hidden></em>` : ""}</button>`).join("");
       document.body.append(bar);
-      bar.onclick = (e) => { const b = e.target.closest("[data-t]"); if (!b) return; const v = U2_TABS[+b.dataset.t][0]; haptic("tap");
+      bar.onclick = (e) => { const b = e.target.closest("[data-t]"); if (!b) return; const v = u2Tabs()[+b.dataset.t][0]; haptic("tap");
+        if (u3On()) { window.scrollTo(0, 0); if (v === "crew") crewTab = "list"; if (v === "profile") { const sh = document.getElementById("ui2Set"); if (sh && !sh.hidden) sh.querySelector('[data-us="close"]')?.click(); } go(v, v === "profile" ? me?.id : undefined); navStack.length = 0; return; }
         if (v === "profile") return go("profile", me?.id);
         if (v === "ratings") ui2St().rk = null;
         if (v === "crew") crewTab = "list";
@@ -9219,11 +9314,13 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     }
     const show = !!me && U2_SHOW.includes(view);
     bar.hidden = !show; R.classList.toggle("u2-tabs", show);
-    const tab = view === "hub" ? 0 : view === "crew" ? 1 : view === "online" ? 2 : view === "ratings" ? 3 : view === "profile" && profileId === me?.id ? 4 : -1;
+    const tab = u3On() ? u3Tab(view) : view === "hub" ? 0 : view === "crew" ? 1 : view === "online" ? 2 : view === "ratings" ? 3 : view === "profile" && profileId === me?.id ? 4 : -1;
     bar.classList.toggle("none", tab < 0); if (tab >= 0) bar.style.setProperty("--i", tab);
     bar.querySelectorAll("[data-t]").forEach((b, i) => (i === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
-    const T = { crew: "дачники", online: dxOn() && dxCity() === "phuket" ? "ивенты" : "игры", ratings: "рейтинг" }; if (T[view] && $("topTitle")) $("topTitle").textContent = T[view];
+    const T = { crew: "дачники", ...(u3On() ? { plans: "ивенты" } : {}), online: !u3On() && dxOn() && dxCity() === "phuket" ? "ивенты" : "игры", ratings: u3On() ? "дачники" : "рейтинг" }; if (T[view] && $("topTitle")) $("topTitle").textContent = T[view];
+    if (u3On()) try { u3Seg(); u3Badges(); } catch {}
     const key = view + ":" + (view === "profile" ? profileId : "");
+    if (U.v !== key && u3On()) try { u3Move(view); } catch {}
     if (U.v !== key) { U.v = key; const sec = [...document.querySelectorAll(".app > section")].find((x) => !x.hidden);
       if (sec) { sec.classList.remove("u2-in"); void sec.offsetWidth; sec.classList.add("u2-in"); } }
   }
@@ -9236,7 +9333,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     const c = document.querySelector("#gameBox .g-title .gt-code");
     if (c && !c.dataset.u2) { c.dataset.u2 = "1"; c.textContent = c.textContent.replace(/^\s*[A-Z]{3}(\s*·\s*)?/, ""); }
   }
-  function ui2Me() { const el = document.getElementById("ui2MeAva"); if (el) el.innerHTML = me ? avaP(me) : ""; }
+  function ui2Me() { const el = document.getElementById("ui2MeAva"); if (el) el.innerHTML = me ? avaP(me) : icon("user"); }
   // the dot on «Дачники» counts unread chats only (the bell on the home page keeps everything else)
   function ui2Badge() { const b = document.getElementById("ui2Bell"); if (!b) return; const U = ui2St();
     const n = DM.threads.reduce((t, x) => t + (+x.unread || 0), 0);
@@ -9377,7 +9474,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     if (!ui2On()) return; const card = document.querySelector("#vProfile .prof-card"), U = ui2St(); if (!card) return;
     if (ph === 1) {
       const st = $("profStats"), bio = $("profBio"); st.hidden = false; if (!st.parentElement.closest(".prof-card")) bio.after(st);
-      pfDraw(id, isMe, row); return;
+      pfDraw(id, isMe, row); try { u3Me(id); if (u3On()) { const c = $("pfCor"); if (c) { if (isMe) c.remove(); else { c.classList.add("u3"); c.append("Паспорт"); } } } } catch {} return;
     }
     const pb = $("profBtns");
     if (!isMe) {   // somebody else's page: what only the owner of DACHA manages — behind one fold
@@ -9404,7 +9501,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
       : ["more" + Math.random().toString(36).slice(2, 6), "more", (el.querySelector(".eyebrow")?.textContent || "Ещё").trim(), ""];
     const cards = [...pb.children].filter((el) => !el.matches('[data-p="people"]'));
     const rows = [["style", "Оформление страницы", "тема, тёмный профиль, шапка, цвет, стикеры"], ["nick", "Ник", "как тебя видят дачники"], ["bio", "О себе", "пара слов в профиле"], ["bday", "День рождения", "увидят только день и месяц"],
-      ["coins", `Dacha Coins · ${coinN(coin.d?.balance ?? 0)}`, "магазин, переводы, история"], ["tomato", `Помидоры · ${myTomatoes ?? 0}`, "купить за монеты"], ...(worldOK() ? [["dacha", "Моя дача", "сменить дачу на карте"]] : []), ["how", "Как тут всё устроено", "короткая подсказка"]];
+      ["coins", `Dacha Coins · ${coinN(coin.d?.balance ?? 0)}`, "магазин, переводы, история"], ["tomato", `Помидоры · ${myTomatoes ?? 0}`, "купить за монеты"], ...(worldOK() ? [["dacha", "Моя дача", "сменить дачу на карте"]] : []), ["how", "Как тут всё устроено", "короткая подсказка"], ...(canGrant ? [["ui3", "Новый вид приложения", u3On() ? "включён, видишь только ты. Нажми, чтобы вернуть прежний" : "выключен. Нажми, чтобы включить"]] : [])];
     const sh = document.createElement("div"); sh.id = "ui2Set"; sh.className = "u2-set"; sh.hidden = U.setOpen !== id; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-label", "Настройки");
     sh.innerHTML = `<div class="u2-set-in"><div class="u2-set-h"><b>Настройки</b><button type="button" class="u2-set-x" data-us="close" aria-label="Закрыть">×</button></div>
       <h3>Мой профиль</h3><div class="u2-set-list">${rows.map(([k, t, d0]) => `<button class="u2-set-row" type="button" data-us="${k}">${ic(k)}<span class="t"><b>${esc(t)}</b><small>${d0}</small></span><i aria-hidden="true">›</i></button>`).join("")}</div>
@@ -9430,6 +9527,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
       else if (k === "tomato") buyTomatoes();
       else if (k === "coins") openCoins();
       else if (k === "how") howItWorks();
+      else if (k === "ui3") u3Toggle();
       else if (k === "dacha") loadWorldDacha().then(openDachaSettings);
     });
   }
@@ -9972,7 +10070,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
   // the tab «Ивенты» (beta): a signed block «Ивенты» — mafia, sport, Бункерные and the events of dachniki — then a separate block «Игры». Without the beta everything goes back
   const dxGamesTab = () => {
     const vo = $("vOnline"), hg = $("hubGames"), ct = $("ceTitle"), hc = $("hubCev"), ot = $("onlineTitle"); if (!vo || !hg || !ct || !hc || !ot) return;
-    const st = (dxGamesTab.st ||= hg.previousElementSibling), on = dxOn() && dxCity() === "phuket";
+    const st = (dxGamesTab.st ||= hg.previousElementSibling), on = dxOn() && dxCity() === "phuket" && !u3On();
     $("dxAll")?.remove();
     { const i0 = U2_TABS.findIndex((x) => x[0] === "online"), b = document.querySelector(`#ui2Tab [data-t="${i0}"]`), nm = on ? "Ивенты" : "Игры"; if (b) { b.setAttribute("aria-label", nm); const sm = b.querySelector("small"); if (sm && sm.textContent !== nm) sm.textContent = nm; } }
     vo.classList.toggle("dx-tab", on);
@@ -9983,7 +10081,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
   // in the model of another dacha only the home page exists
   document.addEventListener("click", (e) => {
     if (!document.documentElement.classList.contains("dx-away")) return;
-    const b = e.target.closest("#ui2Tab [data-t]"); if (!b) return; const view = U2_TABS[+b.dataset.t]?.[0];
+    const b = e.target.closest("#ui2Tab [data-t]"); if (!b) return; const view = u2Tabs()[+b.dataset.t]?.[0];
     if (view === "hub" || view === "profile") return;
     e.stopPropagation(); e.preventDefault(); toast(`В модели ${dxOf(dxCity()).at.replace("Даче", "Дачи")} пока есть только главная`);
   }, true);
@@ -10309,7 +10407,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
       : mine ? `<span class="wk-joins">${mineTag(e)}<button class="linkish wk-leave" type="button" data-wleave>Не смогу</button></span>`
       : me ? `<span class="wk-joins">${joinBtns("data-wjoin", maf ? canHost() : isSportHost(x.kind))}</span>` : "";
     return `<div class="wk" data-kind="${x.kind}" data-id="${e.id}" style="--gc:${M.color}">
-      <button class="wk-main" type="button" data-wopen><span class="wk-ic">${M.emoji}</span>
+      <button class="wk-main" type="button" data-wopen><span class="wk-ic${u3On() ? " u3" : ""}">${u3On() ? prIc(x.kind) : M.emoji}</span>
         <span class="wk-txt"><b>${M.name}</b><small>${info.filter(Boolean).map(esc).join(" · ")}</small></span>${at}</button>
       ${placeChip(e) ? `<div class="wk-place">${placeChip(e)}</div>` : ""}
       <div class="wk-foot"><span class="wk-faces">${faceList(going, 5)}</span><span class="wk-n">${going.length ? goingN(going) : "пока никого"}</span>${act}</div>
@@ -10330,7 +10428,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     const com = x.kind === "community", e = x.e, { d, w } = dayParts(x.day), t = bkkToday(), g = com ? ceGoing(e, x.day) : e.signups || [], n = com ? g.length : heads(g);
     const mine = com ? ceMine(e, x.day) : isMine(e), lead = !com && mine && myRoleOn(e) === "host", pl = placeName(e);
     return `<div class="sr" data-kind="${x.kind}" data-id="${e.id}" data-day="${x.day}" style="--gc:${com ? CE_COLOR : meta(x.kind).color}">
-      <button class="sr-m" type="button" data-wopen><span class="sr-d"><small>${x.day === addDays(t, 1) ? "завтра" : DOW[w]}</small><b>${d}</b></span>
+      <button class="sr-m" type="button" data-wopen><span class="sr-d"><small>${x.day === t ? "сегодня" : x.day === addDays(t, 1) ? "завтра" : DOW[w]}</small><b>${d}</b></span>
         <span class="sr-t"><b>${com ? esc(e.title) : meta(x.kind).name}</b><small>${x.time}${pl ? ` · ${esc(pl)}` : ""}</small>${n ? `<span class="sr-w"><span class="wk-faces">${faceList(g, 4)}</span>${n} ${plural(n, "идёт", "идут", "идут")}</span>` : ""}</span></button>
       ${mine ? `<button class="sr-in" type="button" data-wleave aria-label="${lead ? "Ты ведёшь" : "Ты идёшь"}. Нажми, если не сможешь">${lead ? "Ведёшь" : "Идёшь"}</button>` : `<button class="sr-go" type="button" data-wjoin data-role="player">Я буду</button>`}</div>`;
   };
@@ -10353,11 +10451,14 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
       const free = (x) => top.today || !x0 || x.e.id !== x0.e.id || x.day !== x0.day;
       const week = weekAll(1, 6).filter(free), far = weekAll(7, 30).filter((x) => free(x) && (x.kind === "community" || x.kind === "mafia")).slice(0, 4);
       soon.hidden = !week.length && !far.length;
-      soon.innerHTML = [["На этой неделе", week], ["Дальше", far]].filter((g) => g[1].length).map(([h, l]) => `<h2 class="hs-h">${h}</h2><div class="sr-l">${l.map(soonRow).join("")}</div>`).join("");
+      if (u3On()) soon.innerHTML = `<h2 class="hs-h">Скоро</h2><div class="sr-l">${week.concat(far).slice(0, 3).map(soonRow).join("")}</div><button class="u3-all" type="button" data-u3all>Все ивенты</button>`;
+      else soon.innerHTML = [["На этой неделе", week], ["Дальше", far]].filter((g) => g[1].length).map(([h, l]) => `<h2 class="hs-h">${h}</h2><div class="sr-l">${l.map(soonRow).join("")}</div>`).join("");
     }
     try { dxEvDraw(); } catch {}
+    try { u3Refresh(); } catch {}
   };
   const evCardClick = async (e) => {
+    if (e.target.closest("[data-u3all]")) { haptic("tap"); return go("plans"); }
     const card = e.target.closest("[data-kind]"); if (!card) return;
     const kind = card.dataset.kind, id = card.dataset.id;
     if (kind === "community") {
@@ -10367,7 +10468,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
       if (e.target.closest("[data-wleave]")) return sheet({ eyebrow: "Ивент", title: "Не сможешь прийти?", ok: "Не смогу", okClass: "red", onOk: async () => { if (await ceJoin(cev, day, false)) { drawWeek(); drawHubCev(); } } });
       return;
     }
-    if (e.target.closest("[data-wleave]")) return leaveDate(kind, id, () => { if (S.view === "hub") { drawWeek(); drawHubGames(); } if (isSportView()) drawSportNext(); });
+    if (e.target.closest("[data-wleave]")) return leaveDate(kind, id, () => { if (S.view === "hub") { drawWeek(); drawHubGames(); } u3Refresh(); if (isSportView()) drawSportNext(); });
     const wj = e.target.closest("[data-wjoin]");
     if (wj) {
       haptic("tap");
@@ -10379,6 +10480,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
       if (kind === "mafia") { await loadEvents(); toast("Записал тебя на мафию", { label: "Оплатить", run: () => go("events") }); }
       else { await loadSports(); toast(`Записал тебя: ${meta(kind).name.toLowerCase()}`); }
       if (S.view === "hub") { drawWeek(); drawHubGames(); }
+      u3Refresh();
       if (isSportView()) drawSportNext();
       return;
     }
@@ -10464,7 +10566,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
   const inMap = () => S.view === "crew" && crewTab === "map";
   const drawCrewTabs = () => {
     document.querySelectorAll("[data-ctab]").forEach((b) => b.setAttribute("aria-selected", b.dataset.ctab === crewTab));
-    document.querySelector(".crew-tabs").hidden = !me; $("worldBox").hidden = crewTab !== "map"; $("crewListBox").hidden = crewTab === "map" && !!me;
+    document.querySelector(".crew-tabs").hidden = !me; $("worldBox").hidden = crewTab !== "map"; $("crewListBox").hidden = crewTab === "map" && !!me; try { u3Seg(); } catch {}
   };
   document.querySelector(".crew-tabs").addEventListener("click", (e) => {
     const b = e.target.closest("[data-ctab]"); if (!b || b.dataset.ctab === crewTab) return;
@@ -10693,7 +10795,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     if (isMe) { try { await loadCoins(); } catch {} d = coin.d; }
     else { const r = await sb.rpc("coin_my", { u: id }); d = r.data; }
     const b2 = $("profBal"); if (!b2 || profileId !== id || !d) return;
-    if (isMe) { const q = $("pfCoinN"); if (q) q.textContent = coinN(d.balance); return; }
+    if (isMe) { const q = $("pfCoinN"); if (q) q.textContent = coinN(d.balance) + (u3On() ? " " + coinWord(d.balance) : ""); return; }
     b2.hidden = false; b2.className = "coin-chip adm";
     b2.innerHTML = `${COIN_SVG}<b>${coinN(d.balance)}</b>`;
     b2.setAttribute("aria-label", `Dacha Coins: ${coinN(d.balance)}`);
@@ -11225,7 +11327,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     if (bio.nextElementSibling !== dock) bio.after(dock); if (dock.nextElementSibling !== pass) dock.after(pass);
     dock.dataset.id = pass.dataset.id = id;
     const t = (k, label, n, a = k) => `<button class="pf-t t-${k}" type="button" data-a="${a}"${k === "coin" ? "" : ` aria-label="${label}"`}>${k === "coin" ? COIN_SVG : thing(k)}<span${k === "coin" && isMe ? ' id="pfCoinN"' : ""}>${label}</span>${n == null ? "" : `<i${k === "tomato" ? ' id="tomatoN"' : k === "cards" ? ' id="pfPcN"' : ' id="pfFonN"'}>${n || ""}</i>`}</button>`;
-    dock.innerHTML = isMe ? `<div class="pf-belt">${FN.on ? t("msg", "Телефон", FN.unread > 9 ? "9+" : FN.unread, "phone") : ""}${t("coin", coin.loaded ? coinN(coin.d?.balance) : "Монеты")}${t("cards", "Карты", "", "pc")}${t("gear", "Настройки", null, "set")}</div>`
+    dock.innerHTML = isMe ? `<div class="pf-belt">${FN.on ? t("msg", "Телефон", FN.unread > 9 ? "9+" : FN.unread, "phone") : ""}${t("coin", coin.loaded ? coinN(coin.d?.balance) + (u3On() ? " " + coinWord(coin.d?.balance ?? 0) : "") : "Монеты")}${t("cards", "Карты", "", "pc")}${t("gear", "Настройки", null, "set")}</div>`
       : `<div class="pf-belt">${t("tomato", "Помидор", myTomatoes ?? 0)}${FN.on ? t("snow", "Снежок") + t("five", "Дай пять") + t("cheers", "Кокос") : ""}${t("coin", "Монеты")}</div>
         <div class="pf-main">${FN.on ? `<button class="pf-b" type="button" data-a="phone">${thing("msgw")}Написать</button>` : ""}<button class="pf-b sun" type="button" data-a="call">${thing("call")}Позвать</button></div>`;
     pass.innerHTML = `<div class="ph-ach" id="phAch"></div>`; pfFit();
@@ -11720,7 +11822,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     const row = (k, ic, t, d) => `<button class="hw-r" type="button" data-hw="${k}"><span class="hw-i">${u2Ic(ic)}</span><span><b>${t}</b><small>${d}</small></span><i aria-hidden="true">›</i></button>`;
     v.innerHTML = `<div class="bank hw-how" role="dialog" aria-modal="true" aria-label="Как тут всё устроено">
         <h2>${first ? "С чего начать на даче" : "Как тут всё устроено"}</h2>
-        ${row("hub", '<rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 3v4M16 3v4M9 15l2.200 2.200L15.500 13"/>', "Сходи на ивент", "На главной видно, что сегодня и на неделе. Нажми «Я буду», и ты в списке")}
+        ${row(u3On() ? "plans" : "hub", '<rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 3v4M16 3v4M9 15l2.200 2.200L15.500 13"/>', "Сходи на ивент", u3On() ? "Все даты во вкладке «Ивенты». Нажми «Я буду», и ты в списке" : "На главной видно, что сегодня и на неделе. Нажми «Я буду», и ты в списке")}
         ${row("crew", U2_TABS[1][2], "Познакомься с дачниками", "Открой профиль или нажми «Позвать»: человеку сразу придёт приглашение")}
         ${row("online", U2_TABS[2][2], "Сыграй онлайн", "Шахматы, нарды, морской бой: с другом или с ботом")}
         ${row("own", '<path d="M12 5v14M5 12h14"/>', "Собери своих", "Придумай встречу, и её увидят все дачники")}
@@ -11903,8 +12005,8 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
         <div id="curPay">${!e && payCur !== "thb" ? curPayHTML(+amt || 0) : `
         <div class="pm-tiles ${balOpt ? "three" : ""}" role="group" aria-label="Способ оплаты">
           ${balOpt ? `<button type="button" data-pm="bal" aria-pressed="${pm === "bal"}" class="${(e.hosts || []).length ? "" : "locked"}"><span>${(e.hosts || []).length ? "👛" : "🔒"}</span><b>С баланса</b><small>${(e.hosts || []).length ? `доступно ${money(avail())}` : "ждём ведущего"}</small></button>` : ""}
-          <button type="button" data-pm="qr" aria-pressed="${pm === "qr"}"><span>📱</span><b>QR-перевод</b><small>из приложения банка</small></button>
-          <button type="button" data-pm="cash" aria-pressed="${pm === "cash"}"><span>💵</span><b>Наличными</b><small>${e ? "ведущему на месте" : "при встрече"}</small></button>
+          <button type="button" data-pm="qr" aria-pressed="${pm === "qr"}"><span>${u2Ic(U2_SIC.qr)}</span><b>QR-перевод</b><small>из приложения банка</small></button>
+          <button type="button" data-pm="cash" aria-pressed="${pm === "cash"}"><span>${u2Ic('<rect x="2.500" y="6" width="19" height="12" rx="2.500"/><circle cx="12" cy="12" r="2.700"/><path d="M6 12h.010M18 12h.010"/>')}</span><b>Наличными</b><small>${e ? "ведущему на месте" : "при встрече"}</small></button>
         </div>
         ${pm === "bal" ? (!(e.hosts || []).length
             ? `<p class="lead">Оплата с баланса откроется, когда на эту игру отметится ведущий: деньги уходят ему. Пока можно QR или наличными.</p>`
@@ -11941,7 +12043,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
       ${rows.length ? rows.map((r) => `<div class="tx-row"><span class="tx-ic">${r.ic}</span><span class="tx-t"><b>${esc(r.t)}</b><small>${esc(r.s)}</small></span><span class="tx-amt ${r.amt < 0 ? "neg" : r.amt > 0 ? "pos" : ""}">${r.amt > 0 ? "+" : ""}${r.amt ? money(r.amt) : "—"}</span></div>`).join("")
         : `<div class="empty-note">Пока пусто. Здесь будут твои оплаты игр.</div>`}
 </div></div>
-      ${isPremium(me) ? "" : `<button class="pm-card" type="button" id="payPrem"><span class="pm-mark">DACHA <b>PREMIUM</b></span><span class="pm-card-t">50 🍅 каждый месяц, без рекламы, своя иконка</span><span class="pm-card-p">от 400 ฿ / мес ›</span></button>`}`;
+      ${isPremium(me) ? "" : `<button class="pm-card" type="button" id="payPrem"><span class="pm-mark">DACHA <b>PREMIUM</b></span><span class="pm-card-t">50 помидоров каждый месяц, без рекламы, своя иконка</span><span class="pm-card-p">от 400 ฿ / мес ›</span></button>`}`;
     if ($("payPrem")) $("payPrem").onclick = () => go("premium");
   };
   // hosts: confirm requests, see debts, take money
@@ -12025,7 +12127,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
 
   /* =================== PREMIUM: buy for a month =================== */
   const PREM_PRICE = { THB: 400, RUB: 1000, USD: 12 }, CUR = { THB: "฿", RUB: "₽", USD: "$" };
-  let pmCur = "THB", pmMethod = "qr";
+  let pmCur = "THB", pmMethod = "qr", pmMoney = false;
   const premTx = () => wal.txs.find((t) => t.purpose === "premium" && t.status === "pending");
   const renderPremium = async () => {
     drawPremium();
@@ -12033,6 +12135,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     try { await Promise.all([loadWallet(), loadQRs(), people.length ? null : loadPeople(), loadPremium(), loadCoins()]); } catch {}
     if (S.view === "premium") drawPremium();
   };
+  const pmHide = () => u3On() && !pmMoney && coin.loaded && +coin.d.balance >= COIN_PRICE.premium;   // монет хватает: деньги — по нажатию
   const drawPremium = async () => {
     const on = isPremium(me);
     let until = null;
@@ -12045,7 +12148,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
         <h1>${on ? "У тебя PREMIUM" : "Стань PREMIUM-дачником"}</h1>
         <p>${on ? (forever ? "Навсегда. Спасибо, что поддерживаешь дачу." : until ? `Активен до ${new Date(until).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" })}. Можно продлить заранее — месяц добавится.` : "Активен.") : "Поддержи дачу и получи особый статус среди своих."}</p>
         <ul class="pm-list">
-                    <li><i>◆</i><span><b>+50 🍅 помидоров каждый месяц</b>бросай в друзей сколько хочешь</span></li>
+                    <li><i>◆</i><span><b>+50 помидоров каждый месяц</b>бросай в друзей сколько хочешь</span></li>
           <li><i>◆</i><span><b>Без рекламы</b>ни баннеров, ни всплывающих плашек</span></li>
           <li><i>◆</i><span><b>Своя иконка</b>на аватарке во всех списках и в профиле</span></li>
           <li><i>◆</i><span><b>Тёмный премиум-профиль</b>и знак PREMIUM рядом с ником</span></li>
@@ -12056,7 +12159,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     if (forever) { $("pmBuy").innerHTML = ""; return; }
     if (pend) {
       $("pmBuy").innerHTML = `<div class="ticket"><div class="ticket-in"><div class="t-body" style="gap:10px"><div class="eyebrow">Заявка отправлена</div>
-        <h2 class="h2">⏳ Ждёт подтверждения @tivishka</h2><p class="lead">${pend.amount} ${CUR[pend.currency] || "฿"} · ${pend.method === "qr" ? "перевод по QR" : pend.method === "cash" ? "наличными" : "перевод"}. Как только оплату подтвердят, PREMIUM включится сам.</p>
+        <h2 class="h2">Ждёт подтверждения @tivishka</h2><p class="lead">${pend.amount} ${CUR[pend.currency] || "฿"} · ${pend.method === "qr" ? "перевод по QR" : pend.method === "cash" ? "наличными" : "перевод"}. Как только оплату подтвердят, PREMIUM включится сам.</p>
         <div class="row-btns" style="justify-content:flex-start"><button class="pill sm ghost" type="button" data-pmcancel="${pend.id}">Отменить заявку</button></div></div></div></div>`;
       return;
     }
@@ -12064,13 +12167,14 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     $("pmBuy").innerHTML = `<div class="ticket"><div class="ticket-in"><div class="t-body" style="gap:12px">
         <div class="eyebrow">${on ? "Продлить на месяц" : "Купить на месяц"}</div>
         <button class="pill wide pm-btn coin-buy" type="button" data-pmcoin>${COIN_SVG}${on ? "Продлить" : "Купить"} за ${coinN(COIN_PRICE.premium)} монет</button>
-        <p class="bio-meta" style="margin:0;text-align:center">${coin.loaded ? `У тебя ${coinN(coin.d.balance)} ${coinWord(coin.d.balance)}${coin.d.balance < COIN_PRICE.premium ? `, не хватает ${coinN(COIN_PRICE.premium - coin.d.balance)}` : ""}. ` : ""}Или деньгами:</p>
-        <div class="pm-cur" role="group" aria-label="Валюта">${Object.keys(PREM_PRICE).map((c) => `<button type="button" data-pmcur="${c}" aria-pressed="${c === pmCur}"><b>${PREM_PRICE[c]} ${CUR[c]}</b><small>${c === "THB" ? "бат" : c === "RUB" ? "рубли" : "доллары"}</small></button>`).join("")}</div>
+        <p class="bio-meta" style="margin:0;text-align:center">${coin.loaded ? `У тебя ${coinN(coin.d.balance)} ${coinWord(coin.d.balance)}${coin.d.balance < COIN_PRICE.premium ? `, не хватает ${coinN(COIN_PRICE.premium - coin.d.balance)}` : ""}. ` : ""}${pmHide() ? "" : "Или деньгами:"}</p>
+        ${pmHide() ? `<button class="u3-all" type="button" data-pmmoney style="margin-top:0">Оплатить деньгами</button>` : ""}
+        <div class="pm-money"${pmHide() ? " hidden" : ""}><div class="pm-cur" role="group" aria-label="Валюта">${Object.keys(PREM_PRICE).map((c) => `<button type="button" data-pmcur="${c}" aria-pressed="${c === pmCur}"><b>${PREM_PRICE[c]} ${CUR[c]}</b><small>${c === "THB" ? "бат" : c === "RUB" ? "рубли" : "доллары"}</small></button>`).join("")}</div>
         ${pmCur === "THB" ? `
           ${false ? `<button class="pill wide pm-btn" type="button" data-pmbal>Оплатить с баланса · ${money(PREM_PRICE.THB)}</button><p class="bio-meta" style="margin:0;text-align:center">или переводом / наличными:</p>` : ""}
           <div class="pm-tiles" role="group" aria-label="Способ оплаты">
-            <button type="button" data-pmm="qr" aria-pressed="${pmMethod === "qr"}"><span>📱</span><b>QR-перевод</b><small>из приложения банка</small></button>
-            <button type="button" data-pmm="cash" aria-pressed="${pmMethod === "cash"}"><span>💵</span><b>Наличными</b><small>лично @tivishka</small></button>
+            <button type="button" data-pmm="qr" aria-pressed="${pmMethod === "qr"}"><span>${u2Ic(U2_SIC.qr)}</span><b>QR-перевод</b><small>из приложения банка</small></button>
+            <button type="button" data-pmm="cash" aria-pressed="${pmMethod === "cash"}"><span>${u2Ic('<rect x="2.500" y="6" width="19" height="12" rx="2.500"/><circle cx="12" cy="12" r="2.700"/><path d="M6 12h.010M18 12h.010"/>')}</span><b>Наличными</b><small>лично @tivishka</small></button>
           </div>
           ${pmMethod === "qr" ? (q ? `<div class="qr-card"><img src="${esc(q.url)}" alt="QR-код для перевода"><p>Переведи <b>400 ฿</b> и нажми кнопку ниже.</p><button class="pill sm ghost" type="button" data-pmqr>⬇ скачать QR</button></div>` : `<p class="lead">QR ещё не загружен — выбери наличные.</p>`)
             : `<p class="lead">Отдай <b>400 ฿</b> лично @tivishka.</p>`}
@@ -12078,11 +12182,12 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
         : `<p class="lead">Оплата в ${pmCur === "RUB" ? "рублях" : "долларах"} — переводом. Напиши @tivishka, он пришлёт реквизиты, а после перевода нажми «Я оплатил».</p>
           <a class="pill wide ghost" href="${tg2}" target="_blank" rel="noopener" data-tglink>Написать @tivishka</a>
           <button class="pill wide pm-btn" type="button" data-pmsend="transfer">Я оплатил ${PREM_PRICE[pmCur]} ${CUR[pmCur]}</button>`}
-        <p class="bio-meta" style="margin:0">PREMIUM включится, когда @tivishka подтвердит оплату, и сразу придут 50 🍅.</p>
+        <p class="bio-meta" style="margin:0">PREMIUM включится, когда @tivishka подтвердит оплату, и сразу придут 50 помидоров.</p></div>
       </div></div></div>`;
   };
   $("vPremium").addEventListener("click", async (e) => {
     const b = e.target.closest("button"); if (!b) return;
+    if (b.hasAttribute("data-pmmoney")) { pmMoney = true; haptic("tap"); return drawPremium(); }
     if (b.dataset.pmcur) { pmCur = b.dataset.pmcur; haptic("tap"); return drawPremium(); }
     if (b.dataset.pmm) { pmMethod = b.dataset.pmm; haptic("tap"); return drawPremium(); }
     if (b.hasAttribute("data-pmqr")) return downloadQR(qrFor(null)?.url);
@@ -12312,7 +12417,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     const b = $("goReq"); if (!b) return;
     b.hidden = !canGrant; if (!canGrant || !sb) return;
     const [{ count: c1 }, { count: c2 }] = await Promise.all([sb.from("wallet_tx").select("id", { count: "exact", head: true }).eq("status", "pending").in("purpose", ["topup", "premium", "withdraw"]).is("event_id", null), sb.from("cevents").select("id", { count: "exact", head: true }).eq("status", "pending")]);
-    const count = (c1 || 0) + (c2 || 0); REQN = count; try { drawMakeBtn(); } catch {}
+    const count = (c1 || 0) + (c2 || 0); REQN = count; try { drawMakeBtn(); u3Badges(); u3Refresh(); } catch {}
     b.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>запросы${count ? ` <i class="req-n">${count}</i>` : ""}`;
   };
 
@@ -12335,7 +12440,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
   const subscribeCevents = () => {
     if (ce.chan || !sb || !me) return;
     let t = 0;
-    const again = () => { clearTimeout(t); t = setTimeout(async () => { try { await loadCevents(); } catch { return; } if (S.view === "hub") { drawWeek(); drawHubCev(); } if (S.view === "online") { drawHubCev(); drawHubGames(); } if (S.view === "cevent") drawCev(); if (S.view === "requests") renderReq(); }, 600); };
+    const again = () => { clearTimeout(t); t = setTimeout(async () => { try { await loadCevents(); } catch { return; } if (S.view === "hub") { drawWeek(); drawHubCev(); } u3Refresh(); if (S.view === "online") { drawHubCev(); drawHubGames(); } if (S.view === "cevent") drawCev(); if (S.view === "requests") renderReq(); }, 600); };
     ce.chan = sb.channel("cevents").on("postgres_changes", { event: "*", schema: "public", table: "cevents" }, again).on("postgres_changes", { event: "*", schema: "public", table: "csignups" }, again).on("postgres_changes", { event: "*", schema: "public", table: "ctrip" }, again).subscribe();
   };
   const ceJoin = async (e, day, on) => {
@@ -12857,7 +12962,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
   };
   const drawOnlineBadge = () => {
     const n = me ? W.games.filter((g) => gInv(g) || (g.status === "active" && (g.turn === me.id || seaMustPlace(g)))).length : 0;
-    const b = $("onlineN"); if (!b) return; b.hidden = !n; b.textContent = n;
+    try { u3Badges(); } catch {} const b = $("onlineN"); if (!b) return; b.hidden = !n; b.textContent = n;
   };
   const drawWorldGames = () => {
     const box = $("hubOnline"); if (!box) return;
@@ -12872,7 +12977,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
             : (g.kind === "sea" || g.kind === "sea2") && g.state?.phase === "place" ? (g.state?.ready?.[me.id] ? (g.kind === "sea2" ? "ждём, пока расставят флоты" : "ждём, пока расставит флот") : "расставь флот") : myTurn ? "твой ход" : g.kind === "poker" && g.state?.street === "result" ? "вскрытие" : g.turn ? (ps.length > 2 ? `ходит ${esc(personOf(g.turn).nick)}` : "ход соперника") : "идёт игра";
           const faces = multi && ps.length > 2 ? `<span class="wg-faces">${ps.filter((u) => u !== me.id).slice(0, 3).map((u) => avaP({ ...personOf(u), id: u })).join("")}</span>` : avaP({ ...pp, id: opp });
           return `<button class="w-grow ${inv || myTurn ? "hot" : ""}" type="button" data-gopen="${g.id}">${faces}<span class="wg-t"><b>${gTitle(g)}</b><small>${st}</small></span><em>›</em></button>`; }).join("")}</div></div>` : ""}<div id="gRate"></div>`;
-    try { ui2Games(); } catch {}
+    try { ui2Games(); u3Games(); } catch {}
     drawGamesRating();
   };
   /* ---------- ratings: by wins (the one that counts) or by win rate (only to look) ---------- */
@@ -15890,8 +15995,9 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     ].sort((a, b) => String(b.at).localeCompare(String(a.at)));
     box.innerHTML = `<div class="sec-title" style="margin:2px 2px 10px">Уведомления</div>
       ${FN.on ? `<button class="fon-my" type="button" data-nffon="">${fonSVG(coinPhones.get(me.id), { n: FN.unread })}<span><b>Мой телефон</b><small>${FN.unread ? `${FN.unread} ${plural(FN.unread, "новое сообщение", "новых сообщения", "новых сообщений")}` : "переписка с дачниками"}</small></span><em>открыть</em></button>` : ""}
-      ${news.length ? `<div class="nf-card">${news.map((x) => x.html).join("")}</div>` : `<div class="nf-empty">Новых уведомлений нет</div>`}
+      ${news.length ? `<div class="nf-card">${news.map((x) => x.html).join("")}</div>` : `<div class="nf-empty">Новых уведомлений нет</div>${u3On() ? `<div class="u3-none u3-nf"><b>Новых уведомлений нет</b><p>Здесь появятся приглашения, ответы дачников и ходы в играх</p><button class="u3-all" type="button" data-u3ev>Посмотреть ивенты</button></div>` : ""}`}
 `;
+    { const b0 = box.querySelector("[data-u3ev]"); if (b0) b0.onclick = () => { haptic("tap"); go("plans"); }; }
     try { ui2Inbox(); } catch {}
   };
   const renderChat = async () => {
@@ -16031,6 +16137,7 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
       else if (k === "tomato") buyTomatoes();
       else if (k === "coins") openCoins();
       else if (k === "how") howItWorks();
+      else if (k === "ui3") u3Toggle();
       else if (k === "dacha") loadWorldDacha().then(openDachaSettings);
     });
     document.body.append(v);
@@ -17238,6 +17345,115 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
     if (box.dataset.h !== html) { box.innerHTML = html; box.dataset.h = html; }
   };
   $("hubTree").addEventListener("click", (e) => { if (e.target.closest("[data-trgo]")) { haptic("tap"); go("tree"); } });
+
+  /* ========== 22.12 UI3 — пересборка: Дом · Ивенты · Игры · Дачники · Я. Видит только владелец (can_grant_premium), выключается в «Настройках» ========== */
+  function u3On() { return document.documentElement.classList.contains("ui3"); }
+  const u3Svg = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const U3_CAL = '<rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2.200 2.200L15.200 13"/>', U3_GO = '<path d="m9 5 7 7-7 7"/>', U3_PLUS = '<path d="M12 5v14M5 12h14"/>';
+  const U3_TABS = [U2_TABS[0], ["plans", "Ивенты", U3_CAL], ["online", "Игры", U2_TABS[2][2]], U2_TABS[1], U2_TABS[4]];
+  function u2Tabs() { return u3On() ? U3_TABS : U2_TABS; }
+  const U3_ROOT = ["hub", "plans", "online", "crew", "ratings"];
+  const u3Tab = (v) => (["hub", "inbox"].includes(v) ? 0 : ["plans", "home", "player", "sport", "sportorg", "sportlist", "sportrate", "cevent", "events", "deck"].includes(v) ? 1 : v === "online" ? 2
+    : ["crew", "ratings", "people", "month"].includes(v) || (v === "profile" && profileId !== me?.id) ? 3 : 4);
+  const u3IsRoot = (v) => U3_ROOT.includes(v) || (v === "profile" && profileId === me?.id);
+  const u3Move = (view) => { const U = ui2St(), R = document.documentElement, i = u3Tab(view), root = u3IsRoot(view), was = U.u3;
+    R.classList.toggle("u3-root", root); U.u3 = { i, root };
+    R.dataset.mv = !was || U.u3seg ? "" : navBack ? "back" : was.root && root ? (i > was.i ? "r" : i < was.i ? "l" : "") : root ? "back" : "fwd"; };
+  const u3Words = (on) => [["goPlayer", "Моя роль", "Карта придёт сюда, когда ведущий раздаст. Здесь же заметки"], ["goHost", "Раздать карты", "Собрать стол, раздать роли и вести игру"],
+    ["spOrgBtn", "Для ведущего", ""], ["spPlrBtn", "Сесть за стол", "Войти по коду и получить свои карты"]].forEach(([id, t, d]) => {
+    const a = $(id)?.querySelector(".mode-title"), b = $(id)?.querySelector(".mode-text"); if (!a || !b) return;
+    if (!a.dataset.o) { a.dataset.o = a.textContent; b.dataset.o = b.textContent; }
+    a.textContent = on ? t : a.dataset.o; if (d) b.textContent = on ? d : b.dataset.o; });
+  function ui3Set(g) {
+    const R = document.documentElement; let v = null; try { v = localStorage.getItem("dachaUi3"); if (!g) localStorage.removeItem("dachaUi3"); else if (v == null) localStorage.setItem("dachaUi3", "1"); } catch {}
+    const on = !!g && v !== "0", had = R.classList.contains("ui3"); u3Words(on); { const s = $("goList")?.querySelector("span"); if (s) s.textContent = on ? "Все даты" : "Запись"; }
+    if (on === had && !!document.getElementById("ui2Tab")?.dataset.u3 === on) return;
+    R.classList.toggle("ui3", on); document.getElementById("ui2Tab")?.remove(); try { dxGamesTab(); } catch {}
+    if (!on) { ["u3Seg", "u3Me", "u3Turn"].forEach((x) => $(x)?.remove()); delete R.dataset.mv; R.classList.remove("u3-root"); if (S.view === "plans") return go("online"); }
+    if (S.view) ui2Nav(S.view);
+  }
+  const u3Toggle = () => { const on = u3On(); try { localStorage.setItem("dachaUi3", on ? "0" : "1"); } catch {} ui3Set(true); go("hub"); toast(on ? "Вернул прежний вид" : "Включил новый вид"); };
+  // «Дачники»: люди, рейтинг и карта — одна вкладка
+  const u3Seg = () => {
+    const v = S.view; let el = $("u3Seg"); if (!u3On() || !me || !["crew", "ratings"].includes(v)) { el?.remove(); return; }
+    if (!el) { el = document.createElement("div"); el.id = "u3Seg"; el.setAttribute("role", "tablist");
+      el.onclick = (e) => { const b = e.target.closest("[data-s]"); if (!b || b.getAttribute("aria-selected") === "true") return; haptic("tap"); const k = b.dataset.s, U = ui2St();
+        if (k !== "rat") { crewTab = k; if (S.view === "crew") return renderCrew(); }
+        else U.rk = null;
+        U.u3seg = true; navBack = true; try { go(k === "rat" ? "ratings" : "crew"); } finally { navBack = false; U.u3seg = false; } }; }
+    const cur = v === "ratings" ? "rat" : crewTab, h = [["list", "Люди"], ["rat", "Рейтинг"], ["map", "Карта"]].map(([k, l]) => `<button type="button" role="tab" data-s="${k}" aria-selected="${k === cur}">${l}</button>`).join("");
+    if (el.innerHTML !== h) el.innerHTML = h; const host = $(v === "crew" ? "vCrew" : "vRat"); if (host.firstElementChild !== el) host.prepend(el);
+  };
+  // значки на вкладках: где ждут моего хода; у владельца — новые запросы
+  const u3Wait = () => (me ? W.games.filter((g) => gInv(g) || (g.status === "active" && (g.turn === me.id || seaMustPlace(g)))) : []);
+  const u3Badges = () => { if (!u3On()) return; const bar = document.getElementById("ui2Tab"); if (!bar) return;
+    [["2", u3Wait().length], ["4", canGrant ? REQN : 0]].forEach(([t, n]) => { const b = bar.querySelector(`[data-t="${t}"]`); let em = b.querySelector("em"); if (!em) { em = document.createElement("em"); b.append(em); } em.hidden = !n; em.textContent = n > 9 ? "9+" : n; });
+    u3Turn(); };
+  const u3Turn = () => { let el = $("u3Turn"); if (!u3On()) { el?.remove(); return; }
+    if (!el) { el = document.createElement("div"); el.id = "u3Turn"; $("hubActs").after(el); el.onclick = (e) => { const b = e.target.closest("[data-g]"); if (b) { haptic("tap"); go("game", b.dataset.g); } else if (e.target.closest("button")) { haptic("tap"); go("online"); } }; }
+    const L = u3Wait(); el.hidden = !L.length; if (!L.length) { el.innerHTML = ""; return; }
+    const g = L[0], inv = gInv(g), one = L.length === 1;
+    el.innerHTML = `<button class="u3-turn" type="button"${one ? ` data-g="${g.id}"` : ""}>${u2Emb(g.kind === "sea2" ? "sea" : g.kind)}<span><b>${one ? (inv ? "Тебя зовут сыграть" : "Твой ход") : `Тебя ждут в ${L.length} играх`}</b><small>${one ? `${esc(GAMES_W[g.kind]?.name || "Игра")}, ${esc(personOf(gOpp(g)).nick)}` : "Открой и сделай ход"}</small></span>${u3Svg(U3_GO)}</button>`; };
+  // «Ивенты»: наверху игры, под ними всё расписание одним списком
+  const u3Sched = (list) => `<div class="sr-l">${list.map(soonRow).join("")}</div>`;
+  let u3More = false;
+  const u3Plans = () => {
+    const box = $("vPlans"); if (!box || S.view !== "plans") return;
+    const kinds = [["mafia", "Мафия", "#D8232F"], ["volley", "Волейбол", "#F27A1A"], ["foot", "Футбол", "#14903F"], ["pool", "Бильярд", "#1C6FA6"], ["bunker", "Бункерные", "#5F6472"]];
+    const head = `<div class="u3-kinds" role="group" aria-label="Игры вживую">${kinds.map(([k, l, c]) => `<button type="button" data-u3k="${k}" style="--gc:${c}"><i>${prIc(k)}</i>${l}</button>`).join("")}</div>`;
+    let body;
+    if (!me) body = loginPrompt();
+    else if (!ev.loaded || !sp.loaded) body = hubFail ? `<div class="u3-none"><b>Расписание не загрузилось</b><p>Проверь интернет и попробуй ещё раз</p><button class="u3-all" type="button" data-u3again>Обновить</button></div>` : `<div class="wk-load" aria-label="Загружаю"></div>`;
+    else {
+      const today = weekAll(0, 0), week = weekAll(1, 6), far = weekAll(7, 30), cut = u3More ? far : far.slice(0, 5);
+      const sec = (h, l) => (l.length ? `<section><h2 class="hs-h">${h}</h2>${u3Sched(l)}</section>` : "");
+      body = today.length + week.length + far.length ? sec("Сегодня", today) + sec("На этой неделе", week) + (far.length ? `<section><h2 class="hs-h">Дальше</h2>${u3Sched(cut)}${far.length > cut.length ? `<button class="u3-all" type="button" data-u3more>Показать ещё ${far.length - cut.length}</button>` : ""}</section>` : "")
+        : `<div class="u3-none"><b>Новых дат пока нет</b><p>Ведущие скоро добавят. А можно собрать людей на свою встречу</p><button class="u3-all blue" type="button" data-u3make>Создать ивент</button></div>`;
+    }
+    const h = head + body; if (box.dataset.h !== h) { box.innerHTML = h; box.dataset.h = h; }
+  };
+  const u3Load = () => Promise.all([ev.loaded ? null : loadEvents(), sp.loaded ? null : loadSports(), people.length ? null : loadPeople()]).then(() => { hubFail = false; }, () => { hubFail = true; }).then(u3Refresh);
+  const renderPlans = () => { if (!u3On()) return go("online"); u3Plans(); if (!me || !sb) return; u3Load(); loadCevents().then(u3Refresh).catch(() => {}); subscribeCevents(); };
+  function u3Refresh() { if (!u3On()) return; if (S.view === "plans") u3Plans(); if (S.view === "profile" && profileId === me?.id && $("u3Me")) u3Me(me.id); }
+  $("vPlans").onclick = (e) => {
+    const k = e.target.closest("[data-u3k]")?.dataset.u3k; if (k) { haptic("tap"); return k === "mafia" ? go("home") : go("sport", k); }
+    if (e.target.closest("[data-u3more]")) { haptic("tap"); u3More = true; return u3Plans(); }
+    if (e.target.closest("[data-u3make]")) { haptic("tap"); return openMake(); }
+    if (e.target.closest("[data-u3again]")) { haptic("tap"); return u3Load(); }
+    evCardClick(e);
+  };
+  // «Игры»: плитки, по нажатию — что за игра и с кем играть
+  const U3_G = { nardy: "Вдвоём или с ботом", sea: "Вдвоём или 2 на 2", chess: "Вдвоём или с ботом", checkers: "Вдвоём или с ботом", durak: "От 2 до 8 игроков", poker: "От 2 до 8 игроков", magnat: "От 2 до 6 игроков" };
+  const U3_GT = { nardy: "Длинные нарды. Кидай кубики и первым заведи все шашки в дом.", sea: "Расставь флот и потопи чужой. Попал, значит стреляешь ещё раз.", chess: "Обычные шахматы: поставь мат королю.", checkers: "Русские шашки: сруби все шашки соперника.", durak: "Подкидной дурак. Избавься от карт раньше остальных.", poker: "Покер на фишки: собери лучшую комбинацию или заставь всех сбросить.", magnat: "Покупай участки Пхукета, строй домики и заключай сделки." };
+  const u3Games = () => { const box = $("hubOnline"); if (!u3On() || !box) return;
+    box.insertAdjacentHTML("beforeend", `<div class="u3-games">${Object.keys(U3_G).map((k) => `<button class="u3-g" type="button" data-u3g="${k}" style="background-image:url(tiles/${k}.svg?v=${k === "nardy" ? 1 : 3})"><b>${GAMES_W[k].name}</b><small>${U3_G[k]}</small></button>`).join("")}</div><button class="u3-all" type="button" data-u3rate style="margin-top:20px">Кто лучше всех играет</button>`); };
+  $("hubOnline").addEventListener("click", (e) => { const b = e.target.closest("[data-u3g]"); if (b) { haptic("tap"); return me ? u3GameOpen(b.dataset.u3g) : go("auth"); } if (e.target.closest("[data-u3rate]")) { haptic("tap"); ui2St().rk = "online"; go("ratings"); } });
+  const u3GameOpen = (k) => { const src = document.querySelector(`#hubOnline .w-gtile.g-${k} .w-gacts`); if (!src) return;
+    const v = document.createElement("div"); v.className = "veil u2-lv-veil"; const B = [...src.querySelectorAll("button")];
+    v.innerHTML = `<div class="u2-lv u3-gs" role="dialog" aria-modal="true" aria-label="${GAMES_W[k].name}"><div class="u3-gs-art" style="background-image:url(tiles/${k}.svg?v=${k === "nardy" ? 1 : 3})"></div><h2>${GAMES_W[k].name}</h2><p>${U3_GT[k]}</p>
+      <div>${B.map((b, i) => `<button class="u3-all${i ? "" : " blue"}" type="button" data-i="${i}">${esc(b.textContent.trim())}</button>`).join("")}<button class="u2-btn ghost" type="button" data-close style="margin-top:10px">Закрыть</button></div></div>`;
+    v.addEventListener("click", (e) => { if (e.target === v || e.target.closest("[data-close]")) return v.remove(); const b = e.target.closest("[data-i]"); if (b) { v.remove(); B[+b.dataset.i].click(); } });
+    document.body.append(v); };
+  // «Я»: мои планы, инструменты ведущего и остальное — подписанными строками
+  const u3Me = (id) => {
+    let el = $("u3Me"); if (!u3On() || !me || id !== me.id) { el?.remove(); return; }
+    if (!el) { el = document.createElement("div"); el.id = "u3Me"; el.onclick = (e) => { const b = e.target.closest("[data-u3]"); if (!b) return evCardClick(e); haptic("tap"); const [a, x] = b.dataset.u3.split(":");
+        if (a === "go") return go(x); if (a === "org") return x === "bunker" ? go("shron", "host") : go("sportorg", x); if (a === "pass") return dxPassOpen(me.id); if (a === "make") return openMake(); if (a === "lab") return openLab(); if (a === "lvl") return ui2LvlInfo(); }; }
+    const card = document.querySelector("#vProfile .prof-card"); if (card.nextElementSibling !== el) card.after(el);
+    const plans = ev.loaded && sp.loaded ? weekAll(0, 30).filter((x) => (x.kind === "community" ? ceMine(x.e, x.day) : isMine(x.e))) : null;
+    const row = (a, ic, t, s, n = 0, cls = "") => `<button class="u2-set-row ${cls}" type="button" data-u3="${a}"><span class="ic">${u3Svg(ic)}</span><span class="t"><b>${t}</b><small>${s}</small></span>${n ? `<i class="mk-n">${n > 9 ? "9+" : n}</i>` : `<i aria-hidden="true">›</i>`}</button>`;
+    const sport = Object.keys(SPORTS).filter((k) => isSportHost(k)), maf = canHost();
+    const host = !isAnyHost() ? "" : `<section><h2 class="hs-h">Ведущему</h2><div class="u2-set-list">
+      ${maf ? row("go:host", U2_CARDS, "Раздать карты", "собрать стол и вести мафию", 0, "main") + row("go:events", '<rect x="5" y="4" width="14" height="17" rx="2.500"/><path d="M9 4.500V3.500h6v1M9 10h6M9 14h6M9 18h3"/>', "Запись и оплата", "кто идёт на мафию и кто заплатил") : ""}
+      ${row("make", U3_PLUS, "Создать игру", "дата в календаре и анонс в боте")}
+      ${canGrant ? row("go:requests", '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.450 5.110 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.450-6.890A2 2 0 0 0 16.760 4H7.240a2 2 0 0 0-1.790 1.110z"/>', "Запросы", REQN ? `ждут ответа: ${REQN}` : "пополнения, премиум, ивенты на проверке", REQN) + row("lab", '<path d="M9 3h6M10 3v6L4.500 18.500A1.700 1.700 0 0 0 6 21h12a1.700 1.700 0 0 0 1.500-2.500L14 9V3"/><path d="M7.500 15h9"/>', "Тест игр", "игры с ботами и первый вход новичка") : ""}
+      ${sport.length ? `<div class="u3-sp"><small>Итоги дня и расписание</small><div>${sport.map((k) => `<button type="button" data-u3="org:${k}">${prIc(k)}${meta(k).name}</button>`).join("")}</div></div>` : ""}</div></section>`;
+    const more = `<section><h2 class="hs-h">Ещё</h2><div class="u2-set-list">${row("lvl", U2_SIC.star, "Мой уровень", "из чего складывается и как растёт")}${row("pass", U2_SIC.face, "Паспорт дачника", "твои игры, победы и дачи")}${row("go:fm", '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>', "DACHA FM", "музыка и подкасты дачников")}</div></section>`;
+    const h = `<section><h2 class="hs-h">Мои планы</h2>${plans == null ? `<div class="wk-load" aria-label="Загружаю"></div>` : plans.length ? u3Sched(plans.slice(0, 4)) : `<div class="u3-none"><b>Планов пока нет</b><p>Выбери игру или встречу и нажми «Я буду»</p><button class="u3-all blue" type="button" data-u3="go:plans">Выбрать ивент</button></div>`}</section>${host}${more}`;
+    if (el.dataset.h !== h) { el.innerHTML = h; el.dataset.h = h; }
+    if (plans == null && !el.dataset.l) { el.dataset.l = "1"; u3Load(); }
+  };
+  const U2_CARDS = '<rect x="4" y="4.500" width="11" height="15" rx="2.200" transform="rotate(-8 9.500 12)"/><path d="m13.500 5.200 4.300.700a2 2 0 0 1 1.650 2.300l-1.700 10a2 2 0 0 1-2.300 1.650l-1-.200"/>';
   start();
 })();
 </script>
