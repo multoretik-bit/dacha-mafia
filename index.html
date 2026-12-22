@@ -5987,6 +5987,65 @@ html.ui3.u3-pop .app > section:not([hidden]) .u3s { animation: u3Pop .5s cubic-b
 .u3-bit { position: fixed; z-index: 90; width: 13px; height: 13px; margin: -7px; border-radius: 3px; pointer-events: none; }
 @media (max-width: 379px) { html.ui3 .ha button { gap: 4px; padding: 8px 6px 8px 4px; } html.ui3 .ha-i, html.ui3 .ha-i.call { width: 44px; height: 44px; } html.ui3 .ha-t b { font-size: 14.5px; } html.ui3 .ha-t small { font-size: 12px; } .u3-ei { width: 62px; height: 62px; } .u3-ei .u3s { width: 60px; height: 60px; } .u3-ev > .sr-go, .u3-ev > .sr-in { padding: 0 12px; font-size: 13.5px; } .u3-g { min-height: 164px; } .u3-g b { font-size: 17.5px; } .u3-g > .u3s { width: 108px; height: 108px; } .u3-kinds button { font-size: 10.6px; } .u3-kinds .u3s { width: 50px; height: 50px; } .u3-fc .ava, .u3-fc .prem { width: 56px; height: 56px; } .u3-in b { font-size: 16px; } .u3-got { padding: 0 12px; font-size: 13.5px; } #u3Seg button { font-size: 13.5px; } #u3Seg .u3s { width: 24px; height: 24px; } }
 @media (prefers-reduced-motion: reduce) { html.ui3 .app > section.u2-in, html.ui3 .u3s { animation: none !important; } html.ui3 *, .u3-all, .u3-g { transition: none !important; } }
+/* ========== 22.12 пульт ведущего: кто играет, идущие игры, ночь и день ========== */
+/* у всех ведущих: список идущих игр был собран по сетке покерной ведомости */
+#liveGames .lg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 16px; }
+#liveGames .lg-info { flex: 1 1 100%; gap: 4px; } #liveGames .lg-info b { font: 800 16px/1.2 var(--f-body); color: #0B1B4D; } #liveGames .lg-info small { font: 600 13px/1.35 var(--f-body); color: #46527C; }
+#liveGames .lg-btns { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } #liveGames .lg-btns .pill { margin: 0; width: 100%; }
+.hc-f { flex-wrap: wrap; justify-content: center; } .hc-f .hc-mute { margin-left: 0; }
+/* новый вид */
+html.ui3 #liveGames { display: grid; gap: 12px; } html.ui3 #liveGames[hidden] { display: none; }
+.u3-lg { position: relative; display: grid; gap: 14px; padding: 18px; border-radius: 34px; color: #fff; background: var(--dia) 0 0 / 56px 56px, #E5243B; }
+.u3-lg.o { background: var(--dia) 0 0 / 56px 56px, #0A3BFF; }
+.u3-lg > .u3s { position: absolute; right: 10px; top: -8px; width: 104px; height: 104px; transform: rotate(5deg); }
+.u3-lgt { display: grid; gap: 6px; max-width: calc(100% - 104px); min-height: 72px; align-content: center; } .u3-lgt b { font: 800 23px/1.05 var(--f-display); letter-spacing: -.03em; } .u3-lgt small { font: 700 14px/1.35 var(--f-body); overflow-wrap: anywhere; }
+.u3-lgb { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; } .u3-lgb button { min-height: 52px; padding: 0 20px; border-radius: 99px; background: #fff; color: #0B1B4D; font: 800 16px/1 var(--f-body); transition: transform .2s cubic-bezier(.3,1.7,.5,1); } .u3-lgb button + button { background: rgba(11,27,77,.32); color: #fff; font-size: 15px; } .u3-lgb button:active { transform: scale(.95); }
+html.ui3 #vPick { gap: 14px; } html.ui3 #vPick > .ticket, html.ui3 #vPick .ticket-in { background: none !important; box-shadow: none !important; border: 0 !important; border-radius: 0; } html.ui3 #vPick .ticket::before, html.ui3 #vPick .ticket::after { display: none; }
+html.ui3 #vPick .t-body { padding: 2px 4px 4px !important; } html.ui3 #vPick .t-body .eyebrow, html.ui3 #pickLine, html.ui3 #pickQuick, html.ui3 .pk-newlobby, html.ui3 #guestChips { display: none !important; }
+html.ui3 #vPick .lead { font: 600 15px/1.45 var(--f-body); color: #46527C; }
+html.ui3 #pickList { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 0; }
+.u3-tb { display: grid; gap: 14px; padding: 16px 14px; border-radius: 30px; background: var(--dia) 0 0 / 56px 56px, #FFC533; } .u3-tb.e { background: #FFF1C9; }
+.u3-ph { display: flex; align-items: center; gap: 8px; padding: 0 4px; } .u3-ph b { flex: 1; min-width: 0; font: 800 20px/1.1 var(--f-display); letter-spacing: -.03em; color: #0B1B4D; } .u3-ph button { flex: none; min-height: 44px; padding: 0 16px; border-radius: 99px; background: #fff; color: #0B1B4D; font: 800 14.5px/1 var(--f-body); } .u3-ph button.b { background: #0A3BFF; color: #fff; } .u3-ph button:active { transform: scale(.95); }
+.u3-tb p { margin: 0 4px; font: 600 14.5px/1.4 var(--f-body); color: #0B1B4D; }
+.u3-pg4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+html.ui3 #pickList .pk { display: grid; justify-items: center; align-content: start; gap: 6px; min-width: 0; min-height: 0; padding: 12px 3px 11px; border: 0; border-radius: 22px; background: #fff; color: #0B1B4D; box-shadow: none; transition: transform .2s cubic-bezier(.3,1.7,.5,1); } html.ui3 #pickList .pk[hidden] { display: none; } html.ui3 #pickList .pk:active { transform: scale(.92); }
+html.ui3 #pickList .pk b { width: 100%; box-sizing: border-box; padding: 0 2px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 13px/1.2 var(--f-body); color: #0B1B4D; } html.ui3 #pickList .pk small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 11.5px/1.1 var(--f-body); color: #5D6890; }
+html.ui3 #pickList .pk-n { right: -9px; top: -6px; min-width: 26px; height: 26px; font: 800 14px/26px var(--f-body); background: #0B1B4D; color: #fff; box-shadow: 0 0 0 2.5px #fff; }
+html.ui3 #pickList .u3-off .pk { background: #F2F5FD; } html.ui3 #pickList .u3-off .pk-n { background: #0A3BFF; box-shadow: 0 0 0 2.5px #F2F5FD; font-size: 18px; }
+.u3-off { display: grid; gap: 12px; } .pk.u3-in1 { animation: u3Sit .35s cubic-bezier(.3,1.6,.5,1); } @keyframes u3Sit { from { transform: scale(.5); opacity: 0; } }
+html.ui3 #vPick .pk-top { padding: 8px 0; background: none; box-shadow: none; } html.ui3 #pickQ { min-height: 54px; padding: 0 20px; border: 0; border-radius: 99px; background: #fff; box-shadow: 0 0 0 1.5px #DCE4FA, 0 14px 22px -18px rgba(10,43,184,.6); }
+html.ui3 #vPick .guest-box { padding: 16px; border: 0; border-radius: 30px; background: #F2F5FD; } html.ui3 #vPick .guest-box .eyebrow { font: 800 17px/1.2 var(--f-body); color: #0B1B4D; }
+html.ui3 #vPick .dock .sum { font: 800 15.5px/1.25 var(--f-body); }
+/* экран игры */
+html.ui3 #vLive > .ticket:first-child { display: none; }
+html.ui3 .hc { gap: 14px; } html.ui3 .hc-ph { grid-template-columns: 58px minmax(0, 1fr); gap: 12px 14px; padding: 18px; border-radius: 34px; box-shadow: none; }
+html.ui3 .hc-ph.setup { background: var(--dia) 0 0 / 56px 56px, #0A3BFF; } html.ui3 .hc-ph.night { background: var(--dia) 0 0 / 56px 56px, #14235F; } html.ui3 .hc-ph.day { background: var(--dia) 0 0 / 56px 56px, #FFC533; }
+html.ui3 .hc-ph-ic { width: 58px; height: 58px; border-radius: 0; background: none !important; color: #FFC533; } html.ui3 .hc-ph.day .hc-ph-ic { color: #FF7A1A; } html.ui3 .hc-ph-ic svg { width: 56px; height: 56px; fill: currentColor; } html.ui3 .hc-ph-ic .u3s { width: 70px; height: 70px; margin: -6px; }
+html.ui3 .hc-ph-t { gap: 5px; } html.ui3 .hc-ph-t small { font: 700 14.5px/1.3 var(--f-body); opacity: 1; } html.ui3 .hc-ph-t b { font-size: 29px; letter-spacing: -.035em; }
+.u3-seen { grid-column: 1 / -1; height: 10px; border-radius: 99px; overflow: hidden; background: rgba(255,255,255,.28); } .u3-seen i { display: block; height: 100%; border-radius: 99px; background: #FFC533; transition: width .4s; }
+html.ui3 .hc-ph-b .linkish { margin: 0; min-height: 44px; padding: 0 18px !important; font-size: 14.5px !important; }
+html.ui3 .hc-sec { gap: 12px; padding: 18px 14px 14px; border-radius: 34px; box-shadow: 0 18px 34px -24px rgba(10,43,184,.5); } html.ui3 .hc-sh { align-items: center; font-size: 21px; letter-spacing: -.03em; padding: 0 4px; } html.ui3 .hc-sh small { font: 600 13.5px/1.3 var(--f-body); color: #46527C; } html.ui3 .hc-sh .linkish { min-height: 42px; padding: 0 16px; border-radius: 99px; background: #E3EAFF; color: #0B1B4D; font: 800 14px/1 var(--f-body); text-decoration: none; }
+html.ui3 .hc-t { padding: 12px 4px 11px; border-radius: 22px; background: #F2F5FD; } html.ui3 .hc-t > b { font-size: 13.5px; } html.ui3 .hc-role { padding: 5px 9px; font-size: 11.5px; } html.ui3 .hc-st { font-size: 12px; } html.ui3 .hc-tip { font: 600 13px/1.3 var(--f-body); color: #46527C; }
+html.ui3 .hn-act { padding: 12px; border-radius: 26px; background: #F2F5FD; } html.ui3 .hn-h { cursor: pointer; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 12px; min-height: 46px; } html.ui3 .hn-ic { width: 46px; height: 46px; border-radius: 50%; } html.ui3 .hn-ic svg { width: 25px; height: 25px; stroke-width: 2.6; }
+html.ui3 .hn-l b { font-size: 16.5px; } html.ui3 .hn-l small { font-size: 13px; color: #46527C; } html.ui3 .hn-none { border: 0; padding: 10px 14px; background: #fff; color: #0B1B4D; font-size: 13.5px; } html.ui3 .hn-pick { box-shadow: 0 0 0 2.5px var(--hk, #0B1B4D); font: 800 14px/1 var(--f-body); }
+html.ui3 .hn-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 4px; margin: 0; padding: 8px 0 4px; overflow: visible; animation: rise .25s; } html.ui3 .hn-p { width: auto; min-width: 0; } html.ui3 .hn-p .hc-a { width: 50px; height: 50px; } html.ui3 .hn-p small { font-size: 12px; } html.ui3 .hn-p:active { transform: scale(.92); }
+html.ui3 .hn-sum { padding: 18px; border-radius: 30px; box-shadow: none; } html.ui3 .hn-sum.ok { background: var(--dia) 0 0 / 56px 56px, #0B8A48; } html.ui3 .hn-sum.bad { background: var(--dia) 0 0 / 56px 56px, #D41F36; } html.ui3 .hn-sum-h small { font: 700 14px/1.2 var(--f-body); letter-spacing: 0; text-transform: none; opacity: 1; } html.ui3 .hn-sum-h small::first-letter { text-transform: uppercase; } html.ui3 .hn-sum-h b { font-size: 23px; letter-spacing: -.03em; }
+html.ui3 .dtimer { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; } html.ui3 .dt-presets button { padding: 13px 4px 12px; border: 0; border-radius: 24px; background: #fff; color: #0B1B4D; box-shadow: 0 16px 26px -20px rgba(10,43,184,.6); gap: 5px; } html.ui3 .dt-presets button b { font: 800 24px/1 var(--f-display); letter-spacing: -.03em; } html.ui3 .dt-presets button small { font: 700 13px/1 var(--f-body); color: #46527C; } html.ui3 .dt-presets button::first-letter { text-transform: uppercase; } html.ui3 .dt-presets button[aria-pressed="true"] { background: #0A3BFF; color: #fff; } html.ui3 .dt-presets button[aria-pressed="true"] small { color: #fff; } html.ui3 .dt-presets button:active { transform: scale(.95); }
+html.ui3 .dt-run { padding: 4px 6px; } html.ui3 .dt-clock { font: 800 46px/1 var(--f-display); letter-spacing: -.04em; } html.ui3 .dt-bar i { background: #0A3BFF; } html.ui3 .dt-bar { height: 10px; background: #E3EAFF; }
+html.ui3 .hd-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } html.ui3 .hd-b { padding: 12px 2px 10px; border-radius: 22px; background: #F2F5FD; } html.ui3 .hd-b small { font-size: 12.5px; } html.ui3 .hd-c { font-size: 12px; } html.ui3 .hd-t.on .hd-c { font-size: 10.5px; } html.ui3 .hd-x { width: 30px; height: 30px; right: -6px; top: -8px; font-size: 18px; }
+html.ui3 .hv-row { grid-template-columns: 44px minmax(0, 1fr) auto; padding: 12px; border-radius: 24px; background: #F2F5FD; } html.ui3 .hv-t b { font-size: 16px; } html.ui3 .hv-pm { width: 44px; height: 44px; font-size: 22px; box-shadow: none; } html.ui3 .hv-c b { font-size: 24px; min-width: 28px; } html.ui3 .hv-out { grid-column: 1 / -1; min-height: 46px; font-size: 15px; } html.ui3 .hv-none { min-height: 46px; padding: 0 20px; background: #E3EAFF; color: #0B1B4D; font-size: 14.5px; }
+html.ui3 .win-hint { border-radius: 30px; padding: 16px 18px; background: #0B1B4D; color: #fff; }
+.u3-hd { position: sticky; z-index: 8; bottom: calc(env(safe-area-inset-bottom, 0px) + 10px); } .u3-hd button { width: 100%; min-height: 60px; border-radius: 99px; background: #0A3BFF; color: #fff; font: 800 17.5px/1 var(--f-body); box-shadow: 0 0 0 5px #fff, 0 18px 26px -10px rgba(11,27,77,.6); transition: transform .2s cubic-bezier(.3,1.7,.5,1); } .u3-hd button.n { background: #14235F; } .u3-hd button:active { transform: scale(.96); }
+html.ui3 #liveFinish { background: none; box-shadow: none; color: #C81E33; font: 800 15.5px/1 var(--f-body); }
+@media (max-width: 379px) { .u3-pg4 { gap: 6px; } .u3-ph button { padding: 0 12px; font-size: 13.5px; } .u3-ph b { font-size: 18px; } html.ui3 .hn-p .hc-a { width: 46px; height: 46px; } }
+@media (prefers-reduced-motion: reduce) { .pk.u3-in1, html.ui3 .hn-row { animation: none; } }
+.u3-tb .u3-ph { flex-wrap: wrap; } .u3-tb .u3-ph b { flex: 1 1 100%; font-size: 23px; } .u3-tb .u3-ph button { flex: 1 1 0; min-height: 48px; padding: 0 8px; white-space: nowrap; }
+/* роли */
+html.ui3 #vRoles .r-code { display: none; } html.ui3 #vRoles .r-meta { font: 600 13px/1.3 var(--f-body); letter-spacing: 0; text-transform: none; color: #46527C; } html.ui3 #vRoles .r-name { font: 800 16.5px/1.2 var(--f-body); } html.ui3 #vRoles .role { border: 0; padding: 9px 16px; } html.ui3 #vRoles .r-ic { width: 52px; height: 52px; }
+html.ui3 #vRoles .stepper .round { width: 44px; height: 44px; background: #E3EAFF; color: #0B1B4D; box-shadow: none; } html.ui3 #vRoles .stepper .n, html.ui3 #vRoles .auto-n { font: 800 22px/1 var(--f-display); }
+html.ui3 #vRoles .dock { display: grid; gap: 8px; padding: 12px; margin-top: 14px; border-radius: 34px; background: #fff; box-shadow: 0 0 0 1px rgba(11,27,77,.06), 0 18px 34px -14px rgba(11,27,77,.55); bottom: calc(env(safe-area-inset-bottom, 0px) + 10px); } html.ui3 #vRoles .dock .sum { padding: 2px 0; background: none; box-shadow: none; color: #0B1B4D; font: 800 14.5px/1.2 var(--f-body); } html.ui3 #vRoles .dock .sum.bad { color: #C81E33; }
+html.ui3 #vRoles .dock .pill.wide { margin: 0; min-height: 54px; } html.ui3 #vRoles .dock .row-btns { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; margin: 0; } html.ui3 #vRoles .dock .linkish { min-height: 44px; margin: 0; padding: 0 18px; border-radius: 99px; background: #E3EAFF; color: #0B1B4D; font: 800 14px/1 var(--f-body); text-decoration: none; box-shadow: none; }
+.hp-fl .hc-f { flex-wrap: nowrap; }
 </style>
 </head>
 <body>
@@ -6390,7 +6449,7 @@ html.ui3.u3-pop .app > section:not([hidden]) .u3s { animation: u3Pop .5s cubic-b
       <div class="promo-pick" id="promoBox" hidden></div>
       <button class="pill wide" id="toDeal">Раздать карты</button>
       <div class="row-btns">
-        <button class="linkish" id="backStep">← Назад</button>
+        <button class="linkish" id="backStep">Назад</button>
         <button class="linkish" id="autoRoles">Подобрать заново</button>
       </div>
     </div>
@@ -6410,7 +6469,7 @@ html.ui3.u3-pop .app > section:not([hidden]) .u3s { animation: u3Pop .5s cubic-b
         </div>
       </div>
       <div id="liveSeats"></div>
-      <div class="stub"><span id="liveStub"></span><b>NIGHT 1</b></div>
+      <div class="stub"><span id="liveStub"></span></div>
     </div></div>
     <div class="col" id="console"></div>
     <div data-ad-slot></div>
@@ -6451,7 +6510,7 @@ html.ui3.u3-pop .app > section:not([hidden]) .u3s { animation: u3Pop .5s cubic-b
         </div>
       </div>
       <div class="layout-list" id="layoutList" hidden></div>
-      <div class="stub"><span id="doneStub"></span><b>NIGHT 1</b></div>
+      <div class="stub"><span id="doneStub"></span></div>
     </div></div>
     <div data-ad-slot></div>
     <div class="row-btns">
@@ -6526,7 +6585,7 @@ html.ui3.u3-pop .app > section:not([hidden]) .u3s { animation: u3Pop .5s cubic-b
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261222083923"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261222085422"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -7077,7 +7136,7 @@ html.ui3.u3-pop .app > section:not([hidden]) .u3s { animation: u3Pop .5s cubic-b
     $("goPeople").setAttribute("aria-label", ["sport", "sportorg", "sportlist", "sportrate"].includes(view) ? "Рейтинг: " + (SPORTS[sportId]?.name || "") : "Рейтинг мафии");
     $("goPeople").setAttribute("aria-label", view === "sport" ? "Рейтинг: " + (SPORTS[sportId]?.name || "") : "Рейтинг мафии");
     $("topTitle").hidden = !!set.length;
-    $("topTitle").textContent = { inbox: "уведомления", chat: "чат", online: "онлайн", game: "игра", world: "dacha world", ratings: "рейтинги", cevent: "ивент", host: "раздача", events: "запись", sportlist: "запись", sportrate: "рейтинг", sportorg: "организатор", requests: "запросы", premium: "premium", pay: "баланс и оплата", home: "мафия", fm: "DACHA FM", shron: view === "shron" && SH.page === "host" ? "новая игра" : "бункерные", profile: "профиль", people: "рейтинг мафии", month: "мафия · месяц", auth: "вход", deck: "колода", crew: "дачники", sport: SPORTS[sportId]?.name.toLowerCase() }[view] || "";
+    $("topTitle").textContent = { inbox: "уведомления", chat: "чат", online: "онлайн", game: "игра", world: "dacha world", ratings: "рейтинги", cevent: "ивент", host: S.on.gameId ? "игра" : "раздача", events: "запись", sportlist: "запись", sportrate: "рейтинг", sportorg: "организатор", requests: "запросы", premium: "premium", pay: "баланс и оплата", home: "мафия", fm: "DACHA FM", shron: view === "shron" && SH.page === "host" ? "новая игра" : "бункерные", profile: "профиль", people: "рейтинг мафии", month: "мафия · месяц", auth: "вход", deck: "колода", crew: "дачники", sport: SPORTS[sportId]?.name.toLowerCase() }[view] || "";
   };
 
   const renderHostAccess = () => {
@@ -7634,7 +7693,7 @@ html.ui3.u3-pop .app > section:not([hidden]) .u3s { animation: u3Pop .5s cubic-b
       if (!fresh) S.on.lineup = [];
       const n = fresh ? 0 : addSignups(t);
       S.on.autoFrom = t.id; save();
-      if (n) toast(`Выбрал ${n} ${plural(n, "записавшегося", "записавшихся", "записавшихся")} на ${dayLabel(t.day)}`, { label: "Рассадить", run: () => openSeating() });
+      if (n && !u3On()) toast(`Выбрал ${n} ${plural(n, "записавшегося", "записавшихся", "записавшихся")} на ${dayLabel(t.day)}`, { label: "Рассадить", run: () => openSeating() });
     }
     drawPick();
   };
@@ -7646,6 +7705,7 @@ html.ui3.u3-pop .app > section:not([hidden]) .u3s { animation: u3Pop .5s cubic-b
     const list = data || [];
     box.hidden = !list.length;
     if (!list.length) return;
+    if (u3On()) { box.innerHTML = u3LiveGames(list); return; }
     const when = (t) => new Date(t).toLocaleString("ru-RU", { timeZone: "Asia/Bangkok", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
     box.innerHTML = `<div class="ticket"><div class="ticket-in"><div class="t-body" style="gap:4px;padding-bottom:6px">
         <div class="eyebrow">Идут сейчас · ${list.length}</div><h2 class="h2">Незавершённые игры</h2>
@@ -7684,6 +7744,7 @@ html.ui3.u3-pop .app > section:not([hidden]) .u3s { animation: u3Pop .5s cubic-b
   const drawPick = () => {
     const L = S.on.lineup, list = $("pickList"), empty = $("pickEmpty");
     const t = todayEvent(), signed = new Set((t?.signups || []).map((x) => x.user_id));
+    if (u3On()) return u3Pick(t, signed);
     // the grid is built once per list of people; a tap only repaints the pressed state and the seat numbers
     const sig = (t?.id || "") + "#" + people.map((p) => p.id + (signed.has(p.id) ? "+" : "") + (p.tg_photo || "") + p.nick).join("|");
     if (drawPick.sig !== sig || !list.firstElementChild) {
@@ -7854,7 +7915,7 @@ html.ui3.u3-pop .app > section:not([hidden]) .u3s { animation: u3Pop .5s cubic-b
     else if (!maf) sum.textContent = `Нет ни одной мафии · ${n} мест`;
     else sum.textContent = `${n} мест: ${u} ${plural(u, "роль", "роли", "ролей")} + ${civ} ${plural(civ, "мирный", "мирных", "мирных")}`;
     $("toDeal").disabled = civ < 0;
-    $("toDeal").textContent = online() ? "начать игру" : "раздать карты";
+    $("toDeal").textContent = online() ? "Раздать карты" : "Раздать карты";
     renderPromoBox();
   };
   $("rolesList").onclick = (e) => {
@@ -7991,12 +8052,12 @@ html.ui3.u3-pop .app > section:not([hidden]) .u3s { animation: u3Pop .5s cubic-b
   const drawLive = () => {
     const ss = live.seats, seen = ss.filter((s) => s.seen_at).length;
     $("liveTitle").textContent = S.on.test ? "Тестовая раздача на себе" : seen === ss.length ? "Все посмотрели карты" : "Карты разосланы";
-    $("liveFinish").textContent = S.on.test ? "закончить тест" : "завершить игру";
+    $("liveFinish").textContent = S.on.test ? "Закончить тест" : "Завершить игру";
     $("liveLead").textContent = seen === ss.length ? "Можно начинать первую ночь. Город засыпает." : `Посмотрели ${seen} из ${ss.length}. Как только каждый откроет свою карту, здесь появится отметка.`;
     $("liveBar").style.width = `${ss.length ? (seen / ss.length) * 100 : 0}%`;
-    $("liveRolesBtn").textContent = live.showRoles ? "скрыть роли" : "показать роли";
+    $("liveRolesBtn").textContent = live.showRoles ? "Скрыть роли" : "Показать роли";
     $("liveSeats").innerHTML = "";
-    $("liveRolesBtn").textContent = live.hideRoles ? "показать роли" : "скрыть роли";
+    $("liveRolesBtn").textContent = live.hideRoles ? "Показать роли" : "Скрыть роли";
     const maf = ss.filter((s) => s.team === "mafia").length;
     $("liveStub").textContent = `${ss.length} мест · ${maf} ${plural(maf, "мафия", "мафии", "мафии")}`;
     drawConsole(); drawGameOn();
@@ -8191,7 +8252,7 @@ html.ui3.u3-pop .app > section:not([hidden]) .u3s { animation: u3Pop .5s cubic-b
   const FOUL_MUTE = 3, FOUL_OUT = 4;
   const hcFouls = (s) => `<span class="hc-f" aria-label="Фолы: ${s.fouls || 0} из ${FOUL_OUT}${(s.fouls || 0) === FOUL_MUTE ? ", молчит" : ""}">${[1, 2, 3, 4].map((i) => `<i class="${i <= (s.fouls || 0) ? "on" : ""}"></i>`).join("")}${(s.fouls || 0) === FOUL_MUTE ? `<b class="hc-mute">молчит</b>` : ""}</span>`;
   const hcDied = (s) => (s.died_how === "vote" ? "выгнан" : s.died_how === "night" ? "убит ночью" : s.died_how === "fouls" ? "4 фола" : "выбыл");
-  const hcRole = (s) => `<span class="hc-role t-${s.team}">${esc(s.role_name)}</span>`;
+  const hcRole = (s) => `<span class="hc-role t-${s.team}">${esc(s.role_name === "Мирный житель" ? "Мирный" : s.role_name)}</span>`;
   const HN_IC = {
     maf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7.500"/><circle cx="12" cy="12" r="2.200" fill="currentColor"/><path d="M12 1.500v4M12 18.500v4M1.500 12h4M18.500 12h4"/></svg>',
     doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.500h6v5.500h5.500v6H15v5.500H9V15H3.500V9H9z"/></svg>',
@@ -8203,19 +8264,21 @@ html.ui3.u3-pop .app > section:not([hidden]) .u3s { animation: u3Pop .5s cubic-b
     const g = live.game, f = flow(), a = alive();
     const ph = g.phase || "setup", r = g.round || 0;
     $("vLive")?.classList.toggle("hc-on", ph !== "setup");   // once the game is on, the deal card above is not needed
-    const head = `<div class="hc-ph ${ph}"><span class="hc-ph-ic">${ph === "night" ? IC_MOON : ph === "day" ? IC_SUN : IC_CARD}</span>
-        <span class="hc-ph-t"><small>${ph === "night" ? "город спит" : ph === "day" ? "город проснулся" : "карты розданы"}</small><b>${ph === "night" ? `Ночь ${r}` : ph === "day" ? `День ${r}` : "Перед первой ночью"}</b></span>
-        <span class="hc-ph-b">${ph === "night" ? `<button class="pill sm" type="button" data-flow="day">Наступает день</button>`
-          : `<button class="pill sm" type="button" data-flow="night">${ph === "setup" ? "Начать ночь" : "Наступает ночь"}</button>${ph === "setup" ? `<button class="linkish" type="button" data-flow="day">Или начать с дня</button>` : ""}`}${ph !== "setup" ? `<button class="linkish" type="button" data-hnotes>Мои записи</button>` : ""}</span></div>`;
+    const sn = live.seats.filter((x) => x.seen_at).length;
+    const head = `<div class="hc-ph ${ph}"><span class="hc-ph-ic">${ph === "night" ? IC_MOON : ph === "day" ? IC_SUN : u3On() ? stk("cards") : IC_CARD}</span>
+        <span class="hc-ph-t"><small>${ph === "night" ? "Город спит" : ph === "day" ? "Город проснулся" : u3On() ? (S.on.test ? "Тест на себе. " : "") + (sn === live.seats.length ? "Все посмотрели карты" : `Карты посмотрели ${sn} из ${live.seats.length}`) : "Карты розданы"}</small><b>${ph === "night" ? `Ночь ${r}` : ph === "day" ? `День ${r}` : u3On() ? "Карты розданы" : "Перед первой ночью"}</b></span>${u3On() && ph === "setup" ? `<span class="u3-seen"><i style="width:${live.seats.length ? sn / live.seats.length * 100 : 0}%"></i></span>` : ""}
+        <span class="hc-ph-b">${u3On() ? (ph === "setup" ? `<button class="linkish" type="button" data-flow="day">Начать сразу с дня</button>` : "") : ph === "night" ? `<button class="pill sm" type="button" data-flow="day">Наступает день</button>`
+          : `<button class="pill sm" type="button" data-flow="night">${ph === "setup" ? "Начать ночь" : "Наступает ночь"}</button>${ph === "setup" ? `<button class="linkish" type="button" data-flow="day">Или начать с дня</button>` : ""}`}${ph !== "setup" || u3On() ? `<button class="linkish" type="button" data-hnotes>Мои записи</button>` : ""}</span></div>`;
     if (ph !== "day") dayTimer.stop();
     let body = "";
     if (ph === "night") {
+      const op = u3On() ? u3NightOpen(a) : "";
       const rows = NIGHT.map((act) => {
         const actors = a.filter(act.who); if (!actors.length) return "";
         const pick = f.night[act.k], t = pick ? seatBy(pick) : null, lbl = act.k === "kur" ? `${actors[0].role_name} идёт к` : act.label;
-        return `<div class="hn-act k-${act.k}"><div class="hn-h"><span class="hn-ic">${HN_IC[act.k]}</span><span class="hn-l"><b>${esc(lbl)}</b><small>${actors.map((x) => `${pad(x.seat)} ${esc(hcShort(x))}`).join(" · ")}</small></span>
-            ${t ? `<span class="hn-pick">${hcAva(t)}<b>${pad(t.seat)}</b></span>` : `<span class="hn-none">выбери</span>`}</div>
-          <div class="hn-row">${a.map((x) => `<button class="hn-p ${pick === x.seat ? "on" : ""}" type="button" data-night="${act.k}" data-seat="${x.seat}" aria-pressed="${pick === x.seat}" aria-label="${pad(x.seat)} ${esc(seatName(x))}"><span class="hc-a">${hcAva(x)}<i class="hc-n">${x.seat}</i></span><small>${esc(hcShort(x))}</small></button>`).join("")}</div>${nxRow(act.k, actors)}</div>`;
+        return `<div class="hn-act k-${act.k}"><div class="hn-h"${u3On() ? ` data-hnopen="${act.k}"` : ""}><span class="hn-ic">${HN_IC[act.k]}</span><span class="hn-l"><b>${esc(lbl)}</b><small>${actors.map((x) => `${pad(x.seat)} ${esc(hcShort(x))}`).join(" · ")}</small></span>
+            ${t ? `<span class="hn-pick">${hcAva(t)}<b>${pad(t.seat)}</b></span>` : `<span class="hn-none">${u3On() ? (op === act.k ? "Выбери" : "Никого") : "выбери"}</span>`}</div>
+          ${op && op !== act.k ? "" : `<div class="hn-row">${a.map((x) => `<button class="hn-p ${pick === x.seat ? "on" : ""}" type="button" data-night="${act.k}" data-seat="${x.seat}" aria-pressed="${pick === x.seat}" aria-label="${pad(x.seat)} ${esc(seatName(x))}"><span class="hc-a">${hcAva(x)}<i class="hc-n">${x.seat}</i></span><small>${esc(hcShort(x))}</small></button>`).join("")}</div>`}${nxRow(act.k, actors)}</div>`;
       }).join("");
       const o = nightOutcome(), k = o.victims.length;
       body = `<div class="hc-sec"><div class="hc-sh">Ночные ходы</div>${nxExtra() + rows || `<p class="hc-empty">Ночных ролей не осталось — сразу наступает день.</p>`}</div>
@@ -8238,13 +8301,13 @@ html.ui3.u3-pop .app > section:not([hidden]) .u3s { animation: u3Pop .5s cubic-b
         <span class="hc-a">${hcAva(x)}<i class="hc-n">${x.seat}</i></span><b>${esc(hcShort(x))}</b>${hcRole(x)}
         ${x.alive === false ? `<small class="hc-st">${hcDied(x)}${x.died_round ? ` · ${x.died_round}` : ""}</small>` : ph === "setup" ? `<small class="hc-st ${x.seen_at ? "ok" : ""}">${x.seen_at ? "посмотрел" : x.user_id ? "не открыл" : "гость"}</small>` : hcFouls(x)}</button>`).join("");
     const players = `<div class="hc-sec"><div class="hc-sh">Игроки <small>в игре ${a.length} из ${live.seats.length}</small><button class="linkish" type="button" data-hide>${live.hideRoles ? "Показать роли" : "Скрыть роли"}</button></div>
-      <div class="hc-grid ${live.hideRoles ? "hide" : ""}">${tiles}</div><p class="hc-tip">нажми на игрока — фол, выбыл, замена</p></div>`;
+      <div class="hc-grid ${live.hideRoles ? "hide" : ""}">${tiles}</div><p class="hc-tip">Нажми на игрока: фол, выбыл, замена</p></div>`;
     const w = winHint();
     const win = w ? `<div class="win-hint"><span>${w.text}</span><button class="pill sm" type="button" data-win="${w.team}" style="margin:4px">${TEAM[w.team].won.toLowerCase()}</button></div>` : "";
     const log = f.log.length ? `<details class="hc-log"><summary>Журнал игры · ${f.log.length}</summary>${f.log.map((l) => `<div>${l.phase === "night" ? "ночь" : "день"} ${l.round}: ${esc(l.text)}</div>`).join("")}</details>` : "";
     const keepX = {}; box.querySelectorAll(".hn-act").forEach((el) => { const k0 = [...el.classList].find((c) => c.startsWith("k-")); if (k0) keepX[k0] = el.querySelector(".hn-row")?.scrollLeft || 0; });
     const keepLog = !!box.querySelector(".hc-log[open]"), keepY = window.scrollY;
-    box.innerHTML = `<div class="hc">${head}${ph === "day" ? dayTimer.html() : ""}${win}${body}${players}${log}</div>`;
+    box.innerHTML = `<div class="hc">${head}${ph === "day" ? dayTimer.html() : ""}${win}${body}${players}${log}${u3On() ? `<div class="u3-hd"><button class="${ph === "night" ? "" : "n"}" type="button" data-flow="${ph === "night" ? "day" : "night"}">${ph === "night" ? "Наступает день" : ph === "setup" ? "Начать первую ночь" : "Наступает ночь"}</button></div>` : ""}</div>`;
     box.querySelectorAll(".hn-act").forEach((el) => { const k0 = [...el.classList].find((c) => c.startsWith("k-")), row = el.querySelector(".hn-row"); if (row && keepX[k0]) row.scrollLeft = keepX[k0]; });
     if (keepLog) box.querySelector(".hc-log")?.setAttribute("open", "");
     if (Math.abs(window.scrollY - keepY) > 2) window.scrollTo(0, keepY);
@@ -8277,7 +8340,7 @@ html.ui3.u3-pop .app > section:not([hidden]) .u3s { animation: u3Pop .5s cubic-b
     if (b.dataset.hp) { haptic("tap"); return openHostPlayer(+b.dataset.hp); }
     if (b.hasAttribute("data-hide")) { live.hideRoles = !live.hideRoles; haptic("tap"); return drawLive(); }
     if (b.hasAttribute("data-hnotes")) { haptic("tap"); return go("notes"); }
-    if (b.dataset.night) { const k = b.dataset.night, n = +b.dataset.seat; f.night[k] = f.night[k] === n ? undefined : n; haptic("tap"); save(); return drawConsole(); }
+    if (b.dataset.night) { const k = b.dataset.night, n = +b.dataset.seat; f.night[k] = f.night[k] === n ? undefined : n; if (u3On()) { const ks = u3Acts4(alive()); live.u3o = f.night[k] ? ks.slice(ks.indexOf(k) + 1).find((x) => !f.night[x]) || "none" : k; } haptic("tap"); save(); return drawConsole(); }
     if (b.dataset.nxans) {
       if (consoleAct.ans) return; consoleAct.ans = true; b.disabled = true;
       const m = live.n?.moves.find((x) => x.id === b.dataset.nxans), { data, error } = await sb.rpc("night_answer", { m: b.dataset.nxans, ok: b.dataset.ok === "1" });
@@ -8294,6 +8357,7 @@ html.ui3.u3-pop .app > section:not([hidden]) .u3s { animation: u3Pop .5s cubic-b
     if (b.dataset.win) { const w = b.dataset.win;
       return sheet({ eyebrow: "Конец игры", title: "Записать победу?", text: `${TEAM[w].won}. Игра закончится у всех, карты закроются, победа уйдёт в статистику.`, ok: "Да, игра окончена", onOk: () => endGame({ status: "finished", winner: w }, TEAM[w].won) }); }
     if (b.dataset.flow === "night") {
+      if (u3On() && g.phase === "day" && !b.dataset.yes) return sheet({ eyebrow: `День ${g.round}`, title: `Начать ночь ${(g.round || 0) + 1}?`, text: "День закончится у всех игроков, выставление и голоса обнулятся.", ok: "Начать ночь", onOk: () => consoleAct({ dataset: { flow: "night", yes: "1" }, hasAttribute: () => false }) });
       if (!(await setPhaseDb("night", (g.round || 0) + 1))) return;
       f.night = {}; hostNight(); logIt("город засыпает"); toast(`Ночь ${g.round}: город засыпает`); return drawLive();
     }
@@ -17605,6 +17669,41 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
     if (el.dataset.h !== h) { el.innerHTML = h; el.dataset.h = h; }
     if (plans == null && !el.dataset.l) { el.dataset.l = "1"; u3Load(); }
   };
+  /* ---------- 22.12 пульт ведущего в новом виде: сверху стол по местам, ниже все, кого можно посадить ---------- */
+  function u3Pick(t, signed) {
+    const L = S.on.lineup, list = $("pickList"), at = new Set(L.map((x) => x.u).filter(Boolean)), was = u3Pick.n ?? L.length;
+    const free = [...people].filter((p) => !at.has(p.id)).sort((a, b) => a.nick.localeCompare(b.nick)), A = free.filter((p) => signed.has(p.id)), B = free.filter((p) => !signed.has(p.id));
+    const sit = (x, i) => { const p = x.u ? people.find((y) => y.id === x.u) : null, nm = p?.nick || x.g || "Дачник";
+      return `<button class="pk${L.length > was && i === L.length - 1 ? " u3-in1" : ""}" type="button" data-rm="${i}" data-s="${esc(p ? pkKey(p) : pkNorm(nm))}" aria-label="Место ${i + 1}: ${esc(nm)}. Убрать из-за стола"><span class="pk-a">${p ? avaP(p) : `<span class="ava guest">${esc([...nm][0] || "?")}</span>`}<i class="pk-n">${i + 1}</i></span><b>${esc(nm)}</b></button>`; };
+    const add = (p) => `<button class="pk" type="button" data-u="${p.id}" data-s="${esc(pkKey(p))}" aria-label="Посадить: ${esc(p.nick)}"><span class="pk-a">${avaP(p)}<i class="pk-n">+</i></span><b>${esc(p.nick)}</b><small>${esc(tgLine(p))}</small></button>`;
+    const mark = () => list.querySelector(".u3-off")?.getBoundingClientRect().top, y0 = u3Pick.keep ? mark() : null;
+    const ld = document.querySelector("#vPick .lead"); if (ld) ld.textContent = "Цифра на человеке — его место за столом. Нажми на того, кто за столом, чтобы убрать, и на любого ниже, чтобы посадить.";
+    list.innerHTML = `<div class="u3-tb${L.length ? "" : " e"}"><div class="u3-ph pk-h"><b>За столом ${L.length}</b>${L.length > 1 ? `<button class="b" type="button" data-seating>Рассадить</button>` : ""}${L.length ? `<button type="button" data-clearpick>Убрать всех</button>` : ""}</div>
+        ${L.length ? `<div class="u3-pg4">${L.map(sit).join("")}</div>` : `<p>Пока никого. Нажимай на людей ниже в том порядке, как они сидят.</p>`}</div>`
+      + (A.length ? `<div class="u3-off"><div class="u3-ph pk-h"><b>Записались на ${esc(dayLabel(t.day))}</b><button class="b" type="button" data-allsigned>Посадить всех ${A.length}</button></div><div class="u3-pg4">${A.map(add).join("")}</div></div>` : "")
+      + (B.length ? `<div class="u3-off"><div class="u3-ph pk-h"><b>${A.length || signed.size ? "Остальные дачники" : "Дачники"}</b></div><div class="u3-pg4">${B.map(add).join("")}</div></div>` : "")
+      + `<div class="pk-none" id="pickNone" hidden></div>`;
+    if (y0 != null) { const y1 = mark(); if (y1 != null && Math.abs(y1 - y0) > 1) window.scrollBy(0, y1 - y0); }   // стол вырос на ряд — список под пальцем не прыгает
+    u3Pick.n = L.length; u3Pick.keep = false;
+    $("pickLine").hidden = true; $("pickQuick").hidden = true; drawPick.sig = "";
+    $("pickEmpty").hidden = people.length > 1; pickSearch(); drawPickSum();
+  }
+  $("pickList").addEventListener("click", () => { u3Pick.keep = true; }, true);
+  $("pickList").addEventListener("click", (e) => { if (!u3On()) return;
+    if (e.target.closest("[data-rm],[data-seating],[data-clearpick]")) return $("pickLine").onclick(e);
+    if (e.target.closest("[data-allsigned]")) return $("pickQuick").onclick(e); });
+  // какие игры идут: своя красная и первая, чужие синие
+  const u3LiveGames = (list) => [...list].sort((a, b) => (b.host_id === me.id) - (a.host_id === me.id)).map((g) => {
+    const n = g.seats?.[0]?.count || 0, mine = g.host_id === me.id, d = new Date(g.created_at), z = { timeZone: "Asia/Bangkok" }, day = d.toLocaleDateString("en-CA", z);
+    const when = `${day === new Date().toLocaleDateString("en-CA", z) ? "сегодня" : d.toLocaleDateString("ru-RU", { ...z, day: "numeric", month: "long" })} в ${d.toLocaleTimeString("ru-RU", { ...z, hour: "2-digit", minute: "2-digit" })}`;
+    return `<div class="u3-lg${mine ? "" : " o"}" data-lg="${g.id}" data-host="${esc(g.profiles?.nick || "")}">${stk("mafia")}<div class="u3-lgt"><b>${mine ? "Твоя игра идёт" : "Идёт игра"}</b><small>${mine ? "" : `Ведёт ${esc(g.profiles?.nick || "другой ведущий")}. `}${g.round ? `Круг ${g.round}, ` : "Карты розданы, "}${n} ${plural(n, "игрок", "игрока", "игроков")}<br>Начали ${when}</small></div>
+      <div class="u3-lgb"><button type="button" data-lgopen>${mine ? "Продолжить" : "Открыть"}</button><button type="button" data-lgend>Завершить</button></div></div>`; }).join("");
+  // ночь: открыта одна роль, после выбора сама открывается следующая
+  const u3Acts4 = (a) => NIGHT.filter((x) => a.some(x.who)).map((x) => x.k);
+  const u3NightOpen = (a) => { const key = `${live.game.id}|${live.game.round}`, n = flow().night; if (live.u3k !== key) { live.u3k = key; live.u3o = null; }
+    return live.u3o ?? (u3Acts4(a).find((k) => !n[k]) || "none"); };
+  $("console").addEventListener("click", (e) => { const h = u3On() && !e.target.closest("button") && e.target.closest("[data-hnopen]"); if (!h) return;
+    haptic("tap"); live.u3o = u3NightOpen(alive()) === h.dataset.hnopen ? "none" : h.dataset.hnopen; drawConsole(); });
   start();
 })();
 </script>
