@@ -6063,8 +6063,7 @@ html.ui3 #hubOnline > .dw-card { margin: 0 0 20px; }
 .dwg-t { position: sticky; top: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(12px + var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)) 16px 12px; background-color: #FFC533; background-image: linear-gradient(45deg, #FFCB47 25%, transparent 25% 75%, #FFCB47 75%), linear-gradient(45deg, #FFCB47 25%, transparent 25% 75%, #FFCB47 75%); background-size: 40px 40px; background-position: 0 0, 20px 20px; }
 .dwg-t b { font: 800 21px/1.1 var(--f-display); letter-spacing: -.03em; color: #0B1A5E; } .dwg-t button { flex: none; padding: 13px 18px; border: 0; border-radius: 999px; background: #0A3BFF; color: #fff; font: 800 14px/1 var(--f-display); cursor: pointer; }
 html .dwg .g-title { padding-top: 0; } html .dwg .g-title b { display: none; } html.ui2 .dwg .gt-code, html.ui3 .dwg #gameBox .gt-code { color: #55619A !important; }
-html.ui3 #gameBox .g-board { box-sizing: border-box; max-width: 100%; }
-html.ui3 #ui2Tab [data-t="2"] small { white-space: nowrap; letter-spacing: -.045em; } .dwg-b.app { min-height: 0; padding-top: 14px; padding-bottom: 40px; } html.ui3 .dwg [data-gworld] { display: none; }
+html.ui3 #gameBox .g-board { box-sizing: border-box; max-width: 100%; } .dwg-b.app { min-height: 0; padding-top: 14px; padding-bottom: 40px; } html.ui3 .dwg [data-gworld] { display: none; }
 body:has(> #dw) > .veil, body:has(> #dw) > .shr-veil { z-index: 99994; } body:has(> #dw) > .toast { z-index: 99996; }
 @media (prefers-reduced-motion: reduce) { .dwg, .dw-go, .dw-go img { animation: none; } }
 /* 22.12 магазин Dacha Coins с заработком в Dacha World: карточка игры, снежки, возможности на неделю */
@@ -6615,7 +6614,7 @@ body:has(> #dw) > .veil, body:has(> #dw) > .shr-veil { z-index: 99994; } body:ha
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261222154200"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261222154755"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -10245,7 +10244,7 @@ body:has(> #dw) > .veil, body:has(> #dw) > .shr-veil { z-index: 99994; } body:ha
     const vo = $("vOnline"), hg = $("hubGames"), ct = $("ceTitle"), hc = $("hubCev"), ot = $("onlineTitle"); if (!vo || !hg || !ct || !hc || !ot) return;
     const st = (dxGamesTab.st ||= hg.previousElementSibling), on = dxOn() && dxCity() === "phuket" && !u3On();
     $("dxAll")?.remove();
-    { const i0 = U2_TABS.findIndex((x) => x[0] === "online"), b = document.querySelector(`#ui2Tab [data-t="${i0}"]`), nm = on ? "Ивенты" : u3On() ? "Dacha World" : "Игры"; if (b) { b.setAttribute("aria-label", nm); const sm = b.querySelector("small"); if (sm && sm.textContent !== nm) sm.textContent = nm; } }
+    { const i0 = U2_TABS.findIndex((x) => x[0] === "online"), b = document.querySelector(`#ui2Tab [data-t="${i0}"]`), nm = on ? "Ивенты" : u3On() ? "WORLD" : "Игры"; if (b) { b.setAttribute("aria-label", nm); const sm = b.querySelector("small"); if (sm && sm.textContent !== nm) sm.textContent = nm; } }
     vo.classList.toggle("dx-tab", on);
     if (on) { if (hg.parentNode !== vo) { st.textContent = "Ивенты"; ct.classList.add("dx-sub"); vo.prepend(st, hg, ct, hc); } ot.textContent = "Игры"; return; }
     if (hg.parentNode === vo) { st.textContent = "Ивенты"; ct.classList.remove("dx-sub"); $("goOnline").before(st, hg); $("hubPrem").before(ct, hc); }
@@ -17550,7 +17549,7 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
   const stk = (k) => `<img class="u3s" src="ui3/${k}.webp?v=1" alt="" draggable="false" decoding="sync">`;
   let u3Pre = null;   // наклейки грузятся заранее, чтобы вкладки открывались сразу с ними
   const u3Warm = () => { u3Pre = u3Pre || "home ticket world pad faces mafia volley foot pool bunker meet trip party bday pack five nardy sea chess checkers durak poker magnat cup map pass horn vinyl cards list mail flask star".split(" ").map((k) => { const i = new Image(); i.src = `ui3/${k}.webp?v=1`; i.decode?.().catch(() => {}); return i; }); };
-  const U3_TABS = [["hub", "Дом", "home"], ["plans", "Ивенты", "ticket"], ["online", "Dacha World", "world"], ["crew", "Дачники", "faces"], ["profile", "Я", ""]];
+  const U3_TABS = [["hub", "Дом", "home"], ["plans", "Ивенты", "ticket"], ["online", "WORLD", "world"], ["crew", "Дачники", "faces"], ["profile", "Я", ""]];
   // наклейка ивента: у игр своя, у встреч дачников — по смыслу названия
   const u3St = (x) => { if (x.kind !== "community") return SPORTS[x.kind] ? x.kind : "mafia"; const t = `${x.e.title || ""} ${x.e.emoji || ""}`.toLowerCase();
     return x.e.kind === "trip" || /поезд|остров|экскурс|водопад|прогул|поход|🚗|🏝|🛵/.test(t) ? "trip" : /день рожд|днюх|🎂|🍰/.test(t) ? "bday" : /вечерин|тусов|новый год|бар|коктейл|пляж|bbq|барбекю|шашлык|🎉|🍹|🍻/.test(t) ? "party" : /шахмат|чай|кофе|завтрак|настол|♟|☕|🍵/.test(t) ? "meet"
