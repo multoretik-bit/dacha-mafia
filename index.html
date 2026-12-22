@@ -6050,6 +6050,15 @@ html.ui3 #vRoles .dock .pill.wide { margin: 0; min-height: 54px; } html.ui3 #vRo
 /* реклама: спокойно в конце страницы, ничего не летает */
 #adFoot[hidden], #adFoot:empty { display: none; } #adFoot { padding: 6px 0 2px; } .ad:not(.ad-leto) .ad-bill { display: none; } .ad-art { animation: none; }
 .mode-ic > .u3s { width: 100%; height: 100%; object-fit: contain; }
+html.ui3 #hubOnline > .dw-card { margin: 0 0 20px; }
+.dw-card { position: relative; display: grid; justify-items: start; align-content: end; width: 100%; padding: 18px 20px 20px; border: 0; border-radius: 34px; overflow: hidden; text-align: left; color: #fff; cursor: pointer; background-color: #0A3BFF; background-image: linear-gradient(45deg, #1F4DFF 25%, transparent 25% 75%, #1F4DFF 75%), linear-gradient(45deg, #1F4DFF 25%, transparent 25% 75%, #1F4DFF 75%); background-size: 74px 74px; background-position: 0 0, 37px 37px; transition: transform .18s; }
+.dw-card:active { transform: scale(.975); } .dw-card > img { justify-self: center; width: 100%; height: 186px; margin: -4px 0 12px; object-fit: contain; }
+.dw-card b { font: 800 27px/1 var(--f-display); letter-spacing: -.04em; } .dw-card small { max-width: calc(100% - 118px); margin-top: 6px; font: 700 13.5px/1.25 var(--f-text, inherit); color: #fff; }
+.dw-card i { position: absolute; right: 18px; bottom: 20px; padding: 13px 20px; border-radius: 999px; background: #FFC533; color: #0B1A5E; font: 800 16px/1 var(--f-display); }
+.dw-go { position: fixed; inset: 0; z-index: 99989; display: grid; place-items: center; background-color: #FFC533; background-image: linear-gradient(45deg, #FFCB47 25%, transparent 25% 75%, #FFCB47 75%), linear-gradient(45deg, #FFCB47 25%, transparent 25% 75%, #FFCB47 75%); background-size: 64px 64px; background-position: 0 0, 32px 32px; animation: dwGo .6s cubic-bezier(.6,0,.2,1) both; }
+.dw-go img { width: min(86vw, 460px); animation: dwGoI .6s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes dwGo { from { clip-path: circle(0 at var(--x) var(--y)); } to { clip-path: circle(150vmax at var(--x) var(--y)); } } @keyframes dwGoI { from { transform: scale(.5) rotate(-8deg); } }
+@media (prefers-reduced-motion: reduce) { .dw-go, .dw-go img { animation: none; } }
 </style>
 </head>
 <body>
@@ -6588,7 +6597,7 @@ html.ui3 #vRoles .dock .pill.wide { margin: 0; min-height: 54px; } html.ui3 #vRo
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261222093325"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261222113308"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -7000,7 +7009,7 @@ html.ui3 #vRoles .dock .pill.wide { margin: 0; min-height: 54px; } html.ui3 #vRo
   // the back button walks back through the screens you opened, down to the DACHA main page
   const navStack = [];
   let navBack = false, navReady = false;
-  const goBack = () => { haptic("tap"); if (window.__pcBack) return window.__pcBack(); if (FN.open) return fonBack(); const t = navStack.pop(); navBack = true; try { go(t ? t.v : "hub", t?.a); } finally { navBack = false; } };
+  const goBack = () => { haptic("tap"); if (window.__dw?.g?.back()) return; if (window.__pcBack) return window.__pcBack(); if (FN.open) return fonBack(); const t = navStack.pop(); navBack = true; try { go(t ? t.v : "hub", t?.a); } finally { navBack = false; } };
   const FP = { list: [], order: [], pos: 0, on: false, t: 0, d: 0, shuffle: false, repeat: 0, panel: "cover", audio: null, lyr: -1, covers: null, drag: false };
   const FP_BAR = ["hub", "plans", "fm", "home", "sport", "sportrate", "sportlist", "profile", "crew", "ratings", "people", "inbox", "events"];
   const fpBar = (view) => { if (FP.list.length) fpSave(true); const show = !!FP.list.length && FP_BAR.includes(view); $("fmMini").hidden = !show; document.body.classList.toggle("fm-mini-on", show); };
@@ -9235,7 +9244,7 @@ html.ui3 #vRoles .dock .pill.wide { margin: 0; min-height: 54px; } html.ui3 #vRo
   const busy = () => my.open || isOpen || !!document.querySelector(".veil") || !!document.activeElement?.matches?.("input, textarea, select")
     || (S.view === "host" && !!S.on.gameId) || !!my.seat || S.view === "game" || S.view === "notes"
     || !!(sp.editing || sp.seriesEdit || ev.editing || soRows?.dirty);
-  const applyUpdate = () => { if (updateReady && !busy()) location.reload(); };
+  const applyUpdate = () => { if (updateReady && !window.__dw && !busy()) location.reload(); };
   const checkUpdate = async () => {
     if (updateReady || BUILD === "dev" || !location.protocol.startsWith("http")) return applyUpdate();
     try {
@@ -13133,7 +13142,7 @@ ${!u3On() ? "" : (() => { const live = e.status === "open" && stillOn(e), L = ro
             : (g.kind === "sea" || g.kind === "sea2") && g.state?.phase === "place" ? (g.state?.ready?.[me.id] ? (g.kind === "sea2" ? "ждём, пока расставят флоты" : "ждём, пока расставит флот") : "расставь флот") : myTurn ? "твой ход" : g.kind === "poker" && g.state?.street === "result" ? "вскрытие" : g.turn ? (ps.length > 2 ? `ходит ${esc(personOf(g.turn).nick)}` : "ход соперника") : "идёт игра";
           const faces = multi && ps.length > 2 ? `<span class="wg-faces">${ps.filter((u) => u !== me.id).slice(0, 3).map((u) => avaP({ ...personOf(u), id: u })).join("")}</span>` : avaP({ ...pp, id: opp });
           return `<button class="w-grow ${inv || myTurn ? "hot" : ""}" type="button" data-gopen="${g.id}">${faces}<span class="wg-t"><b>${gTitle(g)}</b><small>${st}</small></span><em>›</em></button>`; }).join("")}</div></div>` : ""}<div id="gRate"></div>`;
-    try { ui2Games(); u3Games(); } catch {}
+    try { ui2Games(); u3Games(); dwCard(); } catch {}
     drawGamesRating();
   };
   /* ---------- ratings: by wins (the one that counts) or by win rate (only to look) ---------- */
@@ -17719,6 +17728,23 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
   $("console").addEventListener("click", (e) => { const h = u3On() && !e.target.closest("button") && e.target.closest("[data-hnopen]"); if (!h) return;
     haptic("tap"); live.u3o = u3NightOpen(alive()) === h.dataset.hnopen ? "none" : h.dataset.hnopen; drawConsole(); });
   u3Warm(); u3Words(true); { const x = $("goList")?.querySelector("span"); if (x) x.textContent = "Все даты"; }
+  /* ---------- 22.12 Dacha World: игра на острове. Пока видят @tivishka и те, кому он открыл (dw_on) ---------- */
+  const DW_V = "1"; const DWG = { on: false, ask: 0, g: null, busy: false };
+  const dwCan = () => !!me && (canGrant || DWG.on);
+  const dwCard = () => { const box = $("hubOnline"); if (!box || !u3On() || !me) return; box.querySelector(".dw-card")?.remove();
+    if (dwCan()) box.insertAdjacentHTML("afterbegin", `<button class="dw-card" type="button" data-dw><img src="world/icon.webp?v=${DW_V}" alt="" draggable="false"><b>Dacha World</b><small>Домик на Пхукете, дачные зомби и друзья рядом</small><i>Играть</i></button>`);
+    else if (sb && Date.now() - DWG.ask > 60000) { DWG.ask = Date.now(); sb.rpc("dw_on").then(({ data }) => { if (data === true) { DWG.on = true; dwCard(); } }, () => {}); } };
+  const dwOpen = async (from) => { if (DWG.g || DWG.busy || !dwCan()) return; DWG.busy = true; haptic("medium");
+    // жёлтое поле с ромбами раскрывается из карточки, под ним подгружается игра
+    const r = from?.getBoundingClientRect(), v = document.createElement("div"); v.className = "dw-go"; v.style.setProperty("--x", (r ? r.left + r.width / 2 : innerWidth / 2) + "px"); v.style.setProperty("--y", (r ? r.top + r.height / 2 : innerHeight / 2) + "px");
+    v.innerHTML = `<img src="world/icon.webp?v=${DW_V}" alt="Dacha World">`; document.body.append(v);
+    const done = () => { DWG.g = null; window.__dw = null; try { if (inTG && (S.view === "hub" || document.documentElement.classList.contains("u3-root"))) tg?.BackButton?.hide(); } catch {} try { if (updateReady) applyUpdate(); } catch {} };
+    try { const [m] = await Promise.all([import("./world/world.js?v=" + DW_V), new Promise((ok) => setTimeout(ok, 620))]);
+      const p = m.open({ sb, me: { id: me.id, nick: me.nick, tg_photo: me.tg_photo }, esc, haptic, logo: "logo-dacha-hub.webp", onClose: done, onError: (e) => console.warn("dw", e),
+        invite: async (to) => { const { data, error } = await sb.functions.invoke("tg", { body: { action: "world_invite", to, what: "в игру Dacha World" } }); if (error || data?.error) throw error || new Error(data.error); } });
+      window.__dw = DWG; try { if (inTG) tg?.BackButton?.show(); } catch {} requestAnimationFrame(() => v.remove()); DWG.g = await p; if (!document.getElementById("dw")) done();
+    } catch (e) { v.remove(); done(); toast("Не открылось. Проверь интернет"); } finally { DWG.busy = false; } };
+  $("hubOnline").addEventListener("click", (e) => { const b = e.target.closest("[data-dw]"); if (b) dwOpen(b); });
   start();
 })();
 </script>

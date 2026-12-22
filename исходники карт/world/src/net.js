@@ -1,0 +1,15 @@
+// Сеть: сохранение на сервере, соседи по острову — через Realtime. Шлём мало: стоим или рядом никого — почти тишина
+export class Net {
+  constructor(sb, me, on) { this.sb = sb; this.me = me; this.on = on; this.others = new Map(); this.last = 0; this.sent = {}; this.state = "off"; }
+  async rpc(f, a) { if (!this.sb) return null; const { data, error } = await this.sb.rpc(f, a); if (error) throw error; return data; }
+  join(card) { this.card = card; if (!this.sb?.channel) return; const ch = (this.ch = this.sb.channel("dw-phuket", { config: { broadcast: { self: false }, presence: { key: this.me.id } } }));
+    ch.on("presence", { event: "sync" }, () => { const ps = ch.presenceState(), seen = new Set(); for (const [id, a] of Object.entries(ps)) { if (id === this.me.id || !a.length) continue; seen.add(id); const c = a[a.length - 1], o = this.others.get(id); if (!o) { const n = { id, nick: String(c.n || "Дачник").slice(0, 24), look: c.l, lv: +c.v || 1, x: null, z: null, r: 0, s: 0, seen: Date.now() }; this.others.set(id, n); this.on.join(n); this.force = 1; } else { o.look = c.l; o.lv = +c.v || 1; } } for (const [id, o] of this.others) if (!seen.has(id)) { this.others.delete(id); this.on.leave(o); } })
+      .on("broadcast", { event: "p" }, ({ payload: p }) => { const o = this.others.get(p?.i); if (!o || !isFinite(p.x) || !isFinite(p.z)) return; o.px = o.x; o.x = +p.x; o.z = +p.z; o.r = +p.r || 0; o.s = Math.min(16, +p.s || 0); o.w = p.w; o.b = !!p.b; o.h = p.h || 0; o.seen = Date.now(); })
+      .on("broadcast", { event: "e" }, ({ payload: p }) => { if (p && this.others.has(p.i)) this.on.event(p, this.others.get(p.i)); })
+      .subscribe((s) => { this.state = s; if (s === "SUBSCRIBED") ch.track(this.card); }); }
+  retrack(card) { this.card = card; if (this.state === "SUBSCRIBED") this.ch.track(card); }
+  tick(p) { if (this.state !== "SUBSCRIBED" || !this.others.size) return; const now = Date.now(); let near = false; if (Math.hypot(p.x - (this.sent.x ?? p.x), p.z - (this.sent.z ?? p.z)) > 45 || (this.sent.h !== undefined && p.h !== this.sent.h)) this.force = 1; /* прыжок автобусом или вход в дом видно сразу */ for (const o of this.others.values()) if (o.x != null && Math.hypot(o.x - p.x, o.z - p.z) < 95) near = true; const moved = Math.hypot(p.x - (this.sent.x ?? 1e9), p.z - (this.sent.z ?? 1e9)) > 0.15 || p.s !== this.sent.s || p.w !== this.sent.w || p.h !== this.sent.h, gap = near ? (this.others.size > 6 ? 450 : 260) : 4500;
+    if ((moved && now - this.last > gap) || now - this.last > 12000 || this.force) { this.force = 0; this.last = now; this.sent = { ...p }; this.ch.send({ type: "broadcast", event: "p", payload: { i: this.me.id, x: +p.x.toFixed(1), z: +p.z.toFixed(1), r: +p.r.toFixed(2), s: +p.s.toFixed(1), w: p.w, b: p.b ? 1 : 0, h: p.h } }); } }
+  send(k, d) { if (this.state === "SUBSCRIBED" && this.others.size) this.ch.send({ type: "broadcast", event: "e", payload: { i: this.me.id, k, ...d } }); }
+  close() { try { this.ch && this.sb.removeChannel(this.ch); } catch {} this.ch = null; this.state = "off"; this.others.clear(); }
+}

@@ -19,7 +19,7 @@
       ]
     },
     {
-      "source": "/(tiles|covers|cards|ach|icons|ads|faces|hw|win|scan|shron|fm|tree|ui3)/(.*)",
+      "source": "/(tiles|covers|cards|ach|icons|ads|faces|hw|win|scan|shron|fm|tree|ui3|world)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
