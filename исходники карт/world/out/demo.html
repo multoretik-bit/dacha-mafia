@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&family=Unbounded:wght@700..900&display=swap"><style>:root{--f-body:Montserrat,"Segoe UI",sans-serif}body{margin:0;font-family:var(--f-body)}</style><body><script type=module>
+import {open} from "/world/world.js?x=1"; const q=new URLSearchParams(location.search); const P=["Матвей","Алина","Рома","Катя","Лёша","Соня","Игорь","Марина","Паша","Вика","Артур","Нина","Гоша","Юля","Стас","Оля","Кирилл"].map((nick,i)=>({id:"p"+i,nick,look:null,lv:1+i%5}));
+window.errs=[]; window.W=await open({demo:1,me:{id:"me-1",nick:"Тигран"},people:P,logo:"/logo-dacha-hub.webp",look:q.get("new")?null:{b:1,sk:1,h:5,hc:0,be:1,g:0,hat:0,s:0,sc:0,p:2},save:q.get("s")?JSON.parse(q.get("s")):null,onError:e=>errs.push(String(e.stack||e))}); window.ready=1;
+</script>
