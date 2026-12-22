@@ -271,9 +271,9 @@ async function announceList(req: Request, body: any) {
   const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
   const { data: { user } } = await admin.auth.getUser(jwt);
   if (!user) return json({ error: "Нужно войти" }, 401);
-  const game = ["mafia", "volley", "foot", "bunker", "pool", "fm", "community", "all"].includes(body.game) ? body.game : "mafia";
+  const game = ["mafia", "volley", "foot", "bunker", "pool", "fm", "community", "news", "all"].includes(body.game) ? body.game : "mafia";
   const allowedGames = [];
-  for (const g of ["mafia", "volley", "foot", "bunker", "pool", "fm", "community"]) if ((game === "all" || g === game) && await annAllowed(user, g)) allowedGames.push(g);
+  for (const g of ["mafia", "volley", "foot", "bunker", "pool", "fm", "community", "news"]) if ((game === "all" || g === game) && await annAllowed(user, g)) allowedGames.push(g);
   if (!allowedGames.length) return json({ list: [] });
   const since = new Date(Date.now() - 30 * 86400_000).toISOString();
   const { data } = await admin.from("announces").select("id,text,event_id,has_media,created_at,edited_at,announce_msgs(count),game").in("game", allowedGames).gte("created_at", since).order("created_at", { ascending: false }).limit(game === "all" ? 40 : 10);
@@ -352,7 +352,7 @@ async function broadcast(req: Request, body: any) {
   if (!user) return json({ error: "Нужно войти" }, 401);
   const { data: me } = await admin.from("profiles").select("tg_id,tg_username").eq("id", user.id).maybeSingle();
   // announcements: @tivishka for any game, a host only for the game he hosts
-  const game = ["mafia", "volley", "foot", "bunker", "pool", "fm"].includes(body.game) ? body.game : "mafia";
+  const game = ["mafia", "volley", "foot", "bunker", "pool", "fm", "news"].includes(body.game) ? body.game : "mafia";   // news — просто анонс, без игры и даты, только владелец
   const uname = (me?.tg_username || "").toLowerCase();
   let allowed = uname === "tivishka";
   if (!allowed && game === "mafia" && uname) { const { data: h } = await admin.from("host_allowlist").select("tg_username").eq("tg_username", uname).maybeSingle(); allowed = !!h; }
@@ -363,7 +363,7 @@ async function broadcast(req: Request, body: any) {
   const video = ours(body.video_url);
   const photo = video ? null : ours(body.photo_url);
   if (!text && !photo && !video) return json({ error: "Пустой анонс" }, 400);
-  const btn = ({ mafia: ["Записаться на мафию", "?v=events"], volley: ["Записаться на волейбол", "?v=volley"], foot: ["Записаться на футбол", "?v=foot"], bunker: ["Записаться на Бункерные", "?v=bunker"], pool: ["Записаться на бильярд", "?v=pool"], fm: ["🎧 Слушать альбом", "?v=fm"] } as Record<string, string[]>)[game];
+  const btn = ({ mafia: ["Записаться на мафию", "?v=events"], volley: ["Записаться на волейбол", "?v=volley"], foot: ["Записаться на футбол", "?v=foot"], bunker: ["Записаться на Бункерные", "?v=bunker"], pool: ["Записаться на бильярд", "?v=pool"], fm: ["🎧 Слушать альбом", "?v=fm"] } as Record<string, string[]>)[game] || ["Открыть DACHA", ""];
   // a date to sign up for straight from the post: "✋ Я буду" writes the sign-up into the app
   let eventId: string | null = null;
   if (typeof body.event_id === "string" && /^[0-9a-f-]{36}$/i.test(body.event_id)) {
@@ -374,7 +374,7 @@ async function broadcast(req: Request, body: any) {
   }
   const joinBtn = eventId ? [{ text: "✋ Я буду", callback_data: `j:${game}:${eventId}` }] : null;
   // 18.11 (владелец): без виджетов — под постом только «✋ Я буду» (нет даты — кнопка приложения)
-  const markup = joinBtn ? { inline_keyboard: [joinBtn] } : { inline_keyboard: [[{ text: btn[0], web_app: { url: APP + btn[1] } }]] };
+  const markup = joinBtn ? { inline_keyboard: [joinBtn] } : game === "news" ? undefined : { inline_keyboard: [[{ text: btn[0], web_app: { url: APP + btn[1] } }]] };
   const groupMarkup = joinBtn ? { inline_keyboard: [joinBtn] } : body.button ? { inline_keyboard: [...(joinBtn ? [joinBtn] : []), [game === "fm" ? { text: "🎧 Слушать альбом", url: "https://t.me/dacha_play_game?startapp=fm" } : { text: "Открыть DACHA", url: "https://t.me/dacha_play_game" }]] } : undefined;
   let chats: number[];
   const uidOf = new Map<number, string>([[me!.tg_id, user.id]]);
@@ -449,7 +449,7 @@ async function broadcast(req: Request, body: any) {
       if (r.ok && r.result?.message_id) sentMsgs.push({ chat_id: target, message_id: r.result.message_id, caption: !!gm && text.length <= 1024 });
     }
   }
-  if (!body.test && text && sentMsgs.length) {
+  if (!body.test && (text || game === "news") && sentMsgs.length) {
     const { data: an } = await admin.from("announces").insert({ game, event_id: eventId, text, has_media: !!(photo || video), created_by: user.id }).select("id").single();
     for (let i = 0; an && i < sentMsgs.length; i += 500) await admin.from("announce_msgs").insert(sentMsgs.slice(i, i + 500).map((m) => ({ ...m, announce_id: an.id })));
   }
@@ -828,7 +828,7 @@ async function phoneNotify(req: Request, body: any) {
 }
 // 21.12 Ёлка желаний: подарок под ёлкой → получателю одно сообщение в 12 часов; 31.12 утром (pg_cron) — «подарки открылись»
 const treeOn = async () => { const { data } = await admin.from("app_flags").select("on_").eq("key", "tree").maybeSingle(); return data?.on_ === true; };
-const TREE_OPEN = Date.parse("2026-12-31T00:00:00+07:00"), TREE_CLOSE = Date.parse("2027-01-01T00:00:00+07:00");
+const TREE_OPEN = Date.parse("2027-01-01T00:00:00+07:00"), TREE_CLOSE = Date.parse("2027-01-02T00:00:00+07:00");
 async function treeGiftNotify(req: Request, body: any) {
   const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
   const { data: { user } } = await admin.auth.getUser(jwt);
@@ -843,7 +843,7 @@ async function treeGiftNotify(req: Request, body: any) {
   const { data: to } = await admin.from("profiles").select("tg_id").eq("id", g.to_id).maybeSingle();
   if (!to?.tg_id) return json({ ok: true, sent: 0 });
   const open = Date.now() >= TREE_OPEN;
-  await tgApi("sendMessage", { chat_id: to.tg_id, text: open ? "Тебе подарок под Ёлкой желаний в DACHA. Открой и прочитай пожелание" : "Тебе положили подарок под Ёлку желаний в DACHA. Пожелание откроется 31 декабря",
+  await tgApi("sendMessage", { chat_id: to.tg_id, text: open ? "Тебе подарок под Ёлкой желаний в DACHA. Открой и прочитай пожелание" : "Тебе положили подарок под Ёлку желаний в DACHA. Пожелание откроется в новогоднюю ночь",
     reply_markup: { inline_keyboard: [[{ text: open ? "Открыть подарок" : "Посмотреть ёлку", web_app: { url: APP + "?v=tree" } }]] } });
   return json({ ok: true, sent: 1 });
 }
@@ -851,15 +851,16 @@ async function treeOpenNotify(body: any) {
   const { data: k } = await admin.from("app_secrets").select("value").eq("name", "cron_key").maybeSingle();
   if (!k?.value || body.key !== k.value) return json({ error: "no" }, 403);
   if (!(await treeOn()) || Date.now() < TREE_OPEN || Date.now() >= TREE_CLOSE) return json({ ok: true, sent: 0 });
-  const { data: rows } = await admin.from("tree_gifts").select("to_id").is("opened_at", null);
-  const n = new Map<string, number>(); (rows || []).forEach((x: any) => n.set(x.to_id, (n.get(x.to_id) || 0) + 1));
+  const rows: any[] = [];
+  for (let i = 0; ; i += 1000) { const { data } = await admin.from("tree_gifts").select("to_id").is("opened_at", null).order("id").range(i, i + 999); rows.push(...(data || [])); if ((data || []).length < 1000) break; }
+  const n = new Map<string, number>(); rows.forEach((x: any) => n.set(x.to_id, (n.get(x.to_id) || 0) + 1));
   if (!n.size) return json({ ok: true, sent: 0 });
   const { data: ps } = await admin.from("profiles").select("id, tg_id").in("id", [...n.keys()]);
   let sent = 0;
   for (const p of (ps || []) as any[]) {
     if (!p.tg_id) continue;
     const c = n.get(p.id) || 0, w = c % 10 === 1 && c % 100 !== 11 ? "подарок" : [2, 3, 4].includes(c % 10) && ![12, 13, 14].includes(c % 100) ? "подарка" : "подарков";
-    const r: any = await tgApi("sendMessage", { chat_id: p.tg_id, text: `С наступающим! Подарки под Ёлкой желаний открылись. Тебе ${c} ${w} с пожеланиями на 2027 год`,
+    const r: any = await tgApi("sendMessage", { chat_id: p.tg_id, text: `С Новым годом! Подарки под Ёлкой желаний открылись. Тебе ${c} ${w} с пожеланиями на 2027 год`,
       reply_markup: { inline_keyboard: [[{ text: "Открыть подарки", web_app: { url: APP + "?v=tree" } }]] } });
     if (r?.ok) sent++;
     await new Promise((res) => setTimeout(res, 60));

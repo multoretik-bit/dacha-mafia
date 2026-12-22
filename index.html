@@ -6046,6 +6046,26 @@ html.ui3 #vRoles .stepper .round { width: 44px; height: 44px; background: #E3EAF
 html.ui3 #vRoles .dock { display: grid; gap: 8px; padding: 12px; margin-top: 14px; border-radius: 34px; background: #fff; box-shadow: 0 0 0 1px rgba(11,27,77,.06), 0 18px 34px -14px rgba(11,27,77,.55); bottom: calc(env(safe-area-inset-bottom, 0px) + 10px); } html.ui3 #vRoles .dock .sum { padding: 2px 0; background: none; box-shadow: none; color: #0B1B4D; font: 800 14.5px/1.2 var(--f-body); } html.ui3 #vRoles .dock .sum.bad { color: #C81E33; }
 html.ui3 #vRoles .dock .pill.wide { margin: 0; min-height: 54px; } html.ui3 #vRoles .dock .row-btns { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; margin: 0; } html.ui3 #vRoles .dock .linkish { min-height: 44px; margin: 0; padding: 0 18px; border-radius: 99px; background: #E3EAFF; color: #0B1B4D; font: 800 14px/1 var(--f-body); text-decoration: none; box-shadow: none; }
 .hp-fl .hc-f { flex-wrap: nowrap; }
+/* просто анонс: первая кнопка в «Создать» и само окно */
+.mk2-news { position: relative; display: grid; gap: 5px; align-content: center; min-height: 104px; padding: 16px 132px 16px 18px; border-radius: 26px; overflow: hidden; background: linear-gradient(120deg, #FFD94A, #FFB800); color: #0B1B4D; text-align: left; box-shadow: 0 14px 24px -16px rgba(200,130,0,.7); }
+.mk2-news:active { transform: scale(.98); } .mk2-news:focus-visible, .nw button:focus-visible { outline: 2.5px solid #0A3BFF; outline-offset: 2px; }
+.mk2-news b { font: 800 22px/1.05 var(--f-display); letter-spacing: -.02em; } .mk2-news small { font: 700 13px/1.3 var(--f-body); }
+.mk2-news img { position: absolute; right: 6px; top: 50%; width: 118px; height: 118px; margin-top: -59px; object-fit: contain; }
+.nw { gap: 12px; background: #fff; }
+.nw-h { position: relative; display: grid; gap: 4px; align-content: center; min-height: 84px; padding-right: 104px; } .nw-h small { font: 600 13px/1.35 var(--f-body); color: #56628C; } .nw-h img { position: absolute; right: 0; top: 50%; width: 92px; height: 92px; margin-top: -46px; object-fit: contain; }
+.nw-post { display: grid; border-radius: 24px; background: #F3F5FB; overflow: hidden; }
+.nw-post textarea, .nw-row textarea { display: block; width: 100%; box-sizing: border-box; min-height: 120px; padding: 16px; border: 0; outline: 0; background: none; resize: none; font: 600 16px/1.45 var(--f-body); color: #0B1B4D; }
+.nw-post:focus-within { box-shadow: 0 0 0 2.5px #0A3BFF; } .nw-post textarea::placeholder { color: #69749A; }
+.nw-pic { position: relative; background: #0B1B4D; } .nw-pic[hidden], .nw-pic [hidden] { display: none; } .nw-pic img, .nw-pic video { display: block; width: 100%; max-height: 320px; object-fit: contain; }
+.nw-pic button { position: absolute; top: 10px; right: 10px; padding: 10px 14px; border-radius: 999px; background: #fff; font: 800 13px/1 var(--f-body); color: #0B1B4D; }
+.nw-add { justify-self: start; display: inline-flex; align-items: center; gap: 8px; margin: 0 12px 12px; padding: 11px 15px 11px 12px; border-radius: 999px; background: #fff; font: 800 14px/1 var(--f-body); color: #0A3BFF; }
+.nw .err:empty { display: none; }
+.nw-go { min-height: 56px; border-radius: 999px; background: #0A3BFF; color: #fff; font: 800 17px/1 var(--f-body); } .nw-go:active { transform: scale(.98); } .nw button:disabled { opacity: .55; }
+.nw-me { min-height: 44px; background: none; font: 800 14px/1 var(--f-body); color: #0A3BFF; }
+#nwSent { display: grid; gap: 8px; } #nwSent:empty { display: none; } .nw-sh { margin-top: 4px; font: 800 17px/1.2 var(--f-display); color: #0B1B4D; }
+.nw-row { display: grid; gap: 4px; padding: 13px 16px 4px; border-radius: 20px; background: #F3F5FB; min-width: 0; } .nw-row b { font: 800 14.5px/1.3 var(--f-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .nw-row small { font: 600 12.5px/1.3 var(--f-body); color: #56628C; } .nw-row textarea { padding: 0 0 8px; font-size: 16px; resize: vertical; }
+.nw-acts { display: flex; gap: 20px; } .nw-acts button { min-height: 40px; background: none; font: 800 13px/1 var(--f-body); color: #0A3BFF; } .nw-acts .bad { color: #D92D3A; }
+@media (max-width: 350px) { .mk2-k b { font-size: 14px; } }
 </style>
 </head>
 <body>
@@ -6585,7 +6605,7 @@ html.ui3 #vRoles .dock .pill.wide { margin: 0; min-height: 54px; } html.ui3 #vRo
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261222085422"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261222091913"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -8788,7 +8808,7 @@ html.ui3 #vRoles .dock .pill.wide { margin: 0; min-height: 54px; } html.ui3 #vRo
     img.onerror = () => res(f);
     img.src = URL.createObjectURL(f);
   });
-  const annMeta = (g) => g === "community" ? { emoji: "✨", name: "Ивент" } : meta(g);
+  const annMeta = (g) => g === "news" ? { emoji: "", name: "Анонс" } : g === "fm" ? { emoji: "", name: "Музыка" } : g === "community" ? { emoji: "✨", name: "Ивент" } : meta(g);
   const annFmtAt = (x) => new Date(x).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   const annRow = (a, withGame) => `<div class="an-sent-row"><button type="button" class="an-sent-main" data-anedit="${a.id}"><span>${withGame ? `<small class="an-sent-k">${annMeta(a.game).emoji} ${esc(annMeta(a.game).name)}${a.day ? ` · ${a.game === "community" ? "ивент" : "игра"} ${esc(dayLabel(a.day))}` : ""}</small>` : ""}<b>${esc(annFmtAt(a.created_at))}${!withGame && a.day ? ` · игра ${esc(dayLabel(a.day))}` : ""}${a.edited_at ? " · исправлен" : ""}</b><small>${esc(String(a.text || "").split("\n").find((l) => l.trim()) || "без текста").slice(0, 90)}</small></span><em>изменить</em></button><button type="button" class="an-sent-x" data-anrm="${a.id}" aria-label="Убрать анонс">Убрать</button></div>`;
   // убрать анонс у всех; при желании — вместе с самой игрой или ивентом
@@ -9023,49 +9043,96 @@ html.ui3 #vRoles .dock .pill.wide { margin: 0; min-height: 54px; } html.ui3 #vRo
   $("goAnnounce").onclick = () => openAnnounce();
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-newann]"); if (!b) return; e.stopPropagation(); openAnnounce(b.dataset.newann || "mafia"); }, true);
 
-  // все разосланные анонсы за 30 дней: поправить текст у всех или убрать
-  const openAnnList = () => {
-    if (!isAnyHost()) return;
-    let list = null, editing = null, busy = false;
+  // просто анонс: текст и, если хочется, картинка или видео. Без игры и даты, уходит всем в бот и в группу
+  const NW_DRAFT = "dachaMafia.news";
+  const openNews = () => {
+    if (!canGrant) return;
+    let file = null, uploaded = "", busy = false, list = null, editing = null, all = false;
     const v = document.createElement("div"); v.className = "veil bank-veil";
-    const draw = () => {
-      const sc = v.querySelector(".mk-sheet")?.scrollTop || 0;
-      v.innerHTML = `<div class="bank mk-sheet" role="dialog" aria-modal="true" aria-label="Анонсы">
-        <div class="ps-h"><h2 class="h2">Анонсы</h2></div>
-        <div class="an-go">
-          <button class="an-go-main" type="button" data-alnew="game">${MK_IC.ann}<span><b>Новый анонс игры</b><small>игра в календаре и пост всем в боте — сразу вместе</small></span></button>
-          ${canGrant ? `<button class="an-go-main alt" type="button" data-alnew="ev">${MK_IC.ev}<span><b>Новый ивент с анонсом</b><small>встреча, поездка, вечеринка — в календаре и всем в боте</small></span></button>` : ""}
-        </div>
-        <span class="eyebrow" style="display:block;margin:16px 0 6px">Разосланные за 30 дней</span>
-        ${list === null ? `<p class="bio-meta">Загружаю…</p>` : !list.length ? `<p class="bio-meta">Пока ни одного анонса. Новый — кнопкой выше.</p>` : `<div class="an-sent">${list.map((a) => a.id === editing ? `<div class="al-edit"><span class="an-sent-k">${annMeta(a.game).emoji} ${esc(annMeta(a.game).name)} · ${esc(annFmtAt(a.created_at))}</span><textarea class="field" id="alText" maxlength="4000">${esc(a.text || "")}</textarea><small class="bio-meta" style="margin:0">Новый текст заменит старый у всех, кому пришёл (${a.n})${a.media ? ". Под картинкой — до 1024 знаков" : ""}.</small><p class="err" id="alErr" role="alert"></p><div class="row-btns" style="justify-content:flex-start"><button class="pill sm" type="button" data-alsave>Обновить у всех</button><button class="linkish" type="button" data-alno>Не править</button></div></div>` : annRow(a, true)).join("")}</div>`}
-        <button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`;
-      const m = v.querySelector(".mk-sheet"); if (m) m.scrollTop = sc;
-      if (editing) v.querySelector("#alText")?.focus();
+    v.innerHTML = `<div class="bank mk-sheet nw" role="dialog" aria-modal="true" aria-label="Новый анонс">
+      <div class="nw-h"><h2 class="h2">Новый анонс</h2><small>Придёт всем дачникам в бот и в группу DACHA</small>${stk("horn")}</div>
+      <div class="nw-post"><div class="nw-pic" hidden><img alt="Картинка анонса" hidden><video controls playsinline preload="metadata" hidden></video><button type="button" data-nw="nopic">Убрать</button></div>
+        <textarea id="nwText" maxlength="4000" aria-label="Текст анонса" placeholder="Что рассказать дачникам?"></textarea>
+        <button class="nw-add" type="button" data-nw="pic"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M6 4h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm2.2 3.2a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM5.6 17.4h12.8c.6 0 .9-.7.5-1.2l-3.6-4.6a.7.7 0 0 0-1.1 0l-2.7 3.4-1.4-1.7a.7.7 0 0 0-1.1 0l-3.7 3a.7.7 0 0 0 .5 1.1z"/></svg><span>Добавить картинку или видео</span></button></div>
+      <input type="file" id="nwFile" accept="image/png,image/jpeg,image/webp,video/mp4,video/quicktime,video/webm" hidden>
+      <p class="err" id="nwErr" role="alert"></p>
+      <button class="nw-go" type="button" data-nw="all">Отправить всем</button>
+      <button class="nw-me" type="button" data-nw="test">Сначала прислать себе</button>
+      <div id="nwSent"></div>
+      <button class="bank-x" type="button" data-nw="close" aria-label="Закрыть">×</button></div>`;
+    const q = (x) => v.querySelector(x), ta = q("#nwText"), err = q("#nwErr");
+    try { ta.value = localStorage.getItem(NW_DRAFT) || ""; } catch {}
+    const grow = () => { ta.style.height = "auto"; ta.style.height = Math.min(360, Math.max(120, ta.scrollHeight)) + "px"; };
+    ta.addEventListener("input", () => { grow(); err.textContent = ""; try { localStorage.setItem(NW_DRAFT, ta.value); } catch {} });
+    const drawPic = () => {
+      const img = q(".nw-pic img"), vid = q(".nw-pic video"), isVid = !!file && file.type.startsWith("video/");
+      [img, vid].forEach((x) => { if (x.src) URL.revokeObjectURL(x.src); x.removeAttribute("src"); x.hidden = true; }); vid.load();
+      if (file) { const x = isVid ? vid : img; x.src = URL.createObjectURL(file); x.hidden = false; }
+      q(".nw-pic").hidden = !file; q(".nw-add span").textContent = file ? "Заменить" : "Добавить картинку или видео";
     };
-    const load = async () => { try { const { data } = await sb.functions.invoke("tg", { body: { action: "announce_list", game: "all" } }); list = data?.list || []; } catch { list = []; } draw(); };
+    const take = async (f0) => {
+      if (!f0) return; const f = await shrinkImage(f0), isVid = f.type.startsWith("video/");
+      if (!isVid && !/^image\/(png|jpeg|webp)$/.test(f.type)) return toast("Подойдёт картинка JPG, PNG, WebP или видео");
+      if (f.size > (isVid ? 20 : 8) * 1048576) return toast(isVid ? "Видео больше 20 МБ, выбери покороче" : "Картинка больше 8 МБ");
+      file = f; uploaded = ""; err.textContent = ""; drawPic();
+    };
+    q("#nwFile").addEventListener("change", (e) => { const f = e.target.files[0]; e.target.value = ""; take(f); });
+    v.addEventListener("paste", (e) => { const it = [...(e.clipboardData?.items || [])].find((i) => i.type.startsWith("image/")); if (it) { e.preventDefault(); take(it.getAsFile()); } });
+    v.addEventListener("dragover", (e) => e.preventDefault());
+    v.addEventListener("drop", (e) => { e.preventDefault(); take(e.dataTransfer?.files?.[0]); });
+    const drawSent = () => {
+      const box = q("#nwSent"), L = list || []; if (!L.length) { box.innerHTML = ""; return; }
+      box.innerHTML = `<div class="nw-sh">Уже отправлены</div>${(all ? L : L.slice(0, 3)).map((a) => a.id === editing
+        ? `<div class="nw-row ed"><textarea id="nwEd" maxlength="${a.media ? 1024 : 4000}" aria-label="Новый текст">${esc(a.text || "")}</textarea><small>Новый текст заменит старый у всех, кому пришёл анонс</small><span class="nw-acts"><button type="button" data-nwsave="${a.id}">Обновить у всех</button><button type="button" data-nw="noedit">Не править</button></span></div>`
+        : `<div class="nw-row"><b>${esc(String(a.text || "").split("\n").find((l) => l.trim()) || "Только картинка")}</b><small>${esc(annFmtAt(a.created_at))}${a.game === "news" ? "" : `, ${esc(annMeta(a.game).name.toLowerCase())}`}${a.edited_at ? ", исправлен" : ""}</small><span class="nw-acts"><button type="button" data-nwed="${a.id}">Изменить</button><button type="button" class="bad" data-nwrm="${a.id}">Удалить</button></span></div>`).join("")}${!all && L.length > 3 ? `<button class="nw-me" type="button" data-nw="more">Показать ещё ${L.length - 3}</button>` : ""}`;
+    };
+    const load = async () => { try { const { data } = await sb.functions.invoke("tg", { body: { action: "announce_list", game: "all" } }); list = data?.list || []; } catch { list = []; } drawSent(); };
+    const send = async (test) => {
+      if (busy) return; const text = ta.value.trim();
+      const btn = q(`[data-nw="${test ? "test" : "all"}"]`), label = btn.textContent;
+      busy = true; err.textContent = ""; btn.disabled = true; btn.textContent = "Отправляю…";
+      try {
+        const isVid = !!file && file.type.startsWith("video/");
+        if (file && !uploaded) {
+          const ext = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "video/mp4": "mp4", "video/quicktime": "mov", "video/webm": "webm" }[file.type] || "bin", path = `a-${Date.now()}.${ext}`;
+          const up = await sb.storage.from("announce").upload(path, file, { contentType: file.type, cacheControl: "31536000" });
+          if (up.error) throw up.error;
+          uploaded = sb.storage.from("announce").getPublicUrl(path).data.publicUrl;
+        }
+        const { data, error } = await sb.functions.invoke("tg", { body: { action: "broadcast", game: "news", text, photo_url: !isVid && uploaded || null, video_url: isVid && uploaded || null, test } });
+        if (error || data?.error) throw new Error(data?.error || error.message);
+        if (test) toast(data.sent ? "Анонс пришёл тебе в Telegram" : "Не дошло: открой чат с ботом и нажми Start");
+        else { haptic("card"); toast(`Отправлено ${data.sent} из ${data.total}${data.group === "ok" ? " и в группу" : data.group ? `. В группу не ушло: ${data.group}` : ""}`); try { localStorage.removeItem(NW_DRAFT); } catch {} v.remove(); }
+      } catch (x) { err.textContent = "Не получилось: " + humanErr(x); }
+      finally { busy = false; btn.disabled = false; btn.textContent = label; }
+    };
     v.addEventListener("click", async (e) => {
-      if (e.target === v || e.target.closest("[data-close]")) return v.remove();
-      const nb = e.target.closest("[data-alnew]");
-      if (nb) { haptic("tap"); v.remove(); return nb.dataset.alnew === "ev" ? openCevCreate() : openAnnounce(); }
-      const ar = e.target.closest("[data-anrm]");
-      if (ar) { haptic("tap"); return annRemove(list.find((x) => x.id === ar.dataset.anrm), load); }
-      const ae = e.target.closest("[data-anedit]");
-      if (ae) { haptic("tap"); editing = ae.dataset.anedit; return draw(); }
-      if (e.target.closest("[data-alno]")) { editing = null; return draw(); }
-      const sv = e.target.closest("[data-alsave]");
-      if (sv && !busy) {
-        const text = v.querySelector("#alText").value.trim(), err = v.querySelector("#alErr");
-        if (!text) { err.textContent = "Текст не может быть пустым"; return; }
-        busy = true; sv.disabled = true; sv.textContent = "обновляю…";
+      if (e.target === v) { if (!busy) v.remove(); return; }
+      const b = e.target.closest("button"); if (!b) return; const k = b.dataset.nw; haptic("tap");
+      if (k === "close") return v.remove();
+      if (k === "pic") return q("#nwFile").click();
+      if (k === "nopic") { file = null; uploaded = ""; return drawPic(); }
+      if (k === "more") { all = true; return drawSent(); }
+      if (k === "noedit") { editing = null; return drawSent(); }
+      if (k === "test" || k === "all") {
+        if (!ta.value.trim() && !file) { err.textContent = "Напиши текст или добавь картинку"; return ta.focus(); }
+        if (k === "test") return send(true);
+        return sheet({ eyebrow: "Анонс", title: "Отправить всем дачникам?", text: "Анонс придёт каждому в бот и появится в группе DACHA.", ok: "Отправить", onOk: () => send(false) });
+      }
+      if (b.dataset.nwrm) return annRemove(list.find((x) => x.id === b.dataset.nwrm), load);
+      if (b.dataset.nwed) { editing = b.dataset.nwed; drawSent(); return q("#nwEd")?.focus(); }
+      if (b.dataset.nwsave && !busy) {
+        const text = q("#nwEd").value.trim(); if (!text) return toast("Текст не может быть пустым");
+        busy = true; b.disabled = true; b.textContent = "Обновляю…";
         try {
-          const { data, error } = await sb.functions.invoke("tg", { body: { action: "announce_edit", id: editing, text } });
+          const { data, error } = await sb.functions.invoke("tg", { body: { action: "announce_edit", id: b.dataset.nwsave, text } });
           if (error || data?.error) throw new Error(data?.error || error.message);
-          haptic("card"); toast(`Анонс обновлён: ${data.edited} из ${data.total}`); editing = null; await load();
-        } catch (x) { err.textContent = "Не получилось: " + humanErr(x); sv.disabled = false; sv.textContent = "обновить у всех"; }
+          toast(`Анонс обновлён: ${data.edited} из ${data.total}`); editing = null; await load();
+        } catch (x) { toast("Не получилось: " + humanErr(x)); b.disabled = false; b.textContent = "Обновить у всех"; }
         finally { busy = false; }
       }
     });
-    document.body.append(v); draw(); load();
+    document.body.append(v); grow(); load();
   };
 
   /* ---------- polls through the bot: «кто за мафию?» (@tivishka only) ---------- */
@@ -12495,7 +12562,7 @@ ${!u3On() ? "" : (() => { const live = e.status === "open" && stillOn(e), L = ro
   };
   const ceDelete = (e, after) => sheet({ eyebrow: e.kind === "trip" ? "Поездка" : "Ивент", title: `Удалить «${e.title}»?`, text: "Он пропадёт из календаря у всех, записи отменятся.", ok: "Удалить", okClass: "red",
     onOk: async () => { const { error } = await sb.rpc("remove_cevent", { e: e.id }); if (error) return toast("Не получилось: " + humanErr(error)); haptic("card"); toast("Ивент удалён"); after?.(); await loadCevents(); if (S.view === "cevent" && ceId === e.id) go("hub"); else { try { drawHubCev(); } catch {} } mineRefresh(); } });
-  const gameDelete = (x, after) => sheet({ eyebrow: meta(x.game).name, title: `Удалить игру ${dayLabel(x.day)}?`, text: "Игра пропадёт из календаря у всех. Если анонс уже разослан — убери его в «Анонсах в боте».", ok: "Удалить", okClass: "red",
+  const gameDelete = (x, after) => sheet({ eyebrow: meta(x.game).name, title: `Удалить игру ${dayLabel(x.day)}?`, text: "Игра пропадёт из календаря у всех. Если анонс уже разослан, его можно убрать в окне анонса.", ok: "Удалить", okClass: "red",
     onOk: async () => { after?.(); haptic("card");
       if (x.game === "mafia") { if (ev.sel === x.id) ev.sel = null; ev.editing = null; await evAction(() => canGrant ? sb.rpc("remove_event", { e: x.id }) : sb.from("events").update({ status: "cancelled" }).eq("id", x.id), "Игра удалена"); }
       else { if (slSel === x.id) slSel = null; await spAction(() => sb.from("sport_events").update({ status: "removed" }).eq("id", x.id), "Игра удалена"); }
@@ -12513,6 +12580,7 @@ ${!u3On() ? "" : (() => { const live = e.status === "open" && stillOn(e), L = ro
       const sc = v.querySelector(".mk-sheet")?.scrollTop || 0, all = myMade(), groups = [...new Set(all.map((x) => x.g))], mine = flt === "all" || !groups.includes(flt) ? all : all.filter((x) => x.g === flt);
       v.innerHTML = `<div class="bank mk-sheet mk2" role="dialog" aria-modal="true" aria-label="Создать">
         <div class="mk2-h"><h2 class="h2">Создать</h2><small>Выбери, что будет. Дату, время и место — на следующем шаге</small></div>
+        ${owner ? `<button class="mk2-news" type="button" data-mk2="news"><b>Анонс</b><small>Текст и картинка, сразу всем дачникам</small>${stk("horn")}</button>` : ""}
         <div class="mk2-grid${kinds.length % 2 ? " odd" : ""}">${kinds.map((x) => `<button class="mk2-k" type="button" data-mk2="${x.k}" style="--kc:${x.c}"><span class="mk2-ki">${mk2Ic(x.ic)}</span><b>${x.t}</b><small>${x.s}</small></button>`).join("")}</div>
         ${!owner && !host ? `<p class="mk2-note">Ивент появится у всех после быстрой проверки — бот напишет, когда одобрят.</p>` : ""}
         <section class="mk2-mine"><div class="mk2-sh"><b>${host || owner ? "Запланировано" : "Мои ивенты"}</b>${all.length ? `<small>${all.length}</small>` : ""}</div>${host || owner ? `<p class="mk2-sub">Все ближайшие ивенты, которыми ты управляешь</p>` : ""}
@@ -12521,9 +12589,8 @@ ${!u3On() ? "" : (() => { const live = e.status === "open" && stillOn(e), L = ro
             return `<div class="mk2-ev${x.warn ? " warn" : ""}" style="--kc:${x.color}"><button class="mk2-open" type="button" data-mk2open="${i}"><span class="mk2-d"><b>${q.d}</b><small>${MON[q.m - 1]}</small></span><span class="mk2-t"><b>${esc(x.title)}</b><small>${esc(dayLabel(x.day))} · ${x.time}</small><em>${esc(x.sub)}</em></span></button>
               <span class="mk2-acts"><button type="button" data-mk2ed="${i}">Изменить</button><button type="button" class="bad" data-mk2del="${i}">Удалить</button></span></div>`; }).join("")
           : `<p class="mk2-empty">Здесь будет всё, что ты создашь: с кнопками «Изменить» и «Удалить».</p>`}</section>
-        ${host || owner ? `<div class="mk2-more">${host ? `<button class="mk-row mk-ann" type="button" data-mk2="list"><span class="mk-ri">${MK_IC.list}</span><span class="mk-rt"><b>Анонсы в боте</b><small>разосланные за 30 дней: поправить текст или убрать у всех</small></span><em aria-hidden="true">›</em></button>` : ""}
-          ${owner ? `<button class="mk-row mk-req" type="button" data-mk2="req"><span class="mk-ri">${MK_IC.req}</span><span class="mk-rt"><b>Запросы</b><small>${REQN ? `ждут ответа: ${REQN}` : "пополнения, премиум, выводы, ивенты на проверке"}</small></span>${REQN ? `<i class="mk-n">${REQN > 9 ? "9+" : REQN}</i>` : `<em aria-hidden="true">›</em>`}</button>
-          <button class="mk-row mk-lab" type="button" data-mk2="lab"><span class="mk-ri">${MK_IC.lab}</span><span class="mk-rt"><b>Тест игр</b><small>игры с ботами, демо-столы, первый вход новичка</small></span><em aria-hidden="true">›</em></button>` : ""}</div>` : ""}
+        ${owner && !u3On() ? `<div class="mk2-more"><button class="mk-row mk-req" type" type="button" data-mk2="req"><span class="mk-ri">${MK_IC.req}</span><span class="mk-rt"><b>Запросы</b><small>${REQN ? `ждут ответа: ${REQN}` : "пополнения, премиум, выводы, ивенты на проверке"}</small></span>${REQN ? `<i class="mk-n">${REQN > 9 ? "9+" : REQN}</i>` : `<em aria-hidden="true">›</em>`}</button>
+          <button class="mk-row mk-lab" type="button" data-mk2="lab"><span class="mk-ri">${MK_IC.lab}</span><span class="mk-rt"><b>Тест игр</b><small>игры с ботами, демо-столы, первый вход новичка</small></span><em aria-hidden="true">›</em></button></div>` : ""}
         <button class="bank-x" type="button" data-close aria-label="Закрыть">×</button></div>`;
       const m = v.querySelector(".mk-sheet"); if (m) m.scrollTop = sc;
       v._mine = mine;
@@ -12538,10 +12605,10 @@ ${!u3On() ? "" : (() => { const live = e.status === "open" && stillOn(e), L = ro
       if (b.dataset.mk2del && x) { haptic("tap"); return x.k === "ce" ? ceDelete(x.e) : gameDelete(x); }
       if (b.dataset.mk2f) { haptic("tap"); flt = b.dataset.mk2f; return draw(); }
       const k = b.dataset.mk2; if (!k) return; haptic("tap");
+      if (k === "news") return openNews();
       if (k.startsWith("g:")) return openAnnounce(k.slice(2));
       if (k === "ev" || k === "trip") return openCevCreate(null, k);
       v.remove();
-      if (k === "list") return openAnnList();
       if (k === "req") return go("requests");
       if (k === "lab") return openLab();
     });
@@ -17178,6 +17245,8 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
   const TR_PAT = [["none", "Гладкий"], ["stripe", "Полоски"], ["snow", "Снежинки"], ["dots", "Горошек"], ["zig", "Зигзаг"]];
   const TR_SIZE = [[1, "Маленькая"], [2, "Средняя"], [3, "Большая"]];
   const TR_R = { 1: 10, 2: 13, 3: 16 };
+  // чем больше игрушек, тем ближе их можно вешать, дальше и внахлёст: места хватает всем (то же число в tree_scale на сервере)
+  const trK = (n) => Math.max(.2, Math.min(1, 45 / Math.max(1, n)));
   // порядок клеток в tree/toys.webp: 12 перекрашиваемых, 12 дачных в своих цветах, 6 коробок
   const TR_SPR = ["ball", "ball_stripe", "ball_snow", "ball_dots", "ball_zig", "drop", "icicle", "star", "bell", "cone", "heart", "lantern", ...TR_DACHA.map((k) => k[0]), "gift0", "gift1", "gift2", "gift3", "gift4", "gift5"];
   const TR_AT = { src: "tree/toys.webp?v=3", cw: 180, ch: 220, cols: 6 };
@@ -17187,7 +17256,7 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
   const trHW = (y) => { const P = TR_G.prof; if (y < P[0][0] || y > P[P.length - 1][0]) return -1;
     for (let i = 1; i < P.length; i++) if (y <= P[i][0]) { const [y0, w0] = P[i - 1], [y1, w1] = P[i]; return w0 + (w1 - w0) * (y - y0) / (y1 - y0); } return -1; };
   const trInside = (x, y) => Math.abs(x - TR_G.cx) <= trHW(y) - .5;
-  const trFree = (x, y, size, skip) => TRE.toys.every((t) => t.id === skip || Math.hypot(t.x - x, t.y - y) >= 0.8 * (TR_R[size] + (TR_R[t.size] || 11)));
+  const trFree = (x, y, size, skip) => TRE.toys.every((t) => t.id === skip || Math.hypot(t.x - x, t.y - y) >= 0.8 * trK(TRE.toys.length + (skip ? 0 : 1)) * (TR_R[size] + (TR_R[t.size] || 13)));
   const trPaintable = (kind) => TR_GLASS.some((k) => k[0] === kind);
   const trKindName = (kind) => (TR_KIND.find((k) => k[0] === kind) || TR_KIND[0])[1];
 
@@ -17221,7 +17290,7 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
   };
   const trToyKey = (t) => t.kind === "ball" ? (t.pat && t.pat !== "none" ? "ball_" + t.pat : "ball") : (TR_SPR.indexOf(t.kind) > 0 && TR_SPR.indexOf(t.kind) < 24 ? t.kind : "ball");
   const trToySrc = (t) => trSprite(trToyKey(t), trHex(t.c1, "#E5243B"), trHex(t.c2, "#FFFFFF"));
-  const trToyG = (t, cls = "") => { const h = trHash(t.id || "x"), H = (TR_R[t.size] || 11) * 3.3, W = H * TR_AT.cw / TR_AT.ch;
+  const trToyG = (t, cls = "") => { const h = trHash(t.id || "x"), H = (TR_R[t.size] || 13) * 3.3, W = H * TR_AT.cw / TR_AT.ch;
     return `<g class="tr-toy${cls}" data-toy="${esc(t.id || "")}" transform="translate(${(+t.x).toFixed(1)} ${(+t.y).toFixed(1)})"><g class="tr-sw" style="--d:${-(h % 50) / 10}s;--t:${(3 + (h % 19) / 10).toFixed(1)}s"><image href="${trToySrc(t)}" x="${(-W / 2).toFixed(1)}" y="${(-H / 2).toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}"/></g></g>`; };
   const trMini = (t) => `<img class="tr-timg" src="${trToySrc(t)}" alt="" draggable="false">`;
   const trGiftSrc = (w, r, seed) => trSprite("gift" + (trHash(seed) % 6), trHex(w, "#E5243B"), trHex(r, "#FFC533"));
@@ -17243,7 +17312,7 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
     + TR_G.lamps.map(([x, y], i) => `<circle class="tr-bulb" style="--d:${-((i * .37) % 3).toFixed(2)}s;--t:${(1.3 + (i % 5) * .35).toFixed(2)}s" cx="${x}" cy="${y}" r="9" fill="url(#trLampG)"/>`).join("");
   const TR_IC = { back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>' };
   const trCount = (n) => `${n} ${plural(n, "игрушка", "игрушки", "игрушек")}`;
-  const trDaysLeft = () => Math.max(0, Math.ceil((Date.parse(TRE.st?.open_at || "2026-12-31T00:00:00+07:00") - trNow()) / 86400000));
+  const trDaysLeft = () => Math.max(0, Math.ceil((Date.parse(TRE.st?.open_at || "2027-01-01T00:00:00+07:00") - trNow()) / 86400000));
   const trLate = () => trNow() >= Date.parse(TRE.st?.close_at || "2027-01-01T00:00:00+07:00");
   const trErr = (e) => { const m = e?.message || "";
     return /closed/.test(m) ? "Ёлка пока закрыта" : /too late/.test(m) ? "2026 год закончился: ёлку уже нарядили" : /not on tree/.test(m) ? "Повесь игрушку на саму ёлку" : /three max/.test(m) ? "У каждого одна игрушка. Свою можно изменить или перевесить"
@@ -17257,6 +17326,8 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
     if (e1 || e2) throw e1 || e2;
     TRE.st = st || { on: false }; TRE.on = !!TRE.st.on; TRE.toys = toys || [];
     if (st?.now) TRE.skew = Date.parse(st.now) - Date.now();
+    clearTimeout(TRE.mid); const wait = Date.parse(st?.open_at) - trNow();
+    if (!st?.open && wait > 0 && wait < 20 * 3600e3) TRE.mid = setTimeout(async () => { TRE.tile = 0; if (S.view === "tree") { try { await trLoad(); trPaint(); if ((TRE.st.mine || []).length && !document.querySelector(".tr-veil")) trGiftSheet("mine"); } catch {} } else if (S.view === "hub") drawTreeTile(); }, wait + 1500);
   };
   const trStop = () => { if (TRE.chan) { try { sb.removeChannel(TRE.chan); } catch {} TRE.chan = null; } TRE.place = null; TRE.sel = null; document.querySelectorAll(".tr-veil").forEach((x) => x.remove()); };
   const trListen = () => {
@@ -17283,7 +17354,7 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
   };
   const trPaint = (fresh = []) => {
     if (S.view !== "tree" || !$("trToys")) return;
-    const sub = document.querySelector("#vTree .tr-ttl small"); if (sub) sub.textContent = `${trCount(TRE.toys.length)}, ${TRE.st?.open ? "подарки открылись" : "подарки 31 декабря"}`;
+    const sub = document.querySelector("#vTree .tr-ttl small"); if (sub) sub.textContent = `${trCount(TRE.toys.length)}, ${TRE.st?.open ? "подарки открылись" : "подарки в Новый год"}`;
     $("trToys").innerHTML = [...TRE.toys].sort((a, b) => a.y - b.y).map((t) => trToyG(t, `${fresh.includes(t.id) ? " new" : ""}${TRE.sel === t.id ? " sel" : ""}${TRE.place?.id === t.id ? " dim" : ""}`)).join("");
     $("trGifts").innerHTML = trGiftsSVG();
     trGhost(); trBar();
@@ -17389,12 +17460,12 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
     const tabs = () => `<div class="tr-tabs" role="tablist">${[["mine", `Мне${mine.length ? " " + mine.length : ""}`], ["give", "Подарить"], ["sent", `От меня${sent.length ? " " + sent.length : ""}`]].map(([k, l]) => `<button type="button" role="tab" data-trtab="${k}" aria-selected="${tab === k}">${l}</button>`).join("")}</div>`;
     const mineHTML = () => {
       if (!mine.length) return `<div class="tr-wait"><div class="tr-row empty">${["#FFC533", "#0A3BFF", "#E5243B"].map((w, i) => trGiftImg({ w, r: "#FFFFFF" }, "e" + i)).join("")}</div><b>Пока пусто</b><p>Подарки от дачников появятся здесь. Положи подарок кому-нибудь сам: так обычно и начинается.</p></div>`;
-      if (!st.open) { const d = trDaysLeft(), xs = mine.slice(0, 5);
+      if (!st.open) { const left = Date.parse(st.open_at) - trNow(), hh = left < 86400000, d = hh ? Math.max(1, Math.ceil(left / 3600000)) : trDaysLeft(), xs = mine.slice(0, 5);
         return `<div class="tr-wait"><div class="tr-row">${xs.map((g) => trGiftImg(g, g.id)).join("")}</div>
-          <b>${mine.length} ${plural(mine.length, "подарок ждёт", "подарка ждут", "подарков ждут")} тебя</b><span class="tr-days"><strong>${d}</strong>${plural(d, "день", "дня", "дней")} до 31 декабря</span><p>Пожелания откроются 31 декабря. До этого их не видит никто, кроме тех, кто их написал.</p></div>`; }
+          <b>${mine.length} ${plural(mine.length, "подарок ждёт", "подарка ждут", "подарков ждут")} тебя</b><span class="tr-days"><strong>${d}</strong>${hh ? plural(d, "час", "часа", "часов") : plural(d, "день", "дня", "дней")} до Нового года</span><p>Пожелания откроются в новогоднюю ночь, ровно в полночь по Пхукету. До этого их не видит никто, кроме тех, кто их написал.</p></div>`; }
       return `<div class="tr-boxes">${mine.map((g) => `<button type="button" data-tropen="${esc(g.id)}" class="${g.opened ? "done" : ""}">${trGiftImg(g, g.id)}${g.opened ? (g.from ? esc(personOf(g.from).nick) : "Тайный дачник") : "Открыть"}</button>`).join("")}</div>`;
     };
-    const sentHTML = () => sent.length ? `<div class="tr-sent">${sent.map((g) => { const p = personOf(g.to); return `<button type="button" data-trto="${esc(g.to)}">${avaP({ ...p, id: g.to })}<span><b>${esc(p.nick || "Дачник")}</b><small>${esc(g.body)}</small></span><em class="${g.opened ? "ok" : ""}">${g.opened ? "открыто" : st.open ? "не открыто" : "ждёт 31-го"}</em></button>`; }).join("")}</div>`
+    const sentHTML = () => sent.length ? `<div class="tr-sent">${sent.map((g) => { const p = personOf(g.to); return `<button type="button" data-trto="${esc(g.to)}">${avaP({ ...p, id: g.to })}<span><b>${esc(p.nick || "Дачник")}</b><small>${esc(g.body)}</small></span><em class="${g.opened ? "ok" : ""}">${g.opened ? "открыто" : st.open ? "не открыто" : "ждёт полуночи"}</em></button>`; }).join("")}</div>`
       : `<div class="tr-wait"><b>От тебя пока нет подарков</b><p>Выбери дачника во вкладке «Подарить» и напиши пожелание на 2027 год.</p></div>`;
     const giveList = () => {
       const has = new Set(sent.map((g) => g.to)), s = q.trim().toLowerCase();
@@ -17403,7 +17474,7 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
       return `<input class="tr-ppl-s" type="search" placeholder="Найти дачника" value="${esc(q)}" data-trq aria-label="Найти дачника"><div class="tr-ppl">${list.map((p) => `<button type="button" data-trto="${esc(p.id)}">${avaP(p)}<b>${esc(p.nick || "Дачник")}</b>${has.has(p.id) ? "<em>подарок лежит</em>" : "<em></em>"}</button>`).join("") || `<p class="tr-hint"><span><small>Никого не нашёл</small></span></p>`}</div>`;
     };
     const formHTML = () => { const p = personOf(to);
-      return `<div class="tr-to">${avaP({ ...p, id: to })}<span><b>${esc(p.nick || "Дачник")}</b><small>${st.open ? "Откроет сразу" : "Откроет 31 декабря"}</small></span><button type="button" data-trother>Другой</button></div>
+      return `<div class="tr-to">${avaP({ ...p, id: to })}<span><b>${esc(p.nick || "Дачник")}</b><small>${st.open ? "Откроет сразу" : "Откроет в новогоднюю ночь"}</small></span><button type="button" data-trother>Другой</button></div>
         <div><textarea class="tr-ta" maxlength="400" placeholder="Что ты пожелаешь на 2027 год?" data-trbody aria-label="Пожелание">${esc(form.body)}</textarea><p class="tr-cnt" id="trCnt">${form.body.length} / 400</p></div>
         <div class="tr-wrapline"><span id="trWrapPrev">${trGiftImg(form, to)}</span><div><p class="tr-lab">Упаковка</p><div class="tr-sw7">${TR_PAL.map((c) => `<button type="button" data-trw="w" data-v="${c}" style="--c:${c}" aria-pressed="${form.w === c}" aria-label="${c}"></button>`).join("")}</div>
           <p class="tr-lab" style="margin-top:12px">Лента</p><div class="tr-sw7">${TR_PAL.map((c) => `<button type="button" data-trw="r" data-v="${c}" style="--c:${c}" aria-pressed="${form.r === c}" aria-label="${c}"></button>`).join("")}</div></div></div>
@@ -17434,7 +17505,7 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
         TRE.busy = true; const { data, error } = await sb.rpc("tree_gift_send", { to_: to, body_: form.body, wrap_: form.w, ribbon_: form.r, anon_: form.anon }); TRE.busy = false;
         if (error) return toast(trErr(error));
         haptic("card"); sb.functions.invoke("tg", { body: { action: "tree_gift_notify", id: data } }).catch(() => {});
-        const nick = personOf(to).nick, had = form.had; try { await trLoad(); } catch {} v.remove(); trPaint(); toast(had ? "Подарок обновлён" : `Подарок под ёлкой. ${nick} ${TRE.st?.open ? "уже может открыть" : "откроет 31 декабря"}`); return;
+        const nick = personOf(to).nick, had = form.had; try { await trLoad(); } catch {} v.remove(); trPaint(); toast(had ? "Подарок обновлён" : `Подарок под ёлкой. ${nick} ${TRE.st?.open ? "уже может открыть" : "откроет в новогоднюю ночь"}`); return;
       }
       if (e.target.closest("[data-trdrop]")) {
         const { error } = await sb.rpc("tree_gift_drop", { to_: to }); if (error) return toast(trErr(error));

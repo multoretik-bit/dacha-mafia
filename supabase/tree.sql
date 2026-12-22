@@ -1,5 +1,5 @@
 -- 21.12.2026 Ёлка желаний: каждый вешает одну игрушку, дарит любому дачнику пожелание под ёлку.
--- Пожелание видит только получатель и только с 31.12.2026 00:00 (Пхукет). Пока открыто владельцу: tree_on().
+-- Пожелание видит только получатель и только с полуночи 01.01.2027 по Пхукету. Пока открыто владельцу: tree_on().
 -- Открыть всем:  update app_flags set on_ = true where key = 'tree';
 
 insert into app_flags (key, on_) values ('tree', false) on conflict do nothing;
@@ -35,7 +35,7 @@ create table if not exists public.tree_gifts (
 create index if not exists tree_gifts_to on tree_gifts (to_id);
 alter table public.tree_gifts enable row level security;
 
-create or replace function public.tree_open_at() returns timestamptz language sql immutable as $$ select '2026-12-31 00:00:00+07'::timestamptz $$;
+create or replace function public.tree_open_at() returns timestamptz language sql immutable as $$ select '2027-01-01 00:00:00+07'::timestamptz $$;
 create or replace function public.tree_close_at() returns timestamptz language sql immutable as $$ select '2027-01-01 00:00:00+07'::timestamptz $$;
 
 create or replace function public.tree_on() returns boolean language sql stable security definer set search_path to 'public' as $$
@@ -53,6 +53,9 @@ do $$ begin
   end if;
 end $$;
 
+-- чем больше игрушек, тем ближе их можно вешать, дальше и внахлёст: места хватает всем (то же в trK на сайте)
+create or replace function public.tree_scale(n bigint) returns double precision language sql immutable as $$ select greatest(0.2, least(1, 45.0 / greatest(n, 1)))::double precision $$;
+
 -- контур ёлки по рисунку tree/scene.webp в координатах 400×600: высота → полуширина (из исходники карт/tree/geo.json)
 create or replace function public.tree_inside(x real, y real) returns boolean language sql immutable as $$
   with p(i, py, pw) as (values (1, 113.6, 30.4), (2, 135.8, 59.9), (3, 158.1, 52.2), (4, 180.4, 64.5), (5, 202.6, 93.5), (6, 224.9, 72.9), (7, 247.2, 86.0), (8, 269.4, 116.9), (9, 291.7, 105.1), (10, 314.0, 95.4), (11, 336.2, 97.1), (12, 358.5, 129.9), (13, 380.8, 110.0), (14, 403.0, 123.9), (15, 425.3, 169.0), (16, 447.6, 162.4), (17, 469.8, 139.4))
@@ -61,7 +64,7 @@ $$;
 
 create or replace function public.tree_hang(kind_ text, size_ int, c1_ text, c2_ text, pat_ text, x_ real, y_ real, id_ uuid default null) returns uuid
 language plpgsql security definer set search_path to 'public' as $$
-declare me_ uuid := auth.uid(); r_ real := case size_ when 1 then 10 when 2 then 13 else 16 end; out_ uuid;
+declare me_ uuid := auth.uid(); r_ real := case size_ when 1 then 10 when 2 then 13 else 16 end; out_ uuid; k_ double precision;
 begin
   if not tree_on() then raise exception 'closed'; end if;
   if now() >= tree_close_at() then raise exception 'too late'; end if;
@@ -69,8 +72,9 @@ begin
   perform pg_advisory_xact_lock(hashtext('tree'));
   if id_ is not null and not exists (select 1 from tree_toys where id = id_ and user_id = me_) then raise exception 'not yours'; end if;
   if id_ is null and exists (select 1 from tree_toys where user_id = me_) then raise exception 'three max'; end if;   -- одна игрушка на человека
+  select tree_scale(count(*) + case when id_ is null then 1 else 0 end) into k_ from tree_toys;
   if exists (select 1 from tree_toys t where t.id is distinct from id_
-      and sqrt(power(t.x - x_, 2) + power(t.y - y_, 2)) < 0.8 * (r_ + case t.size when 1 then 10 when 2 then 13 else 16 end)) then raise exception 'busy place'; end if;
+      and sqrt(power(t.x - x_, 2) + power(t.y - y_, 2)) < 0.8 * k_ * (r_ + case t.size when 1 then 10 when 2 then 13 else 16 end)) then raise exception 'busy place'; end if;
   if id_ is null then
     insert into tree_toys (user_id, kind, size, c1, c2, pat, x, y) values (me_, kind_, size_, c1_, c2_, pat_, x_, y_) returning id into out_;
   else
@@ -129,11 +133,11 @@ create or replace function public.tree_gift_open(id_ uuid) returns void language
   update tree_gifts set opened_at = now() where id = id_ and to_id = auth.uid() and opened_at is null and now() >= tree_open_at()
 $$;
 
-revoke execute on function public.tree_open_at(), public.tree_close_at(), public.tree_on(), public.tree_inside(real, real), public.tree_hang(text, int, text, text, text, real, real, uuid),
+revoke execute on function public.tree_open_at(), public.tree_close_at(), public.tree_on(), public.tree_inside(real, real), public.tree_scale(bigint), public.tree_hang(text, int, text, text, text, real, real, uuid),
   public.tree_unhang(uuid), public.tree_gift_send(uuid, text, text, text, boolean), public.tree_gift_drop(uuid), public.tree_state(), public.tree_gift_open(uuid) from public, anon;
-grant execute on function public.tree_open_at(), public.tree_close_at(), public.tree_on(), public.tree_inside(real, real), public.tree_hang(text, int, text, text, text, real, real, uuid),
+grant execute on function public.tree_open_at(), public.tree_close_at(), public.tree_on(), public.tree_inside(real, real), public.tree_scale(bigint), public.tree_hang(text, int, text, text, text, real, real, uuid),
   public.tree_unhang(uuid), public.tree_gift_send(uuid, text, text, text, boolean), public.tree_gift_drop(uuid), public.tree_state(), public.tree_gift_open(uuid) to authenticated, service_role;
 
--- 31.12 в 09:00 по Пхукету бот пишет всем, кому лежат подарки (функция сама молчит, если флаг выключен или дата не та):
--- select cron.schedule('dacha-tree-open', '0 2 31 12 *', $$ select net.http_post(url := '.../functions/v1/tg', headers := '{"Content-Type": "application/json"}'::jsonb,
+-- в полночь 1 января по Пхукету (17:00 UTC 31.12) бот пишет всем, кому лежат подарки (функция сама молчит, если флаг выключен или дата не та):
+-- select cron.schedule('dacha-tree-open', '0 17 31 12 *', $$ select net.http_post(url := '.../functions/v1/tg', headers := '{"Content-Type": "application/json"}'::jsonb,
 --   body := jsonb_build_object('action', 'tree_open_notify', 'key', (select value from public.app_secrets where name = 'cron_key'))); $$);
