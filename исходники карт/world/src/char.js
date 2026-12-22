@@ -1,6 +1,6 @@
 // Дачник — виниловая фигурка как герои «Дачников»: крупная голова, маленькое тело, пхукетская одежда. Зомби — те же дачники, но подгулявшие
 import { THREE, fuse, plain, box, ball, cyl, cone, caps, tor, dome, slab, loft, clay, E, C, Q, NOT, mesh, toon, MAT, FLASH, canvasTex, rng, hash, lerp, letter, INK, BLUE, SKYB, GOLD, GOLD2, WHITE, clamp } from "./kit.js";
-import { ITEM, SCOOTER } from "./models.js";
+import { ITEM } from "./reg.js";
 export const SKIN = ["#FFD9BD", "#F8C39A", "#E5A272", "#BC7A4C", "#85522F"];
 export const HAIRC = ["#2B201D", "#553526", "#8A5530", "#B98750", "#EBC477", "#C8502A", "#D9DCE6", "#F58DB8", "#4C7DF0"];
 export const SHC = ["#2A2C36", "#FBF8F2", "#E6C48E", "#B4B8C6", "#0A3BFF", "#FF5A5F", "#FFC533", "#22B07D", "#FF93BC", "#8268F0", "#35C6C4", "#86AEEA"];
@@ -89,7 +89,8 @@ export class Doll {
   part(g, x, y, z, mat = MAT) { const p = new THREE.Group(); p.position.set(x, y, z); const m = mesh(g, mat); p.add(m); this.hip.add(p); m.userData.mat = mat; this.meshes.push(m); return p; }
   flash(on) { for (const m of this.meshes) m.material = on ? FLASH : m.userData.mat; }
   hold(id) { if (this.heldId === id) return; this.heldId = id; if (this.held) { this.armR.remove(this.held); this.held = null; } if (id && id !== "fist" && ITEM[id]) { this.held = mesh(ITEM[id]); this.held.position.set(0, -0.43, 0.06); this.held.rotation.x = 1.5; const k = id === "volley" ? 0.8 : 0.82; this.held.scale.setScalar(k); this.armR.add(this.held); } }
-  ride(on) { if (!!this.bike === on) return; if (on) { this.bike = mesh(SCOOTER()); this.bike.scale.setScalar(1.45); this.root.add(this.bike); } else { this.root.remove(this.bike); this.bike = null; } }
+  // посадка: "bike" — верхом, "sit" — на сиденье; seat — точка сиденья в машине
+  sit(pose, seat) { this.pose = pose; this.seat = pose ? (Array.isArray(seat) ? seat : seat ? [seat.x, seat.y, seat.z] : [0, 0.8, 0]) : null; this.blob.visible = !pose; if (!pose) { this.root.rotation.set(0, this.root.rotation.y, 0); this.squash = 0.8; } }
   hit() { this.hurt = 0.16; this.squash = 0.8; this.flash(true); }
   attack(d = 0.3) { this.atk = this.atkD = d; }
   play(e) { this.emote = e; this.et = 0; }
@@ -101,7 +102,7 @@ export class Doll {
     if (this.held && !this.zombie) aR = aR * 0.5 - 0.35;
     if (this.atk > 0) { this.atk -= dt; const k = 1 - Math.max(0, this.atk) / this.atkD, q = k < 0.3 ? -2.5 * (k / 0.3) : -2.5 + 3.1 * Math.min(1, (k - 0.3) / 0.35); aR = q; zR = -0.1; this.hip.rotation.y = k < 0.3 ? 0.35 : -0.5 * (1 - k); this.hip.rotation.x += k < 0.3 ? -0.08 : 0.2 * (1 - k); }
     if (this.emote) { this.et += dt; const e = this.et; if (this.emote === "hi") { aL = 0; aR = -2.7; zR = -0.25 + Math.sin(e * 11) * 0.35; if (e > 1.6) this.emote = null; } else if (this.emote === "dance") { this.hip.position.y = Math.abs(Math.sin(e * 6.5)) * 0.32; this.hip.rotation.y = Math.sin(e * 3.2) * 0.8; aL = -1.6 + Math.sin(e * 6.5) * 1.1; aR = -1.6 - Math.sin(e * 6.5) * 1.1; zL = 0.7; zR = -0.7; lL = Math.sin(e * 6.5) * 0.35; lR = -lL; if (e > 5) this.emote = null; } else if (this.emote === "five") { aR = -2.2; zR = 0.15; this.hip.position.y = Math.sin(Math.min(1, e / 0.5) * Math.PI) * 0.5; if (e > 0.8) this.emote = null; } else if (this.emote === "laugh") { this.hip.position.y = Math.abs(Math.sin(e * 13)) * 0.07; hx = -0.3; aL = aR = -0.5; zL = -0.35; zR = 0.35; if (e > 2) this.emote = null; } else if (this.emote === "sit") { lL = lR = -1.4; this.hip.position.y = -0.42; aL = aR = -0.3; if (e > 9 || this.sp > 0.3) this.emote = null; } }
-    if (this.bike) { lL = lR = -1.2; aL = aR = -1.15; zL = zR = 0; this.hip.position.set(0, 0.82, -0.42); this.hip.rotation.set(0.06, 0, 0); this.bike.position.y = Math.sin(t * 22) * 0.02 * S; if (this.held) this.held.visible = false; } else if (this.held) this.held.visible = true;
+    if (this.pose) { const K = this.steer || 0, B = this.pose === "bike"; lL = lR = B ? -1.05 : -1.45; aL = (B ? -1.05 : -1.2) + K * 0.25; aR = (B ? -1.05 : -1.2) - K * 0.25; zL = B ? 0.12 : -0.12; zR = -zL; const q = this.seat; this.hip.scale.setScalar(this.squash); this.hip.position.set(q[0], q[1] - 0.62, q[2]); this.hip.rotation.set(B ? 0.12 : -0.04, 0, 0); hy = -K * 0.3; if (this.held) this.held.visible = false; } else if (this.held) this.held.visible = true;
     this.armL.rotation.set(aL, 0, zL); this.armR.rotation.set(aR, 0, zR); this.legL.rotation.x = lL; this.legR.rotation.x = lR; this.head.rotation.set(hx + Math.sin(ph * 2) * 0.03 * S, hy, 0);
     if (this.eyes) { const b = (t % 3.7) < 0.12; if (b !== this.bl) { this.bl = b; this.eyes.geometry = this.eyes.userData.g[b ? 1 : 0]; } }
     if (this.extra) this.extra(this, dt);

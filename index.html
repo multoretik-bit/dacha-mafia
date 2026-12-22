@@ -6059,6 +6059,16 @@ html.ui3 #hubOnline > .dw-card { margin: 0 0 20px; }
 .dw-go img { width: min(86vw, 460px); animation: dwGoI .6s cubic-bezier(.3,1.5,.5,1) both; }
 @keyframes dwGo { from { clip-path: circle(0 at var(--x) var(--y)); } to { clip-path: circle(150vmax at var(--x) var(--y)); } } @keyframes dwGoI { from { transform: scale(.5) rotate(-8deg); } }
 @media (prefers-reduced-motion: reduce) { .dw-go, .dw-go img { animation: none; } }
+/* 22.12 магазин Dacha Coins с заработком в Dacha World: карточка игры, снежки, возможности на неделю */
+.cw-card { position: relative; display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; gap: 4px 14px; width: 100%; padding: 16px 16px 16px 10px; border: 0; border-radius: 26px; overflow: hidden; text-align: left; color: #0B1A5E; cursor: pointer; background-color: #FFC533; background-image: linear-gradient(45deg, #FFCF55 25%, transparent 25% 75%, #FFCF55 75%), linear-gradient(-45deg, #FFCF55 25%, transparent 25% 75%, #FFCF55 75%); background-size: 56px 56px; transition: transform .18s; }
+.cw-card:active { transform: scale(.975); } .cw-card img { grid-row: 1 / 3; width: 128px; height: 112px; object-fit: contain; }
+.cw-card span { display: grid; gap: 5px; min-width: 0; align-self: end; } .cw-card b { font: 800 16.5px/1.12 var(--f-display); letter-spacing: -.03em; } .cw-card small { font: 700 13px/1.25 var(--f-body); }
+.cw-card i { justify-self: start; align-self: start; margin-top: 6px; padding: 12px 20px; border-radius: 99px; background: #0A3BFF; color: #fff; font: 800 15px/1 var(--f-display); }
+@media (max-width: 379px) { .cw-card { grid-template-columns: 104px minmax(0, 1fr); gap: 4px 10px; } .cw-card img { width: 104px; height: 96px; } .cw-card b { font-size: 15px; } }
+.cs-week { display: grid; gap: 8px; } .cs-week button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 13px 14px; border: 0; border-radius: 18px; background: #fff; box-shadow: var(--sh); color: #071B4D; text-align: left; }
+.cs-week button:active { transform: scale(.98); } .cs-week span { display: grid; gap: 3px; min-width: 0; } .cs-week b { font: 800 14.5px/1.15 var(--f-body); } .cs-week small { font: 700 12px/1.3 var(--f-body); color: var(--muted); }
+.cs-week .cprice { padding: 7px 11px 7px 7px; border-radius: 99px; background: #E9EEFF; color: #0A2A9C; }
+.pm-world { margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -6597,7 +6607,7 @@ html.ui3 #hubOnline > .dw-card { margin: 0 0 20px; }
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261222122306"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261222133545"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -6768,12 +6778,14 @@ html.ui3 #hubOnline > .dw-card { margin: 0 0 20px; }
   const ava = (nick, key, extra = "", photo = "") => `<span class="ava ${avaClass(key || nick)} ${extra}${coinFrames.has(key) && !/\bcf\b/.test(extra) ? " cf cf-" + coinFrames.get(key) : ""}">${esc([...(nick || "?")][0])}${photo ? `<img src="${esc(avaSrc(photo))}" data-ava="${esc(photo)}" alt="" decoding="sync" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</span>`;
   let premiumIds = new Set(), canGrant = false;
   const isPremium = (p) => !!p && premiumIds.has(p.id || p.uid || p.user_id);
-  const noAds = () => isPremium(me);
+  const noAds = () => isPremium(me) || (!!me && dwPerks.noads.has(me.id));
+  const premLook = (p) => isPremium(p) || (!!p && dwPerks.look.has(p.id));
   const loadPremium = async () => {
     if (!sb || !me) return;
-    const [{ data: ids }, { data: g }, { data: ic }, { data: lk }, { data: cf }] = await Promise.all([sb.rpc("premium_ids"), sb.rpc("can_grant_premium"),
+    const [{ data: ids }, { data: g }, { data: ic }, { data: lk }, { data: cf }, { data: pk }] = await Promise.all([sb.rpc("premium_ids"), sb.rpc("can_grant_premium"),
       sb.from("profiles").select("id, prem_icon").not("prem_icon", "is", null), sb.from("profiles").select("id").eq("locked", true),
-      sb.from("profiles").select("id, coin_frame, coin_title, coin_phone").or("coin_frame.not.is.null,coin_title.not.is.null,coin_phone.not.is.null")]);
+      sb.from("profiles").select("id, coin_frame, coin_title, coin_phone").or("coin_frame.not.is.null,coin_title.not.is.null,coin_phone.not.is.null"), sb.rpc("dw_perk_list")]);
+    if (Array.isArray(pk)) { dwPerks.noads.clear(); dwPerks.look.clear(); pk.forEach((x) => dwPerks[x.kind]?.add(x.id)); }
     if (cf) { coinFrames.clear(); coinTitles.clear(); coinPhones.clear(); cf.forEach((r) => { if (r.coin_phone) coinPhones.set(r.id, r.coin_phone); if (r.coin_frame) coinFrames.set(r.id, r.coin_frame.replace(/^frame_/, "")); if (r.coin_title) coinTitles.set(r.id, r.coin_title); }); }
     premiumIds = new Set((ids || []).map((x) => (typeof x === "string" ? x : x.premium_ids)));
     premIcons.clear(); (ic || []).forEach((r) => premIcons.set(r.id, r.prem_icon));
@@ -7335,7 +7347,7 @@ html.ui3 #hubOnline > .dw-card { margin: 0 0 20px; }
       };
     };
     drawProfBio(id, isMe, extra);
-    applyTheme(extra?.theme || null, false, isPremium({ id }));
+    applyTheme(extra?.theme || null, false, premLook({ id }));
     if (isMe) $("phActs")?.insertAdjacentHTML("beforeend", `<button class="pill sm ghost" type="button" id="themeEdit">🎨 стиль</button>`), ($("themeEdit").onclick = () => openThemeEditor(extra?.theme || null));
     if (myTomatoes === null) await loadTomatoes().catch(() => {});
     if (S.view === "profile" && profileId === id) {
@@ -10848,7 +10860,7 @@ html.ui3 #hubOnline > .dw-card { margin: 0 0 20px; }
   };
   const openThemeEditor = (cur) => {
     let th = JSON.parse(JSON.stringify(cur || {})), tab = "cover";
-    const prem = isPremium(me);
+    const prem = premLook(me);
     th.stickers = th.stickers || []; th.hide = th.hide || [];
     const card = document.querySelector("#vProfile .prof-card"), cover = card.querySelector(".prof-cover");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -11486,9 +11498,9 @@ ${!u3On() ? "" : (() => { const live = e.status === "open" && stillOn(e), L = ro
     if (!pass) { pass = document.createElement("section"); pass.id = "pfPass"; pass.className = "pf-pass"; pass.setAttribute("aria-label", "Достижения"); }
     if (bio.nextElementSibling !== dock) bio.after(dock); if (dock.nextElementSibling !== pass) dock.after(pass);
     dock.dataset.id = pass.dataset.id = id;
-    const t = (k, label, n, a = k) => `<button class="pf-t t-${k}" type="button" data-a="${a}"${k === "coin" ? "" : ` aria-label="${label}"`}>${k === "coin" ? COIN_SVG : thing(k)}<span${k === "coin" && isMe ? ' id="pfCoinN"' : ""}>${label}</span>${n == null ? "" : `<i${k === "tomato" ? ' id="tomatoN"' : k === "cards" ? ' id="pfPcN"' : ' id="pfFonN"'}>${n || ""}</i>`}</button>`;
+    const t = (k, label, n, a = k) => `<button class="pf-t t-${k}" type="button" data-a="${a}"${k === "coin" ? "" : ` aria-label="${label}"`}>${k === "coin" ? COIN_SVG : thing(k)}<span${k === "coin" && isMe ? ' id="pfCoinN"' : ""}>${label}</span>${n == null ? "" : `<i${k === "tomato" ? ' id="tomatoN"' : k === "cards" ? ' id="pfPcN"' : k === "snow" ? ' id="snowN"' : ' id="pfFonN"'}>${n || ""}</i>`}</button>`;
     dock.innerHTML = isMe ? `<div class="pf-belt">${FN.on ? t("msg", "Телефон", FN.unread > 9 ? "9+" : FN.unread, "phone") : ""}${t("coin", coin.loaded ? coinN(coin.d?.balance) + (u3On() ? " " + coinWord(coin.d?.balance ?? 0) : "") : "Монеты")}${t("cards", "Карты", "", "pc")}${t("gear", "Настройки", null, "set")}</div>`
-      : `<div class="pf-belt">${t("tomato", "Помидор", myTomatoes ?? 0)}${FN.on ? t("snow", "Снежок") + t("five", "Дай пять") + t("cheers", "Кокос") : ""}${t("coin", "Монеты")}</div>
+      : `<div class="pf-belt">${t("tomato", "Помидор", myTomatoes ?? 0)}${FN.on ? t("snow", "Снежок", snowLeft()) + t("five", "Дай пять") + t("cheers", "Кокос") : ""}${t("coin", "Монеты")}</div>
         <div class="pf-main">${FN.on ? `<button class="pf-b" type="button" data-a="phone">${thing("msgw")}Написать</button>` : ""}<button class="pf-b sun" type="button" data-a="call">${thing("call")}Позвать</button></div>`;
     pass.innerHTML = `<div class="ph-ach" id="phAch"></div>`; pfFit();
     sb.rpc("dacha_xp", { u: id }).then(({ data }) => { const b = $("pfLvl"); if (profileId !== id || !b) return; const L = wLevel(+data || 0); if (PF?.id === id) PF.lvl = L.lvl; b.textContent = L.lvl;
@@ -11522,8 +11534,10 @@ ${!u3On() ? "" : (() => { const live = e.status === "open" && stillOn(e), L = ro
     return true;
   };
   const pokeSend = async (to, kind, from) => {
+    if (kind === "snow" && !(await snowReady())) return false;
     const { data, error } = await sb.rpc("poke_send", { to_: to, kind_: kind });
-    if (error) { toast(fonErr(error)); return false; }
+    if (error) { if (/no snowballs/.test(error.message)) { await loadCoins().catch(() => {}); buySnow(); } else toast(fonErr(error)); return false; }
+    if (kind === "snow") snowSpent();
     if (!pfFly(kind, from)) { haptic("card"); toast(`${personOf(to).nick}: ${FN_POKE[kind][0].toLowerCase()}, отправлено`); }
     sb.functions.invoke("tg", { body: { action: "poke_notify", id: data } }).catch(() => {});
     return true;
@@ -11751,14 +11765,15 @@ ${!u3On() ? "" : (() => { const live = e.status === "open" && stillOn(e), L = ro
   const COIN_PRICE = { premium: 1500, tomato5: 30, tomato10: 55, tomato30: 150, frame_gold: 400, frame_fire: 600, frame_ice: 600, frame_neon: 800, frame_noir: 800, frame_rainbow: 1200,
     title_don: 500, title_sheriff: 400, title_doc: 400, title_soul: 300, title_late: 250, title_dark: 350, title_king: 700, title_luck: 300,
     phone_banana: 150, phone_coco: 250, phone_wave: 350, phone_flip: 450, phone_tuk: 600, phone_ice: 700, phone_gold: 1500 };
-  const COIN_NAME = { premium: "PREMIUM на месяц", tomato5: "5 помидоров", tomato10: "10 помидоров", tomato30: "30 помидоров",
+  const COIN_NAME = { premium: "PREMIUM на месяц", tomato5: "5 помидоров", tomato10: "10 помидоров", tomato30: "30 помидоров", snow5: "5 снежков", snow15: "15 снежков", snow50: "50 снежков", perk_noads: "Без рекламы на неделю", perk_look: "Тёмный профиль на неделю",
+    veh_bike: "Велосипед", veh_scooter: "Скутер", veh_tuktuk: "Тук-тук", veh_buggy: "Багги", veh_boat: "Лодка", veh_pickup: "Пикап", veh_sport: "Спорткар",
     frame_gold: "Золото", frame_fire: "Огонь", frame_ice: "Лёд", frame_neon: "Неон", frame_noir: "Нуар", frame_rainbow: "Радуга",
     title_don: "Дон", title_sheriff: "Шериф", title_doc: "Доктор", title_soul: "Душа компании", title_late: "Вечно опаздывает", title_dark: "Тёмная лошадка", title_king: "Король дачи", title_luck: "Везунчик",
     phone_banana: "Телефон «Банан»", phone_coco: "Телефон «Кокос»", phone_wave: "Телефон «Сёрф»", phone_flip: "Телефон «Раскладушка»", phone_tuk: "Телефон «Тук-тук»", phone_ice: "Телефон «Ледяной»", phone_gold: "Телефон «Золотой»" };
   const coinItem = (k) => COIN_NAME[k] || k || "";
   const coinApply = (d) => {
     if (!d || !me) return;
-    coin.d = d; coin.loaded = true; coin.at = Date.now();
+    coin.d = d; coin.loaded = true; coin.at = Date.now(); coinDwApply(d);
     if (typeof d.tomatoes === "number") myTomatoes = d.tomatoes;
     if (d.frame) coinFrames.set(me.id, d.frame.replace(/^frame_/, "")); else coinFrames.delete(me.id);
     if (d.title) coinTitles.set(me.id, d.title); else coinTitles.delete(me.id);
@@ -11854,7 +11869,7 @@ ${!u3On() ? "" : (() => { const live = e.status === "open" && stillOn(e), L = ro
         </div>
         <details class="coin-more"${moreOpen ? " open" : ""}><summary><span>Как зарабатывать монеты</span><i aria-hidden="true">›</i></summary>
           <ul>
-            <li><span>Игры, ивенты, онлайн</span><b>1 XP = 1 монета</b></li>
+            ${coinDw() ? `<li><span>Dacha World</span><b>до ${coinN(coin.d.world?.cap || 200)} в день</b></li>` : ""}<li><span>Игры, ивенты, онлайн</span><b>1 XP = 1 монета</b></li>
             <li><span>Новый уровень</span><b>25 × уровень</b></li>
             <li><span>Достижение</span><b>100</b></li>
             <li><span>Топ-3 рейтинга месяца</span><b>300 · 200 · 100</b></li>
@@ -11868,12 +11883,12 @@ ${!u3On() ? "" : (() => { const live = e.status === "open" && stillOn(e), L = ro
       const fr = ["frame_gold", "frame_fire", "frame_ice", "frame_neon", "frame_noir", "frame_rainbow"];
       const ti = ["title_late", "title_soul", "title_luck", "title_dark", "title_sheriff", "title_doc", "title_don", "title_king"];
       const state = (k) => (o.has(k) ? (d.frame === k || d.title === k ? `<em class="cs-on">надето</em>` : `<em class="cs-own">надеть</em>`) : price(k));
-      return `<div class="coin-shop">
+      return `<div class="coin-shop">${coinDw() ? cwCard() : ""}
         <button class="shop-item prem" type="button" data-cbuy="premium"><i>◆</i><span><b>PREMIUM на месяц</b><small>${isPremium(me) ? "продлит твой PREMIUM ещё на месяц" : "без рекламы, +50 помидоров, своя иконка, тёмный профиль"}</small></span>${price("premium")}</button>
         <button class="cs-gift" type="button" data-cgift>Подарить PREMIUM другому дачнику</button>
         <h3>Помидоры <small>у тебя ${myTomatoes ?? d.tomatoes ?? 0}</small></h3>
         <div class="shop-tm">${["tomato5", "tomato10", "tomato30"].map((k) => `<button type="button" data-cbuy="${k}"><b>${k.slice(6)}</b><small>помидоров</small>${price(k)}</button>`).join("")}</div>
-        <h3>Рамка на аватарку <small>видна всем в списках и рейтингах</small></h3>
+        ${coinDw() ? snowShop() + weekShop() : ""}<h3>Рамка на аватарку <small>видна всем в списках и рейтингах</small></h3>
         <div class="cs-frames">${fr.map((k) => `<button type="button" data-cbuy="${k}" aria-pressed="${d.frame === k}">${ava(me.nick, me.id, "cf cf-" + k.slice(6), me.tg_photo)}<b>${coinItem(k)}</b>${state(k)}</button>`).join("")}</div>
         <h3>Титул под ником <small>в твоём профиле</small></h3>
         <div class="cs-titles">${ti.map((k) => `<button type="button" data-cbuy="${k}" aria-pressed="${d.title === k}"><b>${coinItem(k)}</b>${state(k)}</button>`).join("")}</div>
@@ -11894,9 +11909,9 @@ ${!u3On() ? "" : (() => { const live = e.status === "open" && stillOn(e), L = ro
     const histRow = (t) => {
       const who = t.peer_nick ? esc(t.peer_nick) : "дачника";
       const title = t.kind === "gift_in" ? `Подарок · ${who}` : t.kind === "gift_out" ? `Перевод · ${who}` : t.kind === "buy" ? coinItem(t.item) + (t.peer_id ? ` · в подарок ${who}` : "")
-        : t.kind === "start" ? "Стартовые монеты" : t.kind === "adjust" ? esc(t.note || "Начисление от @tivishka") : esc(t.note || (t.kind === "prize" ? "Приз месяца" : "Бонус"));
+        : t.kind === "world" ? "Dacha World" : t.kind === "start" ? "Стартовые монеты" : t.kind === "adjust" ? esc(t.note || "Начисление от @tivishka") : esc(t.note || (t.kind === "prize" ? "Приз месяца" : "Бонус"));
       const sub = (t.kind === "gift_in" || t.kind === "gift_out") && t.note ? `«${esc(t.note)}»` : t.kind === "start" ? "половина XP за 8–14 декабря"
-        : t.kind === "adjust" && t.note ? "от @tivishka" : t.kind === "prize" ? "топ-3 рейтинга месяца" : t.kind === "buy" ? "магазин" : "";
+        : t.kind === "adjust" && t.note ? "от @tivishka" : t.kind === "prize" ? "топ-3 рейтинга месяца" : t.kind === "buy" ? (/^veh_/.test(t.item || "") ? "транспорт в Dacha World" : "магазин") : t.kind === "world" ? "заработано в игре" : "";
       return `<div class="tx-row" style="padding:10px 2px"><span class="tx-t"><b>${title}</b><small>${sub ? sub + " · " : ""}${day(t.created_at)}</small></span><span class="tx-amt ${t.amount < 0 ? "neg" : "pos"}">${t.amount > 0 ? "+" : "−"}${coinN(Math.abs(t.amount))}</span></div>`;
     };
     const histHTML = () => `<div class="bank-send"><div class="eyebrow">История монет</div>
@@ -11930,17 +11945,17 @@ ${!u3On() ? "" : (() => { const live = e.status === "open" && stillOn(e), L = ro
         })();
       }
       const p = COIN_PRICE[k], left = bal() - p;
-      if (left < 0) return toast(`Не хватает ${coinN(-left)} ${coinWord(-left)}. Монеты приходят за игры, ивенты и уровни`);
+      if (left < 0) return coinShort(-left, close);
       const gift = toU ? personOf(toU).nick : "";
       sheet({ eyebrow: "Dacha Coins", title: gift ? `Подарить PREMIUM: ${gift}?` : `Купить «${coinItem(k)}»?`,
-        text: `Спишется ${coinN(p)} ${coinWord(p)}, останется ${coinN(left)}.${k === "premium" ? (gift ? " PREMIUM включится у дачника сразу, бот ему напишет." : " PREMIUM включится сразу на месяц, придут 50 помидоров.") : /^(frame|title)_/.test(k) ? " Сразу наденется, снять можно в любой момент." : ""}`,
+        text: `Спишется ${coinN(p)} ${coinWord(p)}, останется ${coinN(left)}.${k === "premium" ? (gift ? " PREMIUM включится у дачника сразу, бот ему напишет." : " PREMIUM включится сразу на месяц, придут 50 помидоров.") : /^(frame|title)_/.test(k) ? " Сразу наденется, снять можно в любой момент." : k === "perk_look" ? " Включается в «Настройках», «Оформление страницы»." : ""}`,
         ok: gift ? "Подарить" : "Купить", onOk: async () => {
           const { data, error } = await sb.rpc("coin_buy", toU ? { item: k, to_: toU } : { item: k });
           if (error) return toast(/not enough/.test(error.message) ? "Монет не хватает" : /already/.test(error.message) ? "Это уже твоё" : "Не получилось: " + humanErr(error));
           coinApply(data); haptic("card");
-          toast(gift ? `PREMIUM подарен: ${gift}` : k === "premium" ? "PREMIUM включён" : /^tomato/.test(k) ? `Теперь у тебя ${data.tomatoes} помидоров` : `Куплено и надето: ${coinItem(k)}`);
+          toast(gift ? `PREMIUM подарен: ${gift}` : k === "premium" ? "PREMIUM включён" : /^tomato/.test(k) ? `Теперь у тебя ${data.tomatoes} помидоров` : /^snow/.test(k) ? `Теперь у тебя ${snowLeft()} ${plural(snowLeft(), "снежок", "снежка", "снежков")}` : /^perk_/.test(k) ? `Включено до ${perkDay(k.slice(5))}` : `Куплено и надето: ${coinItem(k)}`);
           if (toU) sb.functions.invoke("tg", { body: { action: "coin_notify", premium_to: toU } }).catch(() => {});
-          if (k === "premium") { await loadPremium().catch(() => {}); renderMeBtn(); }
+          if (k === "premium" || /^perk_/.test(k)) { await loadPremium().catch(() => {}); renderMeBtn(); if (k !== "premium") { fillAdSlots(); $("adFoot").dataset.v = ""; adFoot(S.view); } }
           drawBalPill(); afterCosmetic(); if (v.isConnected) redraw();
         } });
     };
@@ -11952,6 +11967,7 @@ ${!u3On() ? "" : (() => { const live = e.status === "open" && stillOn(e), L = ro
       if (b.dataset.c === "pick") { amt = v.querySelector("[name=a]")?.value || amt; return pickPerson({ title: "Кому передать монеты?", exclude: [me.id], onPick: (u) => { to = u; draw(); } }); }
       if (b.dataset.c) { haptic("tap"); return goTab(b.dataset.c); }
       if (b.dataset.camt) { amt = b.dataset.camt; haptic("tap"); const i = v.querySelector("[name=a]"); if (i) i.value = amt; v.querySelectorAll("[data-camt]").forEach((x) => x.setAttribute("aria-pressed", x === b)); return; }
+      if (b.hasAttribute("data-dw")) { dwOpen(b); return close(); }
       if (b.hasAttribute("data-cfon")) { close(); return fonOpen(null, "shop"); }
       if (b.dataset.cbuy) return buy(b.dataset.cbuy);
       if (b.hasAttribute("data-cgift")) return pickPerson({ title: "Кому подарить PREMIUM?", sub: `${coinN(COIN_PRICE.premium)} монет`, exclude: [me.id], onPick: (u) => buy("premium", u) });
@@ -12327,7 +12343,7 @@ ${!u3On() ? "" : (() => { const live = e.status === "open" && stillOn(e), L = ro
     $("pmBuy").innerHTML = `<div class="ticket"><div class="ticket-in"><div class="t-body" style="gap:12px">
         <div class="eyebrow">${on ? "Продлить на месяц" : "Купить на месяц"}</div>
         <button class="pill wide pm-btn coin-buy" type="button" data-pmcoin>${COIN_SVG}${on ? "Продлить" : "Купить"} за ${coinN(COIN_PRICE.premium)} монет</button>
-        <p class="bio-meta" style="margin:0;text-align:center">${coin.loaded ? `У тебя ${coinN(coin.d.balance)} ${coinWord(coin.d.balance)}${coin.d.balance < COIN_PRICE.premium ? `, не хватает ${coinN(COIN_PRICE.premium - coin.d.balance)}` : ""}. ` : ""}${pmHide() ? "" : "Или деньгами:"}</p>
+        <p class="bio-meta" style="margin:0;text-align:center">${coin.loaded ? `У тебя ${coinN(coin.d.balance)} ${coinWord(coin.d.balance)}${coin.d.balance < COIN_PRICE.premium ? `, не хватает ${coinN(COIN_PRICE.premium - coin.d.balance)}` : ""}. ` : ""}${pmHide() || coinDw() ? "" : "Или деньгами:"}</p>${coinDw() ? cwCard("pm-world") + (pmHide() ? "" : `<p class="bio-meta" style="margin:0;text-align:center">Или деньгами:</p>`) : ""}
         ${pmHide() ? `<button class="u3-all" type="button" data-pmmoney style="margin-top:0">Оплатить деньгами</button>` : ""}
         <div class="pm-money"${pmHide() ? " hidden" : ""}><div class="pm-cur" role="group" aria-label="Валюта">${Object.keys(PREM_PRICE).map((c) => `<button type="button" data-pmcur="${c}" aria-pressed="${c === pmCur}"><b>${PREM_PRICE[c]} ${CUR[c]}</b><small>${c === "THB" ? "бат" : c === "RUB" ? "рубли" : "доллары"}</small></button>`).join("")}</div>
         ${pmCur === "THB" ? `
@@ -12347,6 +12363,7 @@ ${!u3On() ? "" : (() => { const live = e.status === "open" && stillOn(e), L = ro
   };
   $("vPremium").addEventListener("click", async (e) => {
     const b = e.target.closest("button"); if (!b) return;
+    if (b.hasAttribute("data-dw")) return dwOpen(b);
     if (b.hasAttribute("data-pmmoney")) { pmMoney = true; haptic("tap"); return drawPremium(); }
     if (b.dataset.pmcur) { pmCur = b.dataset.pmcur; haptic("tap"); return drawPremium(); }
     if (b.dataset.pmm) { pmMethod = b.dataset.pmm; haptic("tap"); return drawPremium(); }
@@ -12354,7 +12371,7 @@ ${!u3On() ? "" : (() => { const live = e.status === "open" && stillOn(e), L = ro
     if (b.dataset.pmcancel) { const { error } = await sb.rpc("pay_cancel", { tx: b.dataset.pmcancel }); if (error) return toast("Не получилось: " + humanErr(error)); await loadWallet(); return drawPremium(); }
     if (b.hasAttribute("data-pmcoin")) {
       const p = COIN_PRICE.premium, have = +(coin.d?.balance ?? 0);
-      if (have < p) return toast(`Не хватает ${coinN(p - have)} ${coinWord(p - have)}. Монеты приходят за игры, ивенты и уровни`);
+      if (have < p) return coinShort(p - have);
       return sheet({ eyebrow: "PREMIUM", title: `Купить за ${coinN(p)} монет?`, text: `Останется ${coinN(have - p)} ${coinWord(have - p)}. PREMIUM включится сразу на месяц, придут 50 помидоров.`, ok: "Купить", onOk: async () => {
         const { data, error } = await sb.rpc("coin_buy", { item: "premium" });
         if (error) return toast(/not enough/.test(error.message) ? "Монет не хватает" : "Не получилось: " + humanErr(error));
@@ -17729,7 +17746,7 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
     haptic("tap"); live.u3o = u3NightOpen(alive()) === h.dataset.hnopen ? "none" : h.dataset.hnopen; drawConsole(); });
   u3Warm(); u3Words(true); { const x = $("goList")?.querySelector("span"); if (x) x.textContent = "Все даты"; }
   /* ---------- 22.12 Dacha World: игра на острове. Пока видят @tivishka и те, кому он открыл (dw_on) ---------- */
-  const DW_V = "2"; const DWG = { on: false, ask: 0, g: null, busy: false };
+  const DW_V = "3"; const DWG = { on: false, ask: 0, g: null, busy: false };
   const dwCan = () => !!me && (canGrant || DWG.on);
   const dwCard = () => { const box = $("hubOnline"); if (!box || !u3On() || !me) return; box.querySelector(".dw-card")?.remove();
     if (dwCan()) box.insertAdjacentHTML("afterbegin", `<button class="dw-card" type="button" data-dw><img src="world/icon.webp?v=${DW_V}" alt="" draggable="false"><b>Dacha World</b><small>Домик на Пхукете, дачные зомби и друзья рядом</small><i>Играть</i></button>`);
@@ -17738,13 +17755,35 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
     // жёлтое поле с ромбами раскрывается из карточки, под ним подгружается игра
     const r = from?.getBoundingClientRect(), v = document.createElement("div"); v.className = "dw-go"; v.style.setProperty("--x", (r ? r.left + r.width / 2 : innerWidth / 2) + "px"); v.style.setProperty("--y", (r ? r.top + r.height / 2 : innerHeight / 2) + "px");
     v.innerHTML = `<img src="world/logo.webp" alt="Dacha World">`; document.body.append(v);
-    const done = () => { DWG.g = null; window.__dw = null; try { if (inTG && (S.view === "hub" || document.documentElement.classList.contains("u3-root"))) tg?.BackButton?.hide(); } catch {} try { if (updateReady) applyUpdate(); } catch {} };
+    const done = () => { DWG.g = null; window.__dw = null; try { coinsChanged(); } catch {} try { if (inTG && (S.view === "hub" || document.documentElement.classList.contains("u3-root"))) tg?.BackButton?.hide(); } catch {} try { if (updateReady) applyUpdate(); } catch {} };
     try { const [m] = await Promise.all([import("./world/world.js?v=" + DW_V), new Promise((ok) => setTimeout(ok, 620))]);
       const p = m.open({ sb, me: { id: me.id, nick: me.nick, tg_photo: me.tg_photo }, esc, haptic, logo: "logo-dacha-hub.webp", onClose: done, onError: (e) => console.warn("dw", e),
         invite: async (to) => { const { data, error } = await sb.functions.invoke("tg", { body: { action: "world_invite", to, what: "в игру Dacha World" } }); if (error || data?.error) throw error || new Error(data.error); } });
       window.__dw = DWG; try { if (inTG) tg?.BackButton?.show(); } catch {} requestAnimationFrame(() => v.remove()); DWG.g = await p; if (!document.getElementById("dw")) done();
     } catch (e) { v.remove(); done(); toast("Не открылось. Проверь интернет"); } finally { DWG.busy = false; } };
   $("hubOnline").addEventListener("click", (e) => { const b = e.target.closest("[data-dw]"); if (b) dwOpen(b); });
+  /* ---------- 22.12 магазин для тех, у кого открыт Dacha World (coin_my.dw): цены с сервера, снежки с запасом, возможности на неделю ---------- */
+  const COIN_BASE = { ...COIN_PRICE }, dwPerks = { noads: new Set(), look: new Set() };
+  const coinDw = () => !!coin.d?.dw;
+  const snowLeft = () => coinDw() ? +coin.d.snow?.left || 0 : null;
+  const perkDay = (k) => { const t = coin.d?.perks?.[k]; return t ? new Date(t).toLocaleDateString("ru-RU", { day: "numeric", month: "long" }) : ""; };
+  const coinDwApply = (d) => { for (const k in COIN_PRICE) delete COIN_PRICE[k]; Object.assign(COIN_PRICE, COIN_BASE, d.dw ? d.prices : null); if (d.dw) DWG.on = true;
+    const n = $("snowN"); if (n && d.dw) n.textContent = d.snow?.left || ""; };
+  const cwCard = (cls = "") => { const w = coin.d?.world || {}, t = +w.today || 0, c = +w.cap || 200;
+    return `<button class="cw-card ${cls}" type="button" data-dw><img src="world/icon.webp?v=${DW_V}" alt="" draggable="false"><span><b>Зарабатывай в Dacha World</b><small>${t >= c ? `Сегодня уже ${coinN(c)} из ${coinN(c)}, завтра снова` : `Сегодня ${coinN(t)} из ${coinN(c)} монет`}</small></span><i>Играть</i></button>`; };
+  const coinShort = (n, after) => { const txt = `Не хватает ${coinN(n)} ${coinWord(n)}`; return coinDw() ? toast(txt + ". Заработать можно в Dacha World", { label: "Играть", run: () => { after?.(); dwOpen(); } }) : toast(txt + ". Монеты приходят за игры, ивенты и уровни"); };
+  const snowShop = () => { const l = snowLeft() || 0; return `<h3>Снежки <small>у тебя ${l}, каждый день 3 бесплатно</small></h3>
+        <div class="shop-tm">${["snow5", "snow15", "snow50"].map((k) => `<button type="button" data-cbuy="${k}"><b>${k.slice(4)}</b><small>снежков</small><em class="cprice">${COIN_SVG}${coinN(COIN_PRICE[k])}</em></button>`).join("")}</div>`; };
+  const weekShop = () => isPremium(me) ? "" : `<h3>На неделю <small>по отдельности, без PREMIUM</small></h3><div class="cs-week">${[["noads", "Без рекламы", "ни одной рекламной плашки"], ["look", "Тёмный профиль", "и своё фото с надписью в шапке"]].map(([k, n, s]) => `<button type="button" data-cbuy="perk_${k}"><span><b>${n}</b><small>${perkDay(k) ? `включено до ${perkDay(k)}` : s}</small></span><em class="cprice">${COIN_SVG}${coinN(COIN_PRICE["perk_" + k])}</em></button>`).join("")}</div>`;
+  const buySnow = () => choose({ eyebrow: "Снежки", title: "Снежки закончились", text: `Завтра будет 3 бесплатных. Или возьми сейчас, у тебя ${coinN(coin.d?.balance ?? 0)} ${coinWord(coin.d?.balance ?? 0)}.`,
+    options: ["snow5", "snow15", "snow50"].map((k) => ({ label: `${k.slice(4)} снежков за ${COIN_PRICE[k]} монет`, run: async () => {
+      const no = COIN_PRICE[k] - (coin.d?.balance ?? 0); if (no > 0) return coinShort(no);
+      const { data, error } = await sb.rpc("coin_buy", { item: k });
+      if (error) return toast(/not enough/.test(error.message) ? "Монет не хватает" : "Не получилось: " + humanErr(error));
+      coinApply(data); haptic("card"); drawBalPill(); toast(`Теперь у тебя ${snowLeft()} ${plural(snowLeft(), "снежок", "снежка", "снежков")}`); } })) });
+  const snowReady = async () => { if (!coin.loaded) await loadCoins().catch(() => {}); if (!coinDw()) return true;
+    if (!snowLeft() && Date.now() - coin.at > 30000) await loadCoins().catch(() => {}); if (snowLeft()) return true; buySnow(); return false; };
+  const snowSpent = () => { const s = coinDw() && coin.d.snow; if (!s) return; if (s.free > 0) s.free--; else if (s.stock > 0) s.stock--; s.left = s.free + s.stock; const n = $("snowN"); if (n) n.textContent = s.left || ""; };
   start();
 })();
 </script>

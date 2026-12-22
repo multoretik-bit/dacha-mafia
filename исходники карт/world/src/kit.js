@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 export { THREE };
 export const INK = "#0B1A5E", BLUE = "#0A3BFF", SKYB = "#7FA4FF", GOLD = "#FFC533", GOLD2 = "#F5A800", WHITE = "#FFFFFF";
-export const BEND = 0.00105;
+export const BEND = 0.00012;
 // мир чуть закругляется к горизонту, как глобус; в карте теней (ортокамера) — нет
 THREE.ShaderChunk.project_vertex = THREE.ShaderChunk.project_vertex.replace("gl_Position = projectionMatrix * mvPosition;",
   `if (projectionMatrix[3][3] != 1.0) mvPosition.y -= mvPosition.z * mvPosition.z * ${BEND};\ngl_Position = projectionMatrix * mvPosition;`);
@@ -59,7 +59,9 @@ const dist = (o, x, y, z) => { const a = o.a; if (o.t === 0) { const px = x - a[
 export const DET = { k: 1, low: 0 };
 export const clay = (L, c, h = 0.06, k = 0.1) => { h *= DET.k; k = Math.max(k, 0.0005); L = L.flat(9).filter(Boolean); const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9], pad = h * 2 + k * 0.5; for (const o of L) if (!o.not) { const a = o.a; for (let q = 0; q < 3; q++) { let m, M; if (o.t === 0) { m = a[q] - (a[3 + q] ?? a[3]); M = a[q] + (a[3 + q] ?? a[3]); } else if (o.t === 1) { const r = Math.max(a[6], a[7] ?? 0); m = Math.min(a[q], a[q + 3]) - r; M = Math.max(a[q], a[q + 3]) + r; } else { m = a[q] - a[3 + q] / 2; M = a[q] + a[3 + q] / 2; } lo[q] = Math.min(lo[q], m - pad); hi[q] = Math.max(hi[q], M + pad); } }
   const f = (x, y, z) => { let d = 1e9; for (const o of L) { const e = dist(o, x, y, z); if (o.not) { const g = Math.max(0, k * 0.5 - Math.abs(d + e)) / (k * 0.5); d = Math.max(d, -e) + g * g * k * 0.125; } else { const g = Math.max(0, k - Math.abs(d - e)) / k; d = Math.min(d, e) - g * g * k * 0.25; } } return d; };
-  const nx = Math.ceil((hi[0] - lo[0]) / h) + 1, ny = Math.ceil((hi[1] - lo[1]) / h) + 1, nz = Math.ceil((hi[2] - lo[2]) / h) + 1, D = new Float32Array(nx * ny * nz), id = (i, j, l) => (l * ny + j) * nx + i; for (let l = 0; l < nz; l++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) D[id(i, j, l)] = f(lo[0] + i * h, lo[1] + j * h, lo[2] + l * h);
+  const nx = Math.ceil((hi[0] - lo[0]) / h) + 1, ny = Math.ceil((hi[1] - lo[1]) / h) + 1, nz = Math.ceil((hi[2] - lo[2]) / h) + 1, D = new Float32Array(nx * ny * nz), id = (i, j, l) => (l * ny + j) * nx + i; 
+  // блоки 4×4×4 далеко от поверхности не считаем поточечно: хватает знака
+  const far = h * 4.9 + k * 0.5; for (let l = 0; l < nz; l += 4) for (let j = 0; j < ny; j += 4) for (let i = 0; i < nx; i += 4) { const c0 = f(lo[0] + (i + 1.5) * h, lo[1] + (j + 1.5) * h, lo[2] + (l + 1.5) * h), out = !DET.full && Math.abs(c0) > far, l1 = Math.min(nz, l + 4), j1 = Math.min(ny, j + 4), i1 = Math.min(nx, i + 4); for (let z = l; z < l1; z++) for (let y = j; y < j1; y++) for (let x = i; x < i1; x++) D[id(x, y, z)] = out ? c0 : f(lo[0] + x * h, lo[1] + y * h, lo[2] + z * h); }
   const VI = new Int32Array(D.length).fill(-1), P = [], N = [], I = [], ED = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]], e = h * 0.5;
   for (let l = 0; l < nz - 1; l++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) { const v = []; let s = 0; for (let q = 0; q < 8; q++) { const d = D[id(i + (q & 1), j + ((q >> 1) & 1), l + (q >> 2))]; v.push(d); if (d < 0) s++; } if (!s || s === 8) continue; let x = 0, y = 0, z = 0, n = 0; for (const [a, b] of ED) if (v[a] < 0 !== v[b] < 0) { const t = v[a] / (v[a] - v[b]); x += (a & 1) + ((b & 1) - (a & 1)) * t; y += ((a >> 1) & 1) + (((b >> 1) & 1) - ((a >> 1) & 1)) * t; z += (a >> 2) + ((b >> 2) - (a >> 2)) * t; n++; }
     x = lo[0] + (i + x / n) * h; y = lo[1] + (j + y / n) * h; z = lo[2] + (l + z / n) * h; const gx = f(x + e, y, z) - f(x - e, y, z), gy = f(x, y + e, z) - f(x, y - e, z), gz = f(x, y, z + e) - f(x, y, z - e), m = Math.hypot(gx, gy, gz) || 1, d = f(x, y, z); VI[id(i, j, l)] = P.length / 3; P.push(x - (gx / m) * d, y - (gy / m) * d, z - (gz / m) * d); N.push(gx / m, gy / m, gz / m); }
@@ -82,6 +84,10 @@ const see = (s) => { s.uniforms.uSee = SEE; s.uniforms.uRim = RIM; s.vertexShade
   .replace("#include <opaque_fragment>", "{ float f = 1. - saturate(dot(normalize(vSee), -normal)); outgoingLight += diffuseColor.rgb * uRim * f * f * f * 2.2 + vec3(uRim * .35) * f * f * f * f; }\n#include <opaque_fragment>"); };
 // матовый винил: мягкий блик и светлая кромка
 export const toon = (o = {}) => { const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.62, metalness: 0, ...o }); m.onBeforeCompile = see; return m; };
+export const WIND = { value: 0 };
+// крона и трава качаются на ветру, чем выше — тем сильнее
+export const toonW = (o = {}) => { const m = toon(o), f = m.onBeforeCompile; m.onBeforeCompile = (s, r) => { f(s, r); s.uniforms.uWind = WIND; s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nuniform float uWind;").replace("#include <begin_vertex>", "#include <begin_vertex>\n#ifdef USE_INSTANCING\n{ float h = transformed.y, a = uWind + instanceMatrix[3].x * .13 + instanceMatrix[3].z * .17; float k = min(h * h * .0032, .05 + h * .018); transformed.x += (sin(a * 1.3) + .5 * sin(a * 3.1 + transformed.z)) * k; transformed.z += cos(a * 1.1 + transformed.x) * k * .7; }\n#endif"); }; m.customProgramCacheKey = () => "toonW"; return m; };
+export const MATW = toonW();
 export const MAT = toon(), FLASH = new THREE.MeshBasicMaterial({ color: "#ffffff" });
 export const LINE = null, LINE2 = null, LINE3 = null;
 export const mesh = (g, mat = MAT, line, shadow = true) => { const m = new THREE.Mesh(g, mat); m.castShadow = shadow; m.receiveShadow = true; return m; };

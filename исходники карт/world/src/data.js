@@ -1,9 +1,11 @@
-// Вещи, рецепты, зомби, задания. Валюта игры — жемчуг (Пхукет — жемчужина Андаманского моря), с Dacha Coins не связана
+// Вещи, рецепты, стройка, транспорт, зомби, задания. Жемчуг — игровая валюта для дома и лавок, Dacha Coins — общие с приложением
 export const RES = {
   wood: ["Дерево", "Падает с деревьев и пальм"], leaf: ["Пальмовый лист", "Падает с пальм"], bamboo: ["Бамбук", "Растёт рощами у дорог"], stone: ["Камень", "Бей по валунам"], shell: ["Ракушка", "Лежат на пляжах"],
   cloth: ["Тряпка", "Падает с зомби"], scrap: ["Железка", "Кучи хлама и зомби в городах"], slime: ["Зелёнка", "Капает с зомби"], badge: ["Значок босса", "Только с боссов"],
+  plank: ["Доска", "Собирается из дерева"], rope: ["Верёвка", "Плетётся из листьев"], gear: ["Шестерёнка", "Собирается из железок"], seed: ["Семена", "В траве, гнёздах и у Тётушки Нок"], rod: ["Удочка", "Рыбачь у любой воды"],
 };
-export const FOOD = { coconut: ["Кокос", "+25 здоровья", 25], mango: ["Манго", "+35 здоровья", 35], padthai: ["Пад тай", "+90 здоровья", 90], shash: ["Шашлык", "+160 здоровья", 160], tom: ["Том ям", "Полное здоровье", 9999] };
+// еда: [название, подпись, здоровье, сытость, вода]
+export const FOOD = { water: ["Вода", "Утоляет жажду", 0, 0, 60], coconut: ["Кокос", "И попить, и поесть", 10, 12, 35], mango: ["Манго", "Сладкий перекус", 12, 20, 10], egg: ["Яйцо", "Берут у куриц", 8, 14, 0], fish: ["Сырая рыба", "Лучше пожарить на костре", 2, 10, 0], meatcan: ["Тушёнка", "Из старых запасов", 20, 42, 0], fish2: ["Жареная рыба", "Сытный ужин с моря", 45, 50, 0], padthai: ["Пад тай", "Еда на полдня", 90, 65, 15], shash: ["Шашлык", "Главное блюдо Дачи", 160, 90, 0], tom: ["Том ям", "Полное здоровье", 9999, 60, 60] };
 // dmg урон, cd пауза между ударами, r дальность; shot — кидает
 export const WEAP = {
   fist: { n: "Кулаки", d: "Всегда с собой", dmg: 6, cd: 0.42, r: 2.1 },
@@ -29,14 +31,32 @@ export const DECO = {
 };
 export const FINDS = Object.keys(DECO).filter((k) => DECO[k][2] && DECO[k][2] < 9);
 export const RECIPES = [
+  { id: "plank", lv: 1, need: { wood: 2 } }, { id: "rope", lv: 1, need: { leaf: 3 } }, { id: "gear", lv: 3, need: { scrap: 4 } }, { id: "rod", lv: 1, need: { bamboo: 3, rope: 1 } },
   { id: "slap", lv: 1, need: { cloth: 2, leaf: 2 } }, { id: "broom", lv: 1, need: { bamboo: 3, leaf: 4 } }, { id: "shovel", lv: 2, need: { wood: 6, stone: 4 } }, { id: "axe", lv: 3, need: { wood: 6, stone: 6, cloth: 2 } }, { id: "pick", lv: 3, need: { bamboo: 4, stone: 8, scrap: 2 } }, { id: "volley", lv: 4, need: { cloth: 8, slime: 4 } },
   { id: "oar", lv: 5, need: { wood: 14, shell: 6 } }, { id: "spear", lv: 7, need: { bamboo: 14, scrap: 6, cloth: 4 } }, { id: "coco", lv: 9, need: { scrap: 16, coconut: 8, badge: 1 } }, { id: "board", lv: 12, need: { wood: 30, cloth: 12, slime: 12, badge: 2 } }, { id: "gold", lv: 16, need: { scrap: 40, shell: 30, badge: 6 } },
-  { id: "padthai", lv: 1, need: { coconut: 1, mango: 1, leaf: 1 } }, { id: "shash", lv: 5, need: { wood: 3, bamboo: 2, mango: 2 } }, { id: "tom", lv: 9, need: { coconut: 3, mango: 2, shell: 3 } },
+  { id: "fish2", lv: 1, need: { fish: 1 } }, { id: "padthai", lv: 1, need: { egg: 1, mango: 1, fish: 1 } }, { id: "shash", lv: 5, need: { meatcan: 2, bamboo: 2, mango: 1 } }, { id: "tom", lv: 9, need: { fish: 2, coconut: 2, shell: 2 } },
   { id: "chair", lv: 1, need: { wood: 4, cloth: 2 } }, { id: "table", lv: 1, need: { wood: 6 } }, { id: "fence", lv: 1, need: { bamboo: 3 } }, { id: "lamp", lv: 2, need: { bamboo: 2, slime: 2 } }, { id: "pot", lv: 2, need: { leaf: 4, stone: 3 } }, { id: "hammock", lv: 3, need: { cloth: 6, bamboo: 4 } }, { id: "flag", lv: 3, need: { cloth: 6, wood: 3 } }, { id: "bbq", lv: 4, need: { stone: 10, scrap: 4 } }, { id: "tree", lv: 4, need: { leaf: 20, shell: 8, slime: 4 } }, { id: "sofa", lv: 6, need: { wood: 10, cloth: 12 } }, { id: "net", lv: 6, need: { bamboo: 8, cloth: 10 } }, { id: "mafia", lv: 9, need: { wood: 24, cloth: 10, badge: 1 } }, { id: "dj", lv: 12, need: { scrap: 24, slime: 14, badge: 1 } }, { id: "pool", lv: 10, need: { stone: 40, scrap: 10, shell: 12 } },
 ];
-export const SHOP = { mango: 12, padthai: 30, wood: 6, bamboo: 7, stone: 7, cloth: 10, scrap: 16, broom: 90, volley: 240, duck: 180, gnome: 200, sign: 260, scooter: 600 };
-export const SELL = { wood: 1, leaf: 1, bamboo: 1, stone: 1, shell: 3, cloth: 2, scrap: 4, slime: 3, coconut: 2, mango: 3, badge: 60 };
-export const HOUSE = [null, { n: "Шалаш", cozy: 5 }, { n: "Бунгало", cozy: 25, need: { wood: 30, leaf: 30, bamboo: 15 }, pearl: 150, lv: 3 }, { n: "Дом с террасой", cozy: 60, need: { wood: 80, stone: 60, cloth: 25 }, pearl: 700, lv: 7 }, { n: "Вилла", cozy: 140, need: { wood: 180, stone: 180, scrap: 60, badge: 4 }, pearl: 2500, lv: 13 }];
+export const SHOP = { water: 5, mango: 10, meatcan: 18, padthai: 34, seed: 8, wood: 6, bamboo: 7, stone: 7, cloth: 10, scrap: 16, rope: 9, gear: 45, broom: 90, volley: 240, duck: 180, gnome: 200, sign: 260 };
+export const SELL = { wood: 1, leaf: 1, bamboo: 1, stone: 1, shell: 3, cloth: 2, scrap: 4, slime: 3, coconut: 2, mango: 3, fish: 6, egg: 3, badge: 60 };
+// дом растёт на выбранном месте: палатка → особняк
+export const HOUSE = [null, { n: "Палатка", cozy: 5, need: { wood: 8, leaf: 6 }, pearl: 0, lv: 1 }, { n: "Шалаш", cozy: 15, need: { wood: 25, leaf: 25, bamboo: 10 }, pearl: 60, lv: 2 }, { n: "Бунгало", cozy: 35, need: { plank: 25, rope: 10, stone: 20 }, pearl: 250, lv: 5 }, { n: "Дом с террасой", cozy: 70, need: { plank: 60, stone: 60, cloth: 25 }, pearl: 900, lv: 9 }, { n: "Вилла", cozy: 140, need: { plank: 120, stone: 150, gear: 12, badge: 3 }, pearl: 2800, lv: 14 }, { n: "Особняк", cozy: 260, need: { plank: 260, stone: 320, gear: 30, badge: 10 }, pearl: 8000, lv: 22 }];
+// постройки на участке: [название, зачем, уровень, цена, прочность]
+export const BUILD = {
+  b_fire: ["Костёр", "Готовит еду, рядом быстрее лечишься", 1, { wood: 5, stone: 4 }, 60], b_fence: ["Забор", "Держит зомби снаружи", 1, { wood: 3 }, 90], b_gate: ["Калитка", "Тебя пускает, зомби нет", 1, { wood: 4, rope: 1 }, 90],
+  b_bench: ["Верстак", "Открывает сильное оружие", 2, { wood: 10, stone: 6 }, 80], b_garden0: ["Грядка", "Посади семена и собери урожай", 2, { wood: 6, seed: 1 }, 40], b_lamp: ["Фонарь", "Светит во дворе ночью", 2, { bamboo: 3, slime: 2 }, 40], b_spikes: ["Шипы", "Ранят зомби, которые наступят", 3, { bamboo: 6, rope: 1 }, 70],
+  b_well: ["Колодец", "Вода без ограничений", 4, { stone: 24, rope: 4 }, 200], b_chest: ["Сундук", "Раз в день в нём припасы и монеты", 4, { plank: 8, scrap: 4 }, 120], b_tower: ["Кокосовая башня", "Сама стреляет по зомби", 6, { plank: 14, rope: 6, coconut: 8, gear: 2 }, 180], b_garage: ["Гараж", "Твой транспорт стоит дома", 7, { plank: 24, stone: 20, gear: 4 }, 260],
+};
+// транспорт: price — Dacha Coins, top — скорость, off — скорость вне дороги, dmg — удар по зомби
+export const VEH = {
+  bike: { n: "Велосипед", d: "Подарок тренера, тихий и лёгкий", price: 60, top: 11, acc: 9, turn: 2.9, off: 0.85, rad: 0.7, dmg: 0.5 }, scooter: { n: "Скутер", d: "Главный транспорт острова", price: 200, top: 17, acc: 12, turn: 2.6, off: 0.7, rad: 0.75, dmg: 0.8 },
+  tuktuk: { n: "Тук-тук", d: "Неспешный, зато с характером", price: 450, top: 17, acc: 10, turn: 2.1, off: 0.7, rad: 1.35, dmg: 1.3, box: 1 }, buggy: { n: "Багги", d: "Едет по песку и холмам как по шоссе", price: 700, top: 23, acc: 15, turn: 2.2, off: 0.97, rad: 1.4, dmg: 1.6, box: 1 },
+  boat: { n: "Длиннохвостая лодка", d: "Ходит по морю вокруг острова", price: 800, top: 21, acc: 8, turn: 1.6, off: 1, rad: 1.6, dmg: 1, sea: 1, box: 1 }, pickup: { n: "Пикап", d: "Сносит зомби толпами", price: 900, top: 22, acc: 11, turn: 1.9, off: 0.88, rad: 1.6, dmg: 2.4, box: 1 }, sport: { n: "Спорткар", d: "Самый быстрый на острове", price: 1800, top: 34, acc: 19, turn: 1.9, off: 0.55, rad: 1.5, dmg: 1.8, box: 1 },
+};
+export const PETS = { cat: "Кошка", dog: "Собака" };
+export const BEAST = { chicken: "Курица", cat: "Кошка", dog: "Собака", monkey: "Обезьяна", buffalo: "Буйвол", elephant: "Слон", monitor: "Варан", crab: "Краб", seagull: "Чайка", turtle: "Черепаха", butterfly: "Бабочка" };
+// задания дня: за каждое — Dacha Coins
+export const TASKS = [["kill", null, 25, "Разгони зомби"], ["get", "wood", 40, "Собери дерево"], ["get", "stone", 25, "Собери камень"], ["fish", null, 3, "Поймай рыбу"], ["nest", null, 1, "Разрушь гнездо зомби"], ["wavec", null, 5, "Пройди волны во дворах"], ["night", null, 1, "Переживи ночь"], ["drive", null, 2500, "Проедь на транспорте, метров"], ["dig", null, 4, "Раскопай красные кресты"], ["feed", null, 3, "Покорми животных"], ["cook", null, 3, "Приготовь еду на костре"], ["boss", null, 1, "Победи любого босса"], ["ram", null, 12, "Сбей зомби транспортом"]];
 // зомби: hp, dmg, скорость, жемчуг, вид
 export const ZOMB = {
   dacha: { n: "Дачный зомби", hp: 26, dmg: 7, sp: 2.7, pearl: 3, xp: 6 },
@@ -63,21 +83,27 @@ export const NPC = {
 };
 // сюжет: по шагам, чтобы новичок не потерялся
 export const STORY = [
-  { t: "Поговори с Тренером Мячом на пляже Найхарн", k: "talk", v: "coach", rw: { pearl: 15 } },
-  { t: "Добудь дерево: бей по пальмам и деревьям", k: "get", v: "wood", n: 6, rw: { cloth: 4, bamboo: 4 } },
-  { t: "Собери веник в мастерской", k: "craft", v: "broom", rw: { pearl: 20 }, give: { leaf: 4 } },
-  { t: "Разгони зомби на пляже", k: "kill", n: 6, rw: { pearl: 40, wood: 6 } },
-  { t: "Собери шезлонг в мастерской", k: "craft", v: "chair", rw: { pearl: 20 } },
-  { t: "Поставь шезлонг у себя на участке", k: "place", rw: { gnome: 1, pearl: 30 } },
-  { t: "Зачисти двор: продержись 3 волны", k: "wave", n: 3, rw: { pearl: 80, scrap: 4 } },
-  { t: "Поговори с Капитаном Сомом на пирсе Чалонг", k: "talk", v: "cap", rw: { padthai: 3 } },
-  { t: "Победи Краба-Риелтора на пирсе Чалонг", k: "boss", v: "crab", rw: { pearl: 150, badge: 1 } },
-  { t: "Построй бунгало вместо шалаша", k: "house", n: 2, rw: { hammock: 1, pearl: 100 } },
-  { t: "Найди Тётушку Нок в Старом городе", k: "talk", v: "nok", rw: { pearl: 100 } },
+  { t: "Поговори с Тренером Мячом на пляже Найхарн", k: "talk", v: "coach", rw: { pearl: 20, water: 2 } },
+  { t: "Добудь дерево: бей по пальмам и деревьям", k: "get", v: "wood", n: 8, rw: { leaf: 8, cloth: 4, bamboo: 4 } },
+  { t: "Выбери место и поставь палатку: кнопка «Строить»", k: "plot", rw: { v_bike: 1, pearl: 30 } },
+  { t: "Собери веник: кнопка «Собрать»", k: "craft", v: "broom", rw: { pearl: 20 }, give: { leaf: 6, bamboo: 3 } },
+  { t: "Разгони зомби вокруг", k: "kill", n: 6, rw: { pearl: 40, fish: 2, stone: 4 } },
+  { t: "Поставь у дома костёр", k: "build", v: "b_fire", rw: { mango: 2, pearl: 20 }, give: { wood: 5, stone: 4 } },
+  { t: "Пожарь рыбу у костра и поешь", k: "eat", v: "fish2", rw: { wood: 12, pearl: 30 }, give: { fish: 1 } },
+  { t: "Огороди дом: поставь 4 секции забора", k: "build", v: "b_fence", n: 4, rw: { rope: 3, pearl: 40 }, give: { wood: 12 } },
+  { t: "Проедь на велосипеде 400 метров", k: "drive", n: 400, rw: { pearl: 40, seed: 3 } },
+  { t: "Зачисти заражённый двор: продержись 3 волны", k: "wave", n: 3, rw: { pearl: 80, scrap: 6 } },
+  { t: "Перестрой палатку в шалаш", k: "house", n: 2, rw: { hammock: 1, pearl: 100 } },
+  { t: "Поговори с Капитаном Сомом на пирсе Чалонг", k: "talk", v: "cap", rw: { padthai: 3, rod: 1 } },
+  { t: "Победи Краба-Риелтора на пирсе Чалонг", k: "boss", v: "crab", rw: { pearl: 150, badge: 1, gear: 2 } },
+  { t: "Найди и разрушь гнездо зомби", k: "nest", rw: { pearl: 120, gear: 2 } },
+  { t: "Построй бунгало", k: "house", n: 3, rw: { lamp: 2, pearl: 150 } },
+  { t: "Найди Тётушку Нок в Старом городе", k: "talk", v: "nok", rw: { pearl: 100, seed: 5 } },
   { t: "Победи Дона Гниляка у кафе в Кату", k: "boss", v: "don", rw: { mafia: 1, pearl: 250 } },
   { t: "Победи Диджея Тухляка в Патонге", k: "boss", v: "dj", rw: { pearl: 400, badge: 2 } },
   { t: "Доберись до Аэропорта HKT", k: "visit", v: "airport", rw: { ticket: 1, pearl: 200 } },
   { t: "Победи Кокосового короля в джунглях", k: "boss", v: "king", rw: { globe: 1, pearl: 800 } },
+  { t: "Построй особняк", k: "house", n: 6, rw: { pearl: 2000, badge: 5 } },
 ];
-export const nameOf = (k) => k === "pearl" ? "Жемчуг" : k === "scooter" ? "Скутер" : (RES[k] || FOOD[k] || DECO[k])?.[0] || WEAP[k]?.n || k;
+export const nameOf = (k) => k === "pearl" ? "Жемчуг" : k === "coin" ? "Dacha Coins" : k.startsWith("v_") ? VEH[k.slice(2)].n : (RES[k] || FOOD[k] || DECO[k] || BUILD[k])?.[0] || WEAP[k]?.n || k;
 export const xpNeed = (l) => Math.round(40 * Math.pow(l, 1.45));
