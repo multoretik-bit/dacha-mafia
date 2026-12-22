@@ -12,12 +12,20 @@ export const WEAP = {
   slap: { n: "Сланец", d: "Быстрый и обидный", dmg: 9, cd: 0.34, r: 2.3 },
   broom: { n: "Веник", d: "Бьёт широко, задевает толпу", dmg: 11, cd: 0.5, r: 2.8, wide: 1 },
   shovel: { n: "Дачная лопата", d: "Классика любой дачи", dmg: 17, cd: 0.56, r: 2.7 },
-  volley: { n: "Волейбольный мяч", d: "Подача издалека", dmg: 14, cd: 0.62, shot: 15 },
+  rock: { n: "Камень", d: "Подбери под ногами и кинь. Сбивает дачников с ног", dmg: 10, cd: 0.5, shot: 16, ammo: "stone", g: "stone", s: 0.55, stun: 1 },
+  pan: { n: "Сковородка", d: "Звонкая, отбрасывает", dmg: 14, cd: 0.5, r: 2.5, push: 1.7 },
+  volley: { n: "Волейбольный мяч", d: "Подача издалека", dmg: 14, cd: 0.62, shot: 15, g: "volley" },
+  sling: { n: "Рогатка", d: "Стреляет камнями далеко и быстро", dmg: 17, cd: 0.36, shot: 21, sp: 26, ammo: "stone", g: "stone", s: 0.42, stun: 1 },
+  blast: { n: "Водяной бластер", d: "Поливает очередью", dmg: 8, cd: 0.16, shot: 14, sp: 24, g: "drop", s: 0.5, coin: 400 },
+  swordf: { n: "Рыба-меч", d: "Свежая, острая, немного удивлена", dmg: 26, cd: 0.4, r: 3.2, coin: 250 },
   axe: { n: "Топор", d: "Дерево добывает втрое быстрее", dmg: 21, cd: 0.6, r: 2.5, tree: 3 },
   pick: { n: "Кирка", d: "Камень и хлам втрое быстрее", dmg: 21, cd: 0.62, r: 2.5, rock: 3 },
   oar: { n: "Весло", d: "Далеко достаёт", dmg: 28, cd: 0.6, r: 3.4, wide: 1 },
   spear: { n: "Бамбуковое копьё", d: "Самый длинный удар", dmg: 34, cd: 0.52, r: 3.9 },
-  coco: { n: "Кокосомёт", d: "Кидает кокосы, попадает по площади", dmg: 38, cd: 0.7, shot: 17, boom: 2.6 },
+  coco: { n: "Кокосомёт", d: "Кидает кокосы, попадает по площади", dmg: 38, cd: 0.7, shot: 17, boom: 2.6, g: "coconut" },
+  durian: { n: "Дуриан", d: "Взрывается колючками и запахом", dmg: 30, cd: 0.9, shot: 14, boom: 3.2, g: "durian", s: 0.8 },
+  guitar: { n: "Электрогитара", d: "Один аккорд сносит всю толпу", dmg: 46, cd: 0.7, r: 3.2, wide: 1, push: 2.4, coin: 700 },
+  melon: { n: "Арбузная базука", d: "Арбуз прилетает и взрывается", dmg: 58, cd: 1, shot: 20, sp: 22, boom: 4, g: "wmelon", s: 0.8, coin: 1200 },
   board: { n: "Доска для сёрфа", d: "Тяжёлая, отбрасывает далеко", dmg: 62, cd: 0.85, r: 3.3, wide: 1, push: 2 },
   gold: { n: "Золотой сланец", d: "Легенда Пхукета", dmg: 78, cd: 0.32, r: 2.7 },
 };
@@ -32,7 +40,7 @@ export const DECO = {
 export const FINDS = Object.keys(DECO).filter((k) => DECO[k][2] && DECO[k][2] < 9);
 export const RECIPES = [
   { id: "plank", lv: 1, need: { wood: 2 } }, { id: "rope", lv: 1, need: { leaf: 3 } }, { id: "gear", lv: 3, need: { scrap: 4 } }, { id: "rod", lv: 1, need: { bamboo: 3, rope: 1 } },
-  { id: "slap", lv: 1, need: { cloth: 2, leaf: 2 } }, { id: "broom", lv: 1, need: { bamboo: 3, leaf: 4 } }, { id: "shovel", lv: 2, need: { wood: 6, stone: 4 } }, { id: "axe", lv: 3, need: { wood: 6, stone: 6, cloth: 2 } }, { id: "pick", lv: 3, need: { bamboo: 4, stone: 8, scrap: 2 } }, { id: "volley", lv: 4, need: { cloth: 8, slime: 4 } },
+  { id: "slap", lv: 1, need: { cloth: 2, leaf: 2 } }, { id: "broom", lv: 1, need: { bamboo: 3, leaf: 4 } }, { id: "shovel", lv: 2, need: { wood: 6, stone: 4 } }, { id: "pan", lv: 2, need: { scrap: 4, wood: 2 } }, { id: "sling", lv: 3, need: { wood: 4, rope: 2, cloth: 2 } }, { id: "durian", lv: 6, need: { coconut: 6, scrap: 6, slime: 6 } }, { id: "axe", lv: 3, need: { wood: 6, stone: 6, cloth: 2 } }, { id: "pick", lv: 3, need: { bamboo: 4, stone: 8, scrap: 2 } }, { id: "volley", lv: 4, need: { cloth: 8, slime: 4 } },
   { id: "oar", lv: 5, need: { wood: 14, shell: 6 } }, { id: "spear", lv: 7, need: { bamboo: 14, scrap: 6, cloth: 4 } }, { id: "coco", lv: 9, need: { scrap: 16, coconut: 8, badge: 1 } }, { id: "board", lv: 12, need: { wood: 30, cloth: 12, slime: 12, badge: 2 } }, { id: "gold", lv: 16, need: { scrap: 40, shell: 30, badge: 6 } },
   { id: "fish2", lv: 1, need: { fish: 1 } }, { id: "padthai", lv: 1, need: { egg: 1, mango: 1, fish: 1 } }, { id: "shash", lv: 5, need: { meatcan: 2, bamboo: 2, mango: 1 } }, { id: "tom", lv: 9, need: { fish: 2, coconut: 2, shell: 2 } },
   { id: "chair", lv: 1, need: { wood: 4, cloth: 2 } }, { id: "table", lv: 1, need: { wood: 6 } }, { id: "fence", lv: 1, need: { bamboo: 3 } }, { id: "lamp", lv: 2, need: { bamboo: 2, slime: 2 } }, { id: "pot", lv: 2, need: { leaf: 4, stone: 3 } }, { id: "hammock", lv: 3, need: { cloth: 6, bamboo: 4 } }, { id: "flag", lv: 3, need: { cloth: 6, wood: 3 } }, { id: "bbq", lv: 4, need: { stone: 10, scrap: 4 } }, { id: "tree", lv: 4, need: { leaf: 20, shell: 8, slime: 4 } }, { id: "sofa", lv: 6, need: { wood: 10, cloth: 12 } }, { id: "net", lv: 6, need: { bamboo: 8, cloth: 10 } }, { id: "mafia", lv: 9, need: { wood: 24, cloth: 10, badge: 1 } }, { id: "dj", lv: 12, need: { scrap: 24, slime: 14, badge: 1 } }, { id: "pool", lv: 10, need: { stone: 40, scrap: 10, shell: 12 } },
@@ -54,6 +62,11 @@ export const VEH = {
   bike: { n: "Велосипед", d: "Подарок тренера, тихий и лёгкий", price: 60, top: 11, acc: 9, turn: 2.9, off: 0.85, rad: 0.7, dmg: 0.5 }, scooter: { n: "Скутер", d: "Главный транспорт острова", price: 200, top: 17, acc: 12, turn: 2.6, off: 0.7, rad: 0.75, dmg: 0.8 },
   tuktuk: { n: "Тук-тук", d: "Неспешный, зато с характером", price: 450, top: 17, acc: 10, turn: 2.1, off: 0.7, rad: 1.35, dmg: 1.3, box: 1 }, buggy: { n: "Багги", d: "Едет по песку и холмам как по шоссе", price: 700, top: 23, acc: 15, turn: 2.2, off: 0.97, rad: 1.4, dmg: 1.6, box: 1 },
   boat: { n: "Длиннохвостая лодка", d: "Ходит по морю вокруг острова", price: 800, top: 21, acc: 8, turn: 1.6, off: 1, rad: 1.6, dmg: 1, sea: 1, box: 1 }, pickup: { n: "Пикап", d: "Сносит зомби толпами", price: 900, top: 22, acc: 11, turn: 1.9, off: 0.88, rad: 1.6, dmg: 2.4, box: 1 }, sport: { n: "Спорткар", d: "Самый быстрый на острове", price: 1800, top: 34, acc: 19, turn: 1.9, off: 0.55, rad: 1.5, dmg: 1.8, box: 1 },
+  trol: { n: "Тележка с ракетой", d: "Кнопка удара включает ракету", price: 150, top: 19, acc: 13, turn: 2.6, off: 0.6, rad: 0.95, dmg: 1, box: 1, gun: { k: "boost", cd: 2.2 } }, tub: { n: "Ванна на колёсах", d: "Стреляет надувными фламинго", price: 350, top: 16, acc: 11, turn: 2.4, off: 0.7, rad: 1.2, dmg: 1.1, box: 1, gun: { k: "shell", g: "duck", dmg: 16, cd: 0.42, r: 18, y: 1.5, s: 0.4 } },
+  flam: { n: "Огромный фламинго", d: "Скачет по суше и плывёт по морю", price: 600, top: 17, acc: 10, turn: 2.2, off: 0.9, rad: 1.6, dmg: 1.2, box: 1, amph: 1 }, tank: { n: "Кокосовый танк", d: "Стреляет кокосами, его не перевернуть", price: 2500, top: 13, acc: 9, turn: 1.8, off: 0.95, rad: 1.8, dmg: 4, box: 1, gun: { k: "shell", g: "coconut", dmg: 70, boom: 4, cd: 1.3, r: 26, y: 1.75, s: 1 } },
+  plane: { n: "Кукурузник", d: "Взлетает с разгона, кнопка удара сбрасывает арбузы", price: 3000, top: 34, acc: 12, turn: 1.5, off: 1, rad: 1.7, dmg: 1.5, box: 1, air: 1, gun: { k: "drop", g: "wmelon", dmg: 60, boom: 4.5, cd: 0.5, s: 1.1 } }, ufo: { n: "Летающая тарелка", d: "Летит над всем, луч бьёт вниз", price: 5000, top: 26, acc: 18, turn: 3, off: 1, rad: 1.8, dmg: 1.4, box: 1, air: 2, gun: { k: "beam", dmg: 34, boom: 3.4, cd: 0.8 } },
+  // чужой транспорт с дороги: купить нельзя, только угнать на время
+  grab: { n: "Мопед курьера", npc: 1, top: 17, acc: 12, turn: 2.6, off: 0.7, rad: 0.8, dmg: 0.8 }, bigbike: { n: "Мотоцикл", npc: 1, top: 26, acc: 17, turn: 2.1, off: 0.55, rad: 0.8, dmg: 1 }, saleng: { n: "Мопед с коляской", npc: 1, top: 13, acc: 9, turn: 2, off: 0.7, rad: 1.25, dmg: 1.1, box: 1 }, songthaew: { n: "Сонгтео", npc: 1, top: 18, acc: 8, turn: 1.6, off: 0.75, rad: 1.65, dmg: 2.2, box: 1 },
 };
 export const PETS = { cat: "Кошка", dog: "Собака" };
 export const BEAST = { chicken: "Курица", cat: "Кошка", dog: "Собака", monkey: "Обезьяна", buffalo: "Буйвол", elephant: "Слон", monitor: "Варан", crab: "Краб", seagull: "Чайка", turtle: "Черепаха", butterfly: "Бабочка" };
