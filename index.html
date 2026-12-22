@@ -6607,7 +6607,7 @@ html.ui3 #hubOnline > .dw-card { margin: 0 0 20px; }
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261222142124"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261222144501"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -17746,18 +17746,21 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
     haptic("tap"); live.u3o = u3NightOpen(alive()) === h.dataset.hnopen ? "none" : h.dataset.hnopen; drawConsole(); });
   u3Warm(); u3Words(true); { const x = $("goList")?.querySelector("span"); if (x) x.textContent = "Все даты"; }
   /* ---------- 22.12 Dacha World: игра на острове. Пока видят @tivishka и те, кому он открыл (dw_on) ---------- */
-  const DW_V="4"; const DWG = { on: false, ask: 0, g: null, busy: false };
+  const DW_V="5"; const DWG = { on: false, ask: 0, g: null, busy: false };
   const dwCan = () => !!me && (canGrant || DWG.on);
   const dwCard = () => { const box = $("hubOnline"); if (!box || !u3On() || !me) return; box.querySelector(".dw-card")?.remove();
     if (dwCan()) box.insertAdjacentHTML("afterbegin", `<button class="dw-card" type="button" data-dw><img src="world/icon.webp?v=${DW_V}" alt="" draggable="false"><b>Dacha World</b><small>Домик на Пхукете, дачные зомби и друзья рядом</small><i>Играть</i></button>`);
     else if (sb && Date.now() - DWG.ask > 60000) { DWG.ask = Date.now(); sb.rpc("dw_on").then(({ data }) => { if (data === true) { DWG.on = true; dwCard(); } }, () => {}); } };
-  const dwOpen = async (from) => { if (DWG.g || DWG.busy || !dwCan()) return; DWG.busy = true; haptic("medium");
+  // на компьютере игра сразу во весь экран: в Телеграме — его командой, в браузере — обычной
+  const dwPC = matchMedia("(hover:hover) and (pointer:fine)").matches, dwFull = { mine: false, on: () => !!(tg?.isFullscreen || document.fullscreenElement),
+    set(v) { try { if (inTG && tg?.isVersionAtLeast?.("8.0") && tg.requestFullscreen) { if (v !== !!tg.isFullscreen) v ? tg.requestFullscreen() : tg.exitFullscreen(); } else if (v) document.fullscreenElement || document.documentElement.requestFullscreen?.()?.catch?.(() => {}); else if (document.fullscreenElement) document.exitFullscreen()?.catch?.(() => {}); } catch {} }, toggle() { const v = !this.on(); this.mine = v; this.set(v); } };
+  const dwOpen = async (from) => { if (DWG.g || DWG.busy || !dwCan()) return; DWG.busy = true; haptic("medium"); if (dwPC && !dwFull.on()) { dwFull.mine = true; dwFull.set(true); }
     // жёлтое поле с ромбами раскрывается из карточки, под ним подгружается игра
     const r = from?.getBoundingClientRect(), v = document.createElement("div"); v.className = "dw-go"; v.style.setProperty("--x", (r ? r.left + r.width / 2 : innerWidth / 2) + "px"); v.style.setProperty("--y", (r ? r.top + r.height / 2 : innerHeight / 2) + "px");
     v.innerHTML = `<img src="world/logo.webp" alt="Dacha World">`; document.body.append(v);
-    const done = () => { DWG.g = null; window.__dw = null; try { coinsChanged(); } catch {} try { if (inTG && (S.view === "hub" || document.documentElement.classList.contains("u3-root"))) tg?.BackButton?.hide(); } catch {} try { if (updateReady) applyUpdate(); } catch {} };
+    const done = () => { DWG.g = null; window.__dw = null; try { coinsChanged(); } catch {} if (dwFull.mine) { dwFull.mine = false; if (dwFull.on()) dwFull.set(false); } try { if (inTG && (S.view === "hub" || document.documentElement.classList.contains("u3-root"))) tg?.BackButton?.hide(); } catch {} try { if (updateReady) applyUpdate(); } catch {} };
     try { const [m] = await Promise.all([import("./world/world.js?v=" + DW_V), new Promise((ok) => setTimeout(ok, 620))]);
-      const p = m.open({ sb, me: { id: me.id, nick: me.nick, tg_photo: me.tg_photo }, esc, haptic, logo: "logo-dacha-hub.webp", onClose: done, onError: (e) => console.warn("dw", e),
+      const p = m.open({ sb, me: { id: me.id, nick: me.nick, tg_photo: me.tg_photo }, esc, haptic, logo: "logo-dacha-hub.webp", full: dwPC ? dwFull : null, onClose: done, onError: (e) => console.warn("dw", e),
         invite: async (to) => { const { data, error } = await sb.functions.invoke("tg", { body: { action: "world_invite", to, what: "в игру Dacha World" } }); if (error || data?.error) throw error || new Error(data.error); } });
       window.__dw = DWG; try { if (inTG) tg?.BackButton?.show(); } catch {} requestAnimationFrame(() => v.remove()); DWG.g = await p; if (!document.getElementById("dw")) done();
     } catch (e) { v.remove(); done(); toast("Не открылось. Проверь интернет"); } finally { DWG.busy = false; } };

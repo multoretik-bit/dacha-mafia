@@ -39,7 +39,7 @@ export const RECIPES = [
 ];
 export const SHOP = { water: 5, mango: 10, meatcan: 18, padthai: 34, seed: 8, wood: 6, bamboo: 7, stone: 7, cloth: 10, scrap: 16, rope: 9, gear: 45, broom: 90, volley: 240, duck: 180, gnome: 200, sign: 260 };
 // что где продают, цена в жемчуге; order — доставка
-export const MENU = { seven: { water: 5, icetea: 9, toastie: 15, egg: 6, meatcan: 17, mango: 9 }, ali: { kebab: 26, shash: 62, water: 5, icetea: 9 }, food: { padthai: 32, fish2: 22, egg: 6, water: 5 }, shake: { icetea: 8, coconut: 9, mango: 8 }, order: { toastie: 21, padthai: 40, kebab: 34, icetea: 14, tom: 120 } };
+export const MENU = { seven: { water: 5, icetea: 9, toastie: 15, egg: 6, meatcan: 17, mango: 9 }, ali: { kebab: 26, shash: 62, water: 5, icetea: 9 }, food: { padthai: 32, fish2: 22, egg: 6, water: 5 }, shake: { icetea: 8, coconut: 9, mango: 8 }, order: { water: 8, toastie: 21, mango: 13, padthai: 40, kebab: 34, icetea: 14, tom: 120 } };
 export const SELL = { wood: 1, leaf: 1, bamboo: 1, stone: 1, shell: 3, cloth: 2, scrap: 4, slime: 3, coconut: 2, mango: 3, fish: 6, egg: 3, badge: 60 };
 // дом растёт на выбранном месте: палатка → особняк
 export const HOUSE = [null, { n: "Палатка", cozy: 5, need: { wood: 8, leaf: 6 }, pearl: 0, lv: 1 }, { n: "Шалаш", cozy: 15, need: { wood: 25, leaf: 25, bamboo: 10 }, pearl: 60, lv: 2 }, { n: "Бунгало", cozy: 35, need: { plank: 25, rope: 10, stone: 20 }, pearl: 250, lv: 5 }, { n: "Дом с террасой", cozy: 70, need: { plank: 60, stone: 60, cloth: 25 }, pearl: 900, lv: 9 }, { n: "Вилла", cozy: 140, need: { plank: 120, stone: 150, gear: 12, badge: 3 }, pearl: 2800, lv: 14 }, { n: "Особняк", cozy: 260, need: { plank: 260, stone: 320, gear: 30, badge: 10 }, pearl: 8000, lv: 22 }];
@@ -87,8 +87,8 @@ export const NPC = {
 export const STORY = [
   { t: "Поговори с Тренером Мячом на пляже Найхарн", k: "talk", v: "coach", rw: { pearl: 20, water: 2 } },
   { t: "Добудь дерево: бей по пальмам и деревьям", k: "get", v: "wood", n: 8, rw: { leaf: 8, cloth: 4, bamboo: 4 } },
-  { t: "Выбери место и поставь палатку: кнопка «Строить»", k: "plot", rw: { v_bike: 1, pearl: 30 } },
-  { t: "Собери веник: кнопка «Собрать»", k: "craft", v: "broom", rw: { pearl: 20 }, give: { leaf: 6, bamboo: 3 } },
+  { t: "Выбери место и поставь палатку: «Магазин», раздел «Дом»", k: "plot", rw: { v_bike: 1, pearl: 30 } },
+  { t: "Собери веник: «Магазин», раздел «Оружие»", k: "craft", v: "broom", rw: { pearl: 20 }, give: { leaf: 6, bamboo: 3 } },
   { t: "Разгони зомби вокруг", k: "kill", n: 6, rw: { pearl: 40, fish: 2, stone: 4 } },
   { t: "Поставь у дома костёр", k: "build", v: "b_fire", rw: { mango: 2, pearl: 20 }, give: { wood: 5, stone: 4 } },
   { t: "Пожарь рыбу у костра и поешь", k: "eat", v: "fish2", rw: { wood: 12, pearl: 30 }, give: { fish: 1 } },
