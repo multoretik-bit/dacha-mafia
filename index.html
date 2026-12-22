@@ -2,7 +2,9 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<style>*{touch-action:pan-x pan-y}#dw button,#dw a{touch-action:pan-x pan-y!important}#dw .dw-hud,#dw .dw-hud *,#dw canvas.c3{touch-action:none!important}#dw .dw-wm,#dw .dw-wm *{touch-action:pan-y!important}</style>
+<script>(()=>{const o={passive:false,capture:true},no=(e)=>{if(e.cancelable)e.preventDefault()};for(const t of["gesturestart","gesturechange","gestureend","dblclick"])document.addEventListener(t,no,o);document.addEventListener("touchmove",(e)=>{if(e.touches.length>1||(e.scale!==undefined&&e.scale!==1))no(e)},o);document.addEventListener("wheel",(e)=>{if(e.ctrlKey)no(e)},o);const m=document.querySelector("meta[name=viewport]"),c=m.content;let w=0;window.visualViewport&&visualViewport.addEventListener("resize",()=>{if(visualViewport.scale>1.02&&!w){w=1;m.content=c+", minimum-scale=1";setTimeout(()=>{m.content=c;w=0},350)}})})()</script>
 <meta name="theme-color" content="#FFF1C9">
 <script>
   try {
@@ -6630,7 +6632,7 @@ body:has(> #dw) > .veil, body:has(> #dw) > .shr-veil { z-index: 99994; } body:ha
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261222170305"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261222171213"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
