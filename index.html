@@ -5832,97 +5832,142 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
 .tr-closed p { margin: 0; max-width: 30ch; font: 700 15px/1.45 var(--f-body); color: #0B1B4D; }
 @media (max-width: 370px) { .tr-tl-tx { left: 14px; } .tr-tl-logo { height: 28px; } .tr-tl-tx b { font-size: 16px; } .tr-tl-tx small { font-size: 12px; } .tr-tl-tx em { min-height: 38px; padding: 0 13px; font-size: 13px; } .tr-go { font-size: 14.5px; padding: 0 12px; gap: 6px; } .tr-gifts { padding: 0 14px 0 8px; font-size: 14.5px; } .tr-bar { gap: 8px; padding: 8px 12px 10px; } .tr-kinds .tr-timg { height: 54px; } }
 @media (prefers-reduced-motion: reduce) { .tr-snow, .tr-sw, .tr-bulb, .tr-star-g, .tr-gift.me > .tr-hop, .tr-toy.new > .tr-sw, .tr-tl-art, .tr-tl-art > u, .tr-prev .tr-timg, .tr-open.op .tr-obox .tr-gimg { animation: none !important; } .tr-snow { display: none; } .tr-obox { transition: none; } .tr-open.op .tr-obox .tr-gimg { height: 96px; } .tr-card { animation: none; } }
-/* ========== 22.12 UI3: пересборка приложения в стиле логотипа (золото, ромбы, наклейки с синим контуром). Пока только у владельца: html.ui3 ========== */
-#u3Seg, .u3-kinds, .u3-games, #u3Me, #u3Turn { box-sizing: border-box; }
-html.ui3 { --o: #0B1B4D; --stk: 0 4px 0 #0B1B4D; --u3-dia: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 3 53 28 28 53 3 28z' fill='%23fff' opacity='.17'/%3E%3C/svg%3E"); }
-/* шапка: одно золото на всех экранах; только сама игра, стол и бункер остаются со своим фоном */
+/* ========== 22.12 UI3, второй вид: лента дачи. Белое и золото с ромбами, наклейки в стиле логотипа (ui3/*.webp), без рамок. Пока только у владельца: html.ui3 ========== */
+html.ui3 { --bg: #fff; --k: #0B1B4D; --b: #0A3BFF; --y: #FFC533; --mist: #F2F5FD; --lift: 0 1px 0 rgba(11,27,77,.05), 0 18px 34px -24px rgba(10,43,184,.5);
+  --dia: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 3 53 28 28 53 3 28z' fill='%23fff' opacity='.17'/%3E%3C/svg%3E");
+  --pg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M36 4 68 36 36 68 4 36z' fill='%23F4F7FE'/%3E%3C/svg%3E");
+  --fade: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='254'%3E%3Cpath d='M0 0h36v74H0z' fill='%23FFC533'/%3E%3Cpath d='M0 55.4l18.6 18.6-18.6 18.6-18.6-18.6z' fill='%23FFC533'/%3E%3Cpath d='M36 55.4l18.6 18.6-18.6 18.6-18.6-18.6z' fill='%23FFC533'/%3E%3Cpath d='M18.0 75.5l16.5 16.5-16.5 16.5-16.5-16.5z' fill='%23FFC533'/%3E%3Cpath d='M0 95.1l14.9 14.9-14.9 14.9-14.9-14.9z' fill='%23FFC533'/%3E%3Cpath d='M36 95.1l14.9 14.9-14.9 14.9-14.9-14.9z' fill='%23FFC533'/%3E%3Cpath d='M18.0 114.7l13.3 13.3-13.3 13.3-13.3-13.3z' fill='%23FFC533'/%3E%3Cpath d='M0 134.4l11.6 11.6-11.6 11.6-11.6-11.6z' fill='%23FFC533'/%3E%3Cpath d='M36 134.4l11.6 11.6-11.6 11.6-11.6-11.6z' fill='%23FFC533'/%3E%3Cpath d='M18.0 154.1l9.9 9.9-9.9 9.9-9.9-9.9z' fill='%23FFC533'/%3E%3Cpath d='M0 173.9l8.1 8.1-8.1 8.1-8.1-8.1z' fill='%23FFC533'/%3E%3Cpath d='M36 173.9l8.1 8.1-8.1 8.1-8.1-8.1z' fill='%23FFC533'/%3E%3Cpath d='M18.0 193.8l6.2 6.2-6.2 6.2-6.2-6.2z' fill='%23FFC533'/%3E%3Cpath d='M0 213.9l4.1 4.1-4.1 4.1-4.1-4.1z' fill='%23FFC533'/%3E%3Cpath d='M36 213.9l4.1 4.1-4.1 4.1-4.1-4.1z' fill='%23FFC533'/%3E%3Cpath d='M18.0 234.3l1.7 1.7-1.7 1.7-1.7-1.7z' fill='%23FFC533'/%3E%3C/svg%3E"); }
+.u3s { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
+/* фон: белый с ромбами; сверху золото, которое рассыпается ромбами */
+html.ui3 body:not(.pdark) { background: var(--pg) 50% 0 / 72px 72px, #fff !important; }
 html.ui3:not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]):not([data-v="fmplayer"]) { --sky1: #FFC533 !important; --sky2: #FFC533 !important; --sky-ink: #0B1B4D !important; }
-html.ui3:not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]) body:not(.pdark) .ground { background: var(--u3-dia) 50% 0 / 56px 56px, linear-gradient(180deg, #FFC533, #FBB21C) !important; }
-html.win.ui2.ui3:not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]) body:not(.pdark) .topbar { background: url(win/lights.svg) 50% -4px / 120px 26px repeat-x, var(--u3-dia) 50% 0 / 56px 56px, #FFC533 !important; }
-html.ui3:not(.win):not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]) body:not(.pdark) .topbar { background: var(--u3-dia) 50% 0 / 56px 56px, #FFC533 !important; }
-html.ui3:not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]) body:not(.pdark) .top-title { color: #0B1B4D !important; }
+html.ui3:not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]):not([data-v="hub"]) body:not(.pdark) .ground { height: 254px !important; border-radius: 0; background: var(--fade) 50% 0 / 36px 254px repeat-x !important; }
+html.win.ui2.ui3:not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]) body:not(.pdark) .topbar { background: url(win/lights.svg) 50% -4px / 120px 26px repeat-x, #FFC533 !important; }
+html.ui3:not(.win):not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]) body:not(.pdark) .topbar { background: #FFC533 !important; }
+html.ui3:not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]) body:not(.pdark) .top-title { color: var(--k) !important; }
 html.ui3:not([data-v="hub"]) .ground > .w-snow { display: none !important; }
-html.ui3 .back-btn { border: 2.5px solid var(--o); box-shadow: 0 3px 0 var(--o) !important; }
-html.ui3 .back-btn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--o) !important; }
-html.ui3[data-v="plans"] .back-btn, html.ui3.u3-root .back-btn { display: none; }
-html.ui3[data-v="plans"] #meBtn { display: none; }
-/* главная */
-html.ui3[data-v="hub"]:not(.dx-away) .ground { background: var(--u3-dia) 50% 0 / 56px 56px, linear-gradient(180deg, #FFC533 0 46%, #FFD666 74%, #F3F5FA 95%) !important; }
-html.ui3 #vHub > .sec-title, html.ui3 #vHub > #hubCev, html.ui3 #vHub > #hubGames, html.ui3 #goFmMini { display: none !important; }
-html.ui3:not(.dx-away) .dx-pg { color: #0B1B4D; } html.ui3:not(.dx-away) .dx-sl.cur .dx-hello { color: #0B1B4D; text-shadow: none; }
-html.ui3 .hub-top .top-cap { border: 2.5px solid var(--o); box-shadow: 0 3px 0 var(--o); }
-html.ui3 #mkTop { display: none; } html.ui3.mk-on[data-v="plans"] .topbar #mkTop { display: inline-flex; border: 2.5px solid var(--o); box-shadow: 0 3px 0 var(--o); }
-html.ui3 #mkTop:active { transform: translateY(3px); box-shadow: none; }
+html.ui3 .topbar { min-height: 66px; box-sizing: border-box; } html.ui3 .topbar .top-title { font-size: 25px !important; letter-spacing: -.03em; } html.ui3:not(.u3-root) .topbar .top-title { font-size: 20px !important; }
+html.ui3 .back-btn { background: #fff; box-shadow: none !important; } html.ui3 .back-btn:active { transform: scale(.9); }
+html.ui3[data-v="plans"] .back-btn, html.ui3.u3-root .back-btn, html.ui3[data-v="plans"] #meBtn { display: none; }
+html.ui3[data-v="hub"]:not([data-x="1"]):not([data-x="2"]):not(.dx-away) body:not(.pdark) .ground { background: var(--dia) 50% 0 / 56px 56px, linear-gradient(180deg, #FFC533 0 46%, #FFD666 74%, #fff 95%) !important; }
+/* кнопки */
+.u3-all { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 50px; margin-top: 12px; border-radius: 99px; background: #E3EAFF; color: #0B1B4D; font: 800 15.5px/1 var(--f-body); transition: transform .16s cubic-bezier(.3,1.6,.5,1); }
+.u3-all:active { transform: scale(.96); } .u3-all.blue { background: #0A3BFF; color: #fff; } .u3-all svg { width: 19px; height: 19px; }
+html.ui3 #mkTop { display: none; } html.ui3.mk-on[data-v="plans"] .topbar #mkTop { display: inline-flex; background: var(--b); color: #fff; box-shadow: none; } html.ui3 #mkTop:active { transform: scale(.95); }
 html.ui3 #mkTop .mk-n, html.ui3 #hubActs .mk-n, html.ui3 .mk2-more .mk-req, html.ui3 .mk2-more .mk-lab { display: none; }
-/* наклейки: контур и твёрдая тень у всего, что можно нажать или открыть целиком */
-html.ui3 .ha button, html.ui3 .u2r-tile, html.ui3 #vHome .mode, html.ui3 #vPlayer .mode, html.ui3 #vSport .mode { border: 2.5px solid var(--o); box-shadow: var(--stk); transition: transform .09s, box-shadow .09s; }
-html.ui3 #vHome .mode, html.ui3 #vPlayer .mode, html.ui3 #vSport .mode { border-radius: 26px; background: #fff; overflow: hidden; } html.ui3 .mode .ticket, html.ui3 .mode .ticket-in { filter: none; box-shadow: none; }
-html.ui3 .ha button:active, html.ui3 .u2r-tile:active, html.ui3 .mode:active { transform: translateY(4px); box-shadow: 0 0 0 var(--o); }
-html.ui3 .sr-l, html.ui3 .u2-set-list { border: 2.5px solid var(--o); box-shadow: none; }
-html.ui3 .sr .sr-go { background: #0A3BFF; color: #fff; }
-html.ui3 .topbar { min-height: 68px; box-sizing: border-box; } html.ui3 .topbar .top-title { font-size: 22px !important; } html.ui3:not(.u3-root) .topbar .top-title { font-size: 20px !important; }
-html.ui3 .wk-ic.u3 svg { width: 28px; height: 28px; color: #fff; }
-html.ui3 #vHub .wk { box-shadow: none !important; }
-html.ui3 .hs-h { font-size: 21px; } html.ui3 .hs-h + * { margin-top: 0; }
-.u3-all { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin-top: 12px; border: 2.5px solid #0B1B4D; border-radius: 99px; background: #fff; color: #0B1B4D; font: 800 15px/1 var(--f-body); box-shadow: 0 3px 0 #0B1B4D; transition: transform .09s, box-shadow .09s; }
-.u3-all:active { transform: translateY(3px); box-shadow: 0 0 0 #0B1B4D; } .u3-all.blue { background: #0A3BFF; color: #fff; }
-.u3-all svg { width: 19px; height: 19px; }
-#u3Turn { display: grid; gap: 8px; } #u3Turn[hidden] { display: none; }
-.u3-turn { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 9px 14px 9px 10px; border: 2.5px solid #0B1B4D; border-radius: 22px; background: #0A3BFF; color: #fff; text-align: left; box-shadow: 0 4px 0 #0B1B4D; }
-.u3-turn:active { transform: translateY(4px); box-shadow: 0 0 0 #0B1B4D; } .u3-turn .u2-emb { width: 42px; height: 42px; flex: none; } .u3-turn span { flex: 1; min-width: 0; display: grid; gap: 3px; } .u3-turn b { font: 800 16px/1.15 var(--f-body); } .u3-turn small { font: 600 13px/1.2 var(--f-body); opacity: .85; } .u3-turn > svg:last-child { width: 20px; height: 20px; flex: none; }
-/* нижняя панель */
-html.ui3 .u2-tab { border: 2.5px solid #fff; box-shadow: 0 10px 22px -12px rgba(11,27,77,.8); background: #0B1B4D; height: 68px; }
-html.ui3 .u2-tab button { font-size: 11px; color: #C3CEF2; } html.ui3 .u2-tab button[aria-current="page"] { color: #0B1B4D; }
-.u2-tab em.y { background: #FFC533; color: #0B1B4D; }
+/* главная */
+html.ui3 #vHub > .sec-title, html.ui3 #vHub > #hubCev, html.ui3 #vHub > #hubGames, html.ui3 #goFmMini { display: none !important; }
+html.ui3:not(.dx-away) .dx-pg { color: var(--k); } html.ui3:not(.dx-away) .dx-sl.cur .dx-hello { color: var(--k); text-shadow: none; }
+html.ui3 .hub-top .top-cap { box-shadow: none; }
+html.ui3 .hs-h { margin-bottom: 12px; font-size: 23px; letter-spacing: -.03em; } html.ui3 .hs-h + * { margin-top: 0; } html.ui3 #weekTitle { font-size: 26px; letter-spacing: -.03em; }
+html.ui3 #weekList { display: grid; gap: 20px; }
+/* пост ивента: цветная сцена с наклейкой, под ней люди и кнопка */
+.u3-post { position: relative; border-radius: 34px; background: #fff; box-shadow: var(--lift); }
+.u3-pb { position: relative; display: grid; align-content: space-between; gap: 18px; width: 100%; min-height: 168px; box-sizing: border-box; padding: 18px 20px 16px; border-radius: 34px 34px 26px 26px; color: #fff; text-align: left; background: var(--dia) 0 0 / 56px 56px, linear-gradient(200deg, color-mix(in srgb, var(--gc) 86%, #fff), var(--gc) 60%); }
+.u3-pb > .u3s { position: absolute; right: 8px; top: -10px; width: 152px; height: 152px; transform: rotate(4deg); filter: drop-shadow(0 10px 10px rgba(11,27,77,.28)); }
+.u3-pt { position: relative; display: grid; gap: 7px; max-width: calc(100% - 140px); } .u3-pt b { font: 800 26px/1.02 var(--f-display); letter-spacing: -.035em; overflow-wrap: anywhere; } .u3-pt b.l { font-size: 20px; } .u3-pt b.xl { font-size: 17px; }
+.u3-pt small { font: 700 13.5px/1.25 var(--f-body); }
+.u3-pw { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; } .u3-pw b { font: 800 34px/1 var(--f-display); letter-spacing: -.03em; } .u3-pw small { font: 700 14px/1.2 var(--f-body); }
+.u3-pc { display: grid; gap: 14px; padding: 15px 18px 18px; }
+.u3-po { display: flex; align-items: center; gap: 10px; min-width: 0; font: 600 14.5px/1.35 var(--f-body); color: #46527C; text-align: left; } .u3-po b { font-weight: 800; color: var(--k); } .u3-po > span:last-child { min-width: 0; }
+.u3-po .wk-faces { flex: none; } .u3-post .wk-faces > * { width: 36px; height: 36px; font-size: 15px; } html.ui3 .u3-post .wk-faces .ava, html.ui3[data-dx] #vHub .u3-post .wk-faces .ava, html.ui3[data-dx] #vHub .u3-post .wk-faces .prem { box-shadow: 0 0 0 2.5px #fff !important; } .u3-post .wk-faces > * + * { margin-left: -11px; }
+.u3-pi { display: flex; flex-wrap: wrap; gap: 6px 8px; } .u3-pi .place-chip { margin: 0; } .u3-pi > span, .u3-pi .place-chip { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; box-sizing: border-box; padding: 0 12px; border-radius: 99px; background: var(--mist); color: var(--k); font: 700 13.5px/1 var(--f-body); text-decoration: none; } .u3-pi .pc-n { text-decoration: none !important; border: 0; }
+.u3-post .wk-joins { display: flex; flex-wrap: wrap; gap: 8px; justify-content: stretch; } .u3-post .wk-joins > * { margin: 0; min-height: 48px; box-sizing: border-box; padding: 0 16px; border-radius: 99px; font: 800 15px/1 var(--f-body); display: inline-flex; align-items: center; justify-content: center; transition: transform .16s cubic-bezier(.3,1.6,.5,1); } .u3-post .wk-joins > :active { transform: scale(.95); }
+.u3-post .wk-joins .pill { flex: 1; background: var(--b); color: #fff; box-shadow: none; } .u3-post .wk-joins .pill[data-role="host"]:not(:only-child) { flex: 0 1 auto; order: 2; background: var(--mist); color: var(--k); } .u3-post .wk-joins .pill.ghost { background: var(--b); color: #fff; }
+.u3-post .wk-joins .tag { flex: 1; min-height: 48px !important; font-size: 15px !important; background: var(--y); color: var(--k); } .u3-post .wk-joins .plus-chip, .u3-post .wk-joins .wk-leave { background: var(--mist); color: var(--k); }
+.u3-post .pay-btn { width: 100%; min-height: 50px; margin: 0; border-radius: 99px; } .u3-post .tag.dn { justify-self: start; }
+/* короткая запись ивента */
+html.ui3 .sr-l { display: grid; gap: 10px; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+.u3-ev { display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 8px; border-radius: 28px; background: #fff; box-shadow: var(--lift); }
+.u3-ev > .sr-m { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 0; text-align: left; color: var(--k); }
+.u3-ei { position: relative; flex: none; display: block; width: 74px; height: 74px; border-radius: 24px; background: var(--dia) 0 0 / 28px 28px, color-mix(in srgb, var(--gc) 22%, #fff); } .u3-ei .u3s { position: absolute; inset: 1px; width: 72px; height: 72px; transition: transform .3s cubic-bezier(.3,1.7,.5,1); } .u3-ev > .sr-m:active .u3s { transform: scale(1.14) rotate(-8deg); }
+.u3-et { display: grid; gap: 4px; min-width: 0; } .u3-et > * { min-width: 0; } .u3-et em { font: 800 13px/1.15 var(--f-body); color: var(--b); } .u3-et > b { font: 800 16.5px/1.15 var(--f-body); letter-spacing: -.01em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } .u3-et small { font: 600 13px/1.2 var(--f-body); color: #56628C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.u3-et .sr-w { margin-top: 1px; white-space: nowrap; }
+.u3-ev > .sr-go, .u3-ev > .sr-in { flex: none; min-height: 42px; padding: 0 15px; border-radius: 99px; font: 800 14px/1 var(--f-body); transition: transform .16s cubic-bezier(.3,1.6,.5,1); } .u3-ev > .sr-go { background: var(--b); color: #fff; } .u3-ev > .sr-in { background: var(--y); color: var(--k); } .u3-ev > .sr-in::before { display: none; } .u3-ev > button:active { transform: none; } .u3-ev > .sr-go:active, .u3-ev > .sr-in:active { transform: scale(.92); }
+/* свой ивент, позвать */
+html.ui3 .ha button { min-height: 74px; padding: 8px 10px 8px 6px; gap: 7px; border-radius: 28px; background: var(--y); box-shadow: none; } html.ui3 .ha button + button { background: #E3EAFF; } html.ui3 .ha small { color: #37426B; }
+html.ui3 .ha-i, html.ui3 .ha-i.call { width: 56px; height: 56px; border-radius: 0; background: url(ui3/pack.webp) center / contain no-repeat; } html.ui3 .ha-i.call { background-image: url(ui3/five.webp); } html.ui3 .ha-i svg { display: none; } html.ui3 .ha button .ha-i { transition: transform .3s cubic-bezier(.3,1.7,.5,1); } html.ui3 .ha button:active .ha-i { transform: scale(1.14) rotate(-8deg); }
+/* твой ход */
+#u3Turn { display: grid; } #u3Turn[hidden] { display: none; }
+.u3-turn { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 78px; padding: 6px 18px 6px 8px; border-radius: 28px; background: var(--dia) 0 0 / 56px 56px, #0A3BFF; color: #fff; text-align: left; transition: transform .16s; } .u3-turn:active { transform: scale(.97); }
+.u3-turn > .u3s { flex: none; width: 66px; height: 66px; animation: u3Nod 2.6s ease-in-out 3; } .u3-turn span { flex: 1; min-width: 0; display: grid; gap: 4px; } .u3-turn b { font: 800 17px/1.15 var(--f-body); } .u3-turn small { font: 600 13.5px/1.2 var(--f-body); } .u3-turn > svg { width: 20px; height: 20px; flex: none; }
+@keyframes u3Nod { 0%, 70%, 100% { transform: none; } 78% { transform: rotate(-9deg) scale(1.06); } 88% { transform: rotate(7deg) scale(1.06); } }
+/* лица дачников */
+#u3Folks[hidden], #u3Wins[hidden] { display: none; }
+.u3-fl { display: flex; gap: 14px; margin: 0 -16px; padding: 2px 16px 4px; overflow-x: auto; scrollbar-width: none; } .u3-fl::-webkit-scrollbar { display: none; }
+.u3-f { position: relative; flex: none; width: 74px; display: grid; justify-items: center; gap: 8px; color: var(--k); transition: transform .16s; } .u3-f:active { transform: scale(.94); }
+.u3-f > span { box-sizing: border-box; display: grid; width: 74px; height: 74px; padding: 3px; border-radius: 50%; background: #E6ECFB; } .u3-f.on > span { background: var(--y); }
+.u3-f > span > * { width: 100% !important; height: 100% !important; box-shadow: 0 0 0 3px #fff inset, 0 0 0 0 #fff !important; font-size: 27px; } .u3-f .prem > .ava { width: 100% !important; height: 100% !important; font-size: 27px; } .u3-f .cash { display: none; }
+.u3-f > .u3s { position: absolute; right: -7px; top: 42px; width: 38px; height: 38px; } .u3-f small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 13px/1.15 var(--f-body); }
+.u3-f.all > span { place-items: center; background: var(--b); color: #fff; font: 800 18px/1 var(--f-display); }
+/* как сыграли */
+.u3-w { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 16px 12px 8px; border-radius: 28px; background: #FFF3CF; color: var(--k); text-align: left; transition: transform .16s; } .u3-w:active { transform: scale(.97); } .u3-w + .u3-w { margin-top: 10px; } .u3-w > .u3s { flex: none; width: 66px; height: 66px; }
+.u3-w > span { min-width: 0; display: grid; gap: 5px; } .u3-w small { font: 700 13px/1.2 var(--f-body); color: #5A4A14; } .u3-w b { font: 800 16px/1.25 var(--f-body); }
+/* нижняя панель: белая, вкладки — наклейки, выбранная подпрыгивает на золотом ромбе */
+html.ui3 .u2-tab { height: 72px; padding: 6px; border-radius: 30px; background: #fff; box-shadow: 0 0 0 1px rgba(11,27,77,.06), 0 20px 40px -16px rgba(10,43,184,.45); } html.win.ui3 .u2-tab::before, html.win.ui3 .u2-tab::after { display: none !important; }
+html.ui3 .u2-ind { top: -13px; bottom: auto; left: 6px; width: calc((100% - 12px) / 5); height: 54px; background: none; } html.ui3 .u2-ind::before { content: ""; position: absolute; left: 50%; top: 5px; width: 42px; height: 42px; margin-left: -21px; border-radius: 13px; background: var(--y); transform: rotate(45deg); }
+html.ui3 .u2-tab button { align-content: end; gap: 5px; padding-bottom: 8px; font-size: 11.5px; color: #56628C; } html.ui3 .u2-tab button[aria-current="page"] { color: var(--k); }
+html.ui3 .u2-tab button > .u3s, html.ui3 .u2-tab .u2-meava { width: 32px; height: 32px; transition: transform .38s cubic-bezier(.3,1.7,.45,1); } html.ui3 .u2-tab button[aria-current="page"] > .u3s { transform: translateY(-13px) scale(1.44); } html.ui3 .u2-tab button[aria-current="page"] .u2-meava { transform: translateY(-13px) scale(1.24); }
+html.ui3 .u2-tab .u2-meava { display: grid; place-items: center; } html.ui3 .u2-meava .ava, html.ui3 .u2-meava .prem { width: 30px !important; height: 30px !important; font-size: 13px; box-shadow: 0 0 0 2px #fff !important; }
+html.ui3 .u2-tab button:active > .u3s { transform: scale(.86); } html.ui3 .u2-tab em { top: 2px; box-shadow: 0 0 0 2px #fff; }
 /* Ивенты */
-#vPlans { gap: 18px; }
-.u3-kinds { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-.u3-kinds button { display: grid; justify-items: center; gap: 7px; min-width: 0; padding: 0; border: 0; background: none; color: #0B1B4D; font: 800 11.5px/1 var(--f-body); letter-spacing: -.02em; }
-.u3-kinds i { box-sizing: border-box; display: grid; place-items: center; width: 100%; max-width: 72px; aspect-ratio: 1; border: 2.5px solid #0B1B4D; border-radius: 20px; background: var(--gc); color: #fff; box-shadow: 0 4px 0 #0B1B4D; transition: transform .09s, box-shadow .09s; }
-.u3-kinds button:active i { transform: translateY(4px); box-shadow: 0 0 0 #0B1B4D; } .u3-kinds svg { width: 56%; height: 56%; }
-.u3-none { display: grid; justify-items: center; gap: 6px; padding: 24px 20px 22px; border: 2.5px solid #0B1B4D; border-radius: 24px; background: #fff; text-align: center; color: #0B1B4D; }
-.u3-none b { font: 800 18px/1.2 var(--f-display); } .u3-none p { margin: 0; max-width: 30ch; font: 600 14px/1.45 var(--f-body); color: #4E5A82; } .u3-none .u3-all { width: auto; padding: 0 22px; margin-top: 10px; }
+#vPlans { gap: 22px; } #vPlans > * { min-width: 0; }
+.u3-kinds { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 0 -6px; }
+.u3-kinds button { display: grid; justify-items: center; gap: 4px; min-width: 0; padding: 0; color: #0B1B4D; font: 800 12px/1.1 var(--f-body); letter-spacing: -.02em; } .u3-kinds .u3s { width: 100%; max-width: 78px; height: auto; aspect-ratio: 1; transition: transform .3s cubic-bezier(.3,1.7,.5,1); } .u3-kinds button:active .u3s { transform: scale(1.12) rotate(-7deg); }
+.u3-days { display: flex; gap: 6px; margin: 0 -16px; padding: 0 16px 4px; overflow-x: auto; scrollbar-width: none; } .u3-days::-webkit-scrollbar { display: none; }
+.u3-days button { flex: none; display: grid; justify-items: center; align-content: start; gap: 5px; width: 58px; height: 98px; box-sizing: border-box; padding: 10px 0 0; border-radius: 29px; background: #fff; box-shadow: var(--lift); color: var(--k); transition: background .18s, color .18s, transform .16s; } .u3-days button:active { transform: scale(.94); }
+.u3-days small { font: 700 12px/1 var(--f-body); } .u3-days b { font: 800 20px/1 var(--f-display); letter-spacing: -.03em; } .u3-days .u3s { width: 40px; height: 40px; margin-top: 1px; } .u3-days button:disabled { background: none; box-shadow: none; color: #6C779C; } .u3-days button[aria-pressed="true"] { background: var(--b); color: #fff; }
+.u3-none { display: grid; justify-items: center; gap: 6px; padding: 22px 20px 22px; border-radius: 34px; background: #fff; box-shadow: var(--lift); text-align: center; color: #0B1B4D; } .u3-none > .u3s { width: 112px; height: 112px; margin-bottom: 4px; }
+.u3-none b { font: 800 19px/1.2 var(--f-display); letter-spacing: -.02em; } .u3-none p { margin: 0; max-width: 30ch; font: 600 14.5px/1.45 var(--f-body); color: #4E5A82; } .u3-none .u3-all { width: auto; padding: 0 24px; margin-top: 10px; }
 /* Игры */
-html.ui3 #hubOnline { display: flex; flex-direction: column; } html.ui3 #hubOnline > .w-gtiles { display: none !important; } html.ui3 #hubOnline > .ticket { order: -1; margin: 0 0 18px !important; } html.ui3 #hubOnline > .ticket .eyebrow { font: 800 19px/1.1 var(--f-display); letter-spacing: -.02em; text-transform: none; color: #0B1B4D; }
-.u3-games { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
-.u3-g { position: relative; display: grid; align-content: end; aspect-ratio: 1.12; padding: 14px; border: 2.5px solid #0B1B4D; border-radius: 24px; background: #0A3BFF 88% 50% / cover no-repeat; color: #fff; text-align: left; overflow: hidden; box-shadow: 0 4px 0 #0B1B4D; transition: transform .09s, box-shadow .09s; }
-.u3-g:active { transform: translateY(4px); box-shadow: 0 0 0 #0B1B4D; } .u3-g::before { content: ""; position: absolute; inset: 38% 0 0; background: linear-gradient(0deg, rgba(4,12,60,.9), rgba(4,12,60,0)); }
-.u3-g b { position: relative; font: 800 17px/1.1 var(--f-display); letter-spacing: -.02em; } .u3-g small { position: relative; margin-top: 4px; font: 700 12.5px/1.2 var(--f-body); }
-.u3-g:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 2.3; }
-.u3-gs { display: grid; gap: 14px; } .u3-gs > div > .u2-btn { width: 100%; box-sizing: border-box; } .u3-gs-art { height: 132px; margin: -4px 0 0; border: 2.5px solid #0B1B4D; border-radius: 22px; background: center / cover no-repeat; } .u3-gs h2 { margin: 0; font: 800 24px/1.1 var(--f-display); letter-spacing: -.02em; color: #0B1B4D; } .u3-gs p { margin: -6px 0 0; font: 600 15px/1.45 var(--f-body); color: #4E5A82; }
-/* Дачники: три вкладки сверху */
+html.ui3 #hubOnline { display: flex; flex-direction: column; } html.ui3 #hubOnline > .w-gtiles { display: none !important; } html.ui3 #hubOnline > .ticket { order: -1; margin: 0 0 20px !important; } html.ui3 #hubOnline > .ticket .eyebrow { font: 800 21px/1.1 var(--f-display); letter-spacing: -.03em; text-transform: none; color: #0B1B4D; }
+.u3-games { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.u3-g { position: relative; display: grid; align-content: start; gap: 5px; min-height: 188px; padding: 17px 16px; border-radius: 34px; background: var(--dia) 0 0 / 56px 56px, var(--gc); color: #fff; text-align: left; transition: transform .16s cubic-bezier(.3,1.6,.5,1); } .u3-g.dk { color: #0B1B4D; }
+.u3-g:active { transform: scale(.96); } .u3-g > .u3s { position: absolute; right: 2px; bottom: 0; width: 122px; height: 122px; filter: drop-shadow(0 8px 8px rgba(11,27,77,.25)); transition: transform .3s cubic-bezier(.3,1.7,.5,1); } .u3-g:active > .u3s { transform: scale(1.1) rotate(-6deg); }
+.u3-g b { font: 800 19px/1.05 var(--f-display); letter-spacing: -.03em; } .u3-g small { position: relative; font: 700 13px/1.25 var(--f-body); }
+.u3-g:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 150px; align-content: center; } .u3-g:last-child:nth-child(odd) > .u3s { width: 160px; height: 160px; right: 10px; bottom: 2px; } .u3-g:last-child:nth-child(odd) b { max-width: 9ch; font-size: 25px; }
+.u3-gs { display: grid; gap: 14px; justify-items: center; text-align: center; overflow: visible !important; } .u3-gs > div { width: 100%; } .u3-gs > div > .u2-btn { width: 100%; box-sizing: border-box; } .u3-gs > .u3s { width: 170px; height: 170px; margin: -92px 0 -8px; filter: drop-shadow(0 12px 12px rgba(11,27,77,.28)); animation: u3Pop .5s cubic-bezier(.3,1.6,.45,1) backwards .08s; } .u3-gs h2 { margin: 0; font: 800 27px/1.05 var(--f-display); letter-spacing: -.035em; color: #0B1B4D; } .u3-gs p { margin: -4px 0 0; max-width: 34ch; font: 600 15px/1.45 var(--f-body); color: #4E5A82; }
+/* Дачники */
 html.ui3 .crew-tabs { display: none !important; }
-#u3Seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin-bottom: 14px; border: 2.5px solid #0B1B4D; border-radius: 20px; background: #fff; }
-#u3Seg button { min-height: 42px; border-radius: 14px; color: #0B1B4D; font: 800 14.5px/1 var(--f-body); transition: background .16s, color .16s; } #u3Seg button[aria-selected="true"] { background: #0A3BFF; color: #fff; }
+#u3Seg { box-sizing: border-box; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 5px; margin-bottom: 16px; border-radius: 99px; background: #fff; box-shadow: var(--lift); }
+#u3Seg button { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 46px; border-radius: 99px; color: #0B1B4D; font: 800 14.5px/1 var(--f-body); transition: background .18s; } #u3Seg .u3s { width: 28px; height: 28px; transition: transform .3s cubic-bezier(.3,1.7,.5,1); } #u3Seg button[aria-selected="true"] { background: var(--y); } #u3Seg button[aria-selected="true"] .u3s { transform: scale(1.16) rotate(-6deg); }
+html.ui3 .crew-row > .ava, html.ui3 .crew-row > .prem { width: 56px; height: 56px; }
+html.ui3 .u2r-tile.u3g { border-radius: 34px; background: var(--dia) 0 0 / 56px 56px, var(--gc) !important; box-shadow: none !important; } html.ui3 .u2r-tile.u3g > .u3s { position: absolute; right: 6px; top: 6px; width: 88px; height: 88px; } html.ui3 .u2r-tile.u3g .gt-emoji { display: none; } html.ui3 .u2r-tile.u3g .gt-name { text-shadow: none; } html.ui3 .u2r-tile.u3g::before, html.ui3 .u2r-tile.u3g::after { display: none; } html.ui3 .u2r-tile:not(.u3g) { border-radius: 34px; }
 /* Я */
-#u3Me { display: grid; gap: 22px; padding-top: 4px; } #u3Me .hs-h { margin: 0 2px 10px; } #vProfile.th-dark #u3Me .hs-h { color: #fff; }
+#u3Me { display: grid; gap: 26px; padding-top: 6px; } #u3Me .hs-h { margin: 0 2px 12px; } #vProfile.th-dark #u3Me .hs-h { color: #fff; }
 html.ui3 #vProfile .prof-card .stub { display: none; }
-#u3Me .u2-set-row { width: 100%; box-sizing: border-box; } #u3Me .u2-set-row > .mk-n { position: static; }
-#u3Me .u2-set-row.main .ic { background: #0A3BFF; color: #fff; }
-.u3-sp { padding: 12px 16px 14px; border-top: 1px solid #ECEEF3; } .u3-sp > small { display: block; margin-bottom: 9px; font: 700 13px/1.3 var(--f-body); color: #4E5A82; } .u3-sp div { display: flex; flex-wrap: wrap; gap: 8px; }
-.u3-sp button { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 14px 0 11px; border-radius: 99px; background: #EEF2FB; color: #0B1B4D; font: 800 14px/1 var(--f-body); } .u3-sp button svg { width: 18px; height: 18px; color: #0A3BFF; } .u3-sp button:active { transform: scale(.96); }
+.u3-ts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.u3-t { position: relative; display: grid; align-content: end; gap: 4px; min-width: 0; min-height: 144px; padding: 12px 14px 15px; border-radius: 30px; background: #fff; box-shadow: var(--lift); color: var(--k); text-align: left; transition: transform .16s cubic-bezier(.3,1.6,.5,1); } .u3-t:active { transform: scale(.96); }
+.u3-t > .u3s { width: 66px; height: 66px; margin: 0 0 4px -6px; transition: transform .3s cubic-bezier(.3,1.7,.5,1); } .u3-t:active > .u3s { transform: scale(1.12) rotate(-7deg); } .u3-t b { font: 800 16px/1.12 var(--f-body); letter-spacing: -.01em; } .u3-t small { font: 600 13px/1.25 var(--f-body); color: #56628C; }
+.u3-t.main { grid-column: 1 / -1; min-height: 116px; align-content: center; padding: 16px 150px 16px 20px; background: var(--dia) 0 0 / 56px 56px, #0A3BFF; color: #fff; } .u3-t.main > .u3s { position: absolute; right: 12px; top: 50%; width: 126px; height: 126px; margin: -65px 0 0; } .u3-t.main b { font: 800 22px/1.05 var(--f-display); letter-spacing: -.03em; } .u3-t.main small { color: #fff; }
+.u3-t > .mk-n { position: absolute; top: 14px; right: 14px; }
+.u3-ts.one > .u3-t:last-child { grid-column: 1 / -1; min-height: 88px; grid-template-columns: 66px 1fr; column-gap: 8px; align-content: center; } .u3-ts.one > .u3-t:last-child > .u3s { grid-row: 1 / 3; margin: 0 0 0 -4px; } .u3-ts.one > .u3-t:last-child > b { align-self: end; }
+.u3-sp { margin-top: 16px; } .u3-sp > small { display: block; margin: 0 2px 9px; font: 700 14px/1.3 var(--f-body); color: #4E5A82; } #vProfile.th-dark .u3-sp > small { color: #fff; } .u3-sp div { display: flex; flex-wrap: wrap; gap: 8px; }
+.u3-sp button { display: inline-flex; align-items: center; gap: 5px; min-height: 48px; padding: 0 16px 0 7px; border-radius: 99px; background: #fff; box-shadow: var(--lift); color: #0B1B4D; font: 800 14.5px/1 var(--f-body); transition: transform .16s; } .u3-sp .u3s { width: 36px; height: 36px; } .u3-sp button:active { transform: scale(.95); }
 .pf-cor.u3 { width: auto; padding: 0 12px 0 7px; display: inline-flex; align-items: center; gap: 6px; color: #fff; font: 800 13px/1 var(--f-body); } .pf-cor.u3 svg { width: 25px; height: 25px; }
-/* страница игры: сначала «ты идёшь» и оплата, потом «позвать» */
+/* страницы игр */
+html.ui3 #vHome .mode, html.ui3 #vPlayer .mode, html.ui3 #vSport .mode { border-radius: 34px; background: #fff; overflow: hidden; box-shadow: var(--lift); transition: transform .16s; } html.ui3 .mode-ic { width: 62px; height: 62px; margin-left: -4px; background: center / contain no-repeat; border-radius: 0; } html.ui3 .mode-ic svg { display: none; } html.ui3 #goHost .mode-ic { background-image: url(ui3/cards.webp); } html.ui3 #goPlayer .mode-ic, html.ui3 #spPlrBtn .mode-ic { background-image: url(ui3/pass.webp); } html.ui3 #spOrgBtn .mode-ic { background-image: url(ui3/list.webp); }
+html.ui3 .mode:active { transform: scale(.97); } html.ui3 .mode .ticket, html.ui3 .mode .ticket-in { filter: none; box-shadow: none; }
 html.ui3 article.ev .ticket-in { display: flex; flex-direction: column; } html.ui3 article.ev .ev-act.ea:has(.ea-l) { display: contents; }
 html.ui3 article.ev .ea-l { order: 1; margin: 2px 16px 12px; } html.ui3 article.ev .wk-pay { order: 2; } html.ui3 article.ev .ev-act.ea:has(.ea-l) > .pill { order: 3; margin: 0 16px 16px; background: #EAF0FF; color: #0A3BFF; }
 html.ui3[data-v="card"] #vCard .stub b { display: none; }
-html.ui3 article.ev { border: 2.5px solid #0B1B4D; border-radius: 26px; overflow: hidden; filter: none; box-shadow: none; } html.ui3 article.ev .ticket-in { box-shadow: none; border-radius: 0; }
+html.ui3 article.ev { border-radius: 34px; overflow: hidden; filter: none; box-shadow: var(--lift); } html.ui3 article.ev .ticket-in { box-shadow: none; border-radius: 0; }
 html.ui3 .ev-act.ea .ea-l { order: -1; }
-html.ui3[data-v="sportorg"] .pill.pm-btn { background: #0A3BFF; color: #fff; }
-html.ui3[data-v="sportorg"] #spHero > * { background: #0B1B4D !important; }
-html.ui3[data-v="sport"] #goList { display: none; }
-html.ui3 .nf-empty { display: none; }
+html.ui3[data-v="sportorg"] .pill.pm-btn { background: #0A3BFF; color: #fff; } html.ui3[data-v="sportorg"] #spHero > * { background: #0B1B4D !important; }
+html.ui3[data-v="sport"] #goList, html.ui3 .nf-empty { display: none; }
+html.ui3 .ce-big .u3s { width: 132px; height: 132px; margin: 0 auto; } html.ui3 .u2-set-list { box-shadow: var(--lift); }
 .u3-nf { margin-bottom: 16px; }
 html .pm-money { display: grid; gap: 12px; } html .pm-money[hidden] { display: none; }
 .pm-tiles span svg { width: 26px; height: 26px; }
-/* движение: вкладка едет в ту сторону, куда нажали; глубже — вперёд, назад — обратно */
+/* движение: вкладка едет в сторону нажатия, наклейки на новой вкладке выскакивают один раз, «Я буду» сыплет ромбами */
 html.ui3 .app > section.u2-in { animation: none; }
-html.ui3[data-mv="r"] .app > section.u2-in, html.ui3[data-mv="fwd"] .app > section.u2-in { animation: u3R .24s cubic-bezier(.2,.8,.2,1); }
-html.ui3[data-mv="l"] .app > section.u2-in, html.ui3[data-mv="back"] .app > section.u2-in { animation: u3L .24s cubic-bezier(.2,.8,.2,1); }
-@keyframes u3R { from { opacity: 0; transform: translateX(26px); } } @keyframes u3L { from { opacity: 0; transform: translateX(-26px); } }
-@media (max-width: 379px) { html.ui3 .ha button { gap: 7px; padding: 9px 6px 9px 8px; } html.ui3 .ha-i { width: 34px; height: 34px; } html.ui3 .ha-t b { font-size: 14.5px; } html.ui3 .ha-t small { font-size: 12px; } }
-@media (max-width: 370px) { .u3-kinds { gap: 6px; } .u3-kinds button { font-size: 10.4px; } #u3Seg button { font-size: 13.5px; } }
-@media (prefers-reduced-motion: reduce) { html.ui3 .app > section.u2-in { animation: none !important; } html.ui3 *, .u3-all, .u3-g { transition: none !important; } }
+html.ui3[data-mv="r"] .app > section.u2-in, html.ui3[data-mv="fwd"] .app > section.u2-in { animation: u3R .26s cubic-bezier(.2,.8,.2,1); }
+html.ui3[data-mv="l"] .app > section.u2-in, html.ui3[data-mv="back"] .app > section.u2-in { animation: u3L .26s cubic-bezier(.2,.8,.2,1); }
+@keyframes u3R { from { opacity: 0; transform: translateX(30px); } } @keyframes u3L { from { opacity: 0; transform: translateX(-30px); } } @keyframes u3Pop { from { opacity: 0; transform: scale(.4) rotate(-22deg); } }
+html.ui3.u3-pop .app > section:not([hidden]) .u3s { animation: u3Pop .5s cubic-bezier(.3,1.6,.45,1) backwards; animation-delay: calc(min(var(--n, 0), 9) * 45ms + 60ms); }
+.u3-bit { position: fixed; z-index: 90; width: 13px; height: 13px; margin: -7px; border-radius: 3px; pointer-events: none; }
+@media (max-width: 379px) { html.ui3 .ha button { gap: 4px; padding: 8px 6px 8px 4px; } html.ui3 .ha-i, html.ui3 .ha-i.call { width: 44px; height: 44px; } html.ui3 .ha-t b { font-size: 14.5px; } html.ui3 .ha-t small { font-size: 12px; } .u3-ei { width: 62px; height: 62px; } .u3-ei .u3s { width: 60px; height: 60px; } .u3-ev > .sr-go, .u3-ev > .sr-in { padding: 0 12px; font-size: 13.5px; } .u3-g { min-height: 164px; } .u3-g b { font-size: 17.5px; } .u3-g > .u3s { width: 108px; height: 108px; } .u3-kinds button { font-size: 11px; } #u3Seg button { font-size: 13.5px; } #u3Seg .u3s { width: 24px; height: 24px; } }
+@media (prefers-reduced-motion: reduce) { html.ui3 .app > section.u2-in, html.ui3 .u3s { animation: none !important; } html.ui3 *, .u3-all, .u3-g { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -6462,7 +6507,7 @@ html.ui3[data-mv="l"] .app > section.u2-in, html.ui3[data-mv="back"] .app > sect
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261222072222"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261222081351"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -9302,7 +9347,7 @@ html.ui3[data-mv="l"] .app > section.u2-in, html.ui3[data-mv="back"] .app > sect
     if (!ui2On()) { if (bar) bar.hidden = true; R.classList.remove("u2-tabs"); return; }
     if (!bar) {
       bar = document.createElement("nav"); bar.id = "ui2Tab"; bar.className = "u2-tab"; if (u3On()) bar.dataset.u3 = "1"; bar.setAttribute("aria-label", "Разделы");
-      bar.innerHTML = `<span class="u2-ind" aria-hidden="true"></span>` + u2Tabs().map(([v, l, d], i) => `<button type="button" data-t="${i}" aria-label="${l}">${d ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>` : `<span class="u2-meava" id="ui2MeAva"></span>`}<small>${l}</small>${v === "crew" ? `<em id="ui2Bell" hidden></em>` : ""}</button>`).join("");
+      bar.innerHTML = `<span class="u2-ind" aria-hidden="true"></span>` + u2Tabs().map(([v, l, d], i) => `<button type="button" data-t="${i}" aria-label="${l}">${d && u3On() ? stk(d) : d ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>` : `<span class="u2-meava" id="ui2MeAva"></span>`}<small>${l}</small>${v === "crew" ? `<em id="ui2Bell" hidden></em>` : ""}</button>`).join("");
       document.body.append(bar);
       bar.onclick = (e) => { const b = e.target.closest("[data-t]"); if (!b) return; const v = u2Tabs()[+b.dataset.t][0]; haptic("tap");
         if (u3On()) { window.scrollTo(0, 0); if (v === "crew") crewTab = "list"; if (v === "profile") { const sh = document.getElementById("ui2Set"); if (sh && !sh.hidden) sh.querySelector('[data-us="close"]')?.click(); } go(v, v === "profile" ? me?.id : undefined); navStack.length = 0; return; }
@@ -9654,7 +9699,8 @@ html.ui3[data-mv="l"] .app > section.u2-in, html.ui3[data-mv="back"] .app > sect
     const paint = () => {
       const D = U.rland || {}, lv = D.level || [], mineL = lv.findIndex((r) => r.id === me.id);
       const tile = (k, cls, art) => { const rows = D[k] ? u2Wins(D[k]) : null, lead = rows && rows[0], mi = rows ? rows.findIndex((r) => r.id === me.id) : -1, pp = lead ? personOf(lead.id) : null;
-        return `<button class="game-tile ${cls} u2r-tile" type="button" data-rk="${k}">${art}${mi >= 0 ? `<span class="u2r-my">ты #${mi + 1}</span>` : ""}
+        const gc = u3On() && (U3_KC[k] && !["mafia", "bunker"].includes(k) ? U3_KC[k] : k === "online" ? "#7A3FF2" : "");
+        return `<button class="game-tile ${cls} u2r-tile${gc ? " u3g" : ""}" type="button" data-rk="${k}"${gc ? ` style="--gc:${gc}"` : ""}>${gc ? stk(k === "online" ? "chess" : k) : art}${mi >= 0 ? `<span class="u2r-my">ты #${mi + 1}</span>` : ""}
           <b class="gt-name">${U2_RK[k][0]}</b><small class="u2r-lead">${!rows ? "считаю…" : lead ? `${avaP({ ...pp, id: lead.id })}<span>${esc(pp.nick)} · ${lead.w} ${plural(lead.w, "победа", "победы", "побед")}</span>` : "пока никто не играл"}</small></button>`; };
       box.innerHTML = `<div class="u2r">
         <div class="u2r-hero"><div class="u2r-hero-h"><b>Рейтинг дачников</b></div>
@@ -10046,7 +10092,7 @@ html.ui3[data-mv="l"] .app > section.u2-in, html.ui3[data-mv="back"] .app > sect
   setInterval(() => { if (S.view !== "hub" || document.hidden) return; const el = document.querySelector("#dxMini [data-cd]"); if (el) { const v = dxCd(+el.dataset.cd - Date.now()); if (el.textContent !== v) el.textContent = v; } }, 1000);
   const dxEvDraw = () => {
     const mini = $("dxMini"), bt = $("dxBdToday");
-    if (ev.loaded && sp.loaded) { const L = hubTop().list; document.querySelectorAll("#weekList .wk").forEach((el, i) => { const s = el.querySelector("[data-wkat]"); if (s && L[i]) { const v = wkAt(L[i]); if (s.textContent !== v) s.textContent = v; } }); }
+    if (ev.loaded && sp.loaded) { const L = hubTop().list; document.querySelectorAll("#weekList .wk, #weekList .u3-post").forEach((el, i) => { const s = el.querySelector("[data-wkat]"); if (s && L[i]) { const v = wkAt(L[i]); if (s.textContent !== v) s.textContent = v; } }); }
     if (mini) { const now = Date.now(), c = dxCity();
       const up = new Set(hubTop().list.map((y) => y.e.id + y.day));   // what already stands in «Сегодня» is not repeated here
       const x = c === "phuket" ? dxUpcoming(21).find((y) => (y.kind === "community" ? ceMine(y.e, y.day) : isMine(y.e)) && dxWhen(y.day, y.time) > now - 2 * 3600e3) : null;
@@ -10123,6 +10169,7 @@ html.ui3[data-mv="l"] .app > section.u2-in, html.ui3[data-mv="back"] .app > sect
     drawHubBdays();
   };
   const drawCrewBtn = () => {
+    try { u3Refresh(); } catch {}
     try { ui2Stories(); } catch {}
     const withPhoto = people.filter((p) => p.tg_photo).sort((a, b) => b.games - a.games);
     $("crewFaces").innerHTML = withPhoto.length ? withPhoto.slice(0, 2).map((p) => avaP(p)).join("") : `<span class="ic">${icon("user")}</span>`;
@@ -10388,6 +10435,7 @@ html.ui3[data-mv="l"] .app > section.u2-in, html.ui3[data-mv="back"] .app > sect
   const wkAt = (x) => { const t = bkkToday(), ms = dxWhen(x.day, x.time) - Date.now();
     return x.kind !== "community" && x.e.status === "done" ? "" : x.day === t ? (ms > 0 ? dxLeft(ms) : "уже идёт") : x.day === addDays(t, 1) ? "завтра" : dxLeft(ms); };
   const weekCard = (x) => {
+    if (u3On()) return u3Post(x);
     const at = `<span class="wk-at"><b>${x.time}</b><small data-wkat>${wkAt(x)}</small></span>`;
     if (x.kind === "community") {
       const e = x.e, g = ceGoing(e, x.day), mine = ceMine(e, x.day);
@@ -10407,7 +10455,7 @@ html.ui3[data-mv="l"] .app > section.u2-in, html.ui3[data-mv="back"] .app > sect
       : mine ? `<span class="wk-joins">${mineTag(e)}<button class="linkish wk-leave" type="button" data-wleave>Не смогу</button></span>`
       : me ? `<span class="wk-joins">${joinBtns("data-wjoin", maf ? canHost() : isSportHost(x.kind))}</span>` : "";
     return `<div class="wk" data-kind="${x.kind}" data-id="${e.id}" style="--gc:${M.color}">
-      <button class="wk-main" type="button" data-wopen><span class="wk-ic${u3On() ? " u3" : ""}">${u3On() ? prIc(x.kind) : M.emoji}</span>
+      <button class="wk-main" type="button" data-wopen><span class="wk-ic">${M.emoji}</span>
         <span class="wk-txt"><b>${M.name}</b><small>${info.filter(Boolean).map(esc).join(" · ")}</small></span>${at}</button>
       ${placeChip(e) ? `<div class="wk-place">${placeChip(e)}</div>` : ""}
       <div class="wk-foot"><span class="wk-faces">${faceList(going, 5)}</span><span class="wk-n">${going.length ? goingN(going) : "пока никого"}</span>${act}</div>
@@ -10425,6 +10473,7 @@ html.ui3[data-mv="l"] .app > section.u2-in, html.ui3[data-mv="back"] .app > sect
     } });
   // 16.12: the home page answers one question at a time — what is today, what I can start myself, what is on this week, what is further
   const soonRow = (x) => {
+    if (u3On()) return u3Row(x);
     const com = x.kind === "community", e = x.e, { d, w } = dayParts(x.day), t = bkkToday(), g = com ? ceGoing(e, x.day) : e.signups || [], n = com ? g.length : heads(g);
     const mine = com ? ceMine(e, x.day) : isMine(e), lead = !com && mine && myRoleOn(e) === "host", pl = placeName(e);
     return `<div class="sr" data-kind="${x.kind}" data-id="${e.id}" data-day="${x.day}" style="--gc:${com ? CE_COLOR : meta(x.kind).color}">
@@ -10451,7 +10500,7 @@ html.ui3[data-mv="l"] .app > section.u2-in, html.ui3[data-mv="back"] .app > sect
       const free = (x) => top.today || !x0 || x.e.id !== x0.e.id || x.day !== x0.day;
       const week = weekAll(1, 6).filter(free), far = weekAll(7, 30).filter((x) => free(x) && (x.kind === "community" || x.kind === "mafia")).slice(0, 4);
       soon.hidden = !week.length && !far.length;
-      if (u3On()) soon.innerHTML = `<h2 class="hs-h">Скоро</h2><div class="sr-l">${week.concat(far).slice(0, 3).map(soonRow).join("")}</div><button class="u3-all" type="button" data-u3all>Все ивенты</button>`;
+      if (u3On()) soon.innerHTML = `<h2 class="hs-h">Скоро</h2><div class="sr-l">${week.concat(far).slice(0, 4).map(u3Row).join("")}</div><button class="u3-all" type="button" data-u3all>Все ивенты</button>`;
       else soon.innerHTML = [["На этой неделе", week], ["Дальше", far]].filter((g) => g[1].length).map(([h, l]) => `<h2 class="hs-h">${h}</h2><div class="sr-l">${l.map(soonRow).join("")}</div>`).join("");
     }
     try { dxEvDraw(); } catch {}
@@ -10464,7 +10513,7 @@ html.ui3[data-mv="l"] .app > section.u2-in, html.ui3[data-mv="back"] .app > sect
     if (kind === "community") {
       const cev = ce.list.find((x) => x.id === id), day = card.dataset.day;
       if (e.target.closest("[data-wopen], .wk-faces, .wk-n")) { ceDay = day; return go("cevent", id); }
-      if (e.target.closest("[data-wjoin]")) { if (await ceJoin(cev, day, true)) { drawWeek(); drawHubCev(); } return; }
+      if (e.target.closest("[data-wjoin]")) { if (await ceJoin(cev, day, true)) { u3Burst(); drawWeek(); drawHubCev(); } return; }
       if (e.target.closest("[data-wleave]")) return sheet({ eyebrow: "Ивент", title: "Не сможешь прийти?", ok: "Не смогу", okClass: "red", onOk: async () => { if (await ceJoin(cev, day, false)) { drawWeek(); drawHubCev(); } } });
       return;
     }
@@ -10477,6 +10526,7 @@ html.ui3[data-mv="l"] .app > section.u2-in, html.ui3[data-mv="back"] .app > sect
         ? await sb.from("signups").insert({ event_id: id, user_id: me.id, role })
         : await sb.from("sport_signups").insert({ event_id: id, user_id: me.id, role });
       if (error) return toast("Не получилось: " + humanErr(error));
+      u3Burst();
       if (kind === "mafia") { await loadEvents(); toast("Записал тебя на мафию", { label: "Оплатить", run: () => go("events") }); }
       else { await loadSports(); toast(`Записал тебя: ${meta(kind).name.toLowerCase()}`); }
       if (S.view === "hub") { drawWeek(); drawHubGames(); }
@@ -12499,7 +12549,7 @@ html.ui3[data-mv="l"] .app > section.u2-in, html.ui3[data-mv="back"] .app > sect
     if (!dates.includes(ceDay)) ceDay = dates[0] || e.day;
     const g = ceGoing(e, ceDay), going = ceMine(e, ceDay);
     const mvD = $("ceMvD")?.value || ceDay, mvT = $("ceMvT")?.value || hm(e.start_time), canMove = (mineOrg || canGrant) && e.status !== "rejected";
-    box.innerHTML = `<div class="ce-hero"><span class="ce-big">${esc(e.emoji)}</span><div class="pm-mark">${isTrip(e) ? "Поездка" : "Ивент дачников"}${e.weekly ? " · каждую неделю" : ""}</div><h1>${esc(e.title)}</h1>
+    box.innerHTML = `<div class="ce-hero"><span class="ce-big">${u3On() ? stk(u3St({ kind: "community", e })) : esc(e.emoji)}</span><div class="pm-mark">${isTrip(e) ? "Поездка" : "Ивент дачников"}${e.weekly ? " · каждую неделю" : ""}</div><h1>${esc(e.title)}</h1>
         <button class="ce-org" type="button" data-orgp="${e.created_by}">${avaP(org)}<span>организатор <b>${esc(org.nick)}</b></span></button>
         ${e.status === "pending" ? `<span class="ce-state">на проверке у @tivishka</span>` : e.status === "rejected" ? `<span class="ce-state bad">не прошёл проверку${e.reject_reason ? ": " + esc(e.reject_reason) : ""}</span>` : ""}</div>
       ${mineOrg || canGrant ? orgBar(mineOrg ? "Ты организатор" : "Ты управляешь этим ивентом", isTrip(e) ? "Удалить поездку" : "Удалить") : ""}
@@ -15995,7 +16045,7 @@ html.ui3[data-mv="l"] .app > section.u2-in, html.ui3[data-mv="back"] .app > sect
     ].sort((a, b) => String(b.at).localeCompare(String(a.at)));
     box.innerHTML = `<div class="sec-title" style="margin:2px 2px 10px">Уведомления</div>
       ${FN.on ? `<button class="fon-my" type="button" data-nffon="">${fonSVG(coinPhones.get(me.id), { n: FN.unread })}<span><b>Мой телефон</b><small>${FN.unread ? `${FN.unread} ${plural(FN.unread, "новое сообщение", "новых сообщения", "новых сообщений")}` : "переписка с дачниками"}</small></span><em>открыть</em></button>` : ""}
-      ${news.length ? `<div class="nf-card">${news.map((x) => x.html).join("")}</div>` : `<div class="nf-empty">Новых уведомлений нет</div>${u3On() ? `<div class="u3-none u3-nf"><b>Новых уведомлений нет</b><p>Здесь появятся приглашения, ответы дачников и ходы в играх</p><button class="u3-all" type="button" data-u3ev>Посмотреть ивенты</button></div>` : ""}`}
+      ${news.length ? `<div class="nf-card">${news.map((x) => x.html).join("")}</div>` : `<div class="nf-empty">Новых уведомлений нет</div>${u3On() ? `<div class="u3-none u3-nf">${stk("mail")}<b>Новых уведомлений нет</b><p>Здесь появятся приглашения, ответы дачников и ходы в играх</p><button class="u3-all" type="button" data-u3ev>Посмотреть ивенты</button></div>` : ""}`}
 `;
     { const b0 = box.querySelector("[data-u3ev]"); if (b0) b0.onclick = () => { haptic("tap"); go("plans"); }; }
     try { ui2Inbox(); } catch {}
@@ -17349,8 +17399,15 @@ html.ui3[data-mv="l"] .app > section.u2-in, html.ui3[data-mv="back"] .app > sect
   /* ========== 22.12 UI3 — пересборка: Дом · Ивенты · Игры · Дачники · Я. Видит только владелец (can_grant_premium), выключается в «Настройках» ========== */
   function u3On() { return document.documentElement.classList.contains("ui3"); }
   const u3Svg = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  const U3_CAL = '<rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2.200 2.200L15.200 13"/>', U3_GO = '<path d="m9 5 7 7-7 7"/>', U3_PLUS = '<path d="M12 5v14M5 12h14"/>';
-  const U3_TABS = [U2_TABS[0], ["plans", "Ивенты", U3_CAL], ["online", "Игры", U2_TABS[2][2]], U2_TABS[1], U2_TABS[4]];
+  const U3_GO = '<path d="m9 5 7 7-7 7"/>';
+  const stk = (k) => `<img class="u3s" src="ui3/${k}.webp?v=1" alt="" draggable="false" decoding="sync">`;
+  let u3Pre = null;   // наклейки грузятся заранее, чтобы вкладки открывались сразу с ними
+  const u3Warm = () => { u3Pre = u3Pre || "home ticket pad faces mafia volley foot pool bunker meet trip party bday pack five nardy sea chess checkers durak poker magnat cup map pass horn vinyl cards list mail flask star".split(" ").map((k) => { const i = new Image(); i.src = `ui3/${k}.webp?v=1`; i.decode?.().catch(() => {}); return i; }); };
+  const U3_TABS = [["hub", "Дом", "home"], ["plans", "Ивенты", "ticket"], ["online", "Игры", "pad"], ["crew", "Дачники", "faces"], ["profile", "Я", ""]];
+  // наклейка ивента: у игр своя, у встреч дачников — по смыслу названия
+  const u3St = (x) => { if (x.kind !== "community") return SPORTS[x.kind] ? x.kind : "mafia"; const t = `${x.e.title || ""} ${x.e.emoji || ""}`.toLowerCase();
+    return x.e.kind === "trip" || /поезд|остров|экскурс|водопад|прогул|поход|🚗|🏝|🛵/.test(t) ? "trip" : /день рожд|днюх|🎂|🍰/.test(t) ? "bday" : /вечерин|тусов|новый год|бар|коктейл|пляж|bbq|барбекю|шашлык|🎉|🍹|🍻/.test(t) ? "party" : /шахмат|чай|кофе|завтрак|настол|♟|☕|🍵/.test(t) ? "meet"
+      : /волейбол/.test(t) ? "volley" : /футбол/.test(t) ? "foot" : /бильярд/.test(t) ? "pool" : "pack"; };
   function u2Tabs() { return u3On() ? U3_TABS : U2_TABS; }
   const U3_ROOT = ["hub", "plans", "online", "crew", "ratings"];
   const u3Tab = (v) => (["hub", "inbox"].includes(v) ? 0 : ["plans", "home", "player", "sport", "sportorg", "sportlist", "sportrate", "cevent", "events", "deck"].includes(v) ? 1 : v === "online" ? 2
@@ -17358,6 +17415,7 @@ html.ui3[data-mv="l"] .app > section.u2-in, html.ui3[data-mv="back"] .app > sect
   const u3IsRoot = (v) => U3_ROOT.includes(v) || (v === "profile" && profileId === me?.id);
   const u3Move = (view) => { const U = ui2St(), R = document.documentElement, i = u3Tab(view), root = u3IsRoot(view), was = U.u3;
     R.classList.toggle("u3-root", root); U.u3 = { i, root };
+    if (!U.u3seg) { clearTimeout(U.u3p); R.classList.add("u3-pop"); U.u3p = setTimeout(() => R.classList.remove("u3-pop"), 1100); }
     R.dataset.mv = !was || U.u3seg ? "" : navBack ? "back" : was.root && root ? (i > was.i ? "r" : i < was.i ? "l" : "") : root ? "back" : "fwd"; };
   const u3Words = (on) => [["goPlayer", "Моя роль", "Карта придёт сюда, когда ведущий раздаст. Здесь же заметки"], ["goHost", "Раздать карты", "Собрать стол, раздать роли и вести игру"],
     ["spOrgBtn", "Для ведущего", ""], ["spPlrBtn", "Сесть за стол", "Войти по коду и получить свои карты"]].forEach(([id, t, d]) => {
@@ -17366,11 +17424,11 @@ html.ui3[data-mv="l"] .app > section.u2-in, html.ui3[data-mv="back"] .app > sect
     a.textContent = on ? t : a.dataset.o; if (d) b.textContent = on ? d : b.dataset.o; });
   function ui3Set(g) {
     const R = document.documentElement; let v = null; try { v = localStorage.getItem("dachaUi3"); if (!g) localStorage.removeItem("dachaUi3"); else if (v == null) localStorage.setItem("dachaUi3", "1"); } catch {}
-    const on = !!g && v !== "0", had = R.classList.contains("ui3"); u3Words(on); { const s = $("goList")?.querySelector("span"); if (s) s.textContent = on ? "Все даты" : "Запись"; }
+    const on = !!g && v !== "0", had = R.classList.contains("ui3"); if (on) u3Warm(); u3Words(on); { const s = $("goList")?.querySelector("span"); if (s) s.textContent = on ? "Все даты" : "Запись"; }
     if (on === had && !!document.getElementById("ui2Tab")?.dataset.u3 === on) return;
     R.classList.toggle("ui3", on); document.getElementById("ui2Tab")?.remove(); try { dxGamesTab(); } catch {}
-    if (!on) { ["u3Seg", "u3Me", "u3Turn"].forEach((x) => $(x)?.remove()); delete R.dataset.mv; R.classList.remove("u3-root"); if (S.view === "plans") return go("online"); }
-    if (S.view) ui2Nav(S.view);
+    if (!on) { ["u3Seg", "u3Me", "u3Turn", "u3Folks", "u3Wins"].forEach((x) => $(x)?.remove()); delete R.dataset.mv; R.classList.remove("u3-root"); if (S.view === "plans") return go("online"); }
+    if (S.view) ui2Nav(S.view); if (S.view === "hub") drawWeek();
   }
   const u3Toggle = () => { const on = u3On(); try { localStorage.setItem("dachaUi3", on ? "0" : "1"); } catch {} ui3Set(true); go("hub"); toast(on ? "Вернул прежний вид" : "Включил новый вид"); };
   // «Дачники»: люди, рейтинг и карта — одна вкладка
@@ -17381,7 +17439,7 @@ html.ui3[data-mv="l"] .app > section.u2-in, html.ui3[data-mv="back"] .app > sect
         if (k !== "rat") { crewTab = k; if (S.view === "crew") return renderCrew(); }
         else U.rk = null;
         U.u3seg = true; navBack = true; try { go(k === "rat" ? "ratings" : "crew"); } finally { navBack = false; U.u3seg = false; } }; }
-    const cur = v === "ratings" ? "rat" : crewTab, h = [["list", "Люди"], ["rat", "Рейтинг"], ["map", "Карта"]].map(([k, l]) => `<button type="button" role="tab" data-s="${k}" aria-selected="${k === cur}">${l}</button>`).join("");
+    const cur = v === "ratings" ? "rat" : crewTab, h = [["list", "Люди", "faces"], ["rat", "Рейтинг", "cup"], ["map", "Карта", "map"]].map(([k, l, i]) => `<button type="button" role="tab" data-s="${k}" aria-selected="${k === cur}">${stk(i)}${l}</button>`).join("");
     if (el.innerHTML !== h) el.innerHTML = h; const host = $(v === "crew" ? "vCrew" : "vRat"); if (host.firstElementChild !== el) host.prepend(el);
   };
   // значки на вкладках: где ждут моего хода; у владельца — новые запросы
@@ -17393,30 +17451,70 @@ html.ui3[data-mv="l"] .app > section.u2-in, html.ui3[data-mv="back"] .app > sect
     if (!el) { el = document.createElement("div"); el.id = "u3Turn"; $("hubActs").after(el); el.onclick = (e) => { const b = e.target.closest("[data-g]"); if (b) { haptic("tap"); go("game", b.dataset.g); } else if (e.target.closest("button")) { haptic("tap"); go("online"); } }; }
     const L = u3Wait(); el.hidden = !L.length; if (!L.length) { el.innerHTML = ""; return; }
     const g = L[0], inv = gInv(g), one = L.length === 1;
-    el.innerHTML = `<button class="u3-turn" type="button"${one ? ` data-g="${g.id}"` : ""}>${u2Emb(g.kind === "sea2" ? "sea" : g.kind)}<span><b>${one ? (inv ? "Тебя зовут сыграть" : "Твой ход") : `Тебя ждут в ${L.length} играх`}</b><small>${one ? `${esc(GAMES_W[g.kind]?.name || "Игра")}, ${esc(personOf(gOpp(g)).nick)}` : "Открой и сделай ход"}</small></span>${u3Svg(U3_GO)}</button>`; };
+    el.innerHTML = `<button class="u3-turn" type="button"${one ? ` data-g="${g.id}"` : ""}>${stk(U3_GC[g.kind === "sea2" ? "sea" : g.kind] ? (g.kind === "sea2" ? "sea" : g.kind) : "pad")}<span><b>${one ? (inv ? "Тебя зовут сыграть" : "Твой ход") : `Тебя ждут в ${L.length} играх`}</b><small>${one ? `${esc(GAMES_W[g.kind]?.name || "Игра")}, ${esc(personOf(gOpp(g)).nick)}` : "Открой и сделай ход"}</small></span>${u3Svg(U3_GO)}</button>`; };
+  // кто идёт, словами: «Катя, Рома и ещё 9 идут»
+  const u3Who = (list, n, trip) => { if (!n) return trip ? "Пока никто не едет" : "Пока никто не записался"; const v = trip ? ["едет", "едут"] : ["идёт", "идут"], mine = list.some((x) => x.user_id === me.id), nm = list.filter((x) => x.user_id !== me.id).map((x) => esc((x.profiles || personOf(x.user_id)).nick || "Дачник"));
+    const w = (mine ? ["Ты"] : []).concat(nm).slice(0, n === 3 ? 3 : 2).map((x) => `<b>${x}</b>`), rest = n - w.length;
+    return mine && n === 1 ? `<b>Ты ${trip ? "едешь" : "идёшь"}</b>, зови остальных` : rest > 0 ? `${w.join(", ")} и ещё ${rest} ${v[1]}` : `${w.length > 2 ? `${w[0]}, ${w[1]} и ${w[2]}` : w.join(" и ")} ${v[w.length > 1 ? 1 : 0]}`; };
+  const u3Post = (x) => { const com = x.kind === "community", e = x.e, M = com ? null : meta(x.kind), g = com ? ceGoing(e, x.day) : e.signups || [], n = com ? g.length : heads(g), trip = com && isTrip(e), t = com ? esc(e.title) : M.name;
+    const mine = com ? ceMine(e, x.day) : isMine(e), done = !com && x.kind !== "mafia" && e.status === "done", by = com ? personOf(e.created_by).nick : (e.hosts || []).map((h) => h.profiles?.nick).filter(Boolean).slice(0, 2).join(" и ");
+    const act = done ? `<span class="tag dn">Сыграно</span>` : com ? `<div class="wk-joins">${mine ? `<span class="tag ok mine">Ты ${trip ? "едешь" : "идёшь"}</span><button class="wk-leave" type="button" data-wleave>Не смогу</button>` : `<button class="pill" type="button" data-wjoin data-role="player">${trip ? "Я еду" : "Я буду"}</button>`}</div>`
+      : mine ? `<div class="wk-joins">${mineTag(e).replace(" ✓", "")}<button class="wk-leave" type="button" data-wleave>Не смогу</button></div>` : `<div class="wk-joins">${joinBtns("data-wjoin", x.kind === "mafia" ? canHost() : isSportHost(x.kind))}</div>`;
+    const pay = !com && myRoleOn(e) === "player" ? payBtn(x.kind, e) : "", pr = +e.price ? `${e.price} ฿` : "бесплатно";
+    return `<article class="u3-post" data-kind="${x.kind}" data-id="${e.id}"${com ? ` data-day="${x.day}"` : ""} style="--gc:${com ? CE_COLOR : U3_KC[x.kind] || M.color}">
+      <button class="u3-pb" type="button" data-wopen><span class="u3-pt"><b class="${t.length > 26 ? "xl" : t.length > 13 ? "l" : ""}">${t}</b>${by ? `<small>${com ? "Собирает" : "Ведёт"} ${esc(by)}</small>` : ""}</span><span class="u3-pw"><b>${x.time}</b><small data-wkat>${wkAt(x)}</small></span>${stk(u3St(x))}</button>
+      <div class="u3-pc"><button class="u3-po" type="button" data-wopen>${n ? `<span class="wk-faces">${faceList(g, 4)}</span>` : ""}<span>${u3Who(g, n, trip)}</span></button>
+        <div class="u3-pi">${placeChip(e)}<span>${pr}</span></div>${act}${pay}</div></article>`; };
+  const U3_KC = { mafia: "#E3263A", volley: "#FF7A1A", foot: "#12A150", pool: "#1477D4", bunker: "#0B1B4D" };
+  const u3Row = (x) => { const com = x.kind === "community", e = x.e, { d, w, m } = dayParts(x.day), t = bkkToday(), g = com ? ceGoing(e, x.day) : e.signups || [], n = com ? g.length : heads(g), mine = com ? ceMine(e, x.day) : isMine(e), lead = !com && mine && myRoleOn(e) === "host", pl = placeName(e);
+    const when = x.day === t ? "Сегодня" : x.day === addDays(t, 1) ? "Завтра" : `${DOW[w][0].toUpperCase()}${DOW[w].slice(1)}, ${d} ${MON[m - 1]}`;
+    return `<div class="u3-ev" data-kind="${x.kind}" data-id="${e.id}" data-day="${x.day}" style="--gc:${com ? CE_COLOR : U3_KC[x.kind]}"><button class="sr-m" type="button" data-wopen><span class="u3-ei">${stk(u3St(x))}</span><span class="u3-et"><em>${when}, ${x.time}</em><b>${com ? esc(e.title) : meta(x.kind).name}</b>${pl ? `<small>${esc(pl)}</small>` : ""}${n ? `<span class="sr-w"><span class="wk-faces">${faceList(g, 3)}</span>${n} ${plural(n, "идёт", "идут", "идут")}</span>` : ""}</span></button>
+      ${mine ? `<button class="sr-in" type="button" data-wleave aria-label="${lead ? "Ты ведёшь" : "Ты идёшь"}. Нажми, если не сможешь">${lead ? "Ведёшь" : "Идёшь"}</button>` : `<button class="sr-go" type="button" data-wjoin data-role="player">Я буду</button>`}</div>`; };
+  // лента главной: лица дачников и чем кончились последние игры
+  const u3Box = (id, after) => { let el = $(id); if (!el) { el = document.createElement("section"); el.id = id; $(after).after(el); } return el; };
+  const u3Hub = () => { if (!u3On()) return; const t = bkkToday(), play = new Map();
+    { const el = u3Box("u3Folks", $("u3Turn") ? "u3Turn" : "hubActs"); el.hidden = !me || people.length < 2; if (!el.hidden) {
+      weekItems(t).forEach((x) => (x.kind === "community" ? ceGoing(x.e, x.day) : (x.e.signups || []).concat(x.e.hosts || [])).forEach((g) => { if (!play.has(g.user_id)) play.set(g.user_id, u3St(x)); }));
+      const bd = (q) => { const b = bdays.get(q.id); return b ? bdayIn(b) : 99; }, rk = (q) => (bd(q) === 0 ? 0 : play.has(q.id) ? 1 : bd(q) <= 3 ? 2 : 3);
+      const L = people.filter((q) => q.id !== me.id && !lockedIds.has(q.id)).sort((a, b) => rk(a) - rk(b) || !!b.tg_photo - !!a.tg_photo || (+b.games || 0) - (+a.games || 0)), S0 = L.slice(0, 14);
+      const h = `<h2 class="hs-h">Дачники</h2><div class="u3-fl">${S0.map((q) => { const s = bd(q) <= 3 ? "bday" : play.get(q.id); return `<button class="u3-f${s ? " on" : ""}" type="button" data-p="${q.id}"${s ? ` aria-label="${esc(q.nick)}${s === "bday" ? ", скоро день рождения" : ", играет сегодня"}"` : ""}><span>${avaP(q)}</span>${s ? stk(s) : ""}<small>${esc(q.nick)}</small></button>`; }).join("")}${L.length > S0.length ? `<button class="u3-f all" type="button" data-p=""><span>+${L.length - S0.length}</span><small>Все</small></button>` : ""}</div>`;
+      if (el.dataset.h !== h) { const sc = el.querySelector(".u3-fl")?.scrollLeft || 0; el.innerHTML = h; el.dataset.h = h; el.querySelector(".u3-fl").scrollLeft = sc; }
+      el.onclick = (e) => { const b = e.target.closest("[data-p]"); if (!b) return; haptic("tap"); if (b.dataset.p) go("profile", b.dataset.p); else { crewTab = "list"; go("crew"); } }; } }
+    { const el = u3Box("u3Wins", "hubSoon"), from = addDays(t, -10), L = me ? sp.events.filter((e) => e.day >= from && e.day <= t).map((e) => ({ e, w: e.results.filter((r) => (+r.wins || 0) > (+r.losses || 0) || r.result === "win").sort((a, b) => (b.wins - b.losses) - (a.wins - a.losses)) })).filter((x) => x.w.length).sort((a, b) => b.e.day.localeCompare(a.e.day)).slice(0, 2) : [];
+      el.hidden = !L.length; const h = L.length ? `<h2 class="hs-h">Как сыграли</h2>${L.map(({ e, w }) => `<button class="u3-w" type="button" data-k="${e.sport}">${stk("cup")}<span><small>${meta(e.sport).name}, ${dayLabel(e.day)}</small><b>В плюсе: ${w.slice(0, 4).map((r) => esc(personOf(r.user_id).nick)).join(", ")}${w.length > 4 ? ` и ещё ${w.length - 4}` : ""}</b></span></button>`).join("")}` : "";
+      if (el.dataset.h !== h) { el.innerHTML = h; el.dataset.h = h; } el.onclick = (e) => { const b = e.target.closest("[data-k]"); if (b) { haptic("tap"); go("sport", b.dataset.k); } }; } };
+  // записался: из кнопки вылетают ромбы
+  let u3At = null; document.addEventListener("pointerdown", (e) => { const b = e.target.closest?.("[data-wjoin]"); if (b) { const q = b.getBoundingClientRect(); u3At = [q.left + q.width / 2, q.top + q.height / 2]; } }, { passive: true });
+  const u3Burst = () => { if (!u3On() || !u3At || matchMedia("(prefers-reduced-motion: reduce)").matches) return; const [x, y] = u3At; u3At = null;
+    for (let i = 0; i < 18; i++) { const s = document.createElement("i"), a = Math.random() * 6.283, r = 60 + Math.random() * 90; s.className = "u3-bit"; s.style.cssText = `left:${x}px;top:${y}px;background:${["#FFC533", "#0A3BFF", "#7FA4FF"][i % 3]}`; document.body.append(s);
+      s.animate([{ transform: "rotate(45deg) scale(.3)", opacity: 1 }, { transform: `translate(${Math.cos(a) * r}px,${Math.sin(a) * r - 40}px) rotate(${135 + Math.random() * 180}deg) scale(1.1)`, opacity: 1, offset: .55 }, { transform: `translate(${Math.cos(a) * r * 1.15}px,${Math.sin(a) * r + 50}px) rotate(${300 + Math.random() * 90}deg) scale(.5)`, opacity: 0 }], { duration: 850 + Math.random() * 250, easing: "cubic-bezier(.15,.7,.4,1)" }).onfinish = () => s.remove(); } };
   // «Ивенты»: наверху игры, под ними всё расписание одним списком
-  const u3Sched = (list) => `<div class="sr-l">${list.map(soonRow).join("")}</div>`;
-  let u3More = false;
+  const u3Sched = (list) => `<div class="sr-l">${list.map(u3Row).join("")}</div>`;
+  let u3More = false, u3Day = null;
   const u3Plans = () => {
     const box = $("vPlans"); if (!box || S.view !== "plans") return;
-    const kinds = [["mafia", "Мафия", "#D8232F"], ["volley", "Волейбол", "#F27A1A"], ["foot", "Футбол", "#14903F"], ["pool", "Бильярд", "#1C6FA6"], ["bunker", "Бункерные", "#5F6472"]];
-    const head = `<div class="u3-kinds" role="group" aria-label="Игры вживую">${kinds.map(([k, l, c]) => `<button type="button" data-u3k="${k}" style="--gc:${c}"><i>${prIc(k)}</i>${l}</button>`).join("")}</div>`;
+    const kinds = [["mafia", "Мафия"], ["volley", "Волейбол"], ["foot", "Футбол"], ["pool", "Бильярд"], ["bunker", "Бункерные"]];
+    const head = `<div class="u3-kinds" role="group" aria-label="Игры вживую">${kinds.map(([k, l]) => `<button type="button" data-u3k="${k}">${stk(k)}${l}</button>`).join("")}</div>`;
     let body;
     if (!me) body = loginPrompt();
     else if (!ev.loaded || !sp.loaded) body = hubFail ? `<div class="u3-none"><b>Расписание не загрузилось</b><p>Проверь интернет и попробуй ещё раз</p><button class="u3-all" type="button" data-u3again>Обновить</button></div>` : `<div class="wk-load" aria-label="Загружаю"></div>`;
     else {
       const today = weekAll(0, 0), week = weekAll(1, 6), far = weekAll(7, 30), cut = u3More ? far : far.slice(0, 5);
       const sec = (h, l) => (l.length ? `<section><h2 class="hs-h">${h}</h2>${u3Sched(l)}</section>` : "");
-      body = today.length + week.length + far.length ? sec("Сегодня", today) + sec("На этой неделе", week) + (far.length ? `<section><h2 class="hs-h">Дальше</h2>${u3Sched(cut)}${far.length > cut.length ? `<button class="u3-all" type="button" data-u3more>Показать ещё ${far.length - cut.length}</button>` : ""}</section>` : "")
-        : `<div class="u3-none"><b>Новых дат пока нет</b><p>Ведущие скоро добавят. А можно собрать людей на свою встречу</p><button class="u3-all blue" type="button" data-u3make>Создать ивент</button></div>`;
+      const t0 = bkkToday(), days = Array.from({ length: 14 }, (_, i) => addDays(t0, i)).map((d) => ({ d, l: weekItems(d) })); if (u3Day && !days.some((x) => x.d === u3Day && x.l.length)) u3Day = null;
+      const strip = `<div class="u3-days" role="group" aria-label="Дни">${days.map(({ d, l }) => { const q = dayParts(d); return `<button type="button" data-u3d="${d}" aria-pressed="${d === u3Day}"${l.length ? "" : " disabled"} aria-label="${dayLabel(d)}"><small>${d === t0 ? "сег." : DOW[q.w]}</small><b>${q.d}</b>${l.length ? stk(u3St(l[0])) : ""}</button>`; }).join("")}</div>`;
+      if (u3Day) body = strip + `<section><h2 class="hs-h">${(() => { const s = dayLabel(u3Day); return s[0].toUpperCase() + s.slice(1); })()}</h2><div class="sr-l" style="gap:20px">${weekItems(u3Day).map((x) => u3Post({ ...x, day: u3Day })).join("")}</div><button class="u3-all" type="button" data-u3d="${u3Day}">Показать все дни</button></section>`;
+      else body = (today.length + week.length + far.length ? strip : "") + (today.length + week.length + far.length ? sec("Сегодня", today) + sec("На этой неделе", week) + (far.length ? `<section><h2 class="hs-h">Дальше</h2>${u3Sched(cut)}${far.length > cut.length ? `<button class="u3-all" type="button" data-u3more>Показать ещё ${far.length - cut.length}</button>` : ""}</section>` : "")
+        : `<div class="u3-none">${stk("pack")}<b>Новых дат пока нет</b><p>Ведущие скоро добавят. А можно собрать людей на свою встречу</p><button class="u3-all blue" type="button" data-u3make>Создать ивент</button></div>`);
     }
-    const h = head + body; if (box.dataset.h !== h) { box.innerHTML = h; box.dataset.h = h; }
+    const h = head + body; if (box.dataset.h !== h) { const sc = box.querySelector(".u3-days")?.scrollLeft || 0; box.innerHTML = h; box.dataset.h = h; const el = box.querySelector(".u3-days"); if (el) el.scrollLeft = sc; box.querySelectorAll(".u3s").forEach((q, i) => q.style.setProperty("--n", i)); }
   };
   const u3Load = () => Promise.all([ev.loaded ? null : loadEvents(), sp.loaded ? null : loadSports(), people.length ? null : loadPeople()]).then(() => { hubFail = false; }, () => { hubFail = true; }).then(u3Refresh);
   const renderPlans = () => { if (!u3On()) return go("online"); u3Plans(); if (!me || !sb) return; u3Load(); loadCevents().then(u3Refresh).catch(() => {}); subscribeCevents(); };
-  function u3Refresh() { if (!u3On()) return; if (S.view === "plans") u3Plans(); if (S.view === "profile" && profileId === me?.id && $("u3Me")) u3Me(me.id); }
+  function u3Refresh() { if (!u3On()) return; if (S.view === "hub") try { u3Hub(); } catch {} if (S.view === "plans") u3Plans(); if (S.view === "profile" && profileId === me?.id && $("u3Me")) u3Me(me.id); }
   $("vPlans").onclick = (e) => {
     const k = e.target.closest("[data-u3k]")?.dataset.u3k; if (k) { haptic("tap"); return k === "mafia" ? go("home") : go("sport", k); }
+    const dd = e.target.closest("[data-u3d]"); if (dd) { haptic("tap"); u3Day = u3Day === dd.dataset.u3d ? null : dd.dataset.u3d; return u3Plans(); }
     if (e.target.closest("[data-u3more]")) { haptic("tap"); u3More = true; return u3Plans(); }
     if (e.target.closest("[data-u3make]")) { haptic("tap"); return openMake(); }
     if (e.target.closest("[data-u3again]")) { haptic("tap"); return u3Load(); }
@@ -17424,36 +17522,35 @@ html.ui3[data-mv="l"] .app > section.u2-in, html.ui3[data-mv="back"] .app > sect
   };
   // «Игры»: плитки, по нажатию — что за игра и с кем играть
   const U3_G = { nardy: "Вдвоём или с ботом", sea: "Вдвоём или 2 на 2", chess: "Вдвоём или с ботом", checkers: "Вдвоём или с ботом", durak: "От 2 до 8 игроков", poker: "От 2 до 8 игроков", magnat: "От 2 до 6 игроков" };
+  const U3_GC = { nardy: "#7A3FF2", sea: "#1590F5", chess: "#0A3BFF", checkers: "#FF4152", durak: "#FFC533", poker: "#0FA958", magnat: "#FF7A1A" };
   const U3_GT = { nardy: "Длинные нарды. Кидай кубики и первым заведи все шашки в дом.", sea: "Расставь флот и потопи чужой. Попал, значит стреляешь ещё раз.", chess: "Обычные шахматы: поставь мат королю.", checkers: "Русские шашки: сруби все шашки соперника.", durak: "Подкидной дурак. Избавься от карт раньше остальных.", poker: "Покер на фишки: собери лучшую комбинацию или заставь всех сбросить.", magnat: "Покупай участки Пхукета, строй домики и заключай сделки." };
   const u3Games = () => { const box = $("hubOnline"); if (!u3On() || !box) return;
-    box.insertAdjacentHTML("beforeend", `<div class="u3-games">${Object.keys(U3_G).map((k) => `<button class="u3-g" type="button" data-u3g="${k}" style="background-image:url(tiles/${k}.svg?v=${k === "nardy" ? 1 : 3})"><b>${GAMES_W[k].name}</b><small>${U3_G[k]}</small></button>`).join("")}</div><button class="u3-all" type="button" data-u3rate style="margin-top:20px">Кто лучше всех играет</button>`); };
+    box.insertAdjacentHTML("beforeend", `<div class="u3-games">${Object.keys(U3_G).map((k) => `<button class="u3-g${k === "durak" ? " dk" : ""}" type="button" data-u3g="${k}" style="--gc:${U3_GC[k]}">${stk(k)}<b>${GAMES_W[k].name}</b><small>${U3_G[k]}</small></button>`).join("")}</div><button class="u3-all" type="button" data-u3rate style="margin-top:20px">Кто лучше всех играет</button>`); };
   $("hubOnline").addEventListener("click", (e) => { const b = e.target.closest("[data-u3g]"); if (b) { haptic("tap"); return me ? u3GameOpen(b.dataset.u3g) : go("auth"); } if (e.target.closest("[data-u3rate]")) { haptic("tap"); ui2St().rk = "online"; go("ratings"); } });
   const u3GameOpen = (k) => { const src = document.querySelector(`#hubOnline .w-gtile.g-${k} .w-gacts`); if (!src) return;
     const v = document.createElement("div"); v.className = "veil u2-lv-veil"; const B = [...src.querySelectorAll("button")];
-    v.innerHTML = `<div class="u2-lv u3-gs" role="dialog" aria-modal="true" aria-label="${GAMES_W[k].name}"><div class="u3-gs-art" style="background-image:url(tiles/${k}.svg?v=${k === "nardy" ? 1 : 3})"></div><h2>${GAMES_W[k].name}</h2><p>${U3_GT[k]}</p>
+    v.innerHTML = `<div class="u2-lv u3-gs" role="dialog" aria-modal="true" aria-label="${GAMES_W[k].name}">${stk(k)}<h2>${GAMES_W[k].name}</h2><p>${U3_GT[k]}</p>
       <div>${B.map((b, i) => `<button class="u3-all${i ? "" : " blue"}" type="button" data-i="${i}">${esc(b.textContent.trim())}</button>`).join("")}<button class="u2-btn ghost" type="button" data-close style="margin-top:10px">Закрыть</button></div></div>`;
     v.addEventListener("click", (e) => { if (e.target === v || e.target.closest("[data-close]")) return v.remove(); const b = e.target.closest("[data-i]"); if (b) { v.remove(); B[+b.dataset.i].click(); } });
     document.body.append(v); };
   // «Я»: мои планы, инструменты ведущего и остальное — подписанными строками
+  const u3T = (a, s, t, d, n = 0, cls = "") => `<button class="u3-t ${cls}" type="button" data-u3="${a}">${stk(s)}<b>${t}</b><small>${d}</small>${n ? `<i class="mk-n">${n > 9 ? "9+" : n}</i>` : ""}</button>`;
   const u3Me = (id) => {
     let el = $("u3Me"); if (!u3On() || !me || id !== me.id) { el?.remove(); return; }
     if (!el) { el = document.createElement("div"); el.id = "u3Me"; el.onclick = (e) => { const b = e.target.closest("[data-u3]"); if (!b) return evCardClick(e); haptic("tap"); const [a, x] = b.dataset.u3.split(":");
         if (a === "go") return go(x); if (a === "org") return x === "bunker" ? go("shron", "host") : go("sportorg", x); if (a === "pass") return dxPassOpen(me.id); if (a === "make") return openMake(); if (a === "lab") return openLab(); if (a === "lvl") return ui2LvlInfo(); }; }
     const card = document.querySelector("#vProfile .prof-card"); if (card.nextElementSibling !== el) card.after(el);
     const plans = ev.loaded && sp.loaded ? weekAll(0, 30).filter((x) => (x.kind === "community" ? ceMine(x.e, x.day) : isMine(x.e))) : null;
-    const row = (a, ic, t, s, n = 0, cls = "") => `<button class="u2-set-row ${cls}" type="button" data-u3="${a}"><span class="ic">${u3Svg(ic)}</span><span class="t"><b>${t}</b><small>${s}</small></span>${n ? `<i class="mk-n">${n > 9 ? "9+" : n}</i>` : `<i aria-hidden="true">›</i>`}</button>`;
     const sport = Object.keys(SPORTS).filter((k) => isSportHost(k)), maf = canHost();
-    const host = !isAnyHost() ? "" : `<section><h2 class="hs-h">Ведущему</h2><div class="u2-set-list">
-      ${maf ? row("go:host", U2_CARDS, "Раздать карты", "собрать стол и вести мафию", 0, "main") + row("go:events", '<rect x="5" y="4" width="14" height="17" rx="2.500"/><path d="M9 4.500V3.500h6v1M9 10h6M9 14h6M9 18h3"/>', "Запись и оплата", "кто идёт на мафию и кто заплатил") : ""}
-      ${row("make", U3_PLUS, "Создать игру", "дата в календаре и анонс в боте")}
-      ${canGrant ? row("go:requests", '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.450 5.110 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.450-6.890A2 2 0 0 0 16.760 4H7.240a2 2 0 0 0-1.790 1.110z"/>', "Запросы", REQN ? `ждут ответа: ${REQN}` : "пополнения, премиум, ивенты на проверке", REQN) + row("lab", '<path d="M9 3h6M10 3v6L4.500 18.500A1.700 1.700 0 0 0 6 21h12a1.700 1.700 0 0 0 1.500-2.500L14 9V3"/><path d="M7.500 15h9"/>', "Тест игр", "игры с ботами и первый вход новичка") : ""}
-      ${sport.length ? `<div class="u3-sp"><small>Итоги дня и расписание</small><div>${sport.map((k) => `<button type="button" data-u3="org:${k}">${prIc(k)}${meta(k).name}</button>`).join("")}</div></div>` : ""}</div></section>`;
-    const more = `<section><h2 class="hs-h">Ещё</h2><div class="u2-set-list">${row("lvl", U2_SIC.star, "Мой уровень", "из чего складывается и как растёт")}${row("pass", U2_SIC.face, "Паспорт дачника", "твои игры, победы и дачи")}${row("go:fm", '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>', "DACHA FM", "музыка и подкасты дачников")}</div></section>`;
-    const h = `<section><h2 class="hs-h">Мои планы</h2>${plans == null ? `<div class="wk-load" aria-label="Загружаю"></div>` : plans.length ? u3Sched(plans.slice(0, 4)) : `<div class="u3-none"><b>Планов пока нет</b><p>Выбери игру или встречу и нажми «Я буду»</p><button class="u3-all blue" type="button" data-u3="go:plans">Выбрать ивент</button></div>`}</section>${host}${more}`;
+    const host = !isAnyHost() ? "" : `<section><h2 class="hs-h">Ведущему</h2><div class="u3-ts${maf ? "" : " one"}">
+      ${maf ? u3T("go:host", "cards", "Раздать карты", "Собрать стол и вести мафию", 0, "main") + u3T("go:events", "list", "Запись и оплата", "Кто идёт и кто заплатил") : ""}${u3T("make", "horn", "Создать игру", "Дата и анонс в боте")}
+      ${canGrant ? u3T("go:requests", "mail", "Запросы", REQN ? `Ждут ответа: ${REQN}` : "Новых нет", REQN) + u3T("lab", "flask", "Тест игр", "Боты и вход новичка") : ""}</div>
+      ${sport.length ? `<div class="u3-sp"><small>Итоги дня и расписание</small><div>${sport.map((k) => `<button type="button" data-u3="org:${k}">${stk(k)}${meta(k).name}</button>`).join("")}</div></div>` : ""}</section>`;
+    const more = `<section><h2 class="hs-h">Ещё</h2><div class="u3-ts one">${u3T("lvl", "star", "Мой уровень", "Как он растёт")}${u3T("pass", "pass", "Паспорт дачника", "Игры, победы, дачи")}${u3T("go:fm", "vinyl", "DACHA FM", "Музыка и подкасты дачников")}</div></section>`;
+    const h = `<section><h2 class="hs-h">Мои планы</h2>${plans == null ? `<div class="wk-load" aria-label="Загружаю"></div>` : plans.length ? u3Sched(plans.slice(0, 4)) : `<div class="u3-none">${stk("ticket")}<b>Планов пока нет</b><p>Выбери игру или встречу и нажми «Я буду»</p><button class="u3-all blue" type="button" data-u3="go:plans">Выбрать ивент</button></div>`}</section>${host}${more}`;
     if (el.dataset.h !== h) { el.innerHTML = h; el.dataset.h = h; }
     if (plans == null && !el.dataset.l) { el.dataset.l = "1"; u3Load(); }
   };
-  const U2_CARDS = '<rect x="4" y="4.500" width="11" height="15" rx="2.200" transform="rotate(-8 9.500 12)"/><path d="m13.500 5.200 4.300.700a2 2 0 0 1 1.650 2.300l-1.700 10a2 2 0 0 1-2.300 1.650l-1-.200"/>';
   start();
 })();
 </script>
