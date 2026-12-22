@@ -5669,8 +5669,8 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
 .tr-ttl { display: grid; gap: 3px; min-width: 0; }
 .tr-ttl b { font: 800 25px/1 var(--f-display); letter-spacing: -.035em; color: #0B1B4D; }
 .tr-ttl small { font: 700 13.5px/1.25 var(--f-body); color: rgba(11,27,77,.82); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tr-stage { position: relative; min-height: 0; background: var(--tr-sky, #FEC231); }
-.tr-stage > svg.tr-scene { position: absolute; left: 50%; bottom: 0; width: max(100%, min(112%, calc((100dvh - 156px) * .74))); height: auto; aspect-ratio: 2 / 3; transform: translateX(-50%); display: block; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.tr-stage { position: relative; min-height: 0; overflow: hidden; background: var(--tr-sky, #FEC231); }
+.tr-stage > svg.tr-scene { position: absolute; left: 50%; bottom: 0; width: 112%; height: 100%; overflow: visible; transform: translateX(-50%); display: block; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
 .tr-stage.placing > svg.tr-scene { touch-action: none; cursor: crosshair; }
 .tr-snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .tr-snow i { position: absolute; top: -10px; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: .8; animation: trSnow var(--t) linear var(--d) infinite; }
@@ -5797,10 +5797,10 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
 .tr-from .ava, .tr-from .prem, .tr-from .prem > .ava { width: 34px; height: 34px; font-size: 14px; }
 .tr-from i { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #0B1B4D; color: #FFC533; font: 800 16px/1 var(--f-display); font-style: normal; }
 /* плитка на главной */
-.tr-tile { position: relative; width: 100%; display: block; aspect-ratio: 2 / 1.06; max-height: 250px; margin: 0 0 14px; padding: 0; border: 0; border-radius: 34px; overflow: hidden; isolation: isolate; background: #FEBF28; color: #0B1B4D; text-align: left; box-shadow: 0 22px 32px -24px rgba(120,60,0,.75); box-sizing: border-box; transition: transform .2s cubic-bezier(.3,1.7,.5,1); } .tr-tile:active { transform: scale(.98); }
-.tr-tl-art { position: absolute; inset: 0; display: block; transform-origin: 78% 55%; animation: none; }
+.tr-tile { position: relative; width: 100%; display: block; aspect-ratio: 2 / 1.06; max-height: 250px; margin: 0 0 14px; padding: 0; border: 0; border-radius: 34px; overflow: hidden; isolation: isolate; background: #FEC62E; color: #0B1B4D; text-align: left; box-shadow: 0 22px 32px -24px rgba(120,60,0,.75); box-sizing: border-box; transition: transform .2s cubic-bezier(.3,1.7,.5,1); } .tr-tile:active { transform: scale(.98); }
+.tr-tl-art { position: absolute; right: 0; bottom: 0; height: 94%; aspect-ratio: 2 / 1; display: block; }
 @keyframes trZoom { to { transform: scale(1.06); } }
-.tr-tl-art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
+.tr-tl-art > img { position: absolute; inset: 0; width: 100%; height: 100%;  }
 .tr-tl-art > u { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: radial-gradient(circle, #fff 0, rgba(255,233,163,.75) 30%, rgba(255,197,51,0) 70%); mix-blend-mode: screen; animation: trBulb var(--t) ease-in-out var(--d) infinite alternate; }
 .tr-tl-art > u.st { width: 64px; height: 64px; margin: -32px 0 0 -32px; animation: trGlow 3.2s ease-in-out infinite alternate; }
 .tr-tl-tx { position: absolute; left: 18px; top: 0; bottom: 0; width: 56%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 5px; }
@@ -6588,7 +6588,7 @@ html.ui3 #vRoles .dock .pill.wide { margin: 0; min-height: 54px; } html.ui3 #vRo
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261222092550"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261222093325"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -17290,7 +17290,7 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
     TRE.place = null; TRE.sel = null;
     box.style.setProperty("--tr-sky", TR_G.sky); box.style.setProperty("--tr-snow", TR_G.ground);
     if (!$("trScene")) box.innerHTML = `${trHead("Загружаю ёлку…")}<div class="tr-bar one" id="trBar"></div>
-      <div class="tr-stage" id="trStage"><svg class="tr-scene" id="trScene" viewBox="0 0 ${TR_G.w} ${TR_G.h}" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Ёлка желаний"><image href="tree/scene.webp?v=3" width="${TR_G.w}" height="${TR_G.h}" preserveAspectRatio="none"/><g id="trFx">${trFxSVG()}</g><g id="trGifts"></g><g id="trToys"></g><g id="trGhost"></g></svg><div class="tr-snow" aria-hidden="true">${trSnowHTML()}</div></div>`;
+      <div class="tr-stage" id="trStage"><svg class="tr-scene" id="trScene" viewBox="0 0 ${TR_G.w} ${TR_G.h}" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Ёлка желаний">${[-1, 1].map((k) => `<image href="tree/scene.webp?v=3" width="${TR_G.w}" height="${TR_G.h}" preserveAspectRatio="none" transform="translate(${k < 0 ? 0.5 : TR_G.w * 2 - 0.5} 0) scale(-1 1)" aria-hidden="true"/>`).join("")}<image href="tree/scene.webp?v=3" width="${TR_G.w}" height="${TR_G.h}" preserveAspectRatio="none"/><g id="trFx">${trFxSVG()}</g><g id="trGifts"></g><g id="trToys"></g><g id="trGhost"></g></svg><div class="tr-snow" aria-hidden="true">${trSnowHTML()}</div></div>`;
     $("trStage")?.classList.remove("placing");
     try { await Promise.all([trLoad(), trAssets()]); } catch (e) { const b = $("trBar"); if (b) b.innerHTML = `<p class="tr-hint"><b>Ёлка не загрузилась</b><small>${esc(humanErr(e))}</small></p>`; return; }
     if (S.view !== "tree") return;
