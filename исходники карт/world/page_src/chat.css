@@ -1,0 +1,12 @@
+/* общий чат дачников */
+.veil.chv { align-items: flex-end; padding: 0; } .chv-s { display: flex; flex-direction: column; gap: 11px; width: 100%; max-width: 520px; height: min(94%, 860px); box-sizing: border-box; padding: 16px 14px calc(14px + env(safe-area-inset-bottom, 0px)); border-radius: 30px 30px 0 0; background: #fff; animation: rise .28s cubic-bezier(.2,.8,.2,1); }
+.chv .gc2-h .u3s { width: 46px; height: 46px; } .chv .gc2-t b { font: 800 20px/1.1 var(--f-display); letter-spacing: -.03em; } .chv .gc2-list { flex: 1; min-height: 60px; max-height: none; } .chv .gc2-list > :first-child { margin-top: auto; } .chv .gc2-av { padding: 0; border: 0; background: none; cursor: pointer; } .chv .ch-msg[data-cm] { cursor: pointer; }
+.chv-d { align-self: center; margin: 10px 0 2px; font: 700 12px/1 var(--f-body); color: #55619A; }
+#u3Seg.s4 { grid-template-columns: repeat(4, 1fr); } #u3Seg.s4 button { position: relative; gap: 3px; padding: 0 2px; font-size: 13px; letter-spacing: -.02em; } #u3Seg.s4 .u3s { width: 24px; height: 24px; } #u3Seg em { position: absolute; right: 2px; top: -3px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 99px; background: #E3263A; color: #fff; font: 800 11.5px/20px var(--f-body); text-align: center; } #u3Seg em[hidden] { display: none; }
+@media (min-width: 760px) { .veil.chv { align-items: center; } .chv-s { border-radius: 30px; height: min(88%, 760px); } }
+@media (max-height: 520px) { .chv-s { gap: 7px; padding-top: 9px; height: 100%; border-radius: 0; } .chv .gc2-h .u3s { width: 34px; height: 34px; } }
+@media (prefers-reduced-motion: reduce) { .chv-s { animation: none; } }
+
+.chv-in { display: flex; flex-direction: column; gap: 10px; height: 100%; min-height: 0; } .chv-in .gc2-list { overscroll-behavior: contain; touch-action: pan-y; } .chv-in input { user-select: text; -webkit-user-select: text; font-size: 16px; } .chv-in .ch-msg.sure { outline: 3px solid #FF4B55; } .chv-in .ch-msg.sure::after { content: "Удалить? Нажми ещё раз"; display: block; margin-top: 5px; font: 800 12px/1.2 var(--f-body); color: #D3122C; }
+/* сколько человек сейчас на острове */
+#ui2Tab .on-n { position: absolute; z-index: 3; top: -5px; left: calc(50% - 31px); min-width: 21px; height: 21px; box-sizing: border-box; padding: 0 5px; border: 2px solid #fff; border-radius: 99px; background: #0FA958; color: #fff; font: 800 11px/17px var(--f-body); font-style: normal; text-align: center; letter-spacing: 0; pointer-events: none; } #ui2Tab .on-n[hidden] { display: none; }

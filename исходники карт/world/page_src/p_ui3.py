@@ -1,0 +1,262 @@
+import io, subprocess
+R="C:/Users/ТИВИЩКА/Documents/DACHA MAFIA"; S="C:/Users/ТИВИЩКА/AppData/Local/Temp/claude/facca66202fec819/b836e148-f081-4d9c-abbd-5d050e98396e/scratchpad"
+BASE="755ae6f"
+s=subprocess.run(["git","show",BASE+":index.html"],cwd=R,capture_output=True,check=True).stdout.decode("utf-8")
+css=io.open(S+"/ui3.css",encoding="utf-8").read(); js=io.open(S+"/ui3.js",encoding="utf-8").read()
+def r(a,b,n=1):
+    global s; c=s.count(a); assert c==n,(c,a[:90]); s=s.replace(a,b)
+r("\n</style>","\n"+css+"</style>")
+# 23.12 за столом на острове бот ждёт, пока долетит моя шашка, и думает короче: иначе мир замирает
+r("      } catch (e) { L.thinking = false; }\n    }, 420);","      } catch (e) { L.thinking = false; }\n    }, DWG.board?.classList.contains(\"hid\") ? 1100 : 420);")
+r("  start();\n})();",js+"  start();\n})();")
+r('<section id="vTree" hidden></section>','<section id="vTree" hidden></section>\n  <section id="vPlans" class="col" hidden></section>')
+r('const VIEWS = ["vFmP", "vTree",','const VIEWS = ["vFmP", "vTree", "vPlans",')
+r('const id = { tree: "vTree",','const id = { tree: "vTree", plans: "vPlans",')
+r("vTree: renderTree, vFmP: renderFmP,","vTree: renderTree, vPlans: () => renderPlans(), vFmP: renderFmP,")
+r('const FP_BAR = ["hub",','const FP_BAR = ["hub", "plans",')
+r('const U2_SHOW = ["hub",','const U2_SHOW = ["hub", "plans",')
+r('document.documentElement.classList.add("ui2"); try { localStorage.removeItem("dachaUi2"); } catch {}','document.documentElement.classList.add("ui2", "ui3"); try { localStorage.removeItem("dachaUi2"); localStorage.removeItem("dachaUi3"); } catch {}')
+
+# нижняя панель
+r('bar.className = "u2-tab"; bar.setAttribute','bar.className = "u2-tab"; if (u3On()) bar.dataset.u3 = "1"; bar.setAttribute')
+r("`<span class=\"u2-ind\" aria-hidden=\"true\"></span>` + U2_TABS.map(","`<span class=\"u2-ind\" aria-hidden=\"true\"></span>` + u2Tabs().map(")
+r("const v = U2_TABS[+b.dataset.t][0]; haptic(\"tap\");\n","const v = u2Tabs()[+b.dataset.t][0]; haptic(\"tap\");\n        if (u3On()) { window.scrollTo(0, 0); if (v === \"crew\") crewTab = \"list\"; if (v === \"profile\") { const sh = document.getElementById(\"ui2Set\"); if (sh && !sh.hidden) sh.querySelector('[data-us=\"close\"]')?.click(); } go(v, v === \"profile\" ? me?.id : undefined); navStack.length = 0; return; }\n")
+r("    const tab = view === \"hub\" ? 0 :","    const tab = u3On() ? u3Tab(view) : view === \"hub\" ? 0 :")
+r('const T = { crew: "дачники", online: dxOn() &&','const T = { crew: "дачники", ...(u3On() ? { plans: "ивенты" } : {}), online: !u3On() && dxOn() &&')
+r('ratings: "рейтинг" }; if (T[view]','ratings: u3On() ? "дачники" : "рейтинг" }; if (T[view]')
+r("    const key = view + \":\" + (view === \"profile\" ? profileId : \"\");\n    if (U.v !== key) {","    if (u3On()) try { u3Seg(); u3Badges(); } catch {}\n    const key = view + \":\" + (view === \"profile\" ? profileId : \"\");\n    if (U.v !== key && u3On()) try { u3Move(view); } catch {}\n    if (U.v !== key) {")
+r('function ui2Me() { const el = document.getElementById("ui2MeAva"); if (el) el.innerHTML = me ? avaP(me) : ""; }','function ui2Me() { const el = document.getElementById("ui2MeAva"); if (el) el.innerHTML = me ? avaP(me) : icon("user"); }')
+# «Игры» и «Ивенты» раздельно
+r('on = dxOn() && dxCity() === "phuket";\n    $("dxAll")','on = dxOn() && dxCity() === "phuket" && !u3On();\n    $("dxAll")')
+r('const view = U2_TABS[+b.dataset.t]?.[0];','const view = u2Tabs()[+b.dataset.t]?.[0];')
+r("    try { ui2Games(); } catch {}\n    drawGamesRating();","    try { ui2Games(); u3Games(); } catch {}\n    drawGamesRating();")
+r('const b = $("onlineN"); if (!b) return; b.hidden = !n;','try { u3Badges(); } catch {} const b = $("onlineN"); if (!b) return; b.hidden = !n;')
+r("REQN = count; try { drawMakeBtn(); } catch {}","REQN = count; try { drawMakeBtn(); u3Badges(); u3Refresh(); } catch {}")
+r('$("crewListBox").hidden = crewTab === "map" && !!me;','$("crewListBox").hidden = crewTab === "map" && !!me; try { u3Seg(); } catch {}')
+# главная: коротко, остальное во вкладке «Ивенты»
+r('<small>${x.day === addDays(t, 1) ? "завтра" : DOW[w]}</small>','<small>${x.day === t ? "сегодня" : x.day === addDays(t, 1) ? "завтра" : DOW[w]}</small>')
+r('      soon.innerHTML = [["На этой неделе", week]','      if (u3On()) soon.innerHTML = `<h2 class="hs-h">Скоро</h2><div class="sr-l">${week.concat(far).slice(0, 4).map(u3Row).join("")}</div><button class="u3-all" type="button" data-u3all>Все ивенты</button>`;\n      else soon.innerHTML = [["На этой неделе", week]')
+r("    try { dxEvDraw(); } catch {}\n  };\n  const evCardClick = async (e) => {","    try { dxEvDraw(); } catch {}\n    try { u3Refresh(); } catch {}\n  };\n  const evCardClick = async (e) => {\n    if (e.target.closest(\"[data-u3all]\")) { haptic(\"tap\"); return go(\"plans\"); }")
+r('() => { if (S.view === "hub") { drawWeek(); drawHubGames(); } if (isSportView()) drawSportNext(); });','() => { if (S.view === "hub") { drawWeek(); drawHubGames(); } u3Refresh(); if (isSportView()) drawSportNext(); });')
+r('      if (S.view === "hub") { drawWeek(); drawHubGames(); }\n      if (isSportView()) drawSportNext();\n      return;','      if (S.view === "hub") { drawWeek(); drawHubGames(); }\n      u3Refresh();\n      if (isSportView()) drawSportNext();\n      return;')
+r('if (S.view === "online") { drawHubCev(); drawHubGames(); } if (S.view === "cevent")','u3Refresh(); if (S.view === "online") { drawHubCev(); drawHubGames(); } if (S.view === "cevent")')
+# профиль
+r("      pfDraw(id, isMe, row); return;\n","      pfDraw(id, isMe, row); try { u3Me(id); if (u3On()) { const c = $(\"pfCor\"); if (c) { if (isMe) c.remove(); else { c.classList.add(\"u3\"); c.append(\"Паспорт\"); } } } } catch {} return;\n")
+
+
+# уведомления: пустой экран подсказывает, что делать
+r('`<div class="nf-empty">Новых уведомлений нет</div>`}\n`;','`<div class="nf-empty">Новых уведомлений нет</div>${u3On() ? `<div class="u3-none u3-nf">${stk("mail")}<b>Новых уведомлений нет</b><p>Здесь появятся приглашения, ответы дачников и ходы в играх</p><button class="u3-all" type="button" data-u3ev>Посмотреть ивенты</button></div>` : ""}`}\n`;\n    { const b0 = box.querySelector("[data-u3ev]"); if (b0) b0.onclick = () => { haptic("tap"); go("plans"); }; }')
+# PREMIUM: сначала монеты, деньги по нажатию; без значков-эмодзи (всем)
+r("+50 🍅 помидоров каждый месяц</b>","+50 помидоров каждый месяц</b>"); r("сразу придут 50 🍅.</p>","сразу придут 50 помидоров.</p>")
+r("<span>📱</span><b>QR-перевод","<span>${u2Ic(U2_SIC.qr)}</span><b>QR-перевод",2); r("<span>💵</span><b>Наличными",'<span>${u2Ic(\'<rect x="2.500" y="6" width="19" height="12" rx="2.500"/><circle cx="12" cy="12" r="2.700"/><path d="M6 12h.010M18 12h.010"/>\')}</span><b>Наличными',2)
+r(">⏳ Ждёт подтверждения",">Ждёт подтверждения")
+# «Моя роль» сразу открывает карту с вкладками «Карта / Заметки», без лишнего экрана
+r('    if (view === "world") { view = "crew"; crewTab = "map"; }','    if (view === "world") { view = "crew"; crewTab = "map"; }\n    if (view === "player" && u3On()) view = "card";')
+r('coin.loaded ? coinN(coin.d?.balance) : "Монеты"','coin.loaded ? coinN(coin.d?.balance) + (u3On() ? " " + coinWord(coin.d?.balance ?? 0) : "") : "Монеты"')
+r('if (q) q.textContent = coinN(d.balance); return; }','if (q) q.textContent = coinN(d.balance) + (u3On() ? " " + coinWord(d.balance) : ""); return; }')
+r('  let pmCur = "THB", pmMethod = "qr";','  let pmCur = "THB", pmMethod = "qr", pmMoney = false;')
+r('` : ""}. ` : ""}Или деньгами:</p>\n        <div class="pm-cur"','` : ""}. ` : ""}${pmHide() ? "" : "Или деньгами:"}</p>\n        ${pmHide() ? `<button class="u3-all" type="button" data-pmmoney style="margin-top:0">Оплатить деньгами</button>` : ""}\n        <div class="pm-money"${pmHide() ? " hidden" : ""}><div class="pm-cur"')
+r('и сразу придут 50 помидоров.</p>\n      </div></div></div>`;','и сразу придут 50 помидоров.</p></div>\n      </div></div></div>`;')
+r('  const drawPremium = async () => {','  const pmHide = () => u3On() && !pmMoney && coin.loaded && +coin.d.balance >= COIN_PRICE.premium;   // монет хватает: деньги — по нажатию\n  const drawPremium = async () => {')
+r('    if (b.dataset.pmcur) { pmCur','    if (b.hasAttribute("data-pmmoney")) { pmMoney = true; haptic("tap"); return drawPremium(); }\n    if (b.dataset.pmcur) { pmCur')
+r('${row("hub", \'<rect','${row(u3On() ? "plans" : "hub", \'<rect')
+r('"На главной видно, что сегодня и на неделе. Нажми «Я буду», и ты в списке"','u3On() ? "Все даты во вкладке «Ивенты». Нажми «Я буду», и ты в списке" : "На главной видно, что сегодня и на неделе. Нажми «Я буду», и ты в списке"')
+assert s.count("50 🍅")>=4; s=s.replace("50 🍅","50 помидоров")
+r('  const weekCard = (x) => {\n','  const weekCard = (x) => {\n    if (u3On()) return u3Post(x);\n')
+r('  const soonRow = (x) => {\n','  const soonRow = (x) => {\n    if (u3On()) return u3Row(x);\n')
+r('aria-label="${l}">${d ? `<svg','aria-label="${l}">${d && u3On() ? stk(d) : d ? `<svg')
+r('document.querySelectorAll("#weekList .wk")','document.querySelectorAll("#weekList .wk, #weekList .u3-post")')
+r('if (await ceJoin(cev, day, true)) { drawWeek();','if (await ceJoin(cev, day, true)) { u3Burst(); drawWeek();')
+r('      if (kind === "mafia") { await loadEvents(); toast("Записал тебя на мафию"','      u3Burst();\n      if (kind === "mafia") { await loadEvents(); toast("Записал тебя на мафию"')
+r("  const drawCrewBtn = () => {\n","  const drawCrewBtn = () => {\n    try { u3Refresh(); } catch {}\n")
+r('return `<button class="game-tile ${cls} u2r-tile" type="button" data-rk="${k}">${art}${mi','const gc = u3On() && (U3_KC[k] && !["mafia", "bunker"].includes(k) ? U3_KC[k] : k === "online" ? "#7A3FF2" : "");\n        return `<button class="game-tile ${cls} u2r-tile${gc ? " u3g" : ""}" type="button" data-rk="${k}"${gc ? ` style="--gc:${gc}"` : ""}>${gc ? stk(k === "online" ? "chess" : k) : art}${mi')
+
+# не перерисовывать то, что не изменилось (мерцала наклейка)
+r('      $("weekList").innerHTML = top.list.length ? top.list.map(weekCard).join("") : `','      const wkH = top.list.length ? top.list.map(weekCard).join("") : `')
+r('Можно собрать свой ивент"}</div>`;\n','Можно собрать свой ивент"}</div>`;\n      u3Put($("weekList"), wkH);\n')
+r('      $("weekList").innerHTML = me && sb ? `','      $("weekList").u3h = ""; $("weekList").innerHTML = me && sb ? `')
+r('if (u3On()) soon.innerHTML = `<h2 class="hs-h">Скоро</h2>','if (u3On()) u3Put(soon, `<h2 class="hs-h">Скоро</h2>')
+r('data-u3all>Все ивенты</button>`;','data-u3all>Все ивенты</button>`);')
+r('      else soon.innerHTML = [["На этой неделе"','      else soon.u3h = "", soon.innerHTML = [["На этой неделе"')
+# страницы записи
+r('  const payRowHTML = (pp, isMeRow, o) => {\n','  const payRowHTML = (pp, isMeRow, o) => {\n    if (u3On()) return u3Row1(pp, isMeRow, o);\n')
+r('      <article class="ticket" data-spev="${e.id}"><div class="ticket-in">${host','${!u3On() ? "" : (() => { const live = e.status === "open" && stillOn(e), L = rows.map((x) => { const u = x.user_id, p = pays[u]; return payRowHTML(personOf(u), u === me.id, { plus: x.plus, host, price: e.price, st: p?.st, m: p?.m, debt: p?.debt, got: `data-slgot="${u}"`, debtA: `data-sldebt="${u}"`, undebt: `data-slundebt="${u}"`, rm: `data-slrm="${u}"` }); }).join("");\n        return u3Card(X.id, e, { join: "data-spjoin", leave: "data-spleave", lead: host, closed: !live, inner: u3List(e, host, L, paidN, host ? addCameHTML(e, "data-sladd") : "") + (host && e.status === "open" ? u3Org() : "") }); })()}\n      <article class="ticket"${u3On() ? " hidden" : ` data-spev="${e.id}"`}><div class="ticket-in">${host')
+r('      <article class="ticket ${off ? "is-cancelled" : ""}" data-ev="${e.id}"><div class="ticket-in">${host','${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = x.profiles ? { ...personOf(u), ...x.profiles, id: u } : personOf(u); return payRowHTML(pp, u === me.id, { plus: x.plus, host, price: e.price, st: st(u), m: payOf(e.id, u)?.method, debt: ev.debts?.has(e.id + ":" + u), got: `data-st="paid" data-u="${u}" aria-pressed="false"`, debtA: `data-debt="${u}"`, undebt: `data-undebt="${u}"`, rm: `data-unsign="${u}" data-nick="${esc(pp.nick)}"` }); }).join("");\n        return u3Card("mafia", e, { join: "data-join", leave: "data-leave", lead: host, off, inner: u3List(e, host, L, paidN, host ? addCameHTML(e, "data-addsign") : "") + (!host ? "" : off ? `<div class="u3-org"><button type="button" data-evstatus>Вернуть игру</button></div>` : u3Org()) }); })()}\n      <article class="ticket ${off ? "is-cancelled" : ""}"${u3On() ? " hidden" : ` data-ev="${e.id}"`}><div class="ticket-in">${host')
+r('      <article class="ticket ev" data-ev="${e.id}"><div class="ticket-in">\n        <div class="ev-head">','${u3On() ? u3Card("mafia", e, { join: "data-join", leave: "data-wleave", lead: canHost(), who: true }) : ""}\n      <article class="ticket ev"${u3On() ? " hidden" : ` data-ev="${e.id}"`}><div class="ticket-in">\n        <div class="ev-head">')
+r('      const { d, m, w } = dayParts(e.day);\n      return `<article class="ticket ev sp-card" data-spev','      const { d, m, w } = dayParts(e.day);\n      if (u3On() && !host) return u3Card(X.id, e, { join: "data-spjoin", leave: "data-spleave", lead: canOrg, who: true });\n      return `<article class="ticket ev sp-card" data-spev')
+# ивент дачников
+r('    box.innerHTML = `<div class="ce-hero">','    if (u3On()) { const trip = isTrip(e), H = `${dates.length > 1 ? `<div class="ev-days so-days" role="group" aria-label="Дата">${dates.map((d) => `<button class="chip" type="button" data-ceday="${d}" aria-pressed="${d === ceDay}">${esc(dayLabel(d))}</button>`).join("")}</div>` : ""}\n      <article class="u3-post u3-pg" style="--gc:${CE_COLOR}">${u3Banner("community", e, esc(e.title), "", hm(e.start_time), u3Cap(dayLabel(ceDay)) + (e.weekly ? ", каждую неделю" : ""))}\n      <div class="u3-pc">${ok ? "" : `<p class="u3-note">${e.status === "pending" ? "На проверке. Дачники увидят ивент, когда его одобрят" : "Не прошёл проверку" + (e.reject_reason ? ": " + esc(e.reject_reason) : "")}</p>`}<button class="u3-po" type="button" data-orgp="${e.created_by}"><span class="wk-faces">${avaP(org)}</span><span>Собирает <b>${esc(org.nick)}</b></span></button><div class="u3-pi">${placeChip(e)}<span>${+e.price ? `${e.price} ฿` : "бесплатно"}</span></div>${e.description ? `<p class="ce-desc">${ceRich(e.description)}</p>` : ""}${ceLinks(e)}\n        ${!ok ? "" : trip ? tripCtl(e, ceDay) + `<div class="u3-a2">${callBtn("community", e.id, ceDay, "")}</div>` : u3Acts("community", e, { join: "data-cejoin", leave: "data-leave", mine: going, day: ceDay })}</div>\n      <section class="u3-who"><h2 class="hs-h">${g.length ? `${trip ? "Кто едет" : "Кто идёт"}<em>${g.length}</em>` : trip ? "Пока никто не едет" : "Пока никто не записался"}</h2><div class="u3-fg">${g.map((x) => u3Face(personOf(x.user_id), trip ? tripHowTag(e, ceDay, x.user_id) : "", mineOrg && x.user_id !== me.id ? `<button class="x" type="button" data-cerm="${x.user_id}" aria-label="Убрать">×</button>` : "")).join("")}</div></section>${mineOrg || canGrant ? u3Org() : ""}</article>`; box.innerHTML = H; return; }\n    box.innerHTML = `<div class="ce-hero">')
+r('box.innerHTML = canHost() ? `<button class="add-came-btn" type="button" data-newann','box.innerHTML = canHost() && !u3On() ? `<button class="add-came-btn" type="button" data-newann')
+r('b.scrollWidth > b.clientWidth + 1 && fs > 19','b.scrollWidth > b.clientWidth + 1 && fs > (u3On() ? 14 : 19)')
+S3=r"C:/Users/ТИВИЩКА/AppData/Local/Temp/claude/facca66202fec819/b836e148-f081-4d9c-abbd-5d050e98396e/scratchpad"
+# ---------- Ёлка желаний, третий вид: наклейки, как во всём приложении ----------
+import json as _j
+_a=s.index("/* ========== 21.12 Ёлка желаний ========== */"); _b=s.index("\n",s.index("@media (prefers-reduced-motion: reduce) { .tr-snow",_a)); s=s[:_a]+io.open(S3+"/tree3.css",encoding="utf-8").read().rstrip("\n")+s[_b:]
+_a=s.index("  const TR_G = {"); _b=s.index("\n",_a); s=s[:_a]+"  const TR_G = "+_j.dumps(_j.load(io.open(S3+"/geo3.json",encoding="utf-8")),separators=(",",":"))+";"+s[_b:]
+r('const TR_R = { 1: 8, 2: 11, 3: 14 };','const TR_R = { 1: 10, 2: 13, 3: 16 };')
+r('{ src: "tree/toys.webp?v=2", cw: 144, ch: 176, cols: 6 }','{ src: "tree/toys.webp?v=3", cw: 180, ch: 220, cols: 6 }')
+r('href="tree/scene.webp?v=2"','href="tree/scene.webp?v=3"'); r('src="tree/banner.webp?v=2"','src="tree/banner.webp?v=3"')
+r("  // белое тело красится в первый цвет (тени и блики остаются), красный декор — во второй\n","  // серое тело красится в первый цвет, красный декор — во второй; тени и блики остаются, золотой колпачок и синий контур не трогаем\n")
+_a=s.index("        const mx = Math.max(a[p], a[p + 1], a[p + 2]), mn ="); _e="a[p + k] = Math.round(body * (1 - w) + B[k] * dv * w); }\n"; _b=s.index(_e,_a)+len(_e)
+s=s[:_a]+"""        const R = a[p], G = a[p + 1], L = a[p + 2], mx = Math.max(R, G, L), mn = Math.min(R, G, L), sat = mx ? (mx - mn) / mx : 0;
+        if (R > 90 && G > L + 34 && G > R * .5) continue;                                   // золото
+        const red = R > G + 24 && R > L + 24 ? Math.min(1, (R - Math.max(G, L)) / (R * .62)) : 0;
+        const navy = !red && L > R + 14 ? 1 - Math.min(1, Math.max(0, (R - 4) / 180)) : red ? Math.max(0, 1 - R / 130) : mx < 60 ? 1 : 0;
+        const f = red ? Math.min(1, R / 226) : Math.min(1, mn / 192), hl = red ? 0 : Math.max(0, (mn - 200) / 48), sh = .22 + .78 * f;
+        for (let k = 0; k < 3; k++) { const body = A[k] * sh, col = (red ? B[k] * sh * red + body * (1 - red) : navy ? A[k] : body); a[p + k] = Math.round((col + (255 - col) * Math.min(1, hl)) * (1 - navy) + [6, 20, 58][k] * navy); }
+"""+s[_b:]
+_a=s.index('    const o = document.createElement("canvas"); o.width = cw; o.height = ch; const ox'); _b=s.index('    const u = o.toDataURL("image/png");',_a)
+s=s[:_a]+'    const u = cv.toDataURL("image/png");'+s[_b+len('    const u = o.toDataURL("image/png");'):]
+r('return `<g class="tr-gift${g.me','return `<g class="tr-gift${g.me')
+r('const H = 44 + h % 12 + s.row * 4,','const H = 56 + h % 12 + s.row * 5,')
+r('<div class="tr-who">${avaP({ ...p, id: t.user_id })}<span>','<div class="tr-who"><span class="tr-wp">${trMini(t)}${avaP({ ...p, id: t.user_id })}</span><span>')
+r('${esc(kind)} · на ёлке с ${day}','${esc(kind)}, на ёлке с ${day}')
+r('${trCount(TRE.toys.length)} · ${TRE.st?.open ? "подарки открылись" : "подарки откроются 31 декабря"}','${trCount(TRE.toys.length)}, ${TRE.st?.open ? "подарки открылись" : "подарки 31 декабря"}')
+r('trPaint([data]); toast(p.id ? "Игрушка перевешена" : "Игрушка на ёлке");','trPaint([data]); if (!p.id && u3On()) u3Burst(); toast(p.id ? "Игрушка перевешена" : "Игрушка на ёлке");')
+r('trGiftImg({ w: "#FFFFFF", r: "#C9D1DE" }, "empty")','["#FFC533", "#0A3BFF", "#E5243B"].map((w, i) => trGiftImg({ w, r: "#FFFFFF" }, "e" + i)).join("")')
+r('<b>Ёлка желаний</b><small>${open ?','<b>Ёлка желаний</b><small>${open ?')
+
+# ---------- 22.12 пульт ведущего ----------
+r("\n</style>","\n"+io.open(S3+"/ui3host.css",encoding="utf-8").read().rstrip("\n")+"\n</style>")
+r("  start();\n})();",io.open(S3+"/u3host.js",encoding="utf-8").read().rstrip("\n")+"\n  start();\n})();")
+r('const t = todayEvent(), signed = new Set((t?.signups || []).map((x) => x.user_id));\n    // the grid','const t = todayEvent(), signed = new Set((t?.signups || []).map((x) => x.user_id));\n    if (u3On()) return u3Pick(t, signed);\n    // the grid')
+r('      if (n) toast(`Выбрал ${n}','      if (n && !u3On()) toast(`Выбрал ${n}')
+r('    const when = (t) => new Date(t).toLocaleString("ru-RU"','    if (u3On()) { box.innerHTML = u3LiveGames(list); return; }\n    const when = (t) => new Date(t).toLocaleString("ru-RU"')
+r('host: "раздача", events:','host: S.on.gameId ? "игра" : "раздача", events:')
+r('S.on.test ? "закончить тест" : "завершить игру"','S.on.test ? "Закончить тест" : "Завершить игру"')
+r('live.showRoles ? "скрыть роли" : "показать роли"','live.showRoles ? "Скрыть роли" : "Показать роли"')
+r('live.hideRoles ? "показать роли" : "скрыть роли"','live.hideRoles ? "Показать роли" : "Скрыть роли"')
+r('$("toDeal").textContent = online() ? "начать игру" : "раздать карты"','$("toDeal").textContent = online() ? "Раздать карты" : "Раздать карты"')
+r('<span id="liveStub"></span><b>NIGHT 1</b>','<span id="liveStub"></span>'); r('<span id="doneStub"></span><b>NIGHT 1</b>','<span id="doneStub"></span>')
+r('нажми на игрока — фол, выбыл, замена','Нажми на игрока: фол, выбыл, замена')
+r('<span class="hc-role t-${s.team}">${esc(s.role_name)}</span>`','<span class="hc-role t-${s.team}">${esc(s.role_name === "Мирный житель" ? "Мирный" : s.role_name)}</span>`')
+# шапка: в новом виде одна, с отметкой, кто посмотрел карту; главная кнопка прилипла снизу
+r("""<span class="hc-ph-ic">${ph === "night" ? IC_MOON : ph === "day" ? IC_SUN : IC_CARD}</span>
+        <span class="hc-ph-t"><small>${ph === "night" ? "город спит" : ph === "day" ? "город проснулся" : "карты розданы"}</small>""","""<span class="hc-ph-ic">${ph === "night" ? IC_MOON : ph === "day" ? IC_SUN : u3On() ? stk("cards") : IC_CARD}</span>
+        <span class="hc-ph-t"><small>${ph === "night" ? "Город спит" : ph === "day" ? "Город проснулся" : u3On() ? (S.on.test ? "Тест на себе. " : "") + (sn === live.seats.length ? "Все посмотрели карты" : `Карты посмотрели ${sn} из ${live.seats.length}`) : "Карты розданы"}</small>""")
+r('    const head = `<div class="hc-ph ${ph}">','    const sn = live.seats.filter((x) => x.seen_at).length;\n    const head = `<div class="hc-ph ${ph}">')
+r('</b></span>\n        <span class="hc-ph-b">${ph === "night" ? `<button','</b></span>${u3On() && ph === "setup" ? `<span class="u3-seen"><i style="width:${live.seats.length ? sn / live.seats.length * 100 : 0}%"></i></span>` : ""}\n        <span class="hc-ph-b">${u3On() ? (ph === "setup" ? `<button class="linkish" type="button" data-flow="day">Начать сразу с дня</button>` : "") : ph === "night" ? `<button')
+r('${ph !== "setup" ? `<button class="linkish" type="button" data-hnotes>','${ph !== "setup" || u3On() ? `<button class="linkish" type="button" data-hnotes>')
+r('box.innerHTML = `<div class="hc">${head}${ph === "day" ? dayTimer.html() : ""}${win}${body}${players}${log}</div>`;','box.innerHTML = `<div class="hc">${head}${ph === "day" ? dayTimer.html() : ""}${win}${body}${players}${log}${u3On() ? `<div class="u3-hd"><button class="${ph === "night" ? "" : "n"}" type="button" data-flow="${ph === "night" ? "day" : "night"}">${ph === "night" ? "Наступает день" : ph === "setup" ? "Начать первую ночь" : "Наступает ночь"}</button></div>` : ""}</div>`;')
+r('ph === "day" ? `День ${r}` : "Перед первой ночью"','ph === "day" ? `День ${r}` : u3On() ? "Карты розданы" : "Перед первой ночью"')
+r('<button class="linkish" id="backStep">← Назад</button>','<button class="linkish" id="backStep">Назад</button>')
+# ночь: роль за ролью
+r('      const rows = NIGHT.map((act) => {','      const op = u3On() ? u3NightOpen(a) : "";\n      const rows = NIGHT.map((act) => {')
+r('<div class="hn-act k-${act.k}"><div class="hn-h">','<div class="hn-act k-${act.k}"><div class="hn-h"${u3On() ? ` data-hnopen="${act.k}"` : ""}>')
+r('`<span class="hn-none">выбери</span>`}</div>\n          <div class="hn-row">','`<span class="hn-none">${u3On() ? (op === act.k ? "Выбери" : "Никого") : "выбери"}</span>`}</div>\n          ${op && op !== act.k ? "" : `<div class="hn-row">')
+r('<small>${esc(hcShort(x))}</small></button>`).join("")}</div>${nxRow(act.k, actors)}</div>`;','<small>${esc(hcShort(x))}</small></button>`).join("")}</div>`}${nxRow(act.k, actors)}</div>`;')
+r('f.night[k] = f.night[k] === n ? undefined : n; haptic("tap");','f.night[k] = f.night[k] === n ? undefined : n; if (u3On()) { const ks = u3Acts4(alive()); live.u3o = f.night[k] ? ks.slice(ks.indexOf(k) + 1).find((x) => !f.night[x]) || "none" : k; } haptic("tap");')
+r('    if (b.dataset.flow === "night") {\n','    if (b.dataset.flow === "night") {\n      if (u3On() && g.phase === "day" && !b.dataset.yes) return sheet({ eyebrow: `День ${g.round}`, title: `Начать ночь ${(g.round || 0) + 1}?`, text: "День закончится у всех игроков, выставление и голоса обнулятся.", ok: "Начать ночь", onOk: () => consoleAct({ dataset: { flow: "night", yes: "1" }, hasAttribute: () => false }) });\n')
+
+# ---------- ёлка: места хватает всем, подарки в новогоднюю ночь ----------
+r("const TR_R = { 1: 10, 2: 13, 3: 16 };","const TR_R = { 1: 10, 2: 13, 3: 16 };\n  // чем больше игрушек, тем ближе их можно вешать, дальше и внахлёст: места хватает всем (то же число в tree_scale на сервере)\n  const trK = (n) => Math.max(.2, Math.min(1, 45 / Math.max(1, n)));")
+r(">= 0.8 * (TR_R[size] + (TR_R[t.size] || 11)));",">= 0.8 * trK(TRE.toys.length + (skip ? 0 : 1)) * (TR_R[size] + (TR_R[t.size] || 13)));")
+r("H = (TR_R[t.size] || 11) * 3.3,","H = (TR_R[t.size] || 13) * 3.3,")
+r('TRE.st?.open_at || "2026-12-31T00:00:00+07:00"','TRE.st?.open_at || "2027-01-01T00:00:00+07:00"')
+r('"подарки открылись" : "подарки 31 декабря"','"подарки открылись" : "подарки в Новый год"')
+r('const d = trDaysLeft(), xs','const left = Date.parse(st.open_at) - trNow(), hh = left < 86400000, d = hh ? Math.max(1, Math.ceil(left / 3600000)) : trDaysLeft(), xs')
+r('${plural(d, "день", "дня", "дней")} до 31 декабря','${hh ? plural(d, "час", "часа", "часов") : plural(d, "день", "дня", "дней")} до Нового года')
+r('Пожелания откроются 31 декабря. До этого их не видит','Пожелания откроются в новогоднюю ночь, ровно в полночь по Пхукету. До этого их не видит')
+r('"ждёт 31-го"','"ждёт полуночи"'); r('"Откроет 31 декабря"','"Откроет в новогоднюю ночь"'); r('"откроет 31 декабря"','"откроет в новогоднюю ночь"')
+# ровно в полночь открытое приложение само показывает подарки
+r('    if (st?.now) TRE.skew = Date.parse(st.now) - Date.now();\n','    if (st?.now) TRE.skew = Date.parse(st.now) - Date.now();\n    clearTimeout(TRE.mid); const wait = Date.parse(st?.open_at) - trNow();\n    if (!st?.open && wait > 0 && wait < 20 * 3600e3) TRE.mid = setTimeout(async () => { TRE.tile = 0; if (S.view === "tree") { try { await trLoad(); trPaint(); if ((TRE.st.mine || []).length && !document.querySelector(".tr-veil")) trGiftSheet("mine"); } catch {} } else if (S.view === "hub") drawTreeTile(); }, wait + 1500);\n')
+# ---------- 22.12: просто анонс, первой кнопкой в «Создать»; строка «Анонсы в боте» убрана ----------
+nj=io.open(S+"/news.js",encoding="utf-8").read(); nc=io.open(S+"/news.css",encoding="utf-8").read()
+i=s.index("  // все разосланные анонсы за 30 дней: поправить текст у всех или убрать\n"); j=s.index("  /* ---------- polls through the bot",i); assert 2000<j-i<7000,(j-i)
+s=s[:i]+nj+"\n"+s[j:]
+r("\n</style>","\n"+nc+"</style>")
+r("""${host || owner ? `<div class="mk2-more">${host ? `<button class="mk-row mk-ann" type="button" data-mk2="list"><span class="mk-ri">${MK_IC.list}</span><span class="mk-rt"><b>Анонсы в боте</b><small>разосланные за 30 дней: поправить текст или убрать у всех</small></span><em aria-hidden="true">›</em></button>` : ""}
+          ${owner ? `<button class="mk-row mk-req""","""${owner && !u3On() ? `<div class="mk2-more"><button class="mk-row mk-req" type""")
+r("""<b>Тест игр</b><small>игры с ботами, демо-столы, первый вход новичка</small></span><em aria-hidden="true">›</em></button>` : ""}</div>` : ""}""","""<b>Тест игр</b><small>игры с ботами, демо-столы, первый вход новичка</small></span><em aria-hidden="true">›</em></button></div>` : ""}""")
+r('      if (k === "list") return openAnnList();\n','')
+r('      if (k.startsWith("g:")) return openAnnounce(k.slice(2));','      if (k === "news") return openNews();\n      if (k.startsWith("g:")) return openAnnounce(k.slice(2));')
+r('        <div class="mk2-grid${kinds.length','        ${owner ? `<button class="mk2-news" type="button" data-mk2="news"><b>Анонс</b><small>Текст и картинка, сразу всем дачникам</small>${stk("horn")}</button>` : ""}\n        <div class="mk2-grid${kinds.length')
+r("Если анонс уже разослан — убери его в «Анонсах в боте».","Если анонс уже разослан, его можно убрать в окне анонса.")
+r('g === "community" ? { emoji: "✨", name: "Ивент" }','g === "news" ? { emoji: "", name: "Анонс" } : g === "fm" ? { emoji: "", name: "Музыка" } : g === "community" ? { emoji: "✨", name: "Ивент" }')
+assert "openAnnList" not in s
+# ---------- 22.12: реклама — только спокойная плашка в конце страницы, поверх экрана ничего не вылетает ----------
+import re
+i=s.index('  document.body.insertAdjacentHTML("beforeend", adHTML("float"));'); e_='if (document.visibilityState === "visible") showAd(); }, 60000);\n'; j=s.index(e_,i)+len(e_); assert 2500<j-i<5500,(j-i)
+s=s[:i]+"""  // плашка в конце страницы: на каждом открытии своя
+  const AD_PAGES = ["hub", "home", "events", "sport", "sportlist", "cevent", "ratings", "online", "crew"];
+  const adFoot = (view) => { const el = $("adFoot"), on = AD_PAGES.includes(view) && !noAds(); el.hidden = !on; if (on && el.dataset.v !== view) { el.dataset.v = view; el.innerHTML = adHTML(""); } };
+"""+s[j:]
+r('    setTimeout(() => showAd(), 1600);\n','    adFoot(view);\n')
+r('      hideAd();\n','',2)
+r(' save(); showAd(true); }',' save(); }')
+r('$("cFront").innerHTML = ""; showAd(true); }','$("cFront").innerHTML = ""; }')
+r('      setTimeout(() => showAd(true), 900);\n','')
+r("${cls === \"float\" ? '<button class=\"ad-x\" type=\"button\" aria-label=\"Скрыть рекламу\">×</button>' : \"\"}\n",'\n')
+i=s.index('<section id="vHub"'); j=s.index("    <div data-ad-slot></div>\n",i); assert j-i<9000,(j-i); s=s[:j]+s[j+len("    <div data-ad-slot></div>\n"):]
+i=s.index('<section id="vHome"'); j=s.index("    <div data-ad-slot></div>\n",i); assert j-i<9000,(j-i); s=s[:j]+s[j+len("    <div data-ad-slot></div>\n"):]
+r("</main>\n<div class=\"fm-mini\"","  <div id=\"adFoot\" data-ad-slot hidden></div>\n</main>\n<div class=\"fm-mini\"")
+i=s.index(".ad.float {"); j=s.index("@keyframes adFloat",i); assert j-i<2500,(j-i); print("css:",s[i:j][-700:]); s=s[:i]+s[j:]
+s=re.sub(r"(?m)^\.ad\.float[^\n]*\}\n","",s)
+r("\n</style>","\n/* реклама: спокойно в конце страницы, ничего не летает */\n#adFoot[hidden], #adFoot:empty { display: none; } #adFoot { padding: 6px 0 2px; } .ad:not(.ad-leto) .ad-bill { display: none; } .ad-art { animation: none; }\n</style>")
+assert "showAd" not in s and "hideAd" not in s and "adFloat." not in s and "adFloat)" not in s
+# ---------- 22.12 вечер: новый вид у всех (слово владельца), переключателя больше нет ----------
+r("Видит только владелец (can_grant_premium), выключается в «Настройках»","С 22.12 у всех")
+r("""let v = null; try { v = localStorage.getItem("dachaUi3"); if (!g) localStorage.removeItem("dachaUi3"); else if (v == null) localStorage.setItem("dachaUi3", "1"); } catch {}
+    const on = !!g && v !== "0", had""","""const on = !!g, had""")
+i=s.index("  const u3Toggle = () =>"); j=s.index("\n",i)+1; s=s[:i]+s[j:]
+r("  start();\n})();","  u3Warm(); u3Words(true); { const x = $(\"goList\")?.querySelector(\"span\"); if (x) x.textContent = \"Все даты\"; }\n  start();\n})();")
+assert "dachaUi3\"" in s and "u3Toggle" not in s
+i=s.index('<div class="mode-title">Запись на мафию</div>'); k=s.rindex('<div class="mode-ic">',0,i); assert i-k<420; s=s[:k]+'<div class="mode-ic">${stk("ticket")}</div>'+s[i:]
+r("ни баннеров, ни всплывающих плашек","ни одной рекламной плашки")
+r('    if (view === "cevent" && arg) ceId = arg;\n','    if (view === "sportlist" && !me) view = "sport";\n    if (view === "cevent" && arg) ceId = arg;\n')
+nc_='.mode-ic > .u3s { width: 100%; height: 100%; object-fit: contain; }'
+r("\n</style>","\n"+nc_+"\n</style>")
+# ёлка видна целиком на любом экране: картинка вписана по высоте, края продолжены её же отражением
+r("""<image href="tree/scene.webp?v=3" width="${TR_G.w}" height="${TR_G.h}" preserveAspectRatio="none"/><g id="trFx">""","""${[-1, 1].map((k) => `<image href="tree/scene.webp?v=3" width="${TR_G.w}" height="${TR_G.h}" preserveAspectRatio="none" transform="translate(${k < 0 ? 0.5 : TR_G.w * 2 - 0.5} 0) scale(-1 1)" aria-hidden="true"/>`).join("")}<image href="tree/scene.webp?v=3" width="${TR_G.w}" height="${TR_G.h}" preserveAspectRatio="none"/><g id="trFx">""")
+# Dacha World
+import os
+r("  start();\n})();","\n".join(io.open(S3+"/"+f,encoding="utf-8").read().rstrip("\n") for f in ["dw.js","tb.js","tb_board.js","tb_cards.js","tb_sea.js","tb_mag.js"] if os.path.exists(S3+"/"+f))+"\n  start();\n})();")
+r("\n</style>","\n"+io.open(S3+"/dw.css",encoding="utf-8").read().rstrip("\n")+"\n</style>")
+r("try { ui2Games(); u3Games(); } catch {}","try { ui2Games(); u3Games(); dwCard(); } catch {}")
+r("const goBack = () => { haptic(\"tap\"); if (window.__pcBack)","const goBack = () => { haptic(\"tap\"); if (window.__dw?.g && (dwBoardOff() || window.__dw.g.back())) return; if (window.__pcBack)")
+r("if (updateReady && !busy()) location.reload();","if (updateReady && !window.__dw && !busy()) location.reload();")
+r("  const go = (view, arg) => {\n    if (FN.open) fonClose();","  const go = (view, arg) => {\n    if (dwGo(view, arg)) return;\n    if (FN.open) fonClose();")
+r("worldT = setTimeout(async () => { if (S.view === \"game\") return refreshGame();","worldT = setTimeout(async () => { if (window.__dw?.g) dwNews(); if (S.view === \"game\") return refreshGame();")
+r('["online", "Игры", "pad"], ["crew", "Дачники", "faces"]','["online", "WORLD", "world"], ["crew", "Дачники", "faces"]')
+r('"home ticket pad faces','"home ticket world pad faces')
+r('nm = on ? "Ивенты" : "Игры"; if (b)','nm = on ? "Ивенты" : u3On() ? "WORLD" : "Игры"; if (b)')
+r('${GAMES_W[k].code}${G.local ? " · вдвоём" : ""}<','${GAMES_W[k].code}${G.local ? (G.local.bot ? " · с ботом" : " · вдвоём") : ""}<')
+# 22.12 общий чат: текст и голос
+r("  start();\n})();",io.open(S3+"/chat.js",encoding="utf-8").read().rstrip("\n")+"\n  start();\n})();")
+r("\n</style>","\n"+io.open(S3+"/chat.css",encoding="utf-8").read().rstrip("\n")+"\n</style>")
+r("""["map", "Карта", "map"]].map(([k, l, i]) => `<button type="button" role="tab" data-s="${k}" aria-selected="${k === cur}">${stk(i)}${l}</button>`).join("");""","""["map", "Карта", "map"]].map(([k, l, i]) => `<button type="button" role="tab" data-s="${k}" aria-selected="${k === cur}">${stk(i)}${l}</button>`).join("") + `<button type="button" data-s="chat" aria-haspopup="dialog">${stk("chat")}Чат<em data-chn${CH.un ? "" : " hidden"}>${CH.un > 9 ? "9+" : CH.un || ""}</em></button>`; el.className = "s4"; chStart();""")
+r("haptic(\"tap\"); const k = b.dataset.s, U = ui2St();","haptic(\"tap\"); if (b.dataset.s === \"chat\") return chOpen(); const k = b.dataset.s, U = ui2St();")
+r("const applyUpdate = () => { if (updateReady && !window.__dw && !busy())","const applyUpdate = () => { if (updateReady && !window.__dw && !CH.box && !busy())")
+r("  const go = (view, arg) => {\n    if (dwGo(view, arg)) return;","  const go = (view, arg) => {\n    if (CH.box && view !== \"game\") CH.off?.();\n    if (dwGo(view, arg)) return;")
+r("if (window.__dw?.g && (dwBoardOff()","if (CH.box && !window.__dw) return CH.off(); if (window.__dw?.g && (dwBoardOff()")
+# 22.12 Dacha Coins и Dacha World: заработок, снежки, возможности на неделю (только когда coin_my.dw)
+r("  start();\n})();",io.open(S3+"/dwshop.js",encoding="utf-8").read().rstrip("\n")+"\n  start();\n})();")
+r("\n</style>","\n"+io.open(S3+"/dwshop.css",encoding="utf-8").read().rstrip("\n")+"\n</style>")
+r('tomato30: "30 помидоров",\n','tomato30: "30 помидоров", snow5: "5 снежков", snow15: "15 снежков", snow50: "50 снежков", perk_noads: "Без рекламы на неделю", perk_look: "Тёмный профиль на неделю",\n    veh_bike: "Велосипед", veh_scooter: "Скутер", veh_tuktuk: "Тук-тук", veh_buggy: "Багги", veh_boat: "Лодка", veh_pickup: "Пикап", veh_sport: "Спорткар", veh_trol: "Тележка с ракетой", veh_tub: "Ванна на колёсах", veh_flam: "Огромный фламинго", veh_tank: "Кокосовый танк", veh_plane: "Кукурузник", veh_ufo: "Летающая тарелка", veh_banana: "Надувной банан", veh_jeep: "Пляжный джип", veh_van: "Минивэн", veh_bus: "Автобус Дачи", veh_limo: "Лимузин мафии", veh_w_swordf: "Рыба-меч", veh_w_blast: "Водяной бластер", veh_w_guitar: "Электрогитара", veh_w_melon: "Арбузная базука",\n')
+r("coin.d = d; coin.loaded = true; coin.at = Date.now();","coin.d = d; coin.loaded = true; coin.at = Date.now(); coinDwApply(d);")
+r("const noAds = () => isPremium(me);","const noAds = () => isPremium(me) || (!!me && dwPerks.noads.has(me.id));\n  const premLook = (p) => isPremium(p) || (!!p && dwPerks.look.has(p.id));")
+r("const [{ data: ids }, { data: g }, { data: ic }, { data: lk }, { data: cf }] = await","const [{ data: ids }, { data: g }, { data: ic }, { data: lk }, { data: cf }, { data: pk }] = await")
+r('coin_title.not.is.null,coin_phone.not.is.null")]);','coin_title.not.is.null,coin_phone.not.is.null"), sb.rpc("dw_perk_list")]);\n    if (Array.isArray(pk)) { dwPerks.noads.clear(); dwPerks.look.clear(); pk.forEach((x) => dwPerks[x.kind]?.add(x.id)); }')
+r("applyTheme(extra?.theme || null, false, isPremium({ id }));","applyTheme(extra?.theme || null, false, premLook({ id }));")
+i=s.index("const openThemeEditor = "); j=s.index("const prem = isPremium(me);",i); assert j-i<300; s=s[:j]+"const prem = premLook(me);"+s[j+len("const prem = isPremium(me);"):]
+r("<li><span>Игры, ивенты, онлайн</span><b>1 XP = 1 монета</b></li>","${coinDw() ? `<li><span>Dacha World</span><b>до ${coinN(coin.d.world?.cap || 200)} в день</b></li>` : \"\"}<li><span>Игры, ивенты, онлайн</span><b>1 XP = 1 монета</b></li>")
+r("""return `<div class="coin-shop">\n""","""return `<div class="coin-shop">${coinDw() ? cwCard() : ""}\n""")
+r("""        <h3>Рамка на аватарку <small>""","""        ${coinDw() ? snowShop() + weekShop() : ""}<h3>Рамка на аватарку <small>""")
+r(""": t.kind === "start" ? "Стартовые монеты" : t.kind""",""": t.kind === "world" ? "Dacha World" : t.kind === "start" ? "Стартовые монеты" : t.kind""")
+r(""": t.kind === "buy" ? "магазин" : "";""",""": t.kind === "buy" ? (/^veh_/.test(t.item || "") ? "транспорт в Dacha World" : "магазин") : t.kind === "world" ? "заработано в игре" : "";""")
+r("if (left < 0) return toast(`Не хватает ${coinN(-left)} ${coinWord(-left)}. Монеты приходят за игры, ивенты и уровни`);\n      const gift","if (left < 0) return coinShort(-left, close);\n      const gift")
+r("""/^(frame|title)_/.test(k) ? " Сразу наденется, снять можно в любой момент." : ""}`""","""/^(frame|title)_/.test(k) ? " Сразу наденется, снять можно в любой момент." : k === "perk_look" ? " Включается в «Настройках», «Оформление страницы»." : ""}`""")
+r("""/^tomato/.test(k) ? `Теперь у тебя ${data.tomatoes} помидоров` : `Куплено""","""/^tomato/.test(k) ? `Теперь у тебя ${data.tomatoes} помидоров` : /^snow/.test(k) ? `Теперь у тебя ${snowLeft()} ${plural(snowLeft(), "снежок", "снежка", "снежков")}` : /^perk_/.test(k) ? `Включено до ${perkDay(k.slice(5))}` : `Куплено""")
+r("""if (k === "premium") { await loadPremium().catch(() => {}); renderMeBtn(); }\n""","""if (k === "premium" || /^perk_/.test(k)) { await loadPremium().catch(() => {}); renderMeBtn(); if (k !== "premium") { fillAdSlots(); $("adFoot").dataset.v = ""; adFoot(S.view); } }\n""")
+r("if (b.hasAttribute(\"data-cfon\")) { close(); return fonOpen(null, \"shop\"); }","if (b.hasAttribute(\"data-dw\")) { dwOpen(b); return close(); }\n      if (b.hasAttribute(\"data-cfon\")) { close(); return fonOpen(null, \"shop\"); }")
+r("""FN.on ? t("snow", "Снежок") + t(""","""FN.on ? t("snow", "Снежок", snowLeft()) + t(""")
+r("""k === "cards" ? ' id="pfPcN"' : ' id="pfFonN"'""","""k === "cards" ? ' id="pfPcN"' : k === "snow" ? ' id="snowN"' : ' id="pfFonN"'""")
+r("""const pokeSend = async (to, kind, from) => {\n""","""const pokeSend = async (to, kind, from) => {\n    if (kind === "snow" && !(await snowReady())) return false;\n""")
+r("""if (error) { toast(fonErr(error)); return false; }\n    if (!pfFly(kind""","""if (error) { if (/no snowballs/.test(error.message)) { await loadCoins().catch(() => {}); buySnow(); } else toast(fonErr(error)); return false; }\n    if (kind === "snow") snowSpent();\n    if (!pfFly(kind""")
+r("if (have < p) return toast(`Не хватает ${coinN(p - have)} ${coinWord(p - have)}. Монеты приходят за игры, ивенты и уровни`);","if (have < p) return coinShort(p - have);")
+r("""${pmHide() ? "" : "Или деньгами:"}</p>\n""","""${pmHide() || coinDw() ? "" : "Или деньгами:"}</p>${coinDw() ? cwCard("pm-world") + (pmHide() ? "" : `<p class="bio-meta" style="margin:0;text-align:center">Или деньгами:</p>`) : ""}\n""")
+r("""if (b.hasAttribute("data-pmmoney")) {""","""if (b.hasAttribute("data-dw")) return dwOpen(b);\n    if (b.hasAttribute("data-pmmoney")) {""")
+r("DWG.g = null; window.__dw = null;","DWG.g = null; window.__dw = null; try { coinsChanged(); } catch {}")
+# экран не увеличивается ни от частых нажатий, ни от двух пальцев, ни от полей ввода
+r('content="width=device-width, initial-scale=1, viewport-fit=cover">','content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">\n<style>*{touch-action:pan-x pan-y}#dw button,#dw a{touch-action:pan-x pan-y!important}#dw .dw-hud,#dw .dw-hud *,#dw canvas.c3{touch-action:none!important}#dw .dw-wm,#dw .dw-wm *{touch-action:pan-y!important}</style>\n<script>(()=>{const o={passive:false,capture:true},no=(e)=>{if(e.cancelable)e.preventDefault()};for(const t of["gesturestart","gesturechange","gestureend","dblclick"])document.addEventListener(t,no,o);document.addEventListener("touchmove",(e)=>{if(e.touches.length>1||(e.scale!==undefined&&e.scale!==1))no(e)},o);document.addEventListener("wheel",(e)=>{if(e.ctrlKey)no(e)},o);const m=document.querySelector("meta[name=viewport]"),c=m.content;let w=0;window.visualViewport&&visualViewport.addEventListener("resize",()=>{if(visualViewport.scale>1.02&&!w){w=1;m.content=c+", minimum-scale=1";setTimeout(()=>{m.content=c;w=0},350)}})})()</script>')
+io.open(R+"/index.html","w",encoding="utf-8",newline="\n").write(s); print("ok",len(s))

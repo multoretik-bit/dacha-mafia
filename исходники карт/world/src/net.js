@@ -1,5 +1,6 @@
 // Сеть: сохранение на сервере, соседи по острову — через Realtime. Шлём мало: стоим или рядом никого — почти тишина
-const tb = (t) => (t && Number.isInteger(t.i) ? { i: t.i, k: String(t.k || "").slice(0, 10), s: t.s === "p" ? "p" : "w", n: t.n ? 1 : 0 } : null);
+// карточка места за столом: i — стол, k — игра, s — ждёт или играет, n — место, c — сколько мест вокруг, g — партия
+const it = (v, a, b, d) => (Number.isInteger(v) && v >= a && v <= b ? v : d), tb = (t) => (t && Number.isInteger(t.i) ? { i: t.i, k: String(t.k || "").slice(0, 10), s: t.s === "p" ? "p" : "w", n: it(t.n, 0, 7, 0), c: it(t.c, 2, 8, 2), g: typeof t.g === "string" && /^[\w-]{1,40}$/.test(t.g) ? t.g : null } : null);
 import { VEH } from "./data.js";
 const pq = (q) => (Array.isArray(q) && VEH[q[0]] && isFinite(q[1]) && isFinite(q[2]) ? [q[0], +q[1], +q[2], +q[3] || 0] : null);
 const pv = (v) => (Array.isArray(v) && typeof v[0] === "string" && Number.isInteger(v[1]) && v[1] >= 0 && v[1] < 24 ? [v[0], v[1]] : null);

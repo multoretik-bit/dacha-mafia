@@ -6062,11 +6062,12 @@ html.ui3 #hubOnline > .dw-card { margin: 0 0 20px; }
 @keyframes dwGo { from { clip-path: circle(0 at var(--x) var(--y)); } to { clip-path: circle(150vmax at var(--x) var(--y)); } } @keyframes dwGoI { from { transform: scale(.5) rotate(-8deg); } }
 /* доска мини-игры поверх острова */
 .dwg { position: fixed; inset: 0; z-index: 99992; overflow-y: auto; overscroll-behavior: contain; background: #F4F5F9; animation: dwgIn .28s cubic-bezier(.2,.9,.3,1); } @keyframes dwgIn { from { transform: translateY(40px); opacity: 0; } }
+.dwg.hid { left: -2400px; right: auto; width: 390px; height: 844px; bottom: auto; animation: none; pointer-events: none; opacity: 0; contain: strict; }
 .dwg-t { position: sticky; top: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(12px + var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)) 16px 12px; background-color: #FFC533; background-image: linear-gradient(45deg, #FFCB47 25%, transparent 25% 75%, #FFCB47 75%), linear-gradient(45deg, #FFCB47 25%, transparent 25% 75%, #FFCB47 75%); background-size: 40px 40px; background-position: 0 0, 20px 20px; }
 .dwg-t b { font: 800 21px/1.1 var(--f-display); letter-spacing: -.03em; color: #0B1A5E; } .dwg-t button { flex: none; padding: 13px 18px; border: 0; border-radius: 999px; background: #0A3BFF; color: #fff; font: 800 14px/1 var(--f-display); cursor: pointer; }
 html .dwg .g-title { padding-top: 0; } html .dwg .g-title b { display: none; } html.ui2 .dwg .gt-code, html.ui3 .dwg #gameBox .gt-code { color: #55619A !important; }
 html.ui3 #gameBox .g-board { box-sizing: border-box; max-width: 100%; } .dwg-b.app { min-height: 0; padding-top: 14px; padding-bottom: 40px; } html.ui3 .dwg [data-gworld] { display: none; }
-body:has(> #dw) > .veil, body:has(> #dw) > .shr-veil { z-index: 99994; } body:has(> #dw) > .toast { z-index: 99996; }
+body:has(> #dw) > .veil, body:has(> #dw) > .shr-veil { z-index: 99994; } body:has(> #dw) > .toast { z-index: 99996; } html body:has(> #dw.pling) > .toast { top: auto; bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
 @media (prefers-reduced-motion: reduce) { .dwg, .dw-go, .dw-go img { animation: none; } }
 /* общий чат дачников */
 .veil.chv { align-items: flex-end; padding: 0; } .chv-s { display: flex; flex-direction: column; gap: 11px; width: 100%; max-width: 520px; height: min(94%, 860px); box-sizing: border-box; padding: 16px 14px calc(14px + env(safe-area-inset-bottom, 0px)); border-radius: 30px 30px 0 0; background: #fff; animation: rise .28s cubic-bezier(.2,.8,.2,1); }
@@ -6078,6 +6079,8 @@ body:has(> #dw) > .veil, body:has(> #dw) > .shr-veil { z-index: 99994; } body:ha
 @media (prefers-reduced-motion: reduce) { .chv-s { animation: none; } }
 
 .chv-in { display: flex; flex-direction: column; gap: 10px; height: 100%; min-height: 0; } .chv-in .gc2-list { overscroll-behavior: contain; touch-action: pan-y; } .chv-in input { user-select: text; -webkit-user-select: text; font-size: 16px; } .chv-in .ch-msg.sure { outline: 3px solid #FF4B55; } .chv-in .ch-msg.sure::after { content: "Удалить? Нажми ещё раз"; display: block; margin-top: 5px; font: 800 12px/1.2 var(--f-body); color: #D3122C; }
+/* сколько человек сейчас на острове */
+#ui2Tab .on-n { position: absolute; z-index: 3; top: -5px; left: calc(50% - 31px); min-width: 21px; height: 21px; box-sizing: border-box; padding: 0 5px; border: 2px solid #fff; border-radius: 99px; background: #0FA958; color: #fff; font: 800 11px/17px var(--f-body); font-style: normal; text-align: center; letter-spacing: 0; pointer-events: none; } #ui2Tab .on-n[hidden] { display: none; }
 /* 22.12 магазин Dacha Coins с заработком в Dacha World: карточка игры, снежки, возможности на неделю */
 .cw-card { position: relative; display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; gap: 4px 14px; width: 100%; padding: 16px 16px 16px 10px; border: 0; border-radius: 26px; overflow: hidden; text-align: left; color: #0B1A5E; cursor: pointer; background-color: #FFC533; background-image: linear-gradient(45deg, #FFCF55 25%, transparent 25% 75%, #FFCF55 75%), linear-gradient(-45deg, #FFCF55 25%, transparent 25% 75%, #FFCF55 75%); background-size: 56px 56px; transition: transform .18s; }
 .cw-card:active { transform: scale(.975); } .cw-card img { grid-row: 1 / 3; width: 128px; height: 112px; object-fit: contain; }
@@ -6626,7 +6629,7 @@ body:has(> #dw) > .veil, body:has(> #dw) > .shr-veil { z-index: 99994; } body:ha
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261222195833"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261223074713"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -15802,7 +15805,7 @@ ${!u3On() ? "" : (() => { const live = e.status === "open" && stillOn(e), L = ro
         const nb = ckApply(b, m), next = L.bot === "w" ? "b" : "w", nmv = ckMoves(nb, next);
         sfx("card", 0.5); sendState({ board: nb, turn: next, last: [m.from, m.to, ...m.captured], cap: nmv.some((x) => x.captured.length) }, nmv.length ? null : { res: "win", winC: L.bot, why: "Ходов больше нет" });
       } catch (e) { L.thinking = false; }
-    }, 420);
+    }, DWG.board?.classList.contains("hid") ? 1100 : 420);
   };
   const tapSquare = async (i) => {
     if (!gMyTurn() || G.busy) return;
@@ -17767,7 +17770,7 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
     haptic("tap"); live.u3o = u3NightOpen(alive()) === h.dataset.hnopen ? "none" : h.dataset.hnopen; drawConsole(); });
   u3Warm(); u3Words(true); { const x = $("goList")?.querySelector("span"); if (x) x.textContent = "Все даты"; }
   /* ---------- 22.12 Dacha World: игра на острове. Открыта всем: средняя вкладка сразу ведёт на остров, все мини-игры внутри ---------- */
-  const DW_V="12"; const DWG = { g: null, busy: false, fail: false, board: null, was: null, seen: new Set() };
+  const DW_V="13"; const DWG = { g: null, busy: false, fail: false, board: null, was: null, seen: new Set() };
   const dwCan = () => !!me && !!sb;
   const dwCard = () => { const box = $("hubOnline"); if (!box || !u3On() || !me) return; box.querySelector(".dw-card")?.remove();
     if (dwCan()) box.insertAdjacentHTML("afterbegin", `<button class="dw-card" type="button" data-dw><img src="world/icon.webp?v=${DW_V}" alt="" draggable="false"><b>Dacha World</b><small>Домик на Пхукете, дачные зомби и друзья рядом</small><i>Играть</i></button>`); };
@@ -17797,23 +17800,86 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
     invite: dwInvite,
     accept: async (id, ok = true, quiet) => { const { error } = await sb.rpc("game_answer", { g: id, ok }); if (error) throw error; if (ok && !quiet) sb.functions.invoke("tg", { body: { action: "game_answered", game: id } }).catch(() => {}); loadMyGames().catch(() => {}); },
     cancel: (id) => sb.rpc("game_resign", { g: id }).then(() => {}, () => {}),
-    open: (id) => go("game", id), close: () => dwBoardOff(), say: (t) => toast(t),
+    open: (id) => go("game", id), close: () => dwBoardOff(), leave: () => { if (!dwBoardOff()) DWG.g?.play?.(null); }, act: (s) => TB.act(s), flat: () => dwFlat(), chat: (t) => gcSend(t), say: (t) => toast(t),
     bot: (k) => go("game", `local:${k}:bot`), two: (k) => go("game", "local:" + k), friend: (k, u) => newGame(k, u), team: () => openTableSetup("sea2") };
-  // доска открывается поверх острова; сам экран партии тот же, что и раньше, просто переезжает на время
-  const dwBoard = (id) => { if (id) gameId = id; let p = DWG.board; const x = $("vGame"), R = document.documentElement;
-    if (!p) { p = DWG.board = document.createElement("div"); p.className = "dwg"; p.innerHTML = `<div class="dwg-t"><b></b><button type="button">На остров</button></div><div class="dwg-b app"></div>`; p.querySelector("button").onclick = () => { haptic("tap"); dwBoardOff(); }; DWG.was = [S.view, x.nextSibling, x.parentNode, R.dataset.v]; p.querySelector(".dwg-b").append(x); document.body.append(p); DWG.g?.hold(true); }
+  // партия играется за столом на острове: экран партии переезжает за край и работает «мозгом» (tb.js), а мир рисует её предметами.
+  // если для игры ещё нет набора или он сломался — dwFlat показывает этот же экран поверх острова
+  const dwFlat = (on = true) => { const p = DWG.board; if (!p || p.classList.contains("hid") !== on) return; p.classList.toggle("hid", !on); p.inert = !on; on ? p.removeAttribute("aria-hidden") : p.setAttribute("aria-hidden", "true"); if (on) { p.scrollTop = 0; try { drawGame(); } catch {} } DWG.g?.hold(on); };
+  const dwBoard = (id) => { const was = gameId; if (id) gameId = id; let p = DWG.board; if (p && id && id !== was) dwFlat(false); if (p) TB.last = ""; const x = $("vGame"), R = document.documentElement;
+    if (!p) { p = DWG.board = document.createElement("div"); p.className = "dwg hid"; p.inert = true; p.setAttribute("aria-hidden", "true"); p.innerHTML = `<div class="dwg-t"><b></b><button type="button">На остров</button></div><div class="dwg-b app"></div>`; p.querySelector("button").onclick = () => { haptic("tap"); dwBoardOff(); }; DWG.was = [S.view, x.nextSibling, x.parentNode, R.dataset.v]; p.querySelector(".dwg-b").append(x); document.body.append(p); TB.on(); }
     const s = String(gameId), k = s.startsWith("local:") ? s.split(":")[1] : W.games.find((g) => g.id === gameId)?.kind; const t = p.querySelector("b"); t.textContent = GAMES_W[k]?.name || "Партия"; S.view = "game"; R.dataset.v = "game"; x.hidden = false; p.scrollTop = 0; try { ui2Game(); } catch {}
     renderGame().then(() => { const g = GAMES_W[G.row?.kind]; if (g && DWG.board === p) t.textContent = g.name; }).catch(() => {}); };
-  const dwBoardOff = (shut) => { const p = DWG.board; if (!p) return false; const over = !!G.row && !["invite", "active"].includes(G.row.status), x = $("vGame"), [v, nx, par, dv] = DWG.was; DWG.board = null; clearInterval(G.poll); clearInterval(gTick); x.hidden = true; nx && nx.parentNode === par ? par.insertBefore(x, nx) : par.append(x); p.remove(); S.view = v === "game" ? "hub" : v; document.documentElement.dataset.v = dv || S.view; try { tg?.disableClosingConfirmation?.(); } catch {} if (!shut) { DWG.g?.hold(over ? null : false); dwNews(); } return true; };
+  const dwBoardOff = (shut) => { const p = DWG.board; if (!p) return false; const over = !!G.row && !["invite", "active"].includes(G.row.status), x = $("vGame"), [v, nx, par, dv] = DWG.was, flat = !p.classList.contains("hid"); TB.off(); DWG.board = null; clearInterval(G.poll); clearInterval(gTick); x.hidden = true; nx && nx.parentNode === par ? par.insertBefore(x, nx) : par.append(x); p.remove(); S.view = v === "game" ? "hub" : v; document.documentElement.dataset.v = dv || S.view; try { tg?.disableClosingConfirmation?.(); } catch {} if (!shut) { if (flat) DWG.g?.hold(over ? null : false); DWG.g?.play?.(null); dwNews(); } return true; };
   // пришёл ход или приглашение, пока игрок на острове
   const dwNews = async () => { if (!DWG.g || !sb) return; try { if (!W.gchan) W.gchan = sb.channel("mygames").on("postgres_changes", { event: "*", schema: "public", table: "world_games" }, worldAgain).subscribe(); if (!people.length) await loadPeople(); await loadMyGames(); drawOnlineBadge(); } catch {}
-    const L = W.games.filter((g) => gInv(g) && g.kind !== "shron" && !DWG.seen.has(g.id)); if (!DWG.board) { L.forEach((g) => DWG.seen.add(g.id)); if (L.length) DWG.g?.news(L.map((g) => ({ id: g.id, name: GAMES_W[g.kind].name, img: DW_IMG(g.kind), who: personOf(g.a).nick, from: g.a }))); } DWG.g?.g?.ui.stat(); };
+    const L = W.games.filter((g) => gInv(g) && g.kind !== "shron" && !DWG.seen.has(g.id)); if (!DWG.board || (G.local && DWG.board.classList.contains("hid"))) { L.forEach((g) => DWG.seen.add(g.id)); if (L.length) DWG.g?.news(L.map((g) => ({ id: g.id, name: GAMES_W[g.kind].name, img: DW_IMG(g.kind), who: personOf(g.a).nick, from: g.a }))); } DWG.g?.g?.ui.stat(); };
   // все переходы «к играм» ведут на остров; доска в игре открывается поверх него
   const dwGo = (view, arg) => { const open = !!DWG.g && !!document.getElementById("dw");
     if (open) { if (view === "game" && !DWG.bad) { dwBoard(arg); return true; } if (view === "online" && !DWG.bad) { dwBoardOff(); DWG.g.games("all"); return true; }
       if (DWG.board || window.event?.type === "click") { const w = DWG.g; dwBoardOff(true); w.close(); } return false; }
     if (view !== "online" || !navReady || navBack || DWG.fail || !u3On() || !dwCan() || DWG.busy) return false;
     dwOpen(document.querySelector('#ui2Tab [data-t="2"]'), S.view === "game" ? "all" : ""); return true; };
+  /* ---------- 23.12 партия за настоящим столом: скрытая доска остаётся «мозгом», мир получает простой снимок и рисует его предметами ---------- */
+  // TB.kinds[вид] = (v) => дополнить снимок v своими полями (правила берём из G и готовых функций, ничего не пересчитываем)
+  const TB = { kinds: {}, last: "", end: null, id: null, ob: null, tm: 0, raf: 0,
+    // Элемент скрытой доски, по которому «нажимают» из мира
+    act(s) { if (s === "!resign") return TB.resign(); if (s === "!close") return dwBoardOff(); const el = $("gameBox").querySelector(s); if (!el) return false; el.click(); TB.soon(); return true; },
+    resign: async () => { const r = G.row; if (!r) return; const quit = r.status === "invite"; const { error } = await sb.rpc("game_resign", { g: r.id }); if (error) return toast("Не получилось: " + humanErr(error)); if (quit) { loadMyGames().catch(() => {}); return dwBoardOff(); } refreshGame(); },
+    // 16-ричный мусор и длинные строки в мир не отдаём: ник — как в приложении
+    seat(u, r) { const b = r?.state?.bots?.[u], p = b ? null : personOf(u); return { id: u, nick: (b && (b.nick || b.n || (typeof b === "string" ? b : ""))) || p?.nick || "Бот", me: u === me.id, act: false, bot: !!b, note: "" }; },
+    snap() {
+      const L = G.local, r = G.row, k = gKind(); if (!L && !r) return null; if (!GAMES_W[k] || k === "shron") return { id: String(gameId), k, seats: [], flat: true };
+      const v = { id: L ? String(gameId) : r.id, k, name: GAMES_W[k].name, left: null, btns: [], line: "", demo: !!G.demo };
+      if (L) {
+        const over = L.over, mine = !L.bot || (L.turn || "w") !== L.bot; v.st = over ? "done" : "active"; v.local = true;
+        v.seats = [{ id: me.id, nick: me.nick, me: true, act: !over && mine && (!!L.bot || (L.turn || "w") === "w"), note: "" }, L.bot ? { id: "bot", nick: "Тренер Мяч", bot: true, act: !over && !mine, note: "" } : { id: "guest", nick: "Гость", guest: true, act: !over && (L.turn || "w") !== "w", note: "" }];
+        v.line = over ? "Партия окончена" : L.bot ? (mine ? "Твой ход" : "Бот думает") : `Ходит ${v.seats[v.seats[1].act ? 1 : 0].nick}`;
+        v.btns = [{ t: over ? "Ещё раз" : "Заново", s: "[data-grestart]", main: !!over, ...(over ? {} : { ask: "Точно заново?" }) }];
+        return v;
+      }
+      const lb = { ...(r.lobby || {}) }, ps = gPlayers(r), host = r.a === me.id, multi = gMulti(r);
+      ps.forEach((u) => { if (lb[u] === "invited" && !invFresh(r, u)) lb[u] = "expired"; });
+      v.st = r.status === "invite" ? "invite" : r.status === "active" ? "active" : "done"; v.dead = r.status === "declined"; v.res = r.result || null; v.ver = r.ver;
+      v.seats = ps.filter((u) => u === me.id || !["declined", "expired"].includes(lb[u]) || v.st !== "invite").map((u) => { const s = TB.seat(u, r); if (v.st === "invite" && u !== r.a && (multi ? lb[u] !== "in" : true)) s.st = "wait"; if (v.st === "active") s.act = r.turn === u; if (v.st === "done" && r.winner) s.win = r.winner === u; return s; });
+      if (v.st === "active" && !G.demo && r.turn) v.left = Math.max(0, Math.ceil((MOVE_MS - (Date.now() - new Date(r.updated_at).getTime())) / 1000));
+      const nick = (u) => personOf(u).nick, inN = ps.filter((u) => lb[u] === "in").length;
+      if (v.st === "invite") {
+        const invited = multi ? lb[me.id] === "invited" : r.b === me.id, opp = v.seats.find((s) => s.st === "wait" && !s.me);
+        if (invited) { v.line = `${nick(r.a)} зовёт сыграть`; v.btns = [{ t: "Играть", s: "[data-gaccept]", main: true }, { t: "Не могу", s: "[data-gdecline]" }]; }
+        else if (multi) { const e = $("gameBox").querySelector("[data-lbstart]"); v.line = `За столом ${inN} из ${ps.length}`; if (host) { if (e) v.btns.push({ t: "Начать", s: "[data-lbstart]", main: true, off: e.disabled }); if ($("gameBox").querySelector("[data-lbadd]")) v.btns.push({ t: "Позвать ещё", s: "[data-lbadd]" }); } v.btns.push({ t: host ? "Отменить" : "Выйти", s: "!resign", ask: host ? "Точно отменить?" : "Точно выйти?" }); }
+        else { v.line = `Ждём: ${opp?.nick || "соперник"}`; v.btns = [{ t: "Отменить", s: "!resign", ask: "Точно отменить?" }]; }
+      } else if (v.st === "active") { const a = v.seats.find((s) => s.act); v.line = a?.me ? "Твой ход" : a ? `Ходит ${a.nick}` : "Партия идёт"; v.btns = ps.includes(me.id) ? [{ t: "Сдаться", s: "!resign", ask: "Точно сдаться?" }] : []; }
+      else {
+        const why = r.result === "resign" ? (r.winner === me.id ? " Соперник сдался" : "") : r.result === "timeout" ? " Время вышло" : "";
+        v.line = v.dead ? (r.result === "expired" ? "Никто не ответил за 10 минут" : "Партия отменена") : r.result === "draw" ? "Ничья! +10 XP" : r.winner === me.id ? `Ты победил! +20 XP.${why}` : r.winner ? `Победил ${nick(r.winner)}, тебе +7 XP.${why}` : "Партия окончена";
+        const b = v.dead ? null : $("gameBox").querySelector("[data-grm]"); if (b) { const g = G.rm?.for === r.id ? G.rm.g : null; v.btns = [{ t: g && g.a !== me.id ? "Принять реванш" : "Реванш", s: "[data-grm]", main: true }]; }
+      }
+      // чат партии: только живые соперники, последние слова — пузырями над головой
+      if (!G.demo && ps.includes(me.id) && v.st !== "invite" && gcOthers(r).length) { v.chat = true; if (GC.gid === r.id) v.msgs = GC.msgs.slice(-3).map((m) => ({ k: String(gcKey(m)), u: m.from_id, t: String(m.body || "").slice(0, 200) })); }
+      return v;
+    },
+    // отдать миру свежий снимок: только если что-то поменялось; время мир отсчитывает сам
+    push() {
+      TB.raf = 0; if (!DWG.board || !DWG.g?.play || S.view !== "game") return; const box = $("gameBox");
+      let v = null; try { v = TB.snap(); if (v && !v.flat) TB.kinds[v.k]?.(v); } catch (e) { console.warn("tb", e); v = v ? { ...v, flat: true } : null; }
+      if (!v) { if (box.querySelector(".wait")) return; const h = box.querySelector("h2")?.textContent; if (!h) return; if (box.querySelector("[data-regame]")) return dwFlat(); toast(h); return dwBoardOff(); }
+      const { left, ...q } = v, s = JSON.stringify(q), end = left == null ? null : Date.now() + left * 1000; if (s === TB.last && (end == null) === (TB.end == null) && (end == null || Math.abs(end - TB.end) < 2500)) return;
+      TB.last = s; TB.end = end; TB.v = v; if (v.flat || TB.no?.has(v.k)) return dwFlat(); DWG.g.play(v);
+    },
+    soon() { if (!TB.raf) TB.raf = setTimeout(TB.push, 16); },
+    on() { TB.off(); BOT.cap = 420; TB.last = ""; TB.end = null; TB.ob = new MutationObserver(TB.soon); TB.ob.observe($("vGame"), { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled"] }); TB.tm = setInterval(TB.push, 1000); TB.soon(); },
+    off() { BOT.cap = 1500; TB.ob?.disconnect(); TB.ob = null; clearInterval(TB.tm); clearTimeout(TB.raf); TB.raf = 0; TB.last = ""; TB.v = null; },
+    get gid() { return gameId; } };
+  /* игры на доске: шашки (образец), шахматы и нарды добавляются сюда же */
+  // b — 64 клетки, last — [откуда, куда, …снятые], sel — выбранная, can — чем можно ходить, tgt — куда, flip — я играю тёмными, pub — открытое всем состояние для тех, кто смотрит со стороны
+  TB.kinds.checkers = (v) => {
+    const st = gState(), b = st.board || ckInit(), turn = st.turn || "w", mine = G.local ? !G.local.over && !(G.local.bot && (G.local.thinking || turn === G.local.bot)) : v.st === "active" && G.row.turn === me.id;
+    const mv = mine ? ckMoves(b, turn) : []; v.b = b; v.turn = turn; v.last = (st.last || []).slice(0, 14); v.sel = mine ? G.sel ?? null : null;
+    v.can = [...new Set(mv.map((m) => m.from))]; v.tgt = v.sel == null ? [] : [...new Set(mv.filter((m) => m.from === v.sel).map((m) => m.to))]; v.flip = !G.local && G.row.a !== me.id && G.row.b === me.id;
+    v.seats.forEach((s, i) => { s.side = i ? "b" : "w"; const n = 12 - [...b].filter((x) => ckCol(x) === (i ? "w" : "b")).length; if (n > 0 && v.st !== "invite") s.note = `взял ${n}`; });
+    const o = G.local?.over; if (o && o.res === "win") { v.seats.forEach((s) => (s.win = s.side === o.winC)); const w = v.seats.find((s) => s.win); v.line = w.me && G.local.bot ? "Ты победил!" : `Победил ${w.nick}`; if (!G.local.bot) v.seats[1].win ? (v.line = "Победили красные") : (v.line = "Победили белые"); }
+    if (!G.local?.bot && G.local && !o) v.line = turn === "w" ? "Ходят белые" : "Ходят красные";
+    v.pub = `${b},${turn},${v.last.slice(0, 2).join(".")}`; };
   /* ---------- 22.12 общий чат дачников: текст и живой голос. Один и тот же на острове и в приложении ---------- */
   const CH = { msgs: [], un: 0, box: null, subs: new Set(), key: () => "chatSeen:" + me.id };
   const chTell = (k, m) => { CH.subs.forEach((f) => { try { f(k, m); } catch (e) { console.warn("chat", e); } }); };
@@ -17834,7 +17900,7 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
   document.addEventListener("visibilitychange", () => { if (!document.hidden && CH.chan) chLoad(); });
 
   // ---- голос на острове: говоришь — слышат те, кто стоит рядом. Говорящий сам соединяется с ближайшими, слушать можно без микрофона
-  const V = { in: false, mic: false, want: false, sid: "", track: null, stream: null, out: new Map(), inn: new Map(), near: new Map(), mute: new Set(), ch: null, pool: [], R: 30, max: 9 };
+  const V = { in: false, mic: false, want: false, sid: "", track: null, stream: null, out: new Map(), inn: new Map(), near: new Map(), mute: new Set(), ch: null, pool: [], R: 70, max: 12 };
   const V_ICE = [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] }, { urls: "stun:stun.cloudflare.com:3478" }];
   const vSend = (to, d) => V.ch?.send({ type: "broadcast", event: "n", payload: { to, f: me.id, d } }), vTell = () => chTell("voice"), vId = () => Math.random().toString(36).slice(2, 12);
   const vFlush = async (p) => { for (const c of p.q.splice(0)) await p.pc.addIceCandidate(c).catch(() => {}); };
@@ -17856,8 +17922,8 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
   document.addEventListener("touchend", vWake, true); document.addEventListener("click", vWake, true);
   const vVol = (p) => { if (!p.el) return; const d = V.near.get(p.u) ?? 99; p.el.muted = d > V.R + 12 || V.mute.has(p.u); try { p.el.volume = Math.max(0.08, Math.min(1, 1 - (d - 7) / (V.R + 4))); } catch {} };
   // комната закрытая: сервер пускает в неё только дачников
-  const vEnter = () => { if (V.in || !sb || !me) return; V.in = true; const ch = (V.ch = sb.channel("dvoice", { config: { private: true, broadcast: { self: false } } }).on("broadcast", { event: "n" }, ({ payload }) => vSignal(payload || {}))); ch.subscribe((s) => { if (V.ch === ch) V.ok = s === "SUBSCRIBED"; }); V.tick = setInterval(vLevels, 350); };
-  const vExit = () => { if (!V.in) return; V.in = V.mic = V.want = false; clearInterval(V.tick); clearTimeout(V.cool); vHush(); [...V.inn.keys()].forEach((k) => vCut(V.inn, k)); V.pool.splice(0).forEach((a) => a.remove()); V.woke = false; V.near.clear(); const c = V.ch; V.ch = null; if (c) sb.removeChannel(c); };
+  const vEnter = () => { if (V.in || !sb || !me) return; V.in = true; onMark(); const ch = (V.ch = sb.channel("dvoice", { config: { private: true, broadcast: { self: false } } }).on("broadcast", { event: "n" }, ({ payload }) => vSignal(payload || {}))); ch.subscribe((s) => { if (V.ch === ch) V.ok = s === "SUBSCRIBED"; }); V.tick = setInterval(vLevels, 350); };
+  const vExit = () => { if (!V.in) return; V.in = V.mic = V.want = false; onMark(); clearInterval(V.tick); clearTimeout(V.cool); vHush(); [...V.inn.keys()].forEach((k) => vCut(V.inn, k)); V.pool.splice(0).forEach((a) => a.remove()); V.woke = false; V.near.clear(); const c = V.ch; V.ch = null; if (c) sb.removeChannel(c); };
   const vHush = () => { for (const [u, p] of [...V.out]) { vSend(u, { bye: 1, cid: p.cid }); vCut(V.out, u); } V.stream?.getTracks().forEach((t) => t.stop()); V.stream = V.track = null; };
   // игра раз в полсекунды говорит, кто как далеко
   const vNear = (L) => { V.near = new Map(L); for (const p of V.inn.values()) vVol(p); for (const [u, p] of [...V.out]) { const d = V.near.get(u) ?? 99, st = p.pc.connectionState; if (d > V.R + 10 || st === "failed" || (st !== "connected" && Date.now() - p.at > 9000)) { vSend(u, { bye: 1, cid: p.cid }); vCut(V.out, u); } }
@@ -17869,6 +17935,15 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
   const vLevels = () => { for (const p of V.inn.values()) if (p.el && !p.el.muted && !p.lb) { p.lb = 1; p.pc.getStats().then((R) => R.forEach((r) => { if (r.type !== "inbound-rtp" || r.totalAudioEnergy == null) return; if (r.totalAudioEnergy - (p.en ?? r.totalAudioEnergy) > 4e-5) p.tk = Date.now() + 650; p.en = r.totalAudioEnergy; })).catch(() => {}).finally(() => { p.lb = 0; }); } };
   const vTalk = (u) => { for (const p of V.inn.values()) if (p.u === u && p.tk > Date.now()) return true; return false; };
   addEventListener("pagehide", () => { if (V.in) vHush(); });
+
+  // ---- кто сейчас на острове: зелёный кружок с числом на вкладке WORLD. Смотрят все, отмечаются только игроки
+  const ON = { ch: null, uid: null, ok: false, n: 0, mark: false };
+  const onDraw = () => { const b = document.querySelector('#ui2Tab [data-t="2"]'); if (!b) return; let e = b.querySelector(".on-n"); if (!u3On()) return void e?.remove(); if (!e) { e = document.createElement("i"); e.className = "on-n"; b.append(e); } e.hidden = !ON.n; e.textContent = ON.n > 99 ? "99+" : ON.n; b.setAttribute("aria-label", ON.n ? `WORLD, сейчас в игре: ${ON.n}` : "WORLD"); };
+  const onMark = () => { const v = V.in && !document.hidden; if (!ON.ch || !ON.ok || v === ON.mark) return; ON.mark = v; try { v ? ON.ch.track({ w: 1 }) : ON.ch.untrack(); } catch {} };
+  const onStart = () => { if (!sb || !me || ON.uid === me.id) return; if (ON.ch) try { sb.removeChannel(ON.ch); } catch {} Object.assign(ON, { uid: me.id, ok: false, mark: false, n: 0 }); const ch = (ON.ch = sb.channel("dw-on", { config: { presence: { key: me.id } } }));
+    ch.on("presence", { event: "sync" }, () => { if (ON.ch !== ch) return; ON.n = Object.keys(ch.presenceState()).length; onDraw(); }).subscribe((s) => { if (ON.ch !== ch) return; ON.ok = s === "SUBSCRIBED"; if (ON.ok) { ON.mark = false; onMark(); } }); };
+  document.addEventListener("visibilitychange", () => { onMark(); });
+  setInterval(() => { if (document.hidden) return; try { onStart(); onDraw(); } catch (e) { console.warn("online", e); } }, 3000);
 
   // ---- окно чата
   const chDay = (d) => { const a = new Date(d), n = new Date(); return a.toDateString() === n.toDateString() ? "Сегодня" : a.toDateString() === new Date(n - 864e5).toDateString() ? "Вчера" : a.toLocaleDateString("ru-RU", { day: "numeric", month: "long" }); };
