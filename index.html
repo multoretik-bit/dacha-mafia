@@ -6629,7 +6629,7 @@ body:has(> #dw) > .veil, body:has(> #dw) > .shr-veil { z-index: 99994; } body:ha
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261223074713"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261223083159"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -17770,7 +17770,7 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
     haptic("tap"); live.u3o = u3NightOpen(alive()) === h.dataset.hnopen ? "none" : h.dataset.hnopen; drawConsole(); });
   u3Warm(); u3Words(true); { const x = $("goList")?.querySelector("span"); if (x) x.textContent = "Все даты"; }
   /* ---------- 22.12 Dacha World: игра на острове. Открыта всем: средняя вкладка сразу ведёт на остров, все мини-игры внутри ---------- */
-  const DW_V="13"; const DWG = { g: null, busy: false, fail: false, board: null, was: null, seen: new Set() };
+  const DW_V="14"; const DWG = { g: null, busy: false, fail: false, board: null, was: null, seen: new Set() };
   const dwCan = () => !!me && !!sb;
   const dwCard = () => { const box = $("hubOnline"); if (!box || !u3On() || !me) return; box.querySelector(".dw-card")?.remove();
     if (dwCan()) box.insertAdjacentHTML("afterbegin", `<button class="dw-card" type="button" data-dw><img src="world/icon.webp?v=${DW_V}" alt="" draggable="false"><b>Dacha World</b><small>Домик на Пхукете, дачные зомби и друзья рядом</small><i>Играть</i></button>`); };
@@ -17829,6 +17829,7 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
     seat(u, r) { const b = r?.state?.bots?.[u], p = b ? null : personOf(u); return { id: u, nick: (b && (b.nick || b.n || (typeof b === "string" ? b : ""))) || p?.nick || "Бот", me: u === me.id, act: false, bot: !!b, note: "" }; },
     snap() {
       const L = G.local, r = G.row, k = gKind(); if (!L && !r) return null; if (!GAMES_W[k] || k === "shron") return { id: String(gameId), k, seats: [], flat: true };
+      if (L && String(gameId).split(":")[1] !== k) return null; /* новая партия ещё открывается, G.local пока от прошлой */
       const v = { id: L ? String(gameId) : r.id, k, name: GAMES_W[k].name, left: null, btns: [], line: "", demo: !!G.demo };
       if (L) {
         const over = L.over, mine = !L.bot || (L.turn || "w") !== L.bot; v.st = over ? "done" : "active"; v.local = true;
@@ -17880,6 +17881,175 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
     const o = G.local?.over; if (o && o.res === "win") { v.seats.forEach((s) => (s.win = s.side === o.winC)); const w = v.seats.find((s) => s.win); v.line = w.me && G.local.bot ? "Ты победил!" : `Победил ${w.nick}`; if (!G.local.bot) v.seats[1].win ? (v.line = "Победили красные") : (v.line = "Победили белые"); }
     if (!G.local?.bot && G.local && !o) v.line = turn === "w" ? "Ходят белые" : "Ходят красные";
     v.pub = `${b},${turn},${v.last.slice(0, 2).join(".")}`; };
+  // шахматы: b — 64 клетки буквами FEN, chk — клетка короля под шахом, остальное как в шашках
+  TB.kinds.chess = (v) => {
+    const st = gState(); if (typeof Chess === "undefined") return; const L = G.local, ch = st.fen ? new Chess(st.fen) : new Chess(), turn = ch.turn(), over = v.st === "done", live = v.st === "active" && !over;
+    const mine = L ? !L.over && !(L.bot && (L.thinking || turn === L.bot)) : v.st === "active" && G.row.turn === me.id, mv = mine ? ch.moves({ verbose: true }) : [];
+    v.b = ch.board().flat().map((q) => (q ? (q.color === "w" ? q.type.toUpperCase() : q.type) : ".")).join(""); v.turn = turn; v.last = (st.last || []).slice(0, 2); v.sel = mine ? G.sel ?? null : null;
+    v.can = [...new Set(mv.map((m) => sqIdx(m.from)))]; v.tgt = v.sel == null ? [] : [...new Set(mv.filter((m) => sqIdx(m.from) === v.sel).map((m) => sqIdx(m.to)))]; v.flip = !L && G.row.a !== me.id && G.row.b === me.id;
+    const chk = v.st !== "invite" && ch.in_check(); v.chk = chk ? v.b.indexOf(turn === "w" ? "K" : "k") : null;
+    v.seats.forEach((s, i) => { s.side = i ? "b" : "w"; if (L && live) s.act = s.side === turn; const n = 16 - [...v.b].filter((x) => x !== "." && (x < "a") === !!i).length; if (n > 0 && v.st !== "invite") s.note = `взял ${n}`; });
+    if (L && live) v.line = L.bot ? (turn === L.bot ? "Бот думает" : "Твой ход") : turn === "w" ? "Ходят белые" : "Ходят чёрные";
+    if (live && chk) v.line = `Шах! ${v.line}`;
+    const o = L?.over; if (o) { if (o.res === "win") { v.seats.forEach((s) => (s.win = s.side === o.winC)); const w = v.seats.find((s) => s.win); v.line = L.bot ? (w.me ? "Мат! Ты победил" : "Мат! Победил бот") : `Мат! Победили ${o.winC === "w" ? "белые" : "чёрные"}`; } else v.line = o.why === "Пат" || (ch.in_stalemate && ch.in_stalemate()) ? "Пат. Ничья" : "Ничья"; }
+    v.pub = `${v.b},${turn},${v.last.join(".")},${v.chk ?? ""}`; };
+  // нарды: p — 24 пункта (белые > 0, тёмные < 0), off — выброшено, V — чей цвет ближе ко мне, src/sel/tgt — номера по пути того, кто ходит (24 — выброс), rem — неиспользованные кубики, can — можно бросать
+  TB.kinds.nardy = (v) => {
+    const X = ndCtx(), { L, r, st, turnC, dice, meC, mine, W } = X, s = W ? W.s : X.base, live = v.st === "active", legal = live && W && !G.busy ? ndLegal(W.s, turnC, W.left, W.h, W.hm) : [];
+    v.p = s.p.slice(); v.off = s.off.slice(); v.V = meC; v.turn = live ? turnC : null; v.dice = live && dice ? dice.slice(0, 2) : null; v.n = L ? L.n : st.n || 0; v.rem = W ? W.left.slice() : null; v.can = live && mine && !dice && !G.busy;
+    v.src = [...new Set(legal.map((x) => x.from))]; v.sel = W && W.sel != null && v.src.includes(W.sel) ? W.sel : null; v.tgt = v.sel == null ? [] : [...ndReach(W, turnC, v.sel).keys()];
+    v.seats.forEach((q, i) => { q.side = i ? "b" : "w"; if (L && live) q.act = q.side === turnC; if (v.off[i] && v.st !== "invite") q.note = `выбросил ${v.off[i]}`; });
+    const o = L?.over || (r?.status === "done" && r.winner ? { winC: r.winner === r.a ? "w" : "b", mars: r.result === "mars" } : null), cw = (c) => (c === "w" ? "белые" : "чёрные"), many = L && !L.bot, dd = dice && dice[0] === dice[1];
+    if (o) { v.seats.forEach((q) => (q.win = q.side === o.winC)); const m = o.mars ? " марсом" : ""; v.line = L ? (L.bot ? (o.winC === L.bot ? `Бот победил${m}` : `Ты победил${m}!`) : `Победили ${cw(o.winC)}${o.mars ? ", марс" : ""}`) : r.winner === me.id ? `Ты победил${m}! +${o.mars ? 45 : 30} XP.${r.result === "resign" ? " Соперник сдался" : r.result === "timeout" ? " Время вышло" : ""}` : `Победил ${personOf(r.winner).nick}${m}, тебе +${["resign", "timeout"].includes(r.result) ? 5 : 10} XP`; }
+    else if (live) { const who = many ? `Ходят ${cw(turnC)}` : mine ? "Твой ход" : L ? "Ходит бот" : v.line;
+      if (!dice) v.line = many ? `Бросают ${cw(turnC)}` : mine ? (!st.n && st.start ? "Ты начинаешь: брось кубики" : "Брось кубики") : L ? "Бот бросает кубики" : v.line;
+      else if (mine && W && !legal.length && !W.steps.length) v.line = `${dice.join(" и ")}: ходов нет`;
+      else if (mine && W && W.steps.length && W.left.length) v.line = `Осталось: ${W.left.join(" и ")}`;
+      else v.line = `${who}: ${dd ? `дубль ${dice[0]}` : dice.join(" и ")}`;
+      // первая кнопка всегда на месте: плашка не меняет высоту, камера не прыгает
+      v.btns.unshift(W ? { t: "Вернуть ход", s: "[data-ndundo]", off: !W.steps.length || !legal.length } : { t: "Бросить", s: "[data-ndroll]", main: v.can, off: !v.can }); }
+    v.pub = `${v.p.join(".")},${v.off.join(".")},${v.turn || ""},${v.dice ? v.dice.join(".") : ""}`; };
+  /* карты: дурак и покер. Что можно нажать, берём из скрытого экрана — правила не повторяем. Чужих карт здесь нет, свои закрытые в v.pub не попадают */
+  const tcClean = (x) => String(x || "").replace(/[\p{Extended_Pictographic}\uFE0F✓]/gu, "").replace(/\s*·\s*/g, ", ").replace(/\s+/g, " ").replace(/\s+([.,!?])/g, "$1").trim();
+  const tcLine = () => { const e = $("gameBox").querySelector(".g-line"); if (!e) return ""; const c = e.cloneNode(true); c.querySelectorAll("small").forEach((x) => x.remove()); return tcClean(c.textContent).replace(/\s+—\s+(\S)/g, (_, x) => ". " + x.toUpperCase()); };
+  const tcBtn = (s, t, main, ask) => { const e = $("gameBox").querySelector(s); return e ? [{ t, s, main: !!main, ...(e.disabled ? { off: true } : {}), ...(ask ? { ask } : {}) }] : []; };
+  // Служебные нажатия карточных столов: точная карта на точную карту, поиск мухлежа, сумма рейза
+  { const act0 = TB.act; TB.act = (s) => {
+    const r = G.row, m = /^!(dk\w+|pk\w+)(?::([^:]*))?(?::(\d+))?$/.exec(s || ""); if (!m || !r) return act0(s);
+    const [, k, a, b] = m;
+    if (k === "dkbeat") { if (r.status === "active" && CARD_OK(a)) dkPlay("defend", a, +b); }
+    else if (k === "dkunsel") { G.sel = null; haptic("tap"); drawGame(); }
+    else if (k === "dkhunt") { if ((r.state?.miss || []).includes(me.id)) toast("Ты уже ошибся в этом коне, лови в следующем"); else { G.dkHunt = !G.dkHunt; G.sel = null; haptic("tap"); } }
+    else if (k === "dkcatch") { G.dkHunt = false; if (r.opts?.cheat && r.status === "active" && !(r.state?.done || []).includes(me.id) && !(r.state?.miss || []).includes(me.id)) dkPlay("catch", null, +a); }
+    else if (k === "pkrv") { if (G.pkRaise != null) G.pkRaise = +a; }
+    else if (k === "pkraise") { const x = +(TB.v?.raise?.val || 0), mx = +(TB.v?.raise?.max || 0); if (x) pkPlay(x >= mx ? "allin" : "raise", x); }
+    TB.soon(); return true; }; }
+  const CARD_OK = (c) => /^[2-9TJQKA][SHDC]$/.test(c || "");
+  const tcKey = (la) => (la?.i == null ? null : +la.i || 0);
+
+  TB.kinds.durak = (v) => {
+    const r = G.row, st = r.state || {}, box = $("gameBox"), ps = v.seats.map((s) => s.id), at = (u) => ps.indexOf(u); v.hand = []; v.tbl = []; v.n = []; v.att = v.def = -1; if (v.st === "invite") { v.deck = 24; v.n = ps.map(() => 0); return; }
+    const act = v.st === "active", done = st.done || [], tbl = st.table || [], open = tbl.filter((x) => !x[1]).length, tr = st.trump || null, iDef = st.def === me.id, iOut = done.includes(me.id), cheat = !!r.opts?.cheat, E = [...box.querySelectorAll("[data-dkc]")];
+    v.tr = tr; v.deck = +st.deck || 0; v.out = +st.out || 0; v.tbl = tbl.map((x) => [x[0], x[1] || null]); v.over = !act; v.act = act && !iOut; v.cheat = cheat; if (act) { v.att = at(st.att); v.def = at(st.def); }
+    v.hand = E.map((e) => e.dataset.dkc); v.ok = E.filter((e) => e.classList.contains("ok")).map((e) => e.dataset.dkc); v.idle = !v.ok.length; v.sel = G.sel && v.hand.includes(G.sel) ? G.sel : null; v.n = ps.map((u) => (u === me.id && !st.hands ? v.hand.length : +(st.hands || {})[u] || 0));
+    if (act && iDef && open && tr) v.beat = Object.fromEntries(v.ok.map((c) => { let L = tbl.map((x, i) => (!x[1] && dkBeats(c, x[0], tr) ? i : -1)).filter((i) => i >= 0); if (!L.length && cheat) L = tbl.map((x, i) => (x[1] ? -1 : i)).filter((i) => i >= 0); return [c, L]; }));
+    const miss = (st.miss || []).includes(me.id), hunt = act && cheat && !iOut && !miss && tbl.length; if (!hunt) G.dkHunt = false; v.hunt = !!G.dkHunt;
+    v.seats.forEach((s, i) => { const n = v.n[i]; s.note = !act ? (st.loser === s.id ? "дурак" : "") : done.includes(s.id) ? "вышел" : `${n} ${plural(n, "карта", "карты", "карт")}${(st.passed || []).includes(s.id) ? ", пас" : ""}`; if (v.st === "done" && st.loser) s.win = s.id !== st.loser; });
+    v.line = v.hunt ? "Где мухлёж? Нажми на пару. Ошибёшься, до конца кона ловить нельзя" : v.sel ? "Какую карту на столе бьёшь?" : act && !tbl.length && !iOut && st.att !== me.id ? `${personOf(st.att).nick} ходит, ${iDef ? "ты отбиваешься" : personOf(st.def).nick + " отбивается"}` : tcLine() || v.line;
+    if (!act && r.result === "draw") v.seats.forEach((s) => delete s.win); else if (!act && st.loser) { const xp = /\+\d+ XP/.exec(box.querySelector(".g-line")?.textContent || "")?.[0], z = xp ? `, ${xp}` : ""; v.line = st.loser === me.id ? `${r.result === "timeout" ? "Время вышло. " : r.result === "resign" ? "Ты сдался. " : ""}Ты дурак${z}` : `Дурак: ${personOf(st.loser).nick}. ${ps.length > 2 ? "Ты выбрался" : "Ты победил"}${z}`; }
+    if (act) { const quit = v.btns.filter((b) => b.s === "!resign" && !iOut); v.btns = v.hunt ? [{ t: "Не ловить", s: "!dkhunt" }] : [...tcBtn('[data-dkact="take"]', "Беру", 1), ...tcBtn('[data-dkact="pass"]', st.att === me.id ? "Бито" : "Пас", 1), ...(hunt ? [{ t: "Поймать", s: "!dkhunt" }] : []), ...quit]; }
+    const la = st.la; if (la && at(la.u) >= 0) { const nick = (u) => personOf(u).nick; v.ev = { i: tcKey(la), u: at(la.u), t: { take: "Беру", pass: "Пас", catch: la.ok ? "Поймал!" : "Зря заподозрил" }[la.a] || "", c: la.a === "take" || (la.a === "catch" && !la.ok) ? "r" : "y", ...(la.a === "catch" && la.ok ? { x: `${nick(la.who)}: мухлёж! ${la.k === "def" ? "Берёт карты" : "Карта вернулась"}` } : {}) }; }
+    if (tr) v.pub = [tr, v.deck, v.out, v.att, v.def, v.tbl.map((x) => `${x[0]}-${x[1] || ""}`).join("."), v.n.join("."), done.map(at).filter((i) => i >= 0).join(".")].join(","); };
+
+  TB.kinds.poker = (v) => {
+    const r = G.row, st = r.state || {}, box = $("gameBox"), lb = r.lobby || {}; v.hand = []; v.board = []; v.bets = []; v.chips = []; v.live = []; v.pot = 0; v.dealer = -1; v.wins = []; v.shown = {}; if (v.st === "invite") return;
+    v.seats = v.seats.filter((s) => s.me || !["declined", "expired"].includes(lb[s.id])); const ps = v.seats.map((s) => s.id), at = (u) => ps.indexOf(u), act = v.st === "active", res = !act || st.street === "result" || st.street === "wait", last = st.last || null, num = (o, u) => +(o || {})[u] || 0, live = st.live || [], outL = st.out || [], shown = res && last ? last.shown || {} : {}, stack0 = +st.stack || +r.opts?.stack || 500, m = me.id;
+    v.no = +st.hand || 1; v.sb = +st.sb || 0; v.bb = +st.bb || 0; v.res = res; v.board = ((res && last ? last.board : st.board) || []).slice(0, 5); v.bets = ps.map((u) => (res ? 0 : num(st.bet, u))); v.chips = ps.map((u) => num(st.chips, u)); v.live = ps.map((u) => (act && !res && live.includes(u) ? 1 : 0)); v.dealer = act ? at(st.dealer) : -1;
+    v.wins = (res && last ? last.wins || [] : []).filter((w) => at(w.u) >= 0).map((w) => { const net = w.amt - num(st.contrib, w.u); return { i: at(w.u), amt: +w.amt || 0, t: `+${net > 0 ? net : w.amt}${w.name ? `, ${w.name.toLowerCase()}` : ""}` }; }); v.pot = res ? v.wins.reduce((a, w) => a + w.amt, 0) : (+st.pot || 0) + Object.values(st.bet || {}).reduce((a, b) => a + +b, 0);
+    Object.entries(shown).forEach(([u, c]) => { if (u !== m && at(u) >= 0) v.shown[at(u)] = c; });
+    const hand = G.hand || [], inH = live.includes(m); v.hand = (act || shown[m] ? shown[m] || hand : []).slice(0, 2); v.guard = act && !res && !shown[m] && hand.length > 0; v.burnt = v.guard && AC.foldHand === (st.hand || 1); v.fold = act && !res && !inH; v.combo = v.hand.length ? pkMyHand(v.hand, v.board) : ""; v.fair = v.guard && !!box.querySelector("[data-pkfair]");
+    // фишки над головой вместо числа карт, остальное — только если важно
+    v.seats.forEach((s) => { const u = s.id, c = num(st.chips, u), isOut = outL.includes(u), wait = act && lb[u] === "invited"; if (wait) s.st = "wait"; s.act = act && !res && r.turn === u; s.note = !act ? String(c) : AC.away[u] ? "свернул приложение" : isOut ? (c ? `ушёл, ${c}` : "выбыл") : lb[u] === "in" && !(st.seats || []).includes(u) && c ? "со следующей раздачи" : (st.allin || []).includes(u) && !res ? "ва-банк" : !c && !live.includes(u) ? "без фишек" : !res && !live.includes(u) ? `${c}, фолд` : String(c); });
+    const ids = ps.filter((u) => (st.chips || {})[u] != null); v.led = ids.length ? ps.map((u) => { if (!ids.includes(u)) return ""; const d = num(st.chips, u) + (res ? 0 : num(st.contrib, u)) - (num(st.buy, u) || stack0), b = Math.round((num(st.buy, u) || stack0) / stack0) - 1; return `${d > 0 ? "+" + d : d < 0 ? "−" + -d : "0"}${b > 0 ? `, докупок ${b}` : ""}`; }) : null;
+    const my = act && !res && r.turn === m, need = Math.max(0, (+st.cur || 0) - num(st.bet, m)), have = num(st.chips, m); if (!my) G.pkRaise = null;
+    const w0 = v.wins[0]; v.line = act && st.street === "wait" ? (box.querySelector("[data-pkrebuy]") ? "Докупись, и игра продолжится" : "Ждём, докупится ли кто-нибудь") : act && st.street === "result" && w0 ? (v.wins.length > 1 ? `Банк поделили: ${v.wins.map((w) => v.seats[w.i].nick).join(" и ")}` : `${w0.i === at(m) ? "Ты забираешь" : v.seats[w0.i].nick + " забирает"} банк ${w0.amt}`) : lb[me.id] === "invited" ? "Игра уже идёт. Сядешь?" : v.fold && live.length && act ? `Ты в фолде. Ходит ${personOf(r.turn)?.nick || "соперник"}` : tcLine() || v.line;
+    if (outL.includes(m) || (act && !inH && !hand.length)) v.line = tcLine() || v.line; if (my) v.line = need ? `Твой ход. Уравнять: ${Math.min(need, have)}` : "Твой ход. Ставка не нужна";
+    if (act) {
+      const quit = !outL.includes(m) && lb[m] !== "invited" ? [{ t: "Выйти", s: "!resign", ask: have ? `Уйти, ${have} за тобой?` : "Точно выйти?" }] : [], rb = box.querySelector("[data-pkrebuy]"), add = box.querySelector("[data-lbadd]");
+      const R = box.querySelector("[data-pkrange]");
+      if (my && G.pkRaise != null && R) { const min = +R.min, max = +R.max, pre = [...box.querySelectorAll("[data-pkset]")].map((b, i) => [["Мин", "½ банка", "Банк", "Ва-банк"][i], +b.dataset.pkset]), val = Math.max(min, Math.min(max, G.pkRaise)); v.raise = { min, max, val, pre, step: Math.max(1, v.sb || 1) }; v.line = "Сколько поставить?"; v.btns = [{ t: val >= max ? `Ва-банк ${max}` : `${need ? "Рейз до" : "Поставить"} ${val}`, s: "!pkraise", main: true }, { t: "Назад", s: "[data-pkopen]" }]; }
+      else if (my) v.btns = [...tcBtn('[data-pk="fold"]', "Фолд"), ...tcBtn('[data-pk="call"]', need >= have ? `Ва-банк ${have}` : `Колл ${need}`, 1), ...tcBtn('[data-pk="check"]', "Чек", 1), ...tcBtn("[data-pkopen]", need ? "Рейз" : "Ставка"), ...quit];
+      else v.btns = [...(rb ? [{ t: outL.includes(m) && have ? `Вернуться, ${have}` : r.opts?.rebuys != null ? tcClean(rb.textContent).replace(/,\s*(\d+)$/, ": $1") : `Докупить ${stack0}`, s: "[data-pkrebuy]", main: true, ...(rb.disabled ? { off: true } : {}) }] : []), ...tcBtn("[data-gaccept]", "Сесть", 1), ...tcBtn("[data-gdecline]", "Не могу"), ...(add ? [{ t: "Позвать", s: "[data-lbadd]" }] : []), ...quit];
+    }
+    const la = st.la; if (la && at(la.u) >= 0) v.ev = { i: tcKey(la), u: at(la.u), t: { fold: "Фолд", check: "Чек", call: `Колл ${la.x}`, raise: `Рейз до ${la.to}`, allin: `Ва-банк ${la.to}`, leave: "Вышел", rebuy: `Докупка ${la.x}` }[la.a] || "", c: la.a === "fold" || la.a === "leave" ? "r" : la.a === "check" ? "" : "y" };
+    const sh = Object.entries({ ...v.shown, ...(shown[m] ? { [at(m)]: shown[m] } : {}) }).map(([i, c]) => `${i}:${c.join("")}`).join("."), P = (x) => [v.board.join(""), v.pot, v.dealer, v.bets.join("."), v.chips.join("."), v.live.join(""), x, v.wins.map((w) => w.i).join(".")].join(","); v.pub = P(sh); if (v.pub.length > 240) v.pub = P(""); };
+  /* морской бой за столом: 1 на 1 (sea, 10×10) и 2 на 2 (sea2, 14×14). Правила — готовые функции доски, здесь только снимок и перестановка корабля одним движением */
+  // N — сторона поля, ph — invite|place|wait|fire|done|off, fl — мои корабли, mt — корабли напарника, ef — флот соперника (только после конца), ek — мои выстрелы по чужому полю, mk — чужие по нашему
+  // строка поля: «.» пусто, m мимо, h ранен, k потоплен, o клетка возле потопленного. can — можно стрелять, last — последний выстрел {c, on: e|m, res, by}, tm — команда каждого места (0 — моя)
+  const seaStr = (sh, N) => { let s = ""; for (let c = 0; c < N * N; c++) s += (sh || {})[c] || "."; return s; };
+  // прохожему: только выстрелы, две клетки в одной букве; расстановка сюда не попадает
+  const seaPack = (s) => { if (!/[mhko]/.test(s)) return "-"; let o = ""; for (let i = 0; i < s.length; i += 2) o += String.fromCharCode(65 + ".mhko".indexOf(s[i]) * 5 + ".mhko".indexOf(s[i + 1])); return o; };
+  const seaCopy = (a) => (a || []).map((s) => s.map(Number)), seaShips = (n) => `${n} ${plural(n, "корабль", "корабля", "кораблей")}`;
+  TB.kinds.sea = (v) => {
+    const L = G.local, r = G.row, st = L || r.state || {}, opp = L ? "bot" : r.a === me.id ? r.b : r.a, N = 10; v.N = N;
+    if (L) { v.seats[1] = { id: "bot", nick: "Тренер Мяч", me: false, bot: true, act: false, note: "Бот" }; v.demo = false; }
+    const done = L ? !!L.over : r.status === "done", ready = L ? !!L.ready.me : !!st.ready?.[me.id], oppReady = L || !!st.ready?.[opp];
+    const ph = (v.ph = L ? (done ? "done" : L.phase) : r.status === "invite" ? "invite" : r.status === "declined" ? "off" : done ? "done" : (st.phase || "place") === "place" ? (ready ? "wait" : "place") : "fire");
+    const my = L ? "me" : me.id, by = (o) => (L ? L[o]?.[my] : st[o]?.[me.id]), op = (o) => st[o]?.[opp];
+    v.fl = ph === "invite" || ph === "off" ? [] : seaCopy(ph === "place" ? (G.seaDraftFor === (L ? "local" : r.id) && G.seaDraft) || [] : seaFleetMine()); v.mt = [];
+    v.ek = seaStr(by("shots"), N); v.mk = seaStr(op("shots"), N); v.ef = done ? seaCopy(L ? L.ships.bot : st.fleets?.[opp]) : [];
+    const turn = L ? L.turn : r.turn; v.can = ph === "fire" && turn === my; v.n = +st.n || 0; const l = st.last; v.last = l ? { c: +l.c, on: l.by === my ? "e" : "m", res: l.res, by: v.seats.findIndex((s) => (L ? (s.me ? "me" : "bot") : s.id) === l.by) } : null; v.tm = v.seats.map((s) => (s.me ? 0 : 1));
+    const downE = (by("sunk") || []).length, oN = v.seats.find((s) => !s.me)?.nick || "соперник"; v.seats.forEach((s) => { if (L) s.act = (ph === "place" && !!s.me) || (ph === "fire" && (s.me ? turn === "me" : turn === "bot")); if (!s.me) s.note = ph === "fire" || done ? (downE < 10 ? seaShips(10 - downE) : "флот на дне") : ph === "place" || ph === "wait" ? (L ? "Бот" : oppReady ? "флот готов" : "расставляет флот") : s.note; });
+    if (ph === "place") { v.line = "Тяни корабли, касание повернёт"; v.btns = [{ t: "Случайно", s: "[data-seamix]" }, { t: "Готово", s: "[data-seago]", main: true }, ...v.btns.filter((b) => b.s === "!resign")]; }
+    if (ph === "wait") v.line = oppReady ? "Начинаем" : `Ждём, пока ${oN} расставит флот`;
+    if ((ph === "place" || ph === "wait") && r) v.left = Math.max(0, Math.ceil((SEA_PLACE_MS - (Date.now() - new Date(r.updated_at).getTime())) / 1000));
+    if (ph === "fire") { v.line = v.can ? (l?.by === my && l.res !== "m" ? (l.res === "k" ? "Потопил! Стреляй ещё" : "Попал! Стреляй ещё") : "Твой выстрел") : `Стреляет ${oN}`; v.first = (st.first === my ? "Ты стреляешь первым" : `Первым стреляет ${oN}`); }
+    if (L && done) { v.seats[0].win = !!L.over.win; v.seats[1].win = !L.over.win; v.line = L.over.win ? "Ты победил! Флот бота на дне" : "Бот потопил твой флот"; }
+    else if (done && r.winner && r.winner !== me.id && r.result !== "win") v.line = v.line.replace("+7 XP", "+3 XP"); if (done && r?.result === "timeout" && st.phase === "place") v.line = r.winner === me.id ? "Ты победил! +20 XP. Соперник не расставил флот" : v.line;
+    if (!L && (done || ph === "off") && !v.btns.length && $("gameBox").querySelector("[data-seaagain]")) v.btns = [{ t: ph === "off" ? "Позвать снова" : "Реванш", s: "[data-seaagain]", main: true }];
+    const A = v.seats[0].me, [a, b] = A ? [v.mk, v.ek] : [v.ek, v.mk]; v.pub = `10,${seaPack(a)},${seaPack(b)},${v.last ? ((v.last.on === "m") === A ? 0 : 1) + "." + v.last.c : ""}`; };
+  TB.kinds.sea2 = (v) => {
+    const r = G.row, st = r.state || {}, N = S2N, my = s2Team(r, me.id), en = 1 - my, mate = s2Mate(r), done = r.status === "done", ready = !!st.ready?.[me.id], ours = G.s2For === r.id ? G.s2Ours || {} : {}; v.N = N;
+    const ph = (v.ph = r.status === "invite" ? "invite" : r.status === "declined" ? "off" : done ? "done" : (st.phase || "place") === "place" ? (ready ? "wait" : "place") : "fire"), live = ph !== "invite" && ph !== "off";
+    v.tm = v.seats.map((s) => (s2Team(r, s.id) === my ? 0 : 1)); v.fl = live ? seaCopy(ph === "place" ? (G.s2DraftFor === r.id && G.s2Draft) || [] : ours[me.id] || st.fleets?.[me.id]) : []; v.mt = live ? seaCopy(ours[mate] || st.fleets?.[mate]) : [];
+    const foes = gPlayers(r).filter((u) => s2Team(r, u) === en); v.ef = done ? seaCopy(foes.flatMap((u) => st.fleets?.[u] || [])) : [];
+    v.ek = seaStr(st.shots?.[my], N); v.mk = seaStr(st.shots?.[en], N); v.can = ph === "fire" && r.turn === me.id; v.n = +st.n || 0;
+    const l = st.last, nick = (u) => personOf(u).nick; v.last = l ? { c: +l.c, on: +l.t === my ? "e" : "m", res: l.res, by: v.seats.findIndex((s) => s.id === l.by) } : null;
+    const ord = st.order || [];
+    v.seats.forEach((s, i) => { const t = v.tm[i] ? "соперник" : "напарник"; if (s.me) return; s.note = ph === "place" || ph === "wait" ? (st.ready?.[s.id] ? `${t}, готов` : t) : ph === "fire" && s.id !== r.turn && ord.includes(s.id) ? `${t}, ${ord.indexOf(s.id) + 1}-й` : t; });
+    if (ph === "place") { v.line = "Тяни свои корабли, касание повернёт"; v.btns = [{ t: "Случайно", s: "[data-seamix]" }, { t: "Готово", s: "[data-seago]", main: true }, ...v.btns.filter((b) => b.s === "!resign")]; }
+    if (ph === "wait") v.line = st.ready?.[mate] ? "Ждём флот соперников" : `Ждём, пока ${nick(mate)} расставит флот`;
+    if (ph === "place" || ph === "wait") v.left = Math.max(0, Math.ceil((SEA2_PLACE_MS - (Date.now() - new Date(r.updated_at).getTime())) / 1000));
+    if (ph === "fire") { v.line = v.can ? (l?.by === me.id && l.res !== "m" ? (l.res === "k" ? "Потопил! Стреляй ещё" : "Попал! Стреляй ещё") : "Твой выстрел") : r.turn ? (r.turn === mate ? `Стреляет напарник ${nick(mate)}` : `Стреляет ${nick(r.turn)}`) : "Ждём выстрела"; v.first = +st.first === my ? "Первой стреляет твоя команда" : "Первыми стреляют соперники"; }
+    if (done) { const won = +st.wt === my; v.seats.forEach((s, i) => (s.win = (v.tm[i] === 0) === won)); v.line = won ? `Твоя команда победила! +20 XP${r.result === "resign" ? ". Соперники сдались" : r.result === "timeout" ? ". Время вышло" : ""}` : `Победили ${foes.map(nick).join(" и ")}, тебе +7 XP`; }
+    if ((done || ph === "off") && $("gameBox").querySelector("[data-gnew2]")) v.btns = [{ t: "Новая партия", s: "[data-gnew2]", main: true }];
+    const T0 = s2Team(r, v.seats[0].id) === my, [a, b] = T0 ? [v.mk, v.ek] : [v.ek, v.mk]; v.pub = `14,${seaPack(a)},${seaPack(b)},${v.last ? ((v.last.on === "m") === T0 ? 0 : 1) + "." + v.last.c : ""}`; };
+  // переставить корабль: «!sea:номер:клетка носа:стоит ли вдоль». Те же проверки, что и у нажатий по доске
+  { const act0 = TB.act; TB.act = (s) => { const m = /^!sea:(\d+):(\d+):([01])$/.exec(s); if (!m) return act0(s);
+    const two = gKind() === "sea2", L = G.local, r = G.row, i = +m[1], D = two ? G.s2Draft : G.seaDraft; if (!D?.[i] || (L ? L.phase !== "place" : r.status !== "active" || r.state?.phase !== "place" || r.state?.ready?.[me.id])) return false;
+    const n = (two ? s2Ship : seaShip)(+m[2], D[i].length, m[3] === "1"); if (!(two ? s2Fits(D, n, i, s2MateCells()) : seaFits(D, n, i))) { toast(two ? "Корабли не касаются даже углами, и с кораблями напарника тоже" : "Корабли не касаются даже углами"); TB.last = ""; TB.soon(); return false; }
+    D[i] = n; haptic("tap"); if (two) { G.s2Sel = null; s2Push(); drawSea2(); } else { G.seaSel = null; drawSea(); } TB.soon(); return true; }; }
+  /* Дачный магнат за столом: снимок собирается из готовых функций mg*, карточка участка читается из mgDeed и mgCellBtns, правила остаются там */
+  // «!mg:…» — действия с поля: cell/hide — карточка участка, build/sell — стройка, more/trade/houses — окна поверх острова
+  const TBM = { deed: null, hide: null, id: null, w: 0, n: null, ck: null, src: "", txt(h) { const t = document.createElement("template"); t.innerHTML = h; t.content.querySelectorAll("i, svg").forEach((x) => x.remove()); return t.content; },
+    card(i, st) { const c = MG_B[i], d = TBM.txt(mgDeed(i, st)), T = (q, e = d) => (e.querySelector(q)?.textContent || "").replace(/\s+/g, " ").trim(), b = TBM.txt(mgCellBtns(st, i));
+      return { i, t: c.n, c: c.g != null ? MG_GC[c.g] : null, sub: T(".md-top small"), rows: [...d.querySelectorAll(".md-rows > span")].map((e) => [T("em", e), T(".mgm", e), e.classList.contains("now") ? 1 : 0]), foot: [...d.querySelectorAll(".md-foot > span")].map((e) => e.textContent.replace(/\s*·\s*/g, ", ").replace(/\s+/g, " ").trim()), p: T("p"),
+        btns: [...b.querySelectorAll("[data-mgdo]")].map((e) => ({ t: e.textContent.replace(/\s*·\s*/g, " ").trim().replace(/^\+ (.)(\S*)/, (_, a, b) => a.toUpperCase() + b + " за"), s: "!mg:" + e.dataset.mgdo, off: e.disabled })) }; },
+    // всё остальное о партии: кто сколько стоит, мои участки, журнал, правила, выход
+    more() { const box = $("gameBox"), H = (q) => box.querySelector(q)?.outerHTML || ""; let sure = 0;
+      const sh = mgSheet(() => { const r = G.row, st = r.state || {}, on = r.status === "active" && !mgOut(st, me.id), can = mgCanDo(), left = st.end_at && r.status === "active" ? Math.max(0, Math.round((new Date(st.end_at).getTime() - Date.now()) / 60000)) : null;
+        return `<h2 class="h2">Дачный магнат</h2>${left != null ? `<p class="mg-hint">Играем ещё ${left} мин, потом побеждает самый богатый</p>` : ""}${on ? `<div class="mg-row">${mgMine(st, me.id).length ? `<button class="pill sm" type="button" data-mm="houses">Домики и участки</button>` : ""}${can ? `<button class="pill sm" type="button" data-mm="trade" ${st.trade ? "disabled" : ""}>Предложить сделку</button>` : ""}</div>` : ""}
+          ${H(".mg-ppl")}${H(".mg-mine")}${H(".mg-log").replace("<details", "<details open")}${H(".mg-rules")}${on ? `<button class="pill sm ghost" type="button" data-mm="resign">${sure ? "Точно сдаться?" : "Сдаться"}</button>` : ""}`; });
+      sh.v.addEventListener("click", (e) => { if (e.target === sh.v || e.target.closest("[data-close]")) return sh.close(); const c = e.target.closest("[data-mgc]"); if (c) { sh.close(); return TB.act("!mg:cell:" + c.dataset.mgc); } const b = e.target.closest("[data-mm]"); if (!b) return; const k = b.dataset.mm; haptic("tap"); if (k === "resign" && !sure) { sure = 1; b.textContent = "Точно сдаться?"; return; } sh.close(); if (k === "resign") return TB.resign(); k === "trade" ? mgTradeSheet() : mgBuildSheet(); }); } };
+  // крестик окон магната раньше прятался за верхним краем прокрутки
+  document.head.insertAdjacentHTML("beforeend", "<style>.mg-sheet > .bank-x { position: sticky; top: 0; z-index: 3; justify-self: end; order: -1; margin: 0 0 -50px; }</style>");
+  { const act0 = TB.act; TB.act = (s) => { if (typeof s !== "string" || !s.startsWith("!mg:")) { if (gKind() === "magnat") TBM.deed = null; return act0(s); } if (!G.row) return false; const [, a, c] = s.split(":");
+      if (a === "cell") { TBM.deed = +c; TBM.hide = null; } else if (a === "hide") { TBM.deed = null; TBM.hide = c ?? null; } else if (a === "more") TBM.more(); else if (a === "trade") mgTradeSheet(); else if (a === "houses") mgBuildSheet(); else if (a === "build" || a === "sell") mgPlay(a, +c); TB.soon(); return true; }; }
+  TB.kinds.magnat = (v) => {
+    const r = G.row, st = r.state || {}, ps = gPlayers(r), ix = (u) => v.seats.findIndex((s) => s.id === u), my = v.st === "active" && r.turn === me.id, ph = st.phase, cash = +st.cash?.[me.id] || 0, nick = (u) => personOf(u).nick; if (TBM.id !== r.id) Object.assign(TBM, { id: r.id, deed: null, hide: null, n: null, ck: null, src: "", log: null });
+    v.seats.forEach((s) => { s.col = Math.max(0, ps.indexOf(s.id)) % 6; }); if (v.st === "invite" || v.dead || !st.pos) return;
+    // пока кубики катятся и фишка идёт, решение не показываем
+    const d = st.dice || [], card = st.card, roll = G.mgRollAt ? Date.now() - G.mgRollAt : 1e9, need = 1000 + (d[0] + d[1] || 0) * 170 + (G.mgCardAt && G.mgCardAt >= G.mgRollAt - 50 ? 2300 : 0) + (r.turn && st.jail?.[r.turn] === 0 ? 1100 : 0), wait = v.st === "active" && roll < need; clearTimeout(TBM.w); if (wait) TBM.w = setTimeout(TB.soon, need - roll + 30);
+    v.pos = v.seats.map((s) => +(st.pos?.[s.id] || 0)); v.cash = v.seats.map((s) => +st.cash?.[s.id] || 0); v.jail = v.seats.map((s) => (st.jail && s.id in st.jail ? 1 : 0)); v.out = v.seats.map((s) => (mgOut(st, s.id) ? 1 : 0)); v.own = MG_B.map((_, i) => (st.own?.[i] ? ix(st.own[i]) : -1)); v.lvl = MG_B.map((_, i) => mgLv(st, i)); v.dice = d.slice(0, 2); v.rolls = +st.rolls || 0; v.turn = r.turn ? ix(r.turn) : -1; v.pend = ph === "buy" && !wait ? +st.pend : null; v.can = [];
+    v.card = card ? { n: +card.n, u: ix(card.u), who: nick(card.u), x: String(card.x || "") } : null;
+    v.seats.forEach((s, i) => { s.note = v.out[i] ? "банкрот" : v.cash[i] + (v.jail[i] ? ", визаран" : ""); });
+    const more = { t: "Ещё", s: "!mg:more" }, tr = st.trade, done = v.st === "done", on = ps.includes(me.id) && !mgOut(st, me.id), jail = !!st.jail && me.id in st.jail, B = (q) => $("gameBox").querySelector(q), btn = (t, s, main) => ({ t, s, main: !!main, off: !!B(s)?.disabled });
+    if (done) { v.line = r.winner === me.id ? "Ты дачный магнат! +27 XP" : `${nick(r.winner)} побеждает. Тебе +7 XP`; const o = [...ps].sort((a, b) => mgOut(st, a) - mgOut(st, b) || mgWorth(st, b) - mgWorth(st, a)); v.end = { t: r.winner === me.id ? "Ты дачный магнат!" : `${nick(r.winner)}: дачный магнат`, l: o.map((u) => [nick(u), mgOut(st, u) ? "банкрот" : String(mgWorth(st, u)), Math.max(0, ps.indexOf(u)) % 6]) }; if (!v.btns.length && B('[data-gnew2="magnat"]')) v.btns = [btn("Новая партия", '[data-gnew2="magnat"]', 1)]; v.btns.push(more); }
+    else { v.btns = []; const c = MG_B[st.pend];
+      if (wait) v.line = !my ? `Ходит ${nick(r.turn)}` : roll < 900 ? "Кубики катятся" : d[0] === d[1] ? "Дубль!" : `Выпало ${d[0] + d[1]}`;
+      else if (tr && tr.to === me.id) { v.line = `${nick(tr.from)} предлагает сделку`; v.btns = [btn("Согласиться", '[data-mgta="1"]', 1), btn("Отказаться", '[data-mgta="0"]')]; }
+      else if (my && ph === "roll") { v.line = jail ? "Ты на визаране: нужен дубль" : (st.dbl || 0) > 0 ? "Дубль! Бросай ещё" : "Твой ход"; v.btns = [btn(jail ? "На дубль" : "Бросить кубики", '[data-mg="roll"]', 1)]; if (jail) { v.btns.push(btn("Заплатить 50", '[data-mg="jailpay"]')); if (B('[data-mg="jailcard"]')) v.btns.push(btn("Продлить визу", '[data-mg="jailcard"]')); } }
+      else if (my && ph === "buy") { v.line = cash < c.p ? `На «${c.n}» не хватает ${c.p - cash}` : `Купить «${c.n}»?`; v.btns = [btn(`Купить за ${c.p}`, '[data-mg="buy"]', 1), btn("Не брать", '[data-mg="skip"]')]; }
+      else if (my) { v.line = tr ? `${nick(tr.to)} думает над сделкой` : "Строй, меняйся или передай ход"; v.btns = [btn("Передать ход", '[data-mg="end"]', 1)]; }
+      else v.line = `${on ? "" : "Ты выбыл. "}${tr ? `${nick(tr.from)} предлагает сделку: ${nick(tr.to)}` : ph === "buy" ? `${nick(r.turn)} решает про «${c?.n}»` : `Ходит ${nick(r.turn)}`}`;
+      if (!wait && tr && tr.from === me.id) v.btns.push(btn("Отменить сделку", '[data-mgta="0"]')); v.btns.push(more);
+      if (my && !wait && mgCanDo()) v.can = mgMine(st, me.id).filter((i) => { const q = MG_B[i]; return q.t === "p" && mgFull(st, me.id, q.g) && mgLv(st, i) < 5 && mgLv(st, i) <= mgGrpLv(st, q.g, false) && cash >= q.h; }); }
+    if (tr && !done) { const L = (q) => (q?.c || []).map((i) => [MG_B[i].n, MG_B[i].g != null ? MG_GC[MG_B[i].g] : null, +i]); v.trade = { a: tr.from === me.id ? "Ты" : nick(tr.from), b: tr.to === me.id ? "Ты" : nick(tr.to), hot: tr.to === me.id, mine: tr.from === me.id, give: L(tr.give), gm: +tr.give?.m || 0, get: L(tr.get), tm: +tr.get?.m || 0 }; }
+    if (TBM.deed != null) v.deed = TBM.card(TBM.deed, st); else if (my && !wait && ph === "buy" && TBM.hide !== String(st.pend)) v.deed = { ...TBM.card(+st.pend, st), auto: 1 };
+    // последнее событие — словами над головой того, кто сходил; чат важнее, если он новее
+    const chat = v.msgs || [], ck = chat.at(-1)?.k; if (ck !== TBM.ck) { if (TBM.ck !== null || !TBM.src) TBM.src = "c"; TBM.ck = ck; } if (!wait && !done && TBM.n !== st.n) { TBM.src = "l"; TBM.n = st.n; const L = st.log || [], e = L.at(-1); if (e && e.u !== me.id && ix(e.u) >= 0) { const T = []; for (let i = L.length - 1; i >= 0 && T.length < 3 && L[i].u === e.u; i--) { T.unshift(L[i].x.replace("{o}", L[i].o ? nick(L[i].o) : "").replace(" → ", ": ").replace(/\s*·\s*/g, ", ")); if (/бросает|выбрасывает/.test(L[i].x)) break; } const t = T.join(", ").slice(0, 88); if (TBM.log?.t !== t || TBM.log.u !== e.u) TBM.log = { k: "n" + st.n, u: e.u, t }; } }
+    if (TBM.src === "l" && TBM.log) v.msgs = [...chat, TBM.log];
+    const z = (n) => (n < 0 ? "." : n); v.pub = `${v.turn < 0 ? "." : v.turn}|${v.rolls}|${v.dice.join("")}|${v.pos.join(",")}|${v.own.map(z).join("")}|${v.lvl.join("")}|${v.out.join("")}`; };
   /* ---------- 22.12 общий чат дачников: текст и живой голос. Один и тот же на острове и в приложении ---------- */
   const CH = { msgs: [], un: 0, box: null, subs: new Set(), key: () => "chatSeen:" + me.id };
   const chTell = (k, m) => { CH.subs.forEach((f) => { try { f(k, m); } catch (e) { console.warn("chat", e); } }); };

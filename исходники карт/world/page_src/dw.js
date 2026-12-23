@@ -1,5 +1,5 @@
   /* ---------- 22.12 Dacha World: игра на острове. Открыта всем: средняя вкладка сразу ведёт на остров, все мини-игры внутри ---------- */
-  const DW_V="13"; const DWG = { g: null, busy: false, fail: false, board: null, was: null, seen: new Set() };
+  const DW_V="14"; const DWG = { g: null, busy: false, fail: false, board: null, was: null, seen: new Set() };
   const dwCan = () => !!me && !!sb;
   const dwCard = () => { const box = $("hubOnline"); if (!box || !u3On() || !me) return; box.querySelector(".dw-card")?.remove();
     if (dwCan()) box.insertAdjacentHTML("afterbegin", `<button class="dw-card" type="button" data-dw><img src="world/icon.webp?v=${DW_V}" alt="" draggable="false"><b>Dacha World</b><small>Домик на Пхукете, дачные зомби и друзья рядом</small><i>Играть</i></button>`); };

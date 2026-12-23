@@ -8,6 +8,7 @@
     seat(u, r) { const b = r?.state?.bots?.[u], p = b ? null : personOf(u); return { id: u, nick: (b && (b.nick || b.n || (typeof b === "string" ? b : ""))) || p?.nick || "Бот", me: u === me.id, act: false, bot: !!b, note: "" }; },
     snap() {
       const L = G.local, r = G.row, k = gKind(); if (!L && !r) return null; if (!GAMES_W[k] || k === "shron") return { id: String(gameId), k, seats: [], flat: true };
+      if (L && String(gameId).split(":")[1] !== k) return null; /* новая партия ещё открывается, G.local пока от прошлой */
       const v = { id: L ? String(gameId) : r.id, k, name: GAMES_W[k].name, left: null, btns: [], line: "", demo: !!G.demo };
       if (L) {
         const over = L.over, mine = !L.bot || (L.turn || "w") !== L.bot; v.st = over ? "done" : "active"; v.local = true;
