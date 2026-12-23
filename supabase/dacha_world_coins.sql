@@ -23,9 +23,17 @@ create or replace function dw_cars(u uuid) returns jsonb language sql stable sec
   select coalesce(jsonb_agg(item order by created_at, item), '[]'::jsonb) from coin_owned where user_id = u and item like 'veh\_%'
 $$;
 create or replace function dw_veh_price(p_item text) returns int language sql immutable set search_path = public as $$
-  select case p_item when 'veh_bike' then 60 when 'veh_scooter' then 200 when 'veh_tuktuk' then 450 when 'veh_buggy' then 700 when 'veh_boat' then 800 when 'veh_pickup' then 900 when 'veh_sport' then 1800
-    when 'veh_trol' then 150 when 'veh_tub' then 350 when 'veh_flam' then 600 when 'veh_tank' then 2500 when 'veh_plane' then 3000 when 'veh_ufo' then 5000 when 'veh_w_swordf' then 250 when 'veh_w_blast' then 400 when 'veh_w_guitar' then 700 when 'veh_w_melon' then 1200
-    when 'veh_banana' then 500 when 'veh_jeep' then 800 when 'veh_van' then 1100 when 'veh_bus' then 2200 when 'veh_limo' then 3500 end
+  select case p_item
+    when 'veh_bike' then 60 when 'veh_scooter' then 200 when 'veh_tuktuk' then 450 when 'veh_buggy' then 700 when 'veh_boat' then 800 when 'veh_pickup' then 900 when 'veh_sport' then 1800 when 'veh_trol' then 150
+    when 'veh_tub' then 350 when 'veh_flam' then 600 when 'veh_tank' then 2500 when 'veh_plane' then 3000 when 'veh_ufo' then 5000 when 'veh_jeep' then 800 when 'veh_van' then 1100 when 'veh_bus' then 2200
+    when 'veh_limo' then 3500 when 'veh_banana' then 500 when 'veh_monkey' then 120 when 'veh_cub' then 140 when 'veh_click' then 220 when 'veh_osa' then 280 when 'veh_pcx' then 380 when 'veh_cross' then 480
+    when 'veh_quad' then 620 when 'veh_cafe' then 650 when 'veh_chop' then 800 when 'veh_samurai' then 1600 when 'veh_cyber' then 2000 when 'veh_jetski' then 450 when 'veh_swan' then 300 when 'veh_sofa' then 420
+    when 'veh_wc' then 330 when 'veh_golf' then 380 when 'veh_grab' then 240 when 'veh_bigbike' then 560 when 'veh_saleng' then 320 when 'veh_songthaew' then 950
+    when 'veh_w_slap' then 20 when 'veh_w_broom' then 30 when 'veh_w_shovel' then 50 when 'veh_w_pan' then 50 when 'veh_w_volley' then 80 when 'veh_w_sling' then 70 when 'veh_w_blast' then 400 when 'veh_w_swordf' then 250
+    when 'veh_w_club' then 15 when 'veh_w_rake' then 60 when 'veh_w_gloves' then 80 when 'veh_w_brolly' then 90 when 'veh_w_bat' then 110 when 'veh_w_mic' then 180 when 'veh_w_hammer' then 260 when 'veh_w_fan' then 300
+    when 'veh_w_trident' then 400 when 'veh_w_katana' then 500 when 'veh_w_saw' then 600 when 'veh_w_neon' then 800 when 'veh_w_anchor' then 900 when 'veh_w_disc' then 60 when 'veh_w_pine' then 120 when 'veh_w_chili' then 150
+    when 'veh_w_snow' then 250 when 'veh_w_ext' then 280 when 'veh_w_bow' then 380 when 'veh_w_rocket' then 900 when 'veh_w_mini' then 1500 when 'veh_w_axe' then 90 when 'veh_w_pick' then 90 when 'veh_w_oar' then 130
+    when 'veh_w_spear' then 200 when 'veh_w_coco' then 350 when 'veh_w_durian' then 160 when 'veh_w_guitar' then 700 when 'veh_w_melon' then 1200 when 'veh_w_board' then 700 when 'veh_w_gold' then 2000 end
 $$;
 -- сколько снежков сейчас: 3 бесплатных на день плюс купленные
 create or replace function dw_snow_left(u uuid) returns jsonb language sql stable security definer set search_path = public as $$

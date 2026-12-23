@@ -1,5 +1,5 @@
   /* ---------- 22.12 Dacha World: игра на острове. Открыта всем: средняя вкладка сразу ведёт на остров, все мини-игры внутри ---------- */
-  const DW_V="14"; const DWG = { g: null, busy: false, fail: false, board: null, was: null, seen: new Set() };
+  const DW_V="16"; const DWG = { g: null, busy: false, fail: false, board: null, was: null, seen: new Set() };
   const dwCan = () => !!me && !!sb;
   const dwCard = () => { const box = $("hubOnline"); if (!box || !u3On() || !me) return; box.querySelector(".dw-card")?.remove();
     if (dwCan()) box.insertAdjacentHTML("afterbegin", `<button class="dw-card" type="button" data-dw><img src="world/icon.webp?v=${DW_V}" alt="" draggable="false"><b>Dacha World</b><small>Домик на Пхукете, дачные зомби и друзья рядом</small><i>Играть</i></button>`); };
@@ -12,7 +12,7 @@
     v.innerHTML = `<img src="world/logo.webp" alt="Dacha World">`; document.body.append(v);
     const done = () => { dwBoardOff(true); const bad = DWG.bad; DWG.bad = false; DWG.g = null; window.__dw = null; if (dwFull.mine) { dwFull.mine = false; if (dwFull.on()) dwFull.set(false); } try { if (inTG && (S.view === "hub" || document.documentElement.classList.contains("u3-root"))) tg?.BackButton?.hide(); } catch {} CH.off?.(); vExit(); try { if (updateReady) applyUpdate(); } catch {} if (bad && !DWG.again) { DWG.fail = true; if (S.view !== "online") go("online"); navStack.length = 0; } DWG.again = false; };
     try { const [m] = await Promise.all([import("./world/world.js?v=" + DW_V), new Promise((ok) => setTimeout(ok, 620))]);
-      const p = m.open({ sb, me: { id: me.id, nick: me.nick, tg_photo: me.tg_photo }, esc, haptic, logo: "logo-dacha-hub.webp", full: dwPC ? dwFull : null, onClose: done, onError: (e) => console.warn("dw", e), games: dwGames, chat: dwChat, onFail: () => { DWG.bad = true; }, onRetry: () => { setTimeout(() => dwOpen(null, tab), 80); }, onAgain: () => { DWG.again = true; },
+      const p = m.open({ sb, me: { id: me.id, nick: me.nick, tg_photo: me.tg_photo }, esc, haptic, logo: "logo-dacha-hub.webp", full: dwPC ? dwFull : null, onClose: done, onError: (e) => console.warn("dw", e), games: dwGames, chat: dwChat, browser: () => { const u = location.origin + "/"; inTG && tg?.openLink ? tg.openLink(u) : window.open(u, "_blank"); }, onFail: () => { DWG.bad = true; }, onRetry: () => { setTimeout(() => dwOpen(null, tab), 80); }, onAgain: () => { DWG.again = true; },
         invite: async (to) => { const { data, error } = await sb.functions.invoke("tg", { body: { action: "world_invite", to, what: "в игру Dacha World" } }); if (error || data?.error) throw error || new Error(data.error); } });
       window.__dw = DWG; try { if (inTG) tg?.BackButton?.show(); } catch {} requestAnimationFrame(() => v.remove()); DWG.g = await p; if (!document.getElementById("dw")) done(); else if (!DWG.bad) { DWG.fail = false; dwNews(); if (tab) DWG.g.games(tab); }
     } catch (e) { v.remove(); DWG.bad = true; done(); toast("Остров не открылся. Проверь интернет"); } finally { DWG.busy = false; } };

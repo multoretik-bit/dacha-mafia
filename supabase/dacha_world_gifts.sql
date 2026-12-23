@@ -32,13 +32,11 @@ create or replace function dw_can_get(u uuid) returns boolean language sql stabl
 $$;
 -- есть ли вещь, которая бывает только одна: 'veh_*', 'v_bike', 'w_*' (вместе с ещё не полученным подарком)
 create or replace function dw_has(u uuid, p_item text) returns boolean language sql stable security definer set search_path = public as $$
-  select case
-    when p_item in ('veh_bike', 'v_bike') then exists (select 1 from coin_owned where user_id = u and item = 'veh_bike')
-      or exists (select 1 from dw_players where user_id = u and coalesce(save #>> '{veh,bike}', '') not in ('', '0', 'false'))
-      or exists (select 1 from dw_gifts where to_id = u and taken_at is null and item = 'v_bike')
-    when p_item like 'w\_%' then exists (select 1 from dw_players where user_id = u and coalesce(save #>> array['own', substr(p_item, 3)], '') not in ('', '0', 'false'))
-      or exists (select 1 from dw_gifts where to_id = u and taken_at is null and item = p_item)
-    else exists (select 1 from coin_owned where user_id = u and item = p_item) end
+  -- k: 'v_скутер' или 'w_катана' без приставки veh_: собранное лежит в сохранении, купленное за монеты — в coin_owned
+  select exists (select 1 from coin_owned where user_id = u and item = case when p_item like 'veh\_%' then p_item when p_item like 'w\_%' then 'veh_' || p_item else 'veh_' || substr(p_item, 3) end)
+    or exists (select 1 from dw_players where user_id = u and coalesce(save #>> case when k like 'w\_%' then array['own', substr(k, 3)] else array['veh', substr(k, 3)] end, '') not in ('', '0', 'false'))
+    or exists (select 1 from dw_gifts where to_id = u and taken_at is null and item = k)
+  from (select case when p_item like 'veh\_w\_%' then substr(p_item, 5) when p_item like 'veh\_%' then 'v_' || substr(p_item, 5) else p_item end k) q
 $$;
 
 /* ---- почта: что подарили, монеты, кому и что дал на время ---- */
@@ -86,13 +84,13 @@ begin
     if p_n <> 1 then raise exception 'bad count'; end if;
     if not exists (select 1 from coin_owned where user_id = me_ and item = p_item) then raise exception 'not owned'; end if;
   else
-    -- 'v_' только велосипед из сохранения: остальной транспорт и оружие за монеты идут как 'veh_...', иначе их можно было бы раздать бесплатно
-    if p_item !~ '^[a-z0-9_]{2,16}$' or p_item in ('__proto__', 'constructor', 'w_', 'w_fist') or (p_item like 'v\_%' and p_item <> 'v_bike')
-      or dw_veh_price('veh_w_' || regexp_replace(p_item, '^w_', '')) is not null then raise exception 'bad item'; end if;
-    if p_n < 1 or p_n > (case when p_item = 'pearl' then 100000 when p_item = 'v_bike' or p_item like 'w\_%' then 1 else 999 end) then raise exception 'bad count'; end if;
+    -- 'v_' и 'w_' — собранное своими руками: лежит в сохранении. Купленное за монеты идёт как 'veh_...'
+    if p_item !~ '^[a-z0-9_]{2,16}$' or p_item in ('__proto__', 'constructor', 'w_', 'w_fist') or (p_item like 'v\_%' and dw_veh_price('veh_' || substr(p_item, 3)) is null)
+      or (p_item like 'w\_%' and dw_veh_price('veh_' || p_item) is null) then raise exception 'bad item'; end if;
+    if p_n < 1 or p_n > (case when p_item = 'pearl' then 100000 when p_item like 'v\_%' or p_item like 'w\_%' then 1 else 999 end) then raise exception 'bad count'; end if;
   end if;
-  if (veh_ or p_item = 'v_bike') and exists (select 1 from dw_loans where owner_id = me_ and item = case when veh_ then p_item else 'veh_bike' end and ended_at is null and until_ > t_) then raise exception 'lent'; end if;
-  if (veh_ or p_item = 'v_bike' or p_item like 'w\_%') and dw_has(p_to, p_item) then raise exception 'has'; end if;
+  if (veh_ or p_item like 'v\_%') and exists (select 1 from dw_loans where owner_id = me_ and item = case when veh_ then p_item else 'veh_' || substr(p_item, 3) end and ended_at is null and until_ > t_) then raise exception 'lent'; end if;
+  if (veh_ or p_item like 'v\_%' or p_item like 'w\_%') and dw_has(p_to, p_item) then raise exception 'has'; end if;
   if (select count(*) from dw_gifts where from_id = me_ and at >= dw_day()::timestamp at time zone 'Asia/Bangkok') >= 300 then raise exception 'limit'; end if;
   if (select count(*) from dw_gifts where to_id = p_to and taken_at is null) >= 200 then raise exception 'full'; end if;
   -- от одного человека не больше 40 непринятых: иначе один дачник забьёт первые 60 мест почты и закроет подарки остальных
@@ -147,7 +145,7 @@ begin
   t_ := clock_timestamp();
   if not dw_can_get(p_to) then raise exception 'bad receiver'; end if;
   if not exists (select 1 from coin_owned where user_id = me_ and item = p_item)
-    and not (p_item = 'veh_bike' and exists (select 1 from dw_players where user_id = me_ and coalesce(save #>> '{veh,bike}', '') not in ('', '0', 'false'))) then raise exception 'not owned'; end if;
+    and not exists (select 1 from dw_players where user_id = me_ and coalesce(save #>> array['veh', substr(p_item, 5)], '') not in ('', '0', 'false')) then raise exception 'not owned'; end if;
   -- срок вышел, но не закрыто: закрываем, старое убираем
   update dw_loans set ended_at = until_ where owner_id = me_ and ended_at is null and until_ <= t_;
   delete from dw_loans where owner_id = me_ and ended_at < t_ - interval '30 days';
