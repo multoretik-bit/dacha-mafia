@@ -6028,6 +6028,28 @@ html.ui3.u3-pop .app > section:not([hidden]) .u3s { animation: u3Pop .5s cubic-b
 @media (max-width: 359px) { .gv-tx h2 { font-size: 22px; } }
 @media (max-height: 640px) { .bank-veil:has(.gv-s) { padding-top: 16px; } .gv-st { height: 214px; } .gm { top: 5px; } .gv-st { --gt: 5px; } .gv-tx { min-height: 0; padding-top: 14px; padding-bottom: 12px; } }
 @media (prefers-reduced-motion: reduce) { .gv-fx, .gv-go::after { display: none; } .gm, .gm *, .gm-tk, .gv-pass, .gv-f, .gv-f + i { animation: none !important; } }
+/* 26.12 «Дачники»: блок ведущих, только у владельца */
+.hb { border-radius: 34px; overflow: hidden; background: #fff; box-shadow: 0 1px 0 rgba(11,27,77,.05), 0 22px 34px -26px rgba(11,27,77,.45); color: #0B1B4D; margin-bottom: 14px; padding: 18px 8px 8px; }
+.hb[hidden] { display: none; }
+.hb h2 { margin: 0 10px 8px; font: 800 22px/1.1 var(--f-display); letter-spacing: -.02em; }
+.hb-r { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 7px 10px; border: 0; border-radius: 24px; background: none; color: inherit; text-align: left; transition: background .16s, transform .16s; }
+.hb-r:active { background: #EDF1FC; transform: scale(.985); }
+.hb-r > img { width: 46px; height: 46px; object-fit: contain; }
+.hb-r span { display: grid; gap: 3px; min-width: 0; } .hb-r b { font: 800 16px/1.15 var(--f-body); }
+.hb-r small { font: 600 14px/1.3 var(--f-body); color: #4E5A82; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hb-r em { min-width: 34px; height: 34px; box-sizing: border-box; padding: 0 10px; display: grid; place-items: center; border-radius: 99px; background: #FFC533; font: 800 16px/1 var(--f-body); font-style: normal; } .hb-r em.no { background: #EDF1FC; color: #4E5A82; }
+.bank.hb-s { gap: 0; padding: 0 0 calc(18px + env(safe-area-inset-bottom, 0px)); background: #fff; color: #0B1B4D; overflow: hidden; border-radius: 34px 34px 0 0; }
+.hb-h { display: grid; grid-template-columns: 60px minmax(0, 1fr) 44px; align-items: center; gap: 12px; padding: 16px 12px 16px 18px; background: var(--dia) 50% 0 / 56px 56px, #FFC533; } .hb-h img { width: 60px; height: 60px; object-fit: contain; }
+.hb-h h2 { margin: 0; font: 800 24px/1.05 var(--f-display); letter-spacing: -.02em; } .hb-h p { margin: 5px 0 0; font: 600 14.5px/1.3 var(--f-body); }
+.hb-h button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: inherit; font: 600 28px/1 var(--f-body); }
+.hb-l { max-height: 52vh; overflow-y: auto; overscroll-behavior: contain; padding: 8px 14px; touch-action: pan-y; }
+.hb-p { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 68px; } .hb-p + .hb-p { border-top: 1px solid #E6EBF8; }
+.hb-w { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 8px 0; border: 0; background: none; color: inherit; text-align: left; } .hb-w > .ava { flex: none; } .hb-w > span:last-child { display: grid; gap: 3px; min-width: 0; }
+.hb-w b { font: 800 16px/1.15 var(--f-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .hb-w small { font: 600 13.5px/1.3 var(--f-body); color: #4E5A82; }
+.hb-t { min-height: 44px; padding: 0 16px; border: 0; border-radius: 99px; background: #FFE6E8; color: #B3142A; font: 800 14.5px/1 var(--f-body); transition: transform .16s; } .hb-t:active { transform: scale(.95); } .hb-t:disabled { opacity: .5; }
+.hb-me { padding-right: 6px; font: 700 14px/1 var(--f-body); color: #4E5A82; }
+.hb-n { padding: 26px 10px; text-align: center; font: 600 15px/1.45 var(--f-body); color: #4E5A82; }
+.hb-s > .u3-all { width: auto; margin: 8px 14px 0; }
 /* ========== 22.12 пульт ведущего: кто играет, идущие игры, ночь и день ========== */
 /* у всех ведущих: список идущих игр был собран по сетке покерной ведомости */
 #liveGames .lg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 16px; }
@@ -6688,7 +6710,7 @@ body:has(> #dw) > .veil, body:has(> #dw) > .shr-veil { z-index: 99994; } body:ha
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261226130148"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261226204341"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -9824,6 +9846,7 @@ body:has(> #dw) > .veil, body:has(> #dw) > .shr-veil { z-index: 99994; } body:ha
       let cn = document.getElementById("ui2CrewN"); if (!cn) { cn = document.createElement("div"); cn.id = "ui2CrewN"; cn.className = "u2p-n"; $("crewQ").before(cn); }
       cn.hidden = !people.length; cn.innerHTML = `<b>${tot}</b><span>${plural(tot, "дачник", "дачника", "дачников")}<small>в приложении</small></span>`; }
     try { dxCrewBd(); } catch {}
+    try { hbDraw(); } catch {}
     $("crewList").innerHTML = list.length ? list.map((q0) => { const c = chat.get(q0.id);
       if (lockedIds.has(q0.id)) return `<button class="crew-row locked" type="button" data-id="${q0.id}">${ava(q0.nick, q0.id, "", q0.tg_photo)}<span class="nm"><b>${esc(q0.nick)}</b><small>🔒 аккаунт заблокирован</small></span><span class="go">›</span></button>`;
       const bd = bdays.get(q0.id), soon = bd && bdayIn(bd) <= 7;
@@ -10818,7 +10841,7 @@ body:has(> #dw) > .veil, body:has(> #dw) > .shr-veil { z-index: 99994; } body:ha
   const inMap = () => S.view === "crew" && crewTab === "map";
   const drawCrewTabs = () => {
     document.querySelectorAll("[data-ctab]").forEach((b) => b.setAttribute("aria-selected", b.dataset.ctab === crewTab));
-    document.querySelector(".crew-tabs").hidden = !me; $("worldBox").hidden = crewTab !== "map"; $("crewListBox").hidden = crewTab === "map" && !!me; try { u3Seg(); } catch {}
+    document.querySelector(".crew-tabs").hidden = !me; $("worldBox").hidden = crewTab !== "map"; $("crewListBox").hidden = crewTab === "map" && !!me; try { u3Seg(); } catch {} try { hbDraw(); } catch {}
   };
   document.querySelector(".crew-tabs").addEventListener("click", (e) => {
     const b = e.target.closest("[data-ctab]"); if (!b || b.dataset.ctab === crewTab) return;
@@ -17933,6 +17956,58 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
     });
     draw(); nyGoLoad().then(() => { if (GV.v === v && !own && GV_STEPS[i]?.k === "party") draw(); }).catch(() => {});
     if (Date.now() - GV.at > 3000) { const was = gvNext(); await gvLoad(); if (GV.v === v && !own) { if (i === was) i = gvNext(); draw(); } }
+  };
+  /* ========== 26.12 «Дачники»: кто что ведёт и у кого PREMIUM. Только владелец: видит, забирает, выдаёт ========== */
+  const HB = [["mafia", "Мафия"], ["volley", "Волейбол"], ["foot", "Футбол"], ["bunker", "Бункерные"], ["pool", "Бильярд"], ["prem", "PREMIUM"]];
+  const hbIds = (k) => (k === "mafia" ? people.filter((p) => p.is_host).sort((a, b) => (+b.hosted || 0) - (+a.hosted || 0)).map((p) => p.id)
+    : k === "prem" ? [...premiumIds] : sp.hosts.filter((h) => h.sport === k).map((h) => h.user_id)).sort((a, b) => (a === me?.id) - (b === me?.id));
+  const hbImg = (k) => `<img src="ui3/${k === "prem" ? "star" : k}.webp?v=1" alt="" draggable="false">`;
+  function hbDraw() {
+    let el = document.getElementById("hbBox"); const on = canGrant && !!me && u3On() && S.view === "crew" && crewTab !== "map" && sp.loaded && people.length;
+    if (!on) { if (el) el.hidden = true; return; }
+    if (!el) { el = document.createElement("div"); el.id = "hbBox"; el.className = "hb"; $("crewListBox").before(el);
+      el.addEventListener("click", (e) => { const b = e.target.closest("[data-hb]"); if (b) { haptic("tap"); hbSheet(b.dataset.hb); } }); }
+    el.hidden = false;
+    const h = `<h2>Ведущие и PREMIUM</h2>${HB.map(([k, n]) => { const ids = hbIds(k);
+      return `<button class="hb-r" type="button" data-hb="${k}">${hbImg(k)}<span><b>${n}</b><small>${ids.length ? ids.map((id) => id === me.id ? "ты" : esc(personOf(id).nick)).join(", ") : "Пока никому не выдано"}</small></span><em${ids.length ? "" : ' class="no"'}>${ids.length}</em></button>`; }).join("")}`;
+    if (el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = h; }
+  }
+  const hbSheet = (k) => {
+    const name = HB.find((x) => x[0] === k)[1], prem = k === "prem", v = document.createElement("div"), until = new Map(); v.className = "veil bank-veil"; let busy = false;
+    v.innerHTML = `<div class="bank hb-s" role="dialog" aria-modal="true" aria-label="${prem ? "У кого PREMIUM" : `Ведущие: ${name}`}"></div>`;
+    const more = (id) => HB.filter(([q]) => q !== k && hbIds(q).includes(id)).map((x) => x[1]);
+    const line = (id) => { const p = personOf(id), m = more(id), g = +p.hosted || 0;
+      return [prem ? until.get(id) || "" : k === "mafia" ? (g ? `Проведено игр: ${g}` : "Пока без игр") : "", m.length ? `Ещё: ${m.join(", ")}` : ""].filter(Boolean).map(esc).join("<br>") || esc(tgLine(p) || ""); };
+    const draw = () => { const ids = hbIds(k), sc = v.querySelector(".hb-l")?.scrollTop || 0;
+      v.firstChild.innerHTML = `<div class="hb-h">${hbImg(k)}<div><h2>${name}</h2><p>${prem ? "У кого есть PREMIUM" : "Кто ведёт и раздаёт"}</p></div><button type="button" data-x aria-label="Закрыть">×</button></div>
+        <div class="hb-l">${ids.length ? ids.map((id) => { const p = personOf(id), t = line(id); return `<div class="hb-p"><button class="hb-w" type="button" data-go="${id}">${avaP({ ...p, id })}<span><b>${esc(p.nick)}</b>${t ? `<small>${t}</small>` : ""}</span></button>${id === me.id && k === "mafia" ? '<span class="hb-me">Это ты</span>' : `<button class="hb-t" type="button" data-take="${id}" aria-label="Забрать: ${esc(p.nick)}">Забрать</button>`}</div>`; }).join("") : `<div class="hb-n">${prem ? "PREMIUM пока никому не выдан" : "Ведущих пока нет"}</div>`}</div>
+        <button class="u3-all blue" type="button" data-add>${prem ? "Выдать PREMIUM" : "Добавить ведущего"}</button>`;
+      v.querySelector(".hb-l").scrollTop = sc; };
+    const set = async (id, on, to) => {
+      if (busy) return; busy = true; v.querySelectorAll(".hb-t, [data-add]").forEach((b) => (b.disabled = true));
+      const { error } = prem ? await sb.rpc("set_premium", { u: id, until: on ? to : null }) : k === "mafia" ? await sb.rpc("set_host", { u: id, on_: on }) : await sb.rpc("set_sport_host", { u: id, s: k, on_: on });
+      busy = false; if (error) { draw(); return toast("Не получилось: " + humanErr(error)); }
+      if (prem) { on ? premiumIds.add(id) : premiumIds.delete(id); await dates(); }
+      else if (k === "mafia") people = people.map((p) => (p.id === id ? { ...p, is_host: on } : p));
+      else { sp.hosts = sp.hosts.filter((h) => !(h.sport === k && h.user_id === id)); if (on) sp.hosts.push({ sport: k, user_id: id }); if (k === "bunker") SH.hosts = new Set(hbIds(k)); }
+      haptic("ok"); draw(); hbDraw(); toast(`${personOf(id).nick}: ${name}, ${on ? "выдано" : "забрано"}`);
+    };
+    const dates = async () => { const ids = [...premiumIds]; if (!ids.length) return; const { data } = await sb.from("profiles").select("id, premium_until").in("id", ids);
+      (data || []).forEach((r) => { if (r.premium_until) until.set(r.id, /infinity/i.test(String(r.premium_until)) ? "Навсегда" : `До ${new Date(r.premium_until).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" })}`); }); };
+    v.addEventListener("click", (e) => {
+      if (e.target === v || e.target.closest("[data-x]")) return v.remove();
+      const g = e.target.closest("[data-go]"); if (g) { haptic("tap"); v.remove(); return go("profile", g.dataset.go); }
+      const t = e.target.closest("[data-take]");
+      if (t) { const id = t.dataset.take, nick = personOf(id).nick; haptic("tap");
+        return sheet({ eyebrow: prem ? "PREMIUM" : `Ведущий: ${name}`, title: prem ? `Забрать PREMIUM? ${nick}` : `Забрать права ведущего? ${nick}`,
+          text: prem ? "PREMIUM закончится сразу. Вернуть можно здесь же." : k === "mafia" ? "Раздача карт, игры и отметки оплаты закроются сразу. Сыгранные игры и статистика останутся." : "Записи и результаты этой игры закроются для правок сразу. Сыгранное останется.",
+          ok: "Забрать", okClass: "red", onOk: () => set(id, false) }); }
+      if (e.target.closest("[data-add]")) { haptic("tap");
+        pickPerson({ title: prem ? "Кому выдать PREMIUM?" : "Кто будет вести?", sub: name, exclude: hbIds(k), onPick: (id) => { if (!prem) return set(id, true);
+          const m = new Date(); m.setMonth(m.getMonth() + 1);
+          choose({ eyebrow: "PREMIUM", title: personOf(id).nick, text: "На какой срок выдать?", options: [{ label: "На месяц", run: () => set(id, true, m.toISOString()) }, { label: "Навсегда", run: () => set(id, true, "infinity") }] }); } }); }
+    });
+    draw(); document.body.append(v); if (prem) dates().then(() => v.isConnected && !busy && draw(), () => {});
   };
   /* ---------- 22.12 пульт ведущего в новом виде: сверху стол по местам, ниже все, кого можно посадить ---------- */
   function u3Pick(t, signed) {

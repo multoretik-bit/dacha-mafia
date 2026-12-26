@@ -4,6 +4,7 @@ BASE="755ae6f"
 s=subprocess.run(["git","show",BASE+":index.html"],cwd=R,capture_output=True,check=True).stdout.decode("utf-8")
 css=io.open(S+"/ui3.css",encoding="utf-8").read(); js=io.open(S+"/ui3.js",encoding="utf-8").read()
 css+=io.open(S+"/giv.css",encoding="utf-8").read(); js+=io.open(S+"/giv.js",encoding="utf-8").read()
+css+=io.open(S+"/hb.css",encoding="utf-8").read(); js+=io.open(S+"/hb.js",encoding="utf-8").read()
 def r(a,b,n=1):
     global s; c=s.count(a); assert c==n,(c,a[:90]); s=s.replace(a,b)
 r("\n</style>","\n"+css+"</style>")
@@ -263,4 +264,7 @@ r('content="width=device-width, initial-scale=1, viewport-fit=cover">','content=
 # 24.12 розыгрыш e-foil вверху главной
 r('    <div id="hubHello"></div>\n','    <div id="hubHello"></div>\n    <div id="hubGiv"></div>\n')
 r("drawTreeTile().catch(() => {}); startInvites()","drawTreeTile().catch(() => {}); gvDraw().catch(() => {}); startInvites()")
+# 26.12 «Дачники»: ведущие и PREMIUM сверху, только владельцу
+r("    try { dxCrewBd(); } catch {}\n","    try { dxCrewBd(); } catch {}\n    try { hbDraw(); } catch {}\n")
+r("crewTab === \"map\" && !!me; try { u3Seg(); } catch {}","crewTab === \"map\" && !!me; try { u3Seg(); } catch {} try { hbDraw(); } catch {}")
 io.open(R+"/index.html","w",encoding="utf-8",newline="\n").write(s); print("ok",len(s))

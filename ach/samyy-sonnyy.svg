@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1A8"/><stop offset=".45" stop-color="#F2C230"/><stop offset="1" stop-color="#9A6A00"/></linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1B5E"/><stop offset=".6" stop-color="#2746C9"/><stop offset="1" stop-color="#6E8BFF"/></linearGradient>
+    <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6C9"/><stop offset="1" stop-color="#FFC533"/></linearGradient>
+    <clipPath id="inner"><circle cx="60" cy="60" r="43"/></clipPath>
+  </defs>
+  <circle cx="60" cy="60" r="57" fill="url(#rim)"/>
+  <circle cx="60" cy="60" r="57" fill="none" stroke="#6B4300" stroke-width="2"/>
+  <circle cx="60" cy="60" r="50" fill="none" stroke="#FFF8D6" stroke-opacity=".8" stroke-width="1.2" stroke-dasharray="1.6 3.2"/>
+  <circle cx="60" cy="60" r="44" fill="url(#face)" stroke="#6B4300" stroke-width="2"/>
+  <g clip-path="url(#inner)">
+    <g fill="#fff"><circle cx="27" cy="50" r="1.2"/><circle cx="34" cy="33" r="1"/><circle cx="66" cy="22" r="1.1"/><circle cx="97" cy="60" r="1.2"/><circle cx="92" cy="72" r=".9"/></g>
+    <!-- two cards nobody turned over -->
+    <g stroke="#071B4D" stroke-width="1.600"><g transform="rotate(-16 32 76)"><rect x="22" y="62" width="20" height="28" rx="3.500" fill="#fff"/><path d="M32 69l5 7-5 7-5-7z" fill="#E5262C" stroke="none"/></g><g transform="rotate(14 88 78)"><rect x="78" y="64" width="20" height="28" rx="3.500" fill="#fff"/><path d="M88 71l5 7-5 7-5-7z" fill="#0A3BFF" stroke="none"/></g></g>
+    <!-- the face asleep under the hat -->
+    <circle cx="59" cy="62" r="22" fill="url(#moon)" stroke="#071B4D" stroke-width="2"/>
+    <ellipse cx="46" cy="69" rx="4" ry="2.600" fill="#FF9A5A" opacity=".75"/><ellipse cx="72" cy="69" rx="4" ry="2.600" fill="#FF9A5A" opacity=".75"/>
+    <g fill="none" stroke="#071B4D" stroke-width="2.200" stroke-linecap="round"><path d="M44 62c2 3 7 3 9 0M65 62c2 3 7 3 9 0"/></g>
+    <ellipse cx="59" cy="73" rx="3" ry="3.600" fill="#7A2340" stroke="#071B4D" stroke-width="1.400"/>
+    <g transform="rotate(-10 59 48)"><path d="M42 47c0-14 6-19 11-17 3 1 5 2 6 2s4-1 7-2c5-1 10 4 10 17z" fill="#1A2348" stroke="#071B4D" stroke-width="2" stroke-linejoin="round"/><path d="M42 47c0-3 0-5 .6-7 10 3 23 3 33 0 .4 2 .4 4 .4 9H42z" fill="#E5262C"/><path d="M32 47c8 3 46 3 54 0 2 6-10 9-27 9s-29-3-27-9z" fill="#1A2348" stroke="#071B4D" stroke-width="2" stroke-linejoin="round"/></g>
+    <!-- z z z -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#071B4D" stroke-width="6"><path d="M84 41h7l-7 8h7"/><path d="M79 26h8l-8 9h8"/></g><g stroke="#fff" stroke-width="3"><path d="M84 41h7l-7 8h7"/><path d="M79 26h8l-8 9h8"/></g></g>
+  </g>
+  <path d="M15 84h90l-5 7 5 7H15l5-7z" fill="#0A3BFF" stroke="#071B4D" stroke-width="1.600" stroke-linejoin="round"/>
+  <text x="60" y="94.200" text-anchor="middle" textLength="68" lengthAdjust="spacingAndGlyphs" font-family="Arial, sans-serif" font-weight="700" font-size="8" fill="#fff">САМЫЙ СОННЫЙ</text>
+  <path d="M27 42a36 36 0 0 1 30-23" fill="none" stroke="#FFFBE0" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+</svg>
