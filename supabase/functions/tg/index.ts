@@ -891,6 +891,24 @@ async function pokeNotify(req: Request, body: any) {
   return json({ ok: true, sent: 1 });
 }
 
+// one throw at many people (called from the database with the cron key): the pokes are already there, each gets one message
+async function pokeBlast(body: any) {
+  const { data: k } = await admin.from("app_secrets").select("value").eq("name", "cron_key").maybeSingle();
+  if (!k?.value || body.key !== k.value) return json({ error: "no" }, 403);
+  const ids = (Array.isArray(body.ids) ? body.ids : []).filter((x: unknown) => typeof x === "string").slice(0, 100), text = String(body.text || "").trim().slice(0, 500);
+  if (!ids.length || !text) return json({ error: "empty" }, 400);
+  let sent = 0; const failed: any[] = [];
+  for (const id of ids) {
+    const { data: mine } = await admin.from("pokes").update({ notified_at: new Date().toISOString() }).eq("id", id).is("notified_at", null).select("to_id");
+    if (!mine?.length) continue;
+    const { data: to } = await admin.from("profiles").select("nick, tg_id").eq("id", mine[0].to_id).maybeSingle();
+    const r: any = to?.tg_id ? await tgApi("sendMessage", { chat_id: to.tg_id, text, reply_markup: { inline_keyboard: [[{ text: "Кинуть в ответ", web_app: { url: APP } }]] } }) : null;
+    if (r?.ok) sent++; else failed.push({ nick: to?.nick, why: r?.description || "no telegram" });
+    await new Promise((res) => setTimeout(res, 60));
+  }
+  return json({ ok: true, sent, failed });
+}
+
 // Dacha Coins: a gift of coins or of PREMIUM bought with coins → the receiver gets a message in the bot
 async function coinNotify(req: Request, body: any) {
   const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
@@ -1210,6 +1228,7 @@ Deno.serve(async (req) => {
   if (body.action === "coin_notify") return coinNotify(req, body);
   if (body.action === "phone_notify") return phoneNotify(req, body);
   if (body.action === "poke_notify") return pokeNotify(req, body);
+  if (body.action === "poke_blast") return pokeBlast(body);
   if (body.action === "tree_gift_notify") return treeGiftNotify(req, body);
   if (body.action === "tree_open_notify") return treeOpenNotify(body);
   if (body.action === "world_invite") return worldInvite(req, body);
