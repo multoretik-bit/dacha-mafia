@@ -77,15 +77,17 @@
     if (Date.now() > GV_END) { GV.gl?.stop(); GV.gl = null; box.innerHTML = ""; return; }
     if (!box.firstElementChild) {
       const R = (i, k) => ((i * k + 13) % 100) / 100, sp = Array.from({ length: 16 }, (_, i) => { const w = i % 3; return `<u style="left:${(w ? 84 : 56) + R(i, 37) * 5}%;top:${(w ? 84 : 72) + R(i, 53) * 6}%;--x:${Math.round((w ? 34 : 26) + R(i, 71) * 44)}px;--y:${-Math.round(8 + R(i, 29) * 46)}px;--t:${(0.9 + R(i, 61) * .9).toFixed(2)}s;--d:${(-R(i, 43) * 2).toFixed(2)}s;width:${2 + i % 4}px;height:${2 + i % 4}px"></u>`; }).join("");
-      box.innerHTML = `<article class="gv" aria-label="Розыгрыш катания на e-foil от LETO и DACHA"><button class="gv-art" type="button" data-gvgo aria-label="Розыгрыш: катание на e-foil для двоих"><img src="giv/efoil.webp?v=1" alt="" draggable="false"><span class="gv-fx" aria-hidden="true">${sp}<s style="left:60%;top:16%;--d:.4s"></s><s style="left:-8%;top:98%;--d:2s"></s></span></button><div class="gv-b"></div></article>`;
+      box.innerHTML = `<article class="gv" aria-label="Розыгрыш катания на e-foil от LETO и DACHA"><button class="gv-art" type="button" data-gvgo aria-label="Розыгрыш: катание на e-foil для двоих"><img src="giv/efoil.webp?v=1" alt="" draggable="false"><span class="gv-fx" aria-hidden="true">${sp}<s style="left:60%;top:16%;--d:.4s"></s><s style="left:-8%;top:98%;--d:2s"></s></span></button><div class="gv-b"></div><div class="gv-ps"></div></article>`; gvPs();
     }
     gvLive(box.querySelector(".gv-art")); GV.gl?.wake();
     const n = gvCount(), all = n === GV_STEPS.length, b = box.querySelector(".gv-b"), cnt = GV.st?.n || 0;
     const h = `<div class="gv-l"><span>${all ? "Ты в списке участников" : n ? (n === 5 ? "Остался один шаг" : `Осталось ${6 - n} ${plural(6 - n, "шаг", "шага", "шагов")}`) : "Итоги 31 декабря на вечеринке"}</span>${all ? (cnt > 1 ? `<b>Участвуют ${cnt}</b>` : "") : `<b>${n ? `${n} из 6` : "6 шагов"}</b>`}</div>${n && !all ? `<div class="gv-pr" aria-hidden="true">${GV_STEPS.map((s) => `<i class="${gvHas(s.k) ? "on" : ""}"></i>`).join("")}</div>` : ""}<button class="gv-go${all ? " ok" : ""}" type="button" data-gvgo>${all ? "Мой билет" : n ? "Продолжить" : "Участвовать"}</button>`;
     if (b.dataset.h !== h) { b.innerHTML = h; b.dataset.h = h; }
   };
+  // P.S. карта LETO в подарок: промокод спрятан, пока не нажмут; второе нажатие копирует
+  const gvPs = () => { const p = document.querySelector("#hubGiv .gv-ps"); if (p) p.innerHTML = `<p><b>P.S.</b> Дарим дачникам карту LETO на Новый год</p>${GV.ps ? '<button class="gv-pc on" type="button" data-gvcode aria-label="Промокод LETODACHA, скопировать"><b>LETODACHA</b><span>Скопировать</span></button>' : '<button class="gv-pc" type="button" data-gvcode>Показать промокод</button>'}<img src="ads/leto-card.webp" alt="" draggable="false">`; };
   const gvDraw = async () => { if (Date.now() > GV_END) return gvTile(); if (GV.who !== (me?.id || "")) { GV.st = null; GV.who = ""; if (me) { GV.who = me.id; try { GV.st = JSON.parse(localStorage.getItem(GV_LS()) || "null"); } catch {} } } gvTile(); if (me && Date.now() - GV.at > 15000) { await gvLoad(); gvTile(); } };
-  $("hubGiv").addEventListener("click", (e) => { if (e.target.closest("[data-gvgo]")) { haptic("tap"); if (!me) return go("auth"); gvSheet(); } });
+  $("hubGiv").addEventListener("click", (e) => { if (e.target.closest("[data-gvcode]")) { haptic("tap"); if (GV.ps) return copyText("LETODACHA", "Промокод скопирован"); GV.ps = 1; return gvPs(); } if (e.target.closest("[data-gvgo]")) { haptic("tap"); if (!me) return go("auth"); gvSheet(); } });
 
   // ---------- шаги ----------
   const gvNext = () => { const i = GV_STEPS.findIndex((s) => !gvHas(s.k)); return i < 0 ? GV_STEPS.length : i; };

@@ -5988,6 +5988,14 @@ html.ui3.u3-pop .app > section:not([hidden]) .u3s { animation: u3Pop .5s cubic-b
 .gv-go::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 56px; background: rgba(255,255,255,.32); transform: translateX(-120px) rotate(18deg); animation: gvSh 3.8s ease-in-out infinite 1s; }
 @keyframes gvSh { 0%, 55% { transform: translateX(-120px) rotate(18deg); } 85%, 100% { transform: translateX(480px) rotate(18deg); } }
 .gv-go.ok { background: #FFC533; color: #0B1B4D; }
+/* P.S. с промокодом */
+.gv-ps { position: relative; display: grid; gap: 11px; padding: 16px 126px 17px 18px; overflow: hidden; background: var(--dia) 50% 0 / 56px 56px, #FFC533; }
+.gv-ps p { margin: 0; font: 700 15.5px/1.3 var(--f-body); text-wrap: balance; } .gv-ps p b { font-weight: 800; }
+.gv-ps > img { position: absolute; right: 14px; top: 50%; width: 104px; transform: translateY(-50%) rotate(-9deg); filter: drop-shadow(0 9px 9px rgba(110,60,0,.45)); pointer-events: none; }
+.gv-pc { justify-self: start; white-space: nowrap; min-height: 46px; padding: 0 20px; border: 0; border-radius: 99px; background: #fff; color: #0A3BFF; font: 800 15.5px/1 var(--f-body); transition: transform .16s; } .gv-pc:active { transform: scale(.96); }
+.gv-pc.on { display: grid; gap: 5px; justify-items: start; padding: 11px 18px 11px 16px; border: 2.5px dashed #0A3BFF; border-radius: 16px; animation: gvPc .5s cubic-bezier(.3,1.6,.5,1); } .gv-pc.on b { font: 800 21px/1 var(--f-display); letter-spacing: .02em; color: #0B1B4D; } .gv-pc.on span { font: 700 13px/1 var(--f-body); }
+@media (max-width: 380px) { .gv-ps { padding: 15px 104px 16px 16px; } .gv-ps > img { width: 86px; right: 11px; } .gv-pc { padding: 0 17px; } .gv-pc.on { padding: 11px 14px; } .gv-pc.on b { font-size: 18.5px; } }
+@keyframes gvPc { from { transform: scale(.7) rotate(-4deg); opacity: 0; } }
 /* шаги */
 .bank.gv-s { gap: 0; padding: 0 0 calc(18px + env(safe-area-inset-bottom, 0px)); background: #fff; color: #0B1B4D; overflow: hidden; border-radius: 34px 34px 0 0; }
 .gv-top { display: flex; align-items: center; gap: 6px; padding: 14px 14px 12px; } .gv-top .gv-n { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
@@ -6027,7 +6035,7 @@ html.ui3.u3-pop .app > section:not([hidden]) .u3s { animation: u3Pop .5s cubic-b
 .gv-pp { display: grid; max-height: 34vh; overflow-y: auto; } .gv-pp div { display: flex; justify-content: space-between; gap: 12px; padding: 11px 2px; border-bottom: 1px solid #E8EDFA; font: 700 15px/1.3 var(--f-body); } .gv-pp em { flex: none; font-style: normal; color: #56628C; } .gv-pp .ok em { color: #0A3BFF; font-weight: 800; }
 @media (max-width: 359px) { .gv-tx h2 { font-size: 22px; } }
 @media (max-height: 640px) { .bank-veil:has(.gv-s) { padding-top: 16px; } .gv-st { height: 214px; } .gm { top: 5px; } .gv-st { --gt: 5px; } .gv-tx { min-height: 0; padding-top: 14px; padding-bottom: 12px; } }
-@media (prefers-reduced-motion: reduce) { .gv-fx, .gv-go::after { display: none; } .gm, .gm *, .gm-tk, .gv-pass, .gv-f, .gv-f + i { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .gv-fx, .gv-go::after { display: none; } .gm, .gm *, .gm-tk, .gv-pass, .gv-pc, .gv-f, .gv-f + i { animation: none !important; } }
 /* 26.12 «Дачники»: блок ведущих, только у владельца */
 .hb { border-radius: 34px; overflow: hidden; background: #fff; box-shadow: 0 1px 0 rgba(11,27,77,.05), 0 22px 34px -26px rgba(11,27,77,.45); color: #0B1B4D; margin-bottom: 14px; padding: 18px 8px 8px; }
 .hb[hidden] { display: none; }
@@ -6710,7 +6718,7 @@ body:has(> #dw) > .veil, body:has(> #dw) > .shr-veil { z-index: 99994; } body:ha
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261226204341"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261227071237"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -17894,15 +17902,17 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
     if (Date.now() > GV_END) { GV.gl?.stop(); GV.gl = null; box.innerHTML = ""; return; }
     if (!box.firstElementChild) {
       const R = (i, k) => ((i * k + 13) % 100) / 100, sp = Array.from({ length: 16 }, (_, i) => { const w = i % 3; return `<u style="left:${(w ? 84 : 56) + R(i, 37) * 5}%;top:${(w ? 84 : 72) + R(i, 53) * 6}%;--x:${Math.round((w ? 34 : 26) + R(i, 71) * 44)}px;--y:${-Math.round(8 + R(i, 29) * 46)}px;--t:${(0.9 + R(i, 61) * .9).toFixed(2)}s;--d:${(-R(i, 43) * 2).toFixed(2)}s;width:${2 + i % 4}px;height:${2 + i % 4}px"></u>`; }).join("");
-      box.innerHTML = `<article class="gv" aria-label="Розыгрыш катания на e-foil от LETO и DACHA"><button class="gv-art" type="button" data-gvgo aria-label="Розыгрыш: катание на e-foil для двоих"><img src="giv/efoil.webp?v=1" alt="" draggable="false"><span class="gv-fx" aria-hidden="true">${sp}<s style="left:60%;top:16%;--d:.4s"></s><s style="left:-8%;top:98%;--d:2s"></s></span></button><div class="gv-b"></div></article>`;
+      box.innerHTML = `<article class="gv" aria-label="Розыгрыш катания на e-foil от LETO и DACHA"><button class="gv-art" type="button" data-gvgo aria-label="Розыгрыш: катание на e-foil для двоих"><img src="giv/efoil.webp?v=1" alt="" draggable="false"><span class="gv-fx" aria-hidden="true">${sp}<s style="left:60%;top:16%;--d:.4s"></s><s style="left:-8%;top:98%;--d:2s"></s></span></button><div class="gv-b"></div><div class="gv-ps"></div></article>`; gvPs();
     }
     gvLive(box.querySelector(".gv-art")); GV.gl?.wake();
     const n = gvCount(), all = n === GV_STEPS.length, b = box.querySelector(".gv-b"), cnt = GV.st?.n || 0;
     const h = `<div class="gv-l"><span>${all ? "Ты в списке участников" : n ? (n === 5 ? "Остался один шаг" : `Осталось ${6 - n} ${plural(6 - n, "шаг", "шага", "шагов")}`) : "Итоги 31 декабря на вечеринке"}</span>${all ? (cnt > 1 ? `<b>Участвуют ${cnt}</b>` : "") : `<b>${n ? `${n} из 6` : "6 шагов"}</b>`}</div>${n && !all ? `<div class="gv-pr" aria-hidden="true">${GV_STEPS.map((s) => `<i class="${gvHas(s.k) ? "on" : ""}"></i>`).join("")}</div>` : ""}<button class="gv-go${all ? " ok" : ""}" type="button" data-gvgo>${all ? "Мой билет" : n ? "Продолжить" : "Участвовать"}</button>`;
     if (b.dataset.h !== h) { b.innerHTML = h; b.dataset.h = h; }
   };
+  // P.S. карта LETO в подарок: промокод спрятан, пока не нажмут; второе нажатие копирует
+  const gvPs = () => { const p = document.querySelector("#hubGiv .gv-ps"); if (p) p.innerHTML = `<p><b>P.S.</b> Дарим дачникам карту LETO на Новый год</p>${GV.ps ? '<button class="gv-pc on" type="button" data-gvcode aria-label="Промокод LETODACHA, скопировать"><b>LETODACHA</b><span>Скопировать</span></button>' : '<button class="gv-pc" type="button" data-gvcode>Показать промокод</button>'}<img src="ads/leto-card.webp" alt="" draggable="false">`; };
   const gvDraw = async () => { if (Date.now() > GV_END) return gvTile(); if (GV.who !== (me?.id || "")) { GV.st = null; GV.who = ""; if (me) { GV.who = me.id; try { GV.st = JSON.parse(localStorage.getItem(GV_LS()) || "null"); } catch {} } } gvTile(); if (me && Date.now() - GV.at > 15000) { await gvLoad(); gvTile(); } };
-  $("hubGiv").addEventListener("click", (e) => { if (e.target.closest("[data-gvgo]")) { haptic("tap"); if (!me) return go("auth"); gvSheet(); } });
+  $("hubGiv").addEventListener("click", (e) => { if (e.target.closest("[data-gvcode]")) { haptic("tap"); if (GV.ps) return copyText("LETODACHA", "Промокод скопирован"); GV.ps = 1; return gvPs(); } if (e.target.closest("[data-gvgo]")) { haptic("tap"); if (!me) return go("auth"); gvSheet(); } });
 
   // ---------- шаги ----------
   const gvNext = () => { const i = GV_STEPS.findIndex((s) => !gvHas(s.k)); return i < 0 ? GV_STEPS.length : i; };
