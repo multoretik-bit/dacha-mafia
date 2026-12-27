@@ -14,6 +14,8 @@
   const GV_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>';
   const gvFinger = (x, y) => `<span class="gv-f" style="--fx:${x}px;--fy:${y}px"><svg viewBox="0 0 62 70"><path d="M16 9a7 7 0 0 1 14 0v21l1-3a6.500 6.500 0 0 1 12 2l.6 2a6.200 6.200 0 0 1 11.400 4c1 13-1 20-6 26-3 4-7 6-13 6-9 0-14-4-18-11L6.500 40.500a6.600 6.600 0 0 1 10-8.300z" fill="#fff" stroke="#0B1B4D" stroke-width="4" stroke-linejoin="round"/><path d="M31 30v9M43 32v8" fill="none" stroke="#0B1B4D" stroke-width="3.400" stroke-linecap="round"/><path d="M22 60h27v6H22z" fill="#0A3BFF" stroke="#0B1B4D" stroke-width="3.400" stroke-linejoin="round"/></svg></span><i style="--fx:${x}px;--fy:${y}px"></i>`;
   const gvTg = (ava, name, sub, a, b, body) => `<div class="gm"><div class="gm-h">${ava}<span><b>${name}</b><small>${sub}</small></span></div><div class="gm-m">${body}</div><div class="gm-t"><span>${a}</span><span>${b}</span></div></div>${gvFinger(132, 184)}`;
+  // дачникам карта бесплатно: промокод спрятан, пока не нажмут; следующее нажатие копирует
+  const gvCode = () => `<div class="gv-ps"><span><s>10 $</s><b>Дачникам бесплатно</b></span>${GV.ps ? `<button class="gv-pc on${GV.ps === 1 ? " nw" : ""}" type="button" data-gvcode aria-label="Промокод LETODACHA, скопировать"><b>LETODACHA</b><i>Скопировать</i></button>` : '<button class="gv-pc" type="button" data-gvcode>Показать промокод</button>'}</div>`;
   const GV_LT = '<img src="giv/leto-ava.webp" alt="">';
   // порядок: сначала то, что делается одним касанием, карта в конце
   const GV_STEPS = [
@@ -28,7 +30,7 @@
       art: () => `<div class="gm ps"><div class="gm-p"><i></i><b>Розыгрыш от LETO и Dacha</b><div class="gm-r"><span class="me"><svg viewBox="0 0 24 24"><path d="M12 21C5 15.500 2.500 12 2.500 8.300A5.300 5.300 0 0 1 12 5.200a5.300 5.300 0 0 1 9.500 3.100C21.500 12 19 15.500 12 21z" fill="#FF3B4E"/></svg><em><i>24</i><i>25</i></em></span><span><svg viewBox="0 0 24 24"><path d="M12 2c1 4 6.500 6.500 6.500 12.500a6.500 6.500 0 0 1-13 0C5.500 11 7.500 9.500 8 7c1.500.8 2.300 1.800 2.500 3C11.800 8 12.300 5 12 2z" fill="#FF8A00"/></svg>17</span></div></div></div>${gvFinger(46, 172)}` },
     { k: "inst", t: "Подпишись на LETO в Instagram", p: () => "Откроется профиль letofinance. Нажми синюю кнопку «Подписаться» и вернись сюда.", url: () => "https://www.instagram.com/letofinance", go: "Открыть Instagram", ok: "Подписка есть",
       art: () => `<div class="gm ig"><div class="gm-h">${GV_LT}<span><b>letofinance</b><small>Instagram</small></span></div><div class="gm-t sq"><span>Подписаться</span><span>Подписки</span></div><div class="gm-g"><i></i><i></i><i></i></div></div>${gvFinger(132, 98)}` },
-    { k: "card", t: "Оформи карту LETO", p: () => "Откроется бот LETO, это около 5 минут. <b>Карта стоит 10 $</b>, для проверки нужны паспорт и селфи. Потом активируй её.", url: () => "https://t.me/leto_finance_bot?startapp=ref_SKY-NYGTQKPZ", go: "Открыть бота LETO", ok: "Карта активна",
+    { k: "card", t: "Оформи карту LETO", p: () => "Открой промокод и введи его в боте LETO. Понадобятся паспорт, селфи и 5 минут. Потом активируй карту.", x: gvCode, url: () => "https://t.me/leto_finance_bot?startapp=ref_SKY-NYGTQKPZ", go: "Открыть бота LETO", ok: "Карта активна",
       art: () => `<div class="gm ld"><img class="cd" src="ads/leto-card.webp" alt=""><div class="gm-t"><span>Оформить карту</span><span>Карта готова</span></div></div>${gvFinger(132, 170)}` },
   ];
 
@@ -77,17 +79,15 @@
     if (Date.now() > GV_END) { GV.gl?.stop(); GV.gl = null; box.innerHTML = ""; return; }
     if (!box.firstElementChild) {
       const R = (i, k) => ((i * k + 13) % 100) / 100, sp = Array.from({ length: 16 }, (_, i) => { const w = i % 3; return `<u style="left:${(w ? 84 : 56) + R(i, 37) * 5}%;top:${(w ? 84 : 72) + R(i, 53) * 6}%;--x:${Math.round((w ? 34 : 26) + R(i, 71) * 44)}px;--y:${-Math.round(8 + R(i, 29) * 46)}px;--t:${(0.9 + R(i, 61) * .9).toFixed(2)}s;--d:${(-R(i, 43) * 2).toFixed(2)}s;width:${2 + i % 4}px;height:${2 + i % 4}px"></u>`; }).join("");
-      box.innerHTML = `<article class="gv" aria-label="Розыгрыш катания на e-foil от LETO и DACHA"><button class="gv-art" type="button" data-gvgo aria-label="Розыгрыш: катание на e-foil для двоих"><img src="giv/efoil.webp?v=1" alt="" draggable="false"><span class="gv-fx" aria-hidden="true">${sp}<s style="left:60%;top:16%;--d:.4s"></s><s style="left:-8%;top:98%;--d:2s"></s></span></button><div class="gv-b"></div><div class="gv-ps"></div></article>`; gvPs();
+      box.innerHTML = `<article class="gv" aria-label="Розыгрыш катания на e-foil от LETO и DACHA"><button class="gv-art" type="button" data-gvgo aria-label="Розыгрыш: катание на e-foil для двоих"><img src="giv/efoil.webp?v=1" alt="" draggable="false"><span class="gv-fx" aria-hidden="true">${sp}<s style="left:60%;top:16%;--d:.4s"></s><s style="left:-8%;top:98%;--d:2s"></s></span></button><div class="gv-b"></div></article>`;
     }
     gvLive(box.querySelector(".gv-art")); GV.gl?.wake();
     const n = gvCount(), all = n === GV_STEPS.length, b = box.querySelector(".gv-b"), cnt = GV.st?.n || 0;
     const h = `<div class="gv-l"><span>${all ? "Ты в списке участников" : n ? (n === 5 ? "Остался один шаг" : `Осталось ${6 - n} ${plural(6 - n, "шаг", "шага", "шагов")}`) : "Итоги 31 декабря на вечеринке"}</span>${all ? (cnt > 1 ? `<b>Участвуют ${cnt}</b>` : "") : `<b>${n ? `${n} из 6` : "6 шагов"}</b>`}</div>${n && !all ? `<div class="gv-pr" aria-hidden="true">${GV_STEPS.map((s) => `<i class="${gvHas(s.k) ? "on" : ""}"></i>`).join("")}</div>` : ""}<button class="gv-go${all ? " ok" : ""}" type="button" data-gvgo>${all ? "Мой билет" : n ? "Продолжить" : "Участвовать"}</button>`;
     if (b.dataset.h !== h) { b.innerHTML = h; b.dataset.h = h; }
   };
-  // P.S. карта LETO в подарок: промокод спрятан, пока не нажмут; второе нажатие копирует
-  const gvPs = () => { const p = document.querySelector("#hubGiv .gv-ps"); if (p) p.innerHTML = `<p><b>P.S.</b> Дарим дачникам карту LETO на Новый год</p>${GV.ps ? '<button class="gv-pc on" type="button" data-gvcode aria-label="Промокод LETODACHA, скопировать"><b>LETODACHA</b><span>Скопировать</span></button>' : '<button class="gv-pc" type="button" data-gvcode>Показать промокод</button>'}<img src="ads/leto-card.webp" alt="" draggable="false">`; };
   const gvDraw = async () => { if (Date.now() > GV_END) return gvTile(); if (GV.who !== (me?.id || "")) { GV.st = null; GV.who = ""; if (me) { GV.who = me.id; try { GV.st = JSON.parse(localStorage.getItem(GV_LS()) || "null"); } catch {} } } gvTile(); if (me && Date.now() - GV.at > 15000) { await gvLoad(); gvTile(); } };
-  $("hubGiv").addEventListener("click", (e) => { if (e.target.closest("[data-gvcode]")) { haptic("tap"); if (GV.ps) return copyText("LETODACHA", "Промокод скопирован"); GV.ps = 1; return gvPs(); } if (e.target.closest("[data-gvgo]")) { haptic("tap"); if (!me) return go("auth"); gvSheet(); } });
+  $("hubGiv").addEventListener("click", (e) => { if (e.target.closest("[data-gvgo]")) { haptic("tap"); if (!me) return go("auth"); gvSheet(); } });
 
   // ---------- шаги ----------
   const gvNext = () => { const i = GV_STEPS.findIndex((s) => !gvHas(s.k)); return i < 0 ? GV_STEPS.length : i; };
@@ -110,8 +110,8 @@
         : was ? `<button class="gv-go" type="button" data-gok>${s.ok}</button><button class="gv-2" type="button" data-gurl>${s.go} ещё раз</button>`
         : `<button class="gv-go" type="button" data-gurl>${s.go}</button><button class="gv-2" type="button" data-gok>${s.ok}</button>`;
       const key = s.k + (s.k === "party" ? nyGo.list.length : "");
-      if (shown === key && b.querySelector(".gv-st")) { b.querySelector(".gv-top").outerHTML = top(); b.querySelector(".gv-tx").innerHTML = `<h2>${s.t}</h2><p>${s.p()}</p>`; b.querySelector(".gv-ac").innerHTML = main; return; }
-      shown = key; b.innerHTML = `${top()}<div class="gv-st" aria-hidden="true">${s.art()}</div><div class="gv-tx"><h2>${s.t}</h2><p>${s.p()}</p></div><div class="gv-ac">${main}</div>${ownBtn()}`;
+      if (shown === key && b.querySelector(".gv-st")) { b.querySelector(".gv-top").outerHTML = top(); b.querySelector(".gv-tx").innerHTML = `<h2>${s.t}</h2><p>${s.p()}</p>${s.x?.() || ""}`; b.querySelector(".gv-ac").innerHTML = main; return; }
+      shown = key; b.innerHTML = `${top()}<div class="gv-st" aria-hidden="true">${s.art()}</div><div class="gv-tx"><h2>${s.t}</h2><p>${s.p()}</p>${s.x?.() || ""}</div><div class="gv-ac">${main}</div>${ownBtn()}`;
     };
     const mark = async (on) => {
       if (busy) return; busy = true; const s = GV_STEPS[i];
@@ -132,6 +132,7 @@
     };
     v.addEventListener("click", async (e) => {
       const q = (x) => e.target.closest(x); if (e.target === v || q("[data-close]")) { haptic("tap"); return close(); }
+      if (q("[data-gvcode]")) { haptic("tap"); if (GV.ps) return copyText("LETODACHA", "Промокод скопирован"); GV.ps = 1; draw(); GV.ps = 2; return; }
       const g = q("[data-gi]"); if (g) { haptic("tap"); i = +g.dataset.gi; return draw(); }
       if (q("[data-gurl]")) { haptic("tap"); const s = GV_STEPS[i]; GV.away[s.k] = 1; gvOpenUrl(s.url()); return setTimeout(() => { if (GV.v === v && !own) draw(); }, 700); }
       if (q("[data-gok]")) return mark(true); if (q("[data-gundo]")) return mark(false); if (q("[data-gnext]")) { haptic("tap"); const nx = GV_STEPS.findIndex((s, j) => j > i && !gvHas(s.k)); i = nx < 0 ? gvNext() : nx; return draw(); }
