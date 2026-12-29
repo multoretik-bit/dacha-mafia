@@ -1,0 +1,5 @@
+/* рейтинг и магазин: правки после проверки */
+.rk-top.no { padding-bottom: 16px; }
+.rk-l .rk-c, .rk-l button > i { flex: 0 0 auto; min-width: 54px; box-sizing: border-box; }
+.sh-c q.s { font-size: 12px; } .sh-g .sh-c q.s { font-size: 14px; }
+.sh-s header { gap: 12px; } .sh-s header button { flex: none; white-space: nowrap; }

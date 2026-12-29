@@ -5,7 +5,7 @@ s=subprocess.run(["git","show",BASE+":index.html"],cwd=R,capture_output=True,che
 css=io.open(S+"/ui3.css",encoding="utf-8").read(); js=io.open(S+"/ui3.js",encoding="utf-8").read()
 css+=io.open(S+"/giv.css",encoding="utf-8").read(); js+=io.open(S+"/giv.js",encoding="utf-8").read()
 css+=io.open(S+"/hb.css",encoding="utf-8").read(); js+=io.open(S+"/hb.js",encoding="utf-8").read()
-css+=io.open(S+"/soc.css",encoding="utf-8").read(); js+="".join(io.open(S+"/"+f,encoding="utf-8").read() for f in ("soc.js","soc3.js","veh_names.js","soc4.js","soc2.js"))
+import os; css+="\n".join(io.open(S+"/"+f,encoding="utf-8").read().rstrip("\n") for f in ("soc.css","css_a.css","css_b.css","css_c.css") if os.path.exists(S+"/"+f))+"\n"; js+="".join(io.open(S+"/"+f,encoding="utf-8").read() for f in ("soc.js","soc3.js","veh_names.js","soc4.js","soc2.js"))
 def r(a,b,n=1):
     global s; c=s.count(a); assert c==n,(c,a[:90]); s=s.replace(a,b)
 r("\n</style>","\n"+css+"</style>")
@@ -275,4 +275,13 @@ r('if (view === "world") { view = "crew"; crewTab = "map"; }','if (view === "wor
 r("  const renderHub = () => {\n","  const renderHub = () => {\n    try { socSync(); if (socOn()) { setTimeout(sqHome, 0); sqLoad(); } } catch (e) { console.warn(e); }\n")
 r('view === "hub" || view === "fmplayer" || view === "tree";','view === "hub" || view === "fmplayer" || view === "tree" || view === "map" || (socOn() && ["wld", "rank", "shop"].includes(view));')
 r('const T = { crew: "дачники", ...(u3On() ? {','const T = { crew: "дачники", wld: "World", ...(u3On() ? {')
+# 30.12 правки после проверки: баланс, «Назад», ивент после полуночи, координаты площадок
+r('    drawBalPill(); coin.open?.();\n    if (S.view === "profile" && me','    drawBalPill(); coin.open?.();\n    try { sqCoins(); if (socOn() && S.view === "rank") { (RK.t ||= {})[rkNow()] = 0; rkLoad(rkNow()).then(rkDraw).catch(() => {}); } } catch {}\n    if (S.view === "profile" && me')
+r('|| window.__dw.g.back())) return; if (window.__pcBack)','|| window.__dw.g.back())) return; try { if (sqBack()) return; } catch {} if (window.__pcBack)')
+r('profileFrom = S.view; profileId = arg || me?.id; }','profileFrom = S.view; profileId = arg || me?.id; SQ.bad.delete(profileId); }')
+r('? "" : x.day === t ? (ms > 0 ? dxLeft(ms) : "уже идёт")','? "" : x.day === t || (ms <= 0 && socOn()) ? (ms > 0 ? dxLeft(ms) : "уже идёт")')
+r('(e.weekly || e.day >= bkkToday())','(e.weekly || e.day >= addDays(bkkToday(), socOn() ? -1 : 0))')
+r('sb.from("places").select("id, name, maps_url").order("name")','sb.from("places").select("id, name, maps_url, lat, lng").order("name")')
+r('pl:places(id,name,maps_url)','pl:places(id,name,maps_url,lat,lng)',2)
+r('sp.places.push({ id: data.id, name, maps_url: url });','sp.places.push({ id: data.id, name, maps_url: url, lat: m ? +m[1] : null, lng: m ? +m[2] : null });')
 io.open(R+"/index.html","w",encoding="utf-8",newline="\n").write(s); print("ok",len(s))

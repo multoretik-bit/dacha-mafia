@@ -1,0 +1,16 @@
+/* карта: авторство не заходит под кнопку «Показать меня», на невысоких экранах карточки ниже и карте остаётся место */
+html.soc #vMap .maplibregl-ctrl-top-left .maplibregl-ctrl-attrib { max-width: calc(100vw - 92px); box-sizing: border-box; }
+@media (max-height: 740px) {
+  html.soc .sm-sh .sm-row { padding: 6px 12px 12px; }
+  html.soc .sm-sh .sm-row > button { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; row-gap: 3px; align-content: center; width: auto; min-width: 150px; max-width: 224px; min-height: 66px; padding: 9px 14px 9px 10px; border-radius: 24px; }
+  html.soc .sm-sh .sm-row > button > :first-child { grid-row: 1 / 3; align-self: center; }
+  html.soc .sm-sh .sm-row > button > b { align-self: end; white-space: nowrap; } html.soc .sm-sh .sm-row > button > small { align-self: start; }
+  html.soc .sm-card ol { flex-wrap: nowrap; margin: 12px -18px 0; padding: 0 18px; overflow-x: auto; scrollbar-width: none; } html.soc .sm-card ol::-webkit-scrollbar { display: none; } html.soc .sm-card ol li { flex: none; white-space: nowrap; }
+}
+/* World: монеты на сегодня и за что их дают; настолки видны все сразу */
+.sw-day { display: grid; gap: 14px; padding: 18px 16px 16px; border-radius: 34px; background: #fff; box-shadow: var(--lift); color: var(--k); }
+.sw-day header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; } .sw-day h2 { margin: 0; font: 800 21px/1.05 var(--f-display); letter-spacing: -.03em; } .sw-day header small { font: 600 14px/1.2 var(--f-body); color: #46527C; }
+.sw-day > i { display: block; height: 12px; border-radius: 99px; background: #E3EAFF; overflow: hidden; } .sw-day > i s { display: block; height: 100%; border-radius: 99px; background: var(--y); }
+.sw-day > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .sw-day > div span { display: grid; grid-template-columns: 38px minmax(0, 1fr); align-items: center; column-gap: 9px; row-gap: 4px; min-height: 64px; padding: 8px 10px; box-sizing: border-box; border-radius: 22px; background: var(--mist); }
+.sw-day .u3s { grid-row: 1 / 3; width: 38px; height: 38px; } .sw-day span small { align-self: end; font: 600 13px/1.15 var(--f-body); } .sw-day em { align-self: start; display: inline-flex; align-items: center; gap: 5px; font: 800 15px/1 var(--f-body); } .sw-day .dcoin { width: 17px; height: 17px; }
+html.soc #vWld .sw-t.all { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 6px; margin: 0; padding: 0; overflow: visible; } html.soc #vWld .sw-t.all button { width: auto; min-width: 0; align-content: start; } html.soc #vWld .sw-t.all .u3s { width: 68px; height: 68px; }

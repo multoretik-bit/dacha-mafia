@@ -13,4 +13,4 @@ def boot(p,w,h):
     b=p.chromium.launch(channel="chrome",headless=True,args=["--use-angle=d3d11","--enable-gpu","--ignore-gpu-blocklist"]); pg=b.new_page(viewport={"width":w,"height":h},device_scale_factor=2,has_touch=True); pg.set_default_timeout(9000); errs=[]
     pg.on("pageerror",lambda e:errs.append(str(e)[:300])); pg.on("console",lambda m:errs.append(m.text[:200]) if m.type in("error","warning") and "giv" in m.text else None)
     pg.route("**/*supabase.co/**",prof_base.route); pg.goto(f"http://127.0.0.1:{srv.server_port}/__h",timeout=45000); pg.wait_for_timeout(1500)
-    pg.evaluate("(P)=>{const t=window.__t;t.setMe({...P[0]});t.setPeople(P);t.sb.rpc=%s;t.coinApply({balance:1640,tomatoes:12,owned:[]});document.querySelectorAll('.veil, #blk, .ad, .dx-gate').forEach(x=>x.remove());}"%prof_base.RPC,prof_base.PEOPLE); return b,pg,errs
+    pg.evaluate("(P)=>{const t=window.__t;t.setMe({...P[0]});t.setPeople(P);t.sb.rpc=%s;t.coinApply({balance:1640,tomatoes:12,owned:[],world:{today:60,cap:200}});document.querySelectorAll('.veil, #blk, .ad, .dx-gate').forEach(x=>x.remove());}"%prof_base.RPC,prof_base.PEOPLE); return b,pg,errs
