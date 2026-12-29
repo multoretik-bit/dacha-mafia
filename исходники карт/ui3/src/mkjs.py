@@ -118,8 +118,8 @@ cut('    const head = `<div class="u3-kinds"','    let body;','    const head = 
 # 30.12 Дача-соцсеть
 for a,b in [
  ('function u2Tabs() { return u3On() ?','function u2Tabs() { return socOn() ? SOC_TABS : u3On() ?'),
- ('const U3_ROOT = ["hub", "plans", "online", "crew", "ratings"];','const U3_ROOT = ["hub", "plans", "online", "crew", "ratings", "map", "wld"];'),
- ('const u3Tab = (v) => (["hub", "inbox"].includes(v) ? 0 :','const u3Tab = (v) => (v === "map" ? 1 : v === "wld" ? 2 : socOn() && ["plans", "home", "player", "sport", "sportorg", "sportlist", "sportrate", "cevent", "events", "deck", "tree", "fm"].includes(v) ? 0 : ["hub", "inbox"].includes(v) ? 0 :'),
+ ('const U3_ROOT = ["hub", "plans", "online", "crew", "ratings"];','const U3_ROOT = ["hub", "plans", "online", "crew", "ratings", "map", "wld", "rank", "shop"];'),
+ ('const u3Tab = (v) => (["hub", "inbox"].includes(v) ? 0 :','const u3Tab = (v) => (socOn() && v === "profile" ? -1 : socOn() && ["rank", "ratings", "people", "month", "sportrate"].includes(v) ? 3 : v === "shop" ? 4 : v === "map" ? 1 : v === "wld" ? 2 : socOn() && ["plans", "home", "player", "sport", "sportorg", "sportlist", "cevent", "events", "deck", "tree", "fm", "crew"].includes(v) ? 0 : ["hub", "inbox"].includes(v) ? 0 :'),
  ('if (S.view === "plans") u3Plans(); if (S.view === "profile" && profileId === me?.id && $("u3Me")) u3Me(me.id); }','if (socOn()) try { sqHome(); if (S.view === "map") { socMapDraw(); socMapUi(); } } catch {} if (S.view === "plans") u3Plans(); if (S.view === "profile" && profileId === me?.id && $("u3Me")) u3Me(me.id); }'),
  ('const u3Me = (id) => {','const u3Me = (id) => { try { sqPage(id); } catch {}'),
  ('return dxPassOpen(me.id); if','return dxPassOpen(me.id); if (a === "soc") return socToggle(); if'),

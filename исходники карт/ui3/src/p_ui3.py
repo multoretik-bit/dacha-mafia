@@ -5,19 +5,19 @@ s=subprocess.run(["git","show",BASE+":index.html"],cwd=R,capture_output=True,che
 css=io.open(S+"/ui3.css",encoding="utf-8").read(); js=io.open(S+"/ui3.js",encoding="utf-8").read()
 css+=io.open(S+"/giv.css",encoding="utf-8").read(); js+=io.open(S+"/giv.js",encoding="utf-8").read()
 css+=io.open(S+"/hb.css",encoding="utf-8").read(); js+=io.open(S+"/hb.js",encoding="utf-8").read()
-css+=io.open(S+"/soc.css",encoding="utf-8").read(); js+=io.open(S+"/soc.js",encoding="utf-8").read()+io.open(S+"/soc2.js",encoding="utf-8").read()
+css+=io.open(S+"/soc.css",encoding="utf-8").read(); js+="".join(io.open(S+"/"+f,encoding="utf-8").read() for f in ("soc.js","soc3.js","veh_names.js","soc4.js","soc2.js"))
 def r(a,b,n=1):
     global s; c=s.count(a); assert c==n,(c,a[:90]); s=s.replace(a,b)
 r("\n</style>","\n"+css+"</style>")
 # 23.12 за столом на острове бот ждёт, пока долетит моя шашка, и думает короче: иначе мир замирает
 r("      } catch (e) { L.thinking = false; }\n    }, 420);","      } catch (e) { L.thinking = false; }\n    }, DWG.board?.classList.contains(\"hid\") ? 1100 : 420);")
 r("  start();\n})();",js+"  start();\n})();")
-r('<section id="vTree" hidden></section>','<section id="vTree" hidden></section>\n  <section id="vPlans" class="col" hidden></section>\n  <section id="vMap" hidden></section>\n  <section id="vWld" class="col" hidden></section>')
-r('const VIEWS = ["vFmP", "vTree",','const VIEWS = ["vFmP", "vTree", "vPlans", "vMap", "vWld",')
-r('const id = { tree: "vTree",','const id = { tree: "vTree", plans: "vPlans", map: "vMap", wld: "vWld",')
-r("vTree: renderTree, vFmP: renderFmP,","vTree: renderTree, vPlans: () => renderPlans(), vMap: () => renderSocMap(), vWld: () => renderSocWorld(), vFmP: renderFmP,")
+r('<section id="vTree" hidden></section>','<section id="vTree" hidden></section>\n  <section id="vPlans" class="col" hidden></section>\n  <section id="vMap" hidden></section>\n  <section id="vWld" class="col" hidden></section>\n  <section id="vRank" class="col" hidden></section>\n  <section id="vShop" class="col" hidden></section>')
+r('const VIEWS = ["vFmP", "vTree",','const VIEWS = ["vFmP", "vTree", "vPlans", "vMap", "vWld", "vRank", "vShop",')
+r('const id = { tree: "vTree",','const id = { tree: "vTree", plans: "vPlans", map: "vMap", wld: "vWld", rank: "vRank", shop: "vShop",')
+r("vTree: renderTree, vFmP: renderFmP,","vTree: renderTree, vPlans: () => renderPlans(), vMap: () => renderSocMap(), vWld: () => renderSocWorld(), vRank: () => renderRank(), vShop: () => renderShop(), vFmP: renderFmP,")
 r('const FP_BAR = ["hub",','const FP_BAR = ["hub", "plans", "wld",')
-r('const U2_SHOW = ["hub",','const U2_SHOW = ["hub", "plans", "map", "wld",')
+r('const U2_SHOW = ["hub",','const U2_SHOW = ["hub", "plans", "map", "wld", "rank", "shop",')
 r('document.documentElement.classList.add("ui2"); try { localStorage.removeItem("dachaUi2"); } catch {}','document.documentElement.classList.add("ui2", "ui3"); try { localStorage.removeItem("dachaUi2"); localStorage.removeItem("dachaUi3"); } catch {}')
 
 # нижняя панель
@@ -273,6 +273,6 @@ r('["map", "Карта", "map"]].map(([k, l, i]) =>','["map", "Карта", "map
 r("    canGrant = !!g;\n","    canGrant = !!g; try { socSync(); } catch {}\n")
 r('if (view === "world") { view = "crew"; crewTab = "map"; }','if (view === "world" || (view === "crew" && crewTab === "map" && socOn())) { crewTab = socOn() ? "list" : "map"; view = socOn() ? "map" : "crew"; }')
 r("  const renderHub = () => {\n","  const renderHub = () => {\n    try { socSync(); if (socOn()) { setTimeout(sqHome, 0); sqLoad(); } } catch (e) { console.warn(e); }\n")
-r('view === "hub" || view === "fmplayer" || view === "tree";','view === "hub" || view === "fmplayer" || view === "tree" || view === "map";')
+r('view === "hub" || view === "fmplayer" || view === "tree";','view === "hub" || view === "fmplayer" || view === "tree" || view === "map" || (socOn() && ["wld", "rank", "shop"].includes(view));')
 r('const T = { crew: "дачники", ...(u3On() ? {','const T = { crew: "дачники", wld: "World", ...(u3On() ? {')
 io.open(R+"/index.html","w",encoding="utf-8",newline="\n").write(s); print("ok",len(s))

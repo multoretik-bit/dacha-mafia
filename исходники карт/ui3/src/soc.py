@@ -13,7 +13,11 @@ M.so_like=a=>{const p=FEED.find(x=>x.id==a.p_id);p.mine=a.p_kind;return cp(p)};M
 window.TK=[{id:'c1',u:id(3),t:'Я с вами!',at:iso(1)},{id:'c2',u:id(4),t:'Во сколько выезжаем?',at:iso(.5)}];M.so_talk=()=>cp(TK);M.so_say=a=>{TK.push({id:'c'+TK.length,u:me0,t:a.p_text||a.p_body||Object.values(a)[1],at:iso(0)});return cp(TK)};
 M.so_post=a=>{window.POSTED=a.p;const p=mk(0,0,a.p.text,a.p.media,{...(a.p.place?{place:a.p.place}:{}),...(a.p.poll?{poll:a.p.poll}:{})},0,0);p.mine=null;FEED.unshift(p);return cp(p)};
 M.so_modes_=()=>({modes:[{id:'m1',u:id(2),title:'Кофейный рывок',kind:'race',cfg:{p:['prom','old','big'],min:5},runs:14,at:iso(40)}],runs:{}});M.so_run=()=>({old:null,top:[]});M.so_routes_=()=>[];M.so_mode_save=()=>'m2';M.so_route_save=()=>'r1';
-window.me0=P[0].id;localStorage.clear();__t.setMe({...P[0]});__t.setGrant(true);__t.socSync();__t.SQ.at=0;__t.go('hub')}"""
+window.me0=P[0].id;
+{const off=P.slice(0,24).map((p,i)=>({u:p.id,p:900-i*35,n:12-(i>>1),w:Math.max(0,20-i),h:i%5==0?3:0})),on=P.slice(0,12).reverse().map((p,i)=>({u:p.id,p:520-i*40,c:400-i*30,n:i%3?0:4}));const t=off.splice(0,1)[0];t.p=off[15].p+3;off.splice(15,0,t);window.GOT={};
+M.so_rank=()=>({m:new Date(Date.now()+36e5).toISOString().slice(0,8)+'01',now:true,left:177841,off:cp(off),on:cp(on),me:{off:16,on:12,sum:771},prize:[500,300,200,100,100,50,50,50,50,50],steps:[[100,20],[300,50],[700,100],[1500,200],[3000,400]].map(([n,c])=>({n,c,got:!!GOT[n]}))});M.so_claim=a=>{(window.CLAIM??=[]).push(a.p_n);GOT[a.p_n]=1;return M.so_rank()};
+const V='bike:60 monkey:120 cub:140 trol:150 scooter:200 click:220 grab:240 osa:280 swan:300 wc:330 tub:350 pcx:380 sofa:420 jetski:450 tuktuk:450 banana:500 flam:600 buggy:700 boat:800 jeep:800 van:1100 samurai:1600 bus:2200 tank:2500 plane:3000 limo:3500 ufo:5000 w_club:15 w_slap:20 w_broom:30 w_pan:50 w_disc:60 w_bat:110 w_pine:120 w_durian:160 w_katana:500 w_guitar:700 w_gold:2000'.split(' ').map(x=>x.split(':')),PR={};V.forEach(([k,p])=>PR['veh_'+k]=+p);Object.assign(PR,{cover_sea:200,cover_sunset:250,cover_jungle:250,cover_blue:300,cover_night:400,cover_market:450,cover_ny:500,cover_gold:1500,frame_palm:300,frame_mango:350,frame_sunset:450,frame_dacha:700,frame_pearl:900,frame_tiger:1000,title_beach:200,title_bbq:250,title_owl:250,title_moto:300,title_jungle:300,title_volley:400,title_soulp:450,title_legend:2000});
+window.OWN=['veh_scooter','frame_gold'];window.COV={};M.so_shop=()=>cp({prices:PR,own:OWN,covers:COV});M.so_buy=a=>{window.BUY=a.p_item;OWN.push(a.p_item);if(/^cover/.test(a.p_item))COV[me0]=a.p_item;const f=M.coin_my;return cp(typeof f=='function'?f({}):f)};M.so_put=()=>null}localStorage.clear();__t.setMe({...P[0]});__t.setGrant(true);__t.socSync();__t.SQ.at=0;__t.go('hub')}"""
 with sync_playwright() as p:
     b,pg,errs=launch(p,"rich",W,H); pg.on("console",lambda m:errs.append(m.text[:240]) if m.type in("error","warning") and "WebApp" not in m.text and "ERR_" not in m.text and "404" not in m.text else None)
     pg.evaluate(SEED); pg.wait_for_timeout(2500); fs=[]
@@ -27,22 +31,38 @@ with sync_playwright() as p:
         except Exception as e: print("FAIL",n,str(e)[:260].replace("\n"," "))
         q("()=>document.querySelectorAll('.veil,.sq-view').forEach(x=>x.remove())")
     ok("включена",q("()=>document.documentElement.classList.contains('soc')"))
-    def home(): sh("home"); sh("homefull",True); ok("посты",q("()=>document.querySelectorAll('.sq-post').length")>=3); print([x for x in blocks(pg)])
-    def month(): pg.click(".sq-all"); pg.wait_for_timeout(500); sh("month"); pg.click(".sq-fold"); pg.wait_for_timeout(300)
-    def day(): pg.evaluate("()=>{const L=[...document.querySelectorAll('.sq-strip button')];const i=L.findIndex(x=>x.classList.contains('now'));L[i+1]?.click()}"); pg.wait_for_timeout(900); sh("day",True); pg.evaluate("()=>document.querySelector('.sq-strip [aria-pressed=\"true\"]').click()"); pg.wait_for_timeout(400)
-    def react(): pg.evaluate("()=>document.querySelectorAll('.sq-post')[1].querySelector('[data-sqre]').click()"); pg.wait_for_timeout(500); ok("реакция",q("()=>document.querySelectorAll('.sq-post')[1].querySelector('[aria-pressed=\"true\"]')!=null")); pg.evaluate("()=>document.querySelector('[data-sqvote]').click()"); pg.wait_for_timeout(400)
-    def talk(): pg.evaluate("()=>document.querySelector('.sq-re .tk').click()"); pg.wait_for_timeout(700); pg.fill(".sq-say input","Беру плед"); pg.click(".sq-say button"); pg.wait_for_timeout(500); ok("комментарий",q("()=>document.querySelector('.sq-talk').innerText.includes('Беру плед')")); sh("talk")
+    J=lambda s:pg.evaluate("()=>{"+s+"}")
+    def rm(): q("()=>document.querySelectorAll('.veil,.sq-view').forEach(x=>x.remove())")
+    def home(): sh("home"); sh("homefull",True); ok("посты",q("()=>document.querySelectorAll('.sq-post').length")>=3); ok("главный ивент",q("()=>!!document.querySelector('#sqNext .u3-post')")); ok("нет ответов",q("()=>!document.querySelector('.sq-re .tk')"))
+    def story():
+        J("document.querySelector('#sqRings [data-sqst]').click()"); pg.wait_for_timeout(700); sh("story"); n=q("()=>document.querySelectorAll('.st-p i').length")
+        for k in range(n-1): pg.mouse.click(W-20,H*.3); pg.wait_for_timeout(120)
+        pg.wait_for_timeout(500); sh("story2"); pg.mouse.click(W-20,H*.3); pg.wait_for_timeout(300); ok("история закрылась",q("()=>!document.querySelector('.sq-story')"))
+    def cal(): J("document.querySelector('[data-sqcal]').click()"); pg.wait_for_timeout(900); sh("cal")
+    def wallet(): J("document.querySelector('#sqBarH .sq-w').click()"); pg.wait_for_timeout(1500); sh("wallet"); J("document.querySelector('[data-wl=goal]').click()"); pg.wait_for_timeout(500); sh("goal"); rm(); pg.evaluate("()=>__t.go('hub')"); pg.wait_for_timeout(400)
+    def react(): J("document.querySelectorAll('.sq-post')[1].querySelector('[data-sqre]').click()"); pg.wait_for_timeout(500); ok("реакция",q("()=>document.querySelectorAll('.sq-post')[1].querySelector('[aria-pressed=\"true\"]')!=null")); J("document.querySelector('[data-sqvote]').click()"); pg.wait_for_timeout(400)
     def comp():
-        pg.click(".sq-ask .w"); pg.wait_for_timeout(600); pg.fill(".sq-sh textarea","Собираю компанию на рассвет"); sh("compose")
-        pg.evaluate("()=>[...document.querySelectorAll('.sq-sh .sq-tools button')].find(x=>/Опрос|опрос/.test(x.innerText)).click()"); pg.wait_for_timeout(200); I=pg.locator(".sq-pq input"); I.nth(0).fill("Да"); I.nth(1).fill("Нет"); sh("poll"); pg.evaluate("()=>[...document.querySelectorAll('.sq-sh .u3-all')].pop().click()"); pg.wait_for_timeout(1200); ok("пост ушёл",q("()=>window.POSTED&&POSTED.text.includes('рассвет')&&POSTED.poll.length==2")); ok("пост в ленте",q("()=>document.querySelector('#sqFeed').innerText.includes('рассвет')"))
-    def more(): pg.evaluate("()=>document.querySelector('[data-sqmore]').click()"); pg.wait_for_timeout(500); sh("more")
-    def find(): pg.click("#sqFind"); pg.wait_for_timeout(600); sh("find"); pg.fill(".sq-in input","а"); pg.wait_for_timeout(500); sh("find2")
-    def page(): pg.evaluate("()=>__t.go('profile',__t.PEOPLE?.[1]?.id||window.__M.leaderboard[1].id)"); pg.wait_for_timeout(1500); sh("page",True); pg.evaluate("()=>__t.go('profile',me0)"); pg.wait_for_timeout(1500); sh("mypage",True)
+        J("document.querySelector('#sqRings [data-sqnew]').click()"); pg.wait_for_timeout(600); pg.fill(".sq-sh textarea","Собираю компанию на рассвет"); sh("compose")
+        J("[...document.querySelectorAll('.sq-sh .sq-tools button')].find(x=>/Опрос/.test(x.innerText)).click()"); pg.wait_for_timeout(200); I=pg.locator(".sq-pq input"); I.nth(0).fill("Да"); I.nth(1).fill("Нет"); J("[...document.querySelectorAll('.sq-sh .u3-all')].pop().click()"); pg.wait_for_timeout(1200); ok("пост ушёл",q("()=>window.POSTED&&POSTED.text.includes('рассвет')&&POSTED.poll.length==2")); ok("пост в ленте",q("()=>document.querySelector('#sqFeed').innerText.includes('рассвет')"))
+    def find(): J("document.querySelector('[data-sqb=find]').click()"); pg.wait_for_timeout(600); sh("find"); pg.fill(".sq-in input","а"); pg.wait_for_timeout(500); sh("find2")
+    def page():
+        pg.evaluate("()=>__t.go('profile',window.__M.leaderboard[1].id)"); pg.wait_for_timeout(1500); sh("page"); pg.evaluate("()=>__t.go('profile',me0)"); pg.wait_for_timeout(1500); sh("mypage")
+        for k in ("plans","more"): J(f"document.querySelector('[data-seg={k}]').click()"); pg.wait_for_timeout(500); sh(k,True)
+    def empty(): J("FEED.length=0;__t.SQ.feed=[];__t.SQ.at=0;__t.go('crew');__t.go('hub')"); pg.wait_for_timeout(1500); sh("empty",True)
+    def rank():
+        pg.evaluate("()=>__t.go('rank')"); pg.wait_for_timeout(1300); sh("rank"); sh("rankfull",True); J("document.querySelector('[data-rk=\"t:on\"]').click()"); pg.wait_for_timeout(400); sh("rankon"); J("document.querySelector('[data-rk=get]').click()"); pg.wait_for_timeout(500); sh("rain"); pg.wait_for_timeout(1000); ok("копилка",q("()=>window.CLAIM&&CLAIM.join()=='100,300,700'"),q("()=>String(window.CLAIM)"))
+    def shop():
+        pg.evaluate("()=>__t.go('shop')"); pg.wait_for_timeout(1500); sh("shop"); sh("shopfull",True)
+        for k in ("car","cover","frame"): J(f"document.querySelector('[data-sh=\"c:{k}\"]').click()"); pg.wait_for_timeout(700); sh("shop_"+k)
+    def items():
+        pg.evaluate("()=>__t.go('shop')"); pg.wait_for_timeout(1500)
+        for k in ("veh_tank","cover_sunset","frame_dacha","title_legend","tomato10"): J(f"__t.shOpen('{k}')"); pg.wait_for_timeout(500); sh("it_"+k); rm()
+        J("__t.shOpen('cover_sunset')"); pg.wait_for_timeout(300); J("document.querySelector('[data-o=buy]').click()"); pg.wait_for_timeout(900); ok("покупка",q("()=>window.BUY=='cover_sunset'")); sh("bought")
     def mapv():
-        pg.evaluate("()=>__t.go('map')"); pg.wait_for_timeout(6000); sh("map"); pg.evaluate("()=>document.querySelectorAll('#smTabs button')[1].click()"); pg.wait_for_timeout(1800); sh("map2"); pg.evaluate("()=>document.querySelectorAll('#smTabs button')[2].click()"); pg.wait_for_timeout(1500); sh("map3"); pg.evaluate("()=>document.querySelector('.sm-row > button:nth-child(2)')?.click()"); pg.wait_for_timeout(1800); sh("route")
+        pg.evaluate("()=>__t.go('map')"); pg.wait_for_timeout(4000); pg.evaluate("()=>{const P=window.__M.leaderboard,n=new Date().toISOString();[[1,7.8915,98.2965],[2,7.8916,98.2967],[3,7.8210,98.2990],[4,7.7790,98.3060],[5,7.8800,98.3920]].forEach(([i,a,b])=>__t.W.pres.push({user_id:P[i].id,visible:true,lat:a,lng:b,updated_at:n,status:i==4?'Пью кофе у моря':''}))}"); pg.evaluate("()=>{document.querySelector('[data-smt=all]').click()}"); pg.wait_for_timeout(1500); sh("map"); J("document.querySelector('[data-sm=big]').click()"); pg.wait_for_timeout(500); sh("maplist"); J("document.querySelector('[data-sm=big]').click();document.querySelector('.sm-pin.evt').click()"); pg.wait_for_timeout(1300); sh("mapev"); J("document.querySelector('[data-sm=x]').click();document.querySelector('.sm-pin.who').click()"); pg.wait_for_timeout(1300); sh("mapwho"); J("document.querySelectorAll('#smTabs button')[3].click()"); pg.wait_for_timeout(1000); sh("maploc"); J("document.querySelectorAll('#smTabs button')[4].click()"); pg.wait_for_timeout(500); J("document.querySelector('.sm-row > button:nth-child(2)').click()"); pg.wait_for_timeout(1500); sh("route")
     def world():
-        pg.evaluate("()=>__t.go('wld')"); pg.wait_for_timeout(1500); sh("world"); sh("worldfull",True); pg.evaluate("()=>document.querySelector('.sw-m').click()"); pg.wait_for_timeout(700); sh("mode"); q("()=>document.querySelectorAll('.veil').forEach(x=>x.remove())"); pg.evaluate("()=>document.querySelector('.sw-new').click()"); pg.wait_for_timeout(700); sh("make1"); pg.evaluate("()=>document.querySelector('.sw-ks button').click()"); pg.wait_for_timeout(4500); sh("make2")
-    for n,f in [("home",home),("month",month),("day",day),("react",react),("talk",talk),("comp",comp),("more",more),("find",find),("page",page),("map",mapv),("world",world)]: step(n,f)
+        pg.evaluate("()=>__t.go('wld')"); pg.wait_for_timeout(1500); sh("world"); sh("worldfull",True); J("document.querySelector('.sw-m').click()"); pg.wait_for_timeout(700); sh("mode"); rm(); J("document.querySelector('.sw-new').click()"); pg.wait_for_timeout(700); sh("make1")
+    for n,f in [("home",home),("story",story),("cal",cal),("wallet",wallet),("react",react),("comp",comp),("find",find),("page",page),("map",mapv),("world",world),("rank",rank),("shop",shop),("items",items),("empty",empty)]: step(n,f)
     ok("ошибок нет",not errs,errs[:8]); b.close()
 A=[f for f,l in fs if not l]; c=5
 if A:
