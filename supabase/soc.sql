@@ -68,38 +68,61 @@ begin if not so_on() then raise exception 'closed'; end if; if not exists (selec
 create or replace function so_unsay(p_id uuid) returns void language plpgsql security definer set search_path to 'public' as $$
 begin delete from so_comments c where c.id = p_id and (c.user_id = auth.uid() or coalesce(can_grant_premium(), false) or exists (select 1 from so_posts p where p.id = c.post_id and p.user_id = auth.uid())); end $$;
 
--- режимы World: свои и чужие, рекорды
+-- режимы World: свои и чужие, рекорды. Точки и настройки сервер собирает заново: место из списка или [широта, долгота, подпись]
+create or replace function so_pts(p jsonb, lo int) returns jsonb language plpgsql immutable set search_path to 'public' as $$
+declare o jsonb := '[]'; x jsonb;
+begin
+  if jsonb_typeof(p) is distinct from 'array' or jsonb_array_length(p) not between lo and 12 then raise exception 'bad points'; end if;
+  for x in select * from jsonb_array_elements(p) loop
+    if jsonb_typeof(x) = 'string' and x #>> '{}' ~ '^[a-z0-9_-]{2,24}$' then o := o || jsonb_build_array(x);
+    elsif jsonb_typeof(x) = 'array' and jsonb_typeof(x -> 0) = 'number' and jsonb_typeof(x -> 1) = 'number' and (x ->> 0)::numeric between 7 and 9 and (x ->> 1)::numeric between 97.5 and 99.5 and coalesce(jsonb_typeof(x -> 2), 'string') = 'string'
+      then o := o || jsonb_build_array(jsonb_build_array(x -> 0, x -> 1, left(regexp_replace(coalesce(x ->> 2, ''), '[<>&"]', '', 'g'), 60)));
+    else raise exception 'bad points'; end if;
+  end loop; return o; end $$;
+create or replace function so_mode_kind(p text) returns text language sql stable security definer set search_path to 'public' as $$
+  select case when p in ('sunset', 'west') then 'race' when p = 'courier' then 'food' when p = 'cocos' then 'loot' when p = 'bangla' then 'hold' when p = 'market' then 'hunt'
+    when p ~ '^[0-9a-f-]{36}$' then (select kind from so_modes where id::text = p and not removed)
+    when p like 'r-%' and (p = any(array['r-sunset', 'r-west', 'r-town', 'r-falls', 'r-north', 'r-food']) or exists (select 1 from so_routes where not removed and left(id::text, 30) = substr(p, 3))) then 'race' end $$;
 create or replace function so_modes_() returns jsonb language plpgsql stable security definer set search_path to 'public' as $$
 begin if not so_on() then raise exception 'closed'; end if;
   return jsonb_build_object('modes', (select coalesce(jsonb_agg(jsonb_build_object('id', id, 'u', user_id, 'title', title, 'kind', kind, 'cfg', cfg, 'plays', plays, 'at', created_at) order by plays desc, created_at desc), '[]') from (select * from so_modes where not removed order by plays desc, created_at desc limit 100) m),
-    'runs', (select coalesce(jsonb_object_agg(mode, l), '{}') from (select mode, jsonb_agg(jsonb_build_object('u', user_id, 'b', best, 'n', plays) order by best) l from (select *, row_number() over (partition by mode order by best) rn, row_number() over (partition by mode order by best desc) rd from so_runs) r where rn <= 20 or rd <= 20 or user_id = auth.uid() group by mode) x)); end $$;
+    'runs', (select coalesce(jsonb_object_agg(mode, l), '{}') from (select mode, jsonb_agg(jsonb_build_object('u', user_id, 'b', best, 'n', plays) order by best) l from (select *, row_number() over (partition by mode order by best) rn, row_number() over (partition by mode order by best desc) rd from so_runs where so_mode_kind(mode) is not null) r where rn <= 20 or rd <= 20 or user_id = auth.uid() group by mode) x)); end $$;
 create or replace function so_mode_save(p_title text, p_kind text, p_cfg jsonb) returns uuid language plpgsql security definer set search_path to 'public' as $$
 declare i uuid;
-begin if not so_on() then raise exception 'closed'; end if; if length(p_cfg::text) > 3000 or jsonb_typeof(p_cfg -> 'p') <> 'array' or jsonb_array_length(p_cfg -> 'p') not between 1 and 12 then raise exception 'bad mode'; end if;
+begin if not so_on() then raise exception 'closed'; end if; if length(p_cfg::text) > 3000 or jsonb_typeof(p_cfg) <> 'object' or p_kind not in ('race', 'loot', 'hold', 'hunt', 'food') then raise exception 'bad mode'; end if;
   if (select count(*) from so_modes where user_id = auth.uid() and not removed) >= 20 then raise exception 'too many'; end if;
-  insert into so_modes (user_id, title, kind, cfg) values (auth.uid(), btrim(p_title), p_kind, p_cfg) returning id into i; return i; end $$;
+  insert into so_modes (user_id, title, kind, cfg) values (auth.uid(), btrim(p_title), p_kind, jsonb_strip_nulls(jsonb_build_object('p', so_pts(p_cfg -> 'p', 1), 'v', case when p_cfg ->> 'v' ~ '^[a-z]{2,20}$' then p_cfg ->> 'v' end,
+    't', case when p_cfg ->> 't' ~ '^[0-9]{1,4}$' then greatest(20, least(900, (p_cfg ->> 't')::int)) end, 'n', case when p_cfg ->> 'n' ~ '^[0-9]{1,4}$' then greatest(3, least(100, (p_cfg ->> 'n')::int)) end,
+    'lv', case when p_cfg ->> 'lv' ~ '^[0-9]{1,2}$' then greatest(1, least(5, (p_cfg ->> 'lv')::int)) end))) returning id into i; return i; end $$;
 create or replace function so_mode_del(p_id uuid) returns void language plpgsql security definer set search_path to 'public' as $$
 begin update so_modes set removed = true where id = p_id and (user_id = auth.uid() or coalesce(can_grant_premium(), false)); if not found then raise exception 'not yours'; end if; end $$;
--- p_low: лучше меньше (время) или больше (очки)
+-- что лучше (меньше время или больше очков), решает вид режима, а не приложение
 create or replace function so_run(p_mode text, p_val numeric, p_low boolean) returns jsonb language plpgsql security definer set search_path to 'public' as $$
-declare old numeric; begin if not so_on() then raise exception 'closed'; end if; if p_mode !~ '^[a-z0-9-]{2,40}$' or p_val is null or p_val < 0 or p_val > 100000 then raise exception 'bad run'; end if;
+declare old numeric; k text := so_mode_kind(p_mode); lo boolean; begin if not so_on() then raise exception 'closed'; end if; lo := k = 'race';
+  if k is null or p_val is null or p_val < (case when lo then 10 else 0 end) or p_val > (case when lo then 3600 else 5000 end) then raise exception 'bad run'; end if;
+  if (select count(*) from so_runs where user_id = auth.uid() and updated_at > now() - interval '10 seconds') >= 1 then raise exception 'too fast'; end if;
   select best into old from so_runs where mode = p_mode and user_id = auth.uid();
-  insert into so_runs as r (mode, user_id, best) values (p_mode, auth.uid(), p_val) on conflict (mode, user_id) do update set plays = r.plays + 1, updated_at = now(), best = case when p_low then least(r.best, excluded.best) else greatest(r.best, excluded.best) end;
+  insert into so_runs as r (mode, user_id, best) values (p_mode, auth.uid(), p_val) on conflict (mode, user_id) do update set plays = r.plays + 1, updated_at = now(), best = case when lo then least(r.best, excluded.best) else greatest(r.best, excluded.best) end;
   if p_mode ~ '^[0-9a-f-]{36}$' then update so_modes set plays = plays + 1 where id = p_mode::uuid; end if;
-  return jsonb_build_object('old', old, 'top', (select coalesce(jsonb_agg(jsonb_build_object('u', user_id, 'b', best) order by case when p_low then best else -best end), '[]') from (select * from so_runs where mode = p_mode order by case when p_low then best else -best end limit 10) t)); end $$;
+  return jsonb_build_object('old', old, 'top', (select coalesce(jsonb_agg(jsonb_build_object('u', user_id, 'b', best) order by case when lo then best else -best end), '[]') from (select * from so_runs where mode = p_mode order by case when lo then best else -best end limit 10) t)); end $$;
 
 create or replace function so_routes_() returns jsonb language plpgsql stable security definer set search_path to 'public' as $$
 begin if not so_on() then raise exception 'closed'; end if; return (select coalesce(jsonb_agg(jsonb_build_object('id', id, 'u', user_id, 'title', title, 'pts', pts) order by created_at desc), '[]') from (select * from so_routes where not removed order by created_at desc limit 100) r); end $$;
 create or replace function so_route_save(p_title text, p_pts jsonb) returns uuid language plpgsql security definer set search_path to 'public' as $$
-declare i uuid; begin if not so_on() then raise exception 'closed'; end if; if jsonb_typeof(p_pts) <> 'array' or jsonb_array_length(p_pts) not between 2 and 12 or length(p_pts::text) > 3000 then raise exception 'bad route'; end if;
+declare i uuid; begin if not so_on() then raise exception 'closed'; end if; if length(p_pts::text) > 3000 then raise exception 'bad route'; end if;
   if (select count(*) from so_routes where user_id = auth.uid() and not removed) >= 20 then raise exception 'too many'; end if;
-  insert into so_routes (user_id, title, pts) values (auth.uid(), btrim(p_title), p_pts) returning id into i; return i; end $$;
+  insert into so_routes (user_id, title, pts) values (auth.uid(), btrim(p_title), so_pts(p_pts, 2)) returning id into i; return i; end $$;
 create or replace function so_route_del(p_id uuid) returns void language plpgsql security definer set search_path to 'public' as $$
 begin update so_routes set removed = true where id = p_id and (user_id = auth.uid() or coalesce(can_grant_premium(), false)); if not found then raise exception 'not yours'; end if; end $$;
 
-do $$ declare f record; begin for f in select p.oid::regprocedure s, p.proname from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'so\_%' loop
-  execute format('revoke all on function %s from public, anon, authenticated', f.s); if f.proname <> 'so_json' then execute format('grant execute on function %s to authenticated', f.s); end if; end loop; end $$;
+do $$ declare f record; begin for f in select p.oid::regprocedure s, p.proname from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname in ('so_on', 'so_json', 'so_feed', 'so_post', 'so_like', 'so_vote', 'so_talk', 'so_say', 'so_unsay', 'so_del', 'so_days', 'so_pulse', 'so_modes_', 'so_mode_save', 'so_mode_del', 'so_mode_kind', 'so_pts', 'so_run', 'so_routes_', 'so_route_save', 'so_route_del') loop
+  execute format('revoke all on function %s from public, anon, authenticated', f.s); if f.proname not in ('so_json', 'so_pts', 'so_mode_kind') then execute format('grant execute on function %s to authenticated', f.s); end if; end loop; end $$;
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values ('posts', 'posts', true, 20971520, array['image/jpeg','image/png','image/webp','image/gif','video/mp4','video/quicktime','video/webm']) on conflict (id) do nothing;
 drop policy if exists "soc uploads own media" on storage.objects;
 create policy "soc uploads own media" on storage.objects for insert to authenticated with check (bucket_id = 'posts' and (storage.foldername(name))[1] = auth.uid()::text and so_on());
+-- автор может убрать файлы своего поста
+drop policy if exists "soc sees own media" on storage.objects;
+create policy "soc sees own media" on storage.objects for select to authenticated using (bucket_id = 'posts' and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "soc removes own media" on storage.objects;
+create policy "soc removes own media" on storage.objects for delete to authenticated using (bucket_id = 'posts' and (storage.foldername(name))[1] = auth.uid()::text);
