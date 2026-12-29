@@ -93,7 +93,7 @@ begin if not so_on() then raise exception 'closed'; end if; if length(p_cfg::tex
   if (select count(*) from so_modes where user_id = auth.uid() and not removed) >= 20 then raise exception 'too many'; end if;
   insert into so_modes (user_id, title, kind, cfg) values (auth.uid(), btrim(p_title), p_kind, jsonb_strip_nulls(jsonb_build_object('p', so_pts(p_cfg -> 'p', 1), 'v', case when p_cfg ->> 'v' ~ '^[a-z]{2,20}$' then p_cfg ->> 'v' end,
     't', case when p_cfg ->> 't' ~ '^[0-9]{1,4}$' then greatest(20, least(900, (p_cfg ->> 't')::int)) end, 'n', case when p_cfg ->> 'n' ~ '^[0-9]{1,4}$' then greatest(3, least(100, (p_cfg ->> 'n')::int)) end,
-    'lv', case when p_cfg ->> 'lv' ~ '^[0-9]{1,2}$' then greatest(1, least(5, (p_cfg ->> 'lv')::int)) end))) returning id into i; return i; end $$;
+    'lv', case when p_cfg ->> 'lv' ~ '^[0-9]{1,2}$' then greatest(1, least(10, (p_cfg ->> 'lv')::int)) end))) returning id into i; return i; end $$;
 create or replace function so_mode_del(p_id uuid) returns void language plpgsql security definer set search_path to 'public' as $$
 begin update so_modes set removed = true where id = p_id and (user_id = auth.uid() or coalesce(can_grant_premium(), false)); if not found then raise exception 'not yours'; end if; end $$;
 -- что лучше (меньше время или больше очков), решает вид режима, а не приложение
