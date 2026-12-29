@@ -1,0 +1,20 @@
+/* просто анонс: первая кнопка в «Создать» и само окно */
+.mk2-news { position: relative; display: grid; gap: 5px; align-content: center; min-height: 104px; padding: 16px 132px 16px 18px; border-radius: 26px; overflow: hidden; background: linear-gradient(120deg, #FFD94A, #FFB800); color: #0B1B4D; text-align: left; box-shadow: 0 14px 24px -16px rgba(200,130,0,.7); }
+.mk2-news:active { transform: scale(.98); } .mk2-news:focus-visible, .nw button:focus-visible { outline: 2.5px solid #0A3BFF; outline-offset: 2px; }
+.mk2-news b { font: 800 22px/1.05 var(--f-display); letter-spacing: -.02em; } .mk2-news small { font: 700 13px/1.3 var(--f-body); }
+.mk2-news img { position: absolute; right: 6px; top: 50%; width: 118px; height: 118px; margin-top: -59px; object-fit: contain; }
+.nw { gap: 12px; background: #fff; }
+.nw-h { position: relative; display: grid; gap: 4px; align-content: center; min-height: 84px; padding-right: 104px; } .nw-h small { font: 600 13px/1.35 var(--f-body); color: #56628C; } .nw-h img { position: absolute; right: 0; top: 50%; width: 92px; height: 92px; margin-top: -46px; object-fit: contain; }
+.nw-post { display: grid; border-radius: 24px; background: #F3F5FB; overflow: hidden; }
+.nw-post textarea, .nw-row textarea { display: block; width: 100%; box-sizing: border-box; min-height: 120px; padding: 16px; border: 0; outline: 0; background: none; resize: none; font: 600 16px/1.45 var(--f-body); color: #0B1B4D; }
+.nw-post:focus-within { box-shadow: 0 0 0 2.5px #0A3BFF; } .nw-post textarea::placeholder { color: #69749A; }
+.nw-pic { position: relative; background: #0B1B4D; } .nw-pic[hidden], .nw-pic [hidden] { display: none; } .nw-pic img, .nw-pic video { display: block; width: 100%; max-height: 320px; object-fit: contain; }
+.nw-pic button { position: absolute; top: 10px; right: 10px; padding: 10px 14px; border-radius: 999px; background: #fff; font: 800 13px/1 var(--f-body); color: #0B1B4D; }
+.nw-add { justify-self: start; display: inline-flex; align-items: center; gap: 8px; margin: 0 12px 12px; padding: 11px 15px 11px 12px; border-radius: 999px; background: #fff; font: 800 14px/1 var(--f-body); color: #0A3BFF; }
+.nw .err:empty { display: none; }
+.nw-go { min-height: 56px; border-radius: 999px; background: #0A3BFF; color: #fff; font: 800 17px/1 var(--f-body); } .nw-go:active { transform: scale(.98); } .nw button:disabled { opacity: .55; }
+.nw-me { min-height: 44px; background: none; font: 800 14px/1 var(--f-body); color: #0A3BFF; }
+#nwSent { display: grid; gap: 8px; } #nwSent:empty { display: none; } .nw-sh { margin-top: 4px; font: 800 17px/1.2 var(--f-display); color: #0B1B4D; }
+.nw-row { display: grid; gap: 4px; padding: 13px 16px 4px; border-radius: 20px; background: #F3F5FB; min-width: 0; } .nw-row b { font: 800 14.5px/1.3 var(--f-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .nw-row small { font: 600 12.5px/1.3 var(--f-body); color: #56628C; } .nw-row textarea { padding: 0 0 8px; font-size: 16px; resize: vertical; }
+.nw-acts { display: flex; gap: 20px; } .nw-acts button { min-height: 40px; background: none; font: 800 13px/1 var(--f-body); color: #0A3BFF; } .nw-acts .bad { color: #D92D3A; }
+@media (max-width: 350px) { .mk2-k b { font-size: 14px; } }

@@ -1,0 +1,14 @@
+-- 30.12 лента Дачи: что случилось само (игры, достижения, новые дачники, ёлка, помидоры)
+create or replace function so_pulse(d0 date, d1 date) returns jsonb language plpgsql stable security definer set search_path to 'public' as $$
+declare a timestamptz := (d0::timestamp + interval '6 hours') at time zone 'Asia/Bangkok'; b timestamptz := (d1::timestamp + interval '30 hours') at time zone 'Asia/Bangkok';
+begin if not so_on() then raise exception 'closed'; end if; if d1 - d0 > 62 then raise exception 'too long'; end if;
+  return (select coalesce(jsonb_agg(x order by (x ->> 'at') desc), '[]') from (
+    select jsonb_build_object('k', 'ach', 'day', ((u.awarded_at at time zone 'Asia/Bangkok') - interval '6 hours')::date, 'at', u.awarded_at, 'u', jsonb_build_array(u.user_id), 't', c.title, 'i', c.icon, 's', c.description) x
+      from user_achievements u join achievements c on c.id = u.achievement_id where u.awarded_at >= a and u.awarded_at < b
+    union all select jsonb_build_object('k', 'maf', 'day', d, 'at', max(f), 'n', count(*), 'city', count(*) filter (where winner = 'city'), 'mafia', count(*) filter (where winner = 'mafia'), 'solo', count(*) filter (where winner = 'solo'), 'u', (select coalesce(jsonb_agg(user_id), '[]') from (select s.user_id, count(*) n from seats s where s.game_id = any(array_agg(g.id)) and s.user_id is not null group by 1 order by 2 desc limit 40) q))
+      from (select id, winner, finished_at f, ((finished_at at time zone 'Asia/Bangkok') - interval '6 hours')::date d from games where status = 'finished' and winner is not null and finished_at >= a and finished_at < b) g group by d
+    union all select jsonb_build_object('k', 'new', 'day', d, 'at', max(created_at), 'n', count(*), 'u', jsonb_agg(id order by created_at desc)) from (select id, created_at, ((created_at at time zone 'Asia/Bangkok') - interval '6 hours')::date d from profiles where tg_id is not null and not coalesce(locked, false) and created_at >= a and created_at < b) p group by d
+    union all select jsonb_build_object('k', 'toy', 'day', d, 'at', max(created_at), 'n', count(*), 'u', jsonb_agg(user_id order by created_at desc)) from (select user_id, created_at, ((created_at at time zone 'Asia/Bangkok') - interval '6 hours')::date d from tree_toys where created_at >= a and created_at < b) t group by d
+    union all select jsonb_build_object('k', 'tom', 'day', d, 'at', max(created_at), 'n', count(*), 'u', jsonb_build_array(mode() within group (order by to_id))) from (select to_id, created_at, ((created_at at time zone 'Asia/Bangkok') - interval '6 hours')::date d from tomato_throws where created_at >= a and created_at < b) t group by d having count(*) >= 5
+  ) z); end $$;
+revoke all on function so_pulse(date, date) from public, anon, authenticated; grant execute on function so_pulse(date, date) to authenticated;
