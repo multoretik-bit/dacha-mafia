@@ -417,5 +417,10 @@ r('const x = INV.list.find((y) => y.id === id); if (!x) return;\n    const mine'
 r('    if (cb) {\n      cb.disabled = true;\n','    if (cb) {\n      if (cb.dataset.ok !== "1" && socOn() && !cb._sure) return sheet({ eyebrow: "Запрос", title: "Отклонить ивент?", text: "В афишу он не попадёт.", ok: "Отклонить", okClass: "red", onOk: () => { cb._sure = 1; cb.click(); } });\n      cb.disabled = true;\n')
 r('const run = async () => {\n      const { error } = await decideReq(b.dataset.rq, ok);\n      if (error) return toast(','const run = async () => {\n      if (b.disabled) return; b.disabled = true; const { error } = await decideReq(b.dataset.rq, ok);\n      if (error) b.disabled = false; if (error) return toast(')
 r('const pickPerson = ({ title, sub = "", exclude = [], onPick }) => {\n','const pickPerson = ({ title, sub = "", exclude = [], onPick }) => { if (socOn()) return ppPick({ title, sub, exclude, onPick });\n')
+# «Ты онлайн» — единственный выключатель показа на карте: старый маячок в новом виде сам не шлёт место и не зовёт включить себя
+r('const autoHere = async () => {\n    if (!sb || !me || document.hidden) return;','const autoHere = async () => {\n    if (socOn()) return clearInterval(autoHere.t); if (!sb || !me || document.hidden) return;')
+r('const geoInvite = async (tries = 0) => {\n    if (!sb || !me || geoInvite.done','const geoInvite = async (tries = 0) => {\n    if (!sb || !me || socOn() || geoInvite.done')
+# обёртка PREMIUM была квадратной: рамка вокруг лица рисовалась квадратом. Теперь круг везде, во всех списках лиц
+r('.prem { position: relative; display: inline-flex; flex: none; overflow: visible !important; }','.prem { position: relative; display: inline-flex; flex: none; overflow: visible !important; border-radius: 50%; }')
 # <<< wt
 io.open(R+"/index.html","w",encoding="utf-8",newline="\n").write(s); print("ok",len(s))
