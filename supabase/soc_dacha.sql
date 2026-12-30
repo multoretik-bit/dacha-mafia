@@ -32,16 +32,17 @@ begin if not so_on() then raise exception 'closed'; end if;
 create table if not exists so_earn (user_id uuid primary key references profiles(id) on delete cascade, e int not null, lvl int not null, at timestamptz not null default now());
 create table if not exists so_earn_m (month date not null, user_id uuid not null references profiles(id) on delete cascade, e int not null, primary key (month, user_id));
 alter table so_earn enable row level security; alter table so_earn_m enable row level security; revoke all on so_earn, so_earn_m from public, anon, authenticated;
+alter table so_earn add column if not exists xp int not null default 0;
 create or replace function so_earn_run(p_force boolean default false) returns void language plpgsql security definer set search_path to 'public' as $$
 declare m date := date_trunc('month', bkk_today())::date;
 begin
   if not p_force and exists (select 1 from so_earn where at > now() - interval '5 minutes') and (m <= '2026-12-01' or exists (select 1 from so_earn_m where month = m)) then return; end if;
   if not pg_try_advisory_xact_lock(hashtext('so_earn')) then return; end if;
-  insert into so_earn as s (user_id, e, lvl, at)
+  insert into so_earn as s (user_id, e, lvl, xp, at)
     select p.id, greatest(0, (c.j ->> 'xp_part')::int + (c.j ->> 'lvl_part')::int + (c.j ->> 'ach_part')::int + coalesce((select sum(amount) from coin_tx t where t.user_id = p.id and t.kind = 'world'), 0)
-        - coalesce((select sum(greatest(0, b.amount)) from xp_bonus b where b.user_id = p.id and b.at >= (c.j ->> 'since')::timestamptz), 0))::int, (c.j ->> 'lvl')::int, now()
+        - coalesce((select sum(greatest(0, b.amount)) from xp_bonus b where b.user_id = p.id and b.at >= (c.j ->> 'since')::timestamptz), 0))::int, (c.j ->> 'lvl')::int, (c.j ->> 'xp')::int, now()
       from profiles p, lateral (select coin_state(p.id) j) c where p.tg_id is not null and not coalesce(p.locked, false)
-    on conflict (user_id) do update set e = excluded.e, lvl = excluded.lvl, at = excluded.at;
+    on conflict (user_id) do update set e = excluded.e, lvl = excluded.lvl, xp = excluded.xp, at = excluded.at;
   -- начался новый месяц: запоминаем, с чего он начался. Монеты появились в декабре 2026, поэтому декабрь считается с нуля
   if m > '2026-12-01' and not exists (select 1 from so_earn_m where month = m) then insert into so_earn_m (month, user_id, e) select m, user_id, e from so_earn on conflict do nothing; end if;
 end $$;

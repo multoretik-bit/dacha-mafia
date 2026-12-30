@@ -48,7 +48,7 @@ begin
     'items', (select coalesce(jsonb_agg(jsonb_build_object('id', g.id, 'from', g.from_id, 'nick', p.nick, 'item', g.item, 'n', g.n) order by g.at, g.id), '[]'::jsonb)
       from (select * from dw_gifts where to_id = me_ and taken_at is null order by at, id limit 60) g join profiles p on p.id = g.from_id),
     'coins', (select coalesce(jsonb_agg(jsonb_build_object('id', c.id, 'from', c.peer_id, 'nick', p.nick, 'n', c.amount) order by c.created_at, c.id), '[]'::jsonb)
-      from (select * from coin_tx where user_id = me_ and kind = 'gift_in' and created_at > t_ - interval '15 minutes' order by created_at desc, id limit 60) c left join profiles p on p.id = c.peer_id),
+      from (select * from coin_tx where user_id = me_ and kind = 'gift_in' and amount > 0 and created_at > t_ - interval '15 minutes' order by created_at desc, id limit 60) c left join profiles p on p.id = c.peer_id),
     'balance', (coin_state(me_) ->> 'balance')::int,
     'cars', dw_cars(me_),
     'lent', (select coalesce(jsonb_agg(jsonb_build_object('id', l.id, 'item', l.item, 'to', l.to_id, 'nick', p.nick, 'left', ceil(extract(epoch from l.until_ - t_))::int) order by l.until_, l.id), '[]'::jsonb)

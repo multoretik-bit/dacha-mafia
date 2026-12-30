@@ -63,7 +63,7 @@ async function eventBase(g: string, e: string, day0 = "") {
     let place = ev.place || "";
     if (ev.place_id) { const { data: pl } = await admin.from("places").select("name").eq("id", ev.place_id).maybeSingle(); place = pl?.name || place; }
     return { g, id: e, day, st: { q: `c:${e}:${day}`, k: "c", t: cut(ev.title, 48), d: ruDay(day), h: hhmm(ev.start_time), p: cut(place, 44), c: baht(ev.price), np: 1,
-      ...(ev.status !== "approved" ? { x: "Этот ивент уже недоступен" } : day < today ? { x: "Этот ивент уже прошёл" } : {}) } };
+      ...(ev.status !== "approved" || (ev.skip || []).includes(day) ? { x: "Этот ивент не состоится" } : day < today ? { x: "Этот ивент уже прошёл" } : {}) } };
   }
   const { data: ev } = g === "mafia"
     ? await admin.from("events").select("id,day,gather_time,start_time,price,status,place_id").eq("id", e).maybeSingle()
@@ -933,12 +933,17 @@ async function coinNotify(req: Request, body: any) {
   const n = Number(t.amount).toLocaleString("ru-RU");
   const w = (k: number) => { const a = Math.abs(k) % 100, b = a % 10; return a > 10 && a < 20 ? "монет" : b === 1 ? "монета" : b >= 2 && b <= 4 ? "монеты" : "монет"; };
   const note = t.note ? `\n«${escHtml(String(t.note))}»` : "";
-  const text = t.kind === "gift_in"
-    ? `<b>+${n} Dacha Coins</b>\n${who} перевёл тебе ${n} ${w(t.amount)}${note}\n\nМонеты уже на твоём счету.`
+  // подарили вещь: сумма ноль, что именно — в item
+  const it = String(t.item || ""), what = it.startsWith("veh_w_") ? "вещь для Dacha World" : it.startsWith("veh_") ? "транспорт для Dacha World" : it.startsWith("frame_") ? "рамку для портрета" : it.startsWith("title_") ? "титул" : it.startsWith("cover_") ? "обложку для странички" : "чехол для телефона";
+  const thing = t.kind === "gift_in" && !t.amount;
+  const text = thing
+    ? `<b>Тебе подарок</b>\n${who} дарит тебе ${what}${note}\n\nПодарок уже у тебя в приложении.`
+    : t.kind === "gift_in"
+    ? `<b>+${n} Dacha Coins</b>\n${who} передаёт тебе ${n} ${w(t.amount)}${note}\n\nМонеты уже на твоём счету.`
     : t.kind === "adjust"
     ? `<b>+${n} Dacha Coins</b>\nНачисление от DACHA${note}\n\nМонеты уже на твоём счету.`
-    : `<b>Тебе подарили DACHA PREMIUM</b>\n${who} подарил тебе месяц PREMIUM и 50 помидоров.`;
-  await tgApi("sendMessage", { chat_id: to.tg_id, text, parse_mode: "HTML", reply_markup: { inline_keyboard: [[{ text: t.kind === "buy" ? "Открыть DACHA" : "Мои Dacha Coins", web_app: { url: APP + (APP.includes("?") ? "&" : "?") + "v=coins" } }]] } });
+    : `<b>Тебе подарили DACHA PREMIUM</b>\n${who} дарит тебе месяц PREMIUM и 50 помидоров.`;
+  await tgApi("sendMessage", { chat_id: to.tg_id, text, parse_mode: "HTML", reply_markup: { inline_keyboard: [[{ text: t.kind === "buy" || thing ? "Открыть DACHA" : "Мои Dacha Coins", web_app: { url: thing ? APP : APP + (APP.includes("?") ? "&" : "?") + "v=coins" } }]] } });
   return json({ ok: true, sent: 1 });
 }
 
@@ -993,7 +998,7 @@ async function syncBirthday(userId: string, tgId: number) {
 const DOWS = ["вс", "пн", "вт", "ср", "чт", "пт", "сб"], MONS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
 const ruDay = (iso: string) => { const [y, m, d] = iso.split("-").map(Number); const w = new Date(Date.UTC(y, m - 1, d)).getUTCDay(); return `${DOWS[w]}, ${d} ${MONS[m - 1]}`; };
 const bkkToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok" }).format(new Date());
-const nextDay = (ev: any) => { if (!ev.weekly) return ev.day; let d = ev.day; const t = bkkToday(); while (d < t) { const [y, m, dd] = d.split("-").map(Number); d = new Date(Date.UTC(y, m - 1, dd + 7)).toISOString().slice(0, 10); } return d; };
+const nextDay = (ev: any) => { if (!ev.weekly) return ev.day; let d = ev.day; const t = bkkToday(), off = ev.skip || []; while (d < t || off.includes(d)) { const [y, m, dd] = d.split("-").map(Number); d = new Date(Date.UTC(y, m - 1, dd + 7)).toISOString().slice(0, 10); } return d; };
 async function ceventText(ev: any) {
   const links = Array.isArray(ev.links) ? ev.links : [];
   return (ev.kind === "trip" ? "🧭 Поездка\n" : "") + (await ceventTextBase(ev)) + (links.length ? "\n\n" + links.map((l: any) => `🔗 ${l.label ? l.label + ": " : ""}${l.url}`).join("\n") : "");
@@ -1003,6 +1008,26 @@ async function ceventTextBase(ev: any) {
   let place = ev.place || "";
   if (ev.place_id) { const { data: pl } = await admin.from("places").select("name").eq("id", ev.place_id).maybeSingle(); place = pl?.name || place; }
   return `${ev.emoji || "✨"} ${ev.title}\n${ruDay(nextDay(ev))} · ${String(ev.start_time).slice(0, 5)}${ev.weekly ? " · каждую неделю" : ""}\n${place ? "📍 " + place + "\n" : ""}${ev.price ? "Цена: " + ev.price + " ฿" : "Бесплатно"}\nОрганизатор: ${org?.nick || "дачник"}${org?.tg_username ? " (@" + org.tg_username + ")" : ""}${ev.description ? "\n\n" + ev.description : ""}`;
+}
+// ивент отменили: тем, кто был записан, одно сообщение. Список собрала база (so_cancel), второй раз он не уходит
+async function eventOff(req: Request, body: any) {
+  const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+  const { data: { user } } = await admin.auth.getUser(jwt);
+  if (!user || typeof body.id !== "string") return json({ error: "Нужно войти" }, 401);
+  const { data: o } = await admin.from("so_off").update({ told_at: new Date().toISOString() }).eq("id", body.id).eq("by_", user.id).is("told_at", null).gte("created_at", new Date(Date.now() - 10 * 60 * 1000).toISOString()).select("*").maybeSingle();
+  if (!o) return json({ ok: true, sent: 0 });
+  const L = (Array.isArray(o.users) ? o.users : []).slice(0, 300) as { u: string; d: string }[];
+  const { data: ps } = await admin.from("profiles").select("id,tg_id").in("id", L.map((x) => x.u));
+  let sent = 0;
+  for (const p of (ps || []) as any[]) {
+    if (!p.tg_id || (p.tg_id >= 990000000 && p.tg_id <= 990000099)) continue;
+    const d = L.find((x) => x.u === p.id)?.d; if (!d) continue;
+    const r: any = await tgApi("sendMessage", { chat_id: p.tg_id, text: `Не состоится: ${o.title}\n${ruDay(d)}, ${hhmm(o.time_)}${o.whole ? "\n\nСледующих дат тоже не будет." : ""}\n\nЗапись снята. Посмотри, что ещё будет на даче.`,
+      reply_markup: { inline_keyboard: [[{ text: "Все ивенты", web_app: { url: APP + "?v=plans" } }]] } });
+    if (r?.ok) sent++;
+    await new Promise((res) => setTimeout(res, 45));
+  }
+  return json({ ok: true, sent });
 }
 async function ownerTg() { const { data } = await admin.from("profiles").select("tg_id").ilike("tg_username", "tivishka").maybeSingle(); return data?.tg_id || null; }
 async function ceventSubmitted(req: Request, body: any) {
@@ -1075,6 +1100,7 @@ async function ceventJoin(cq: any) {
   const { data: ev } = await admin.from("cevents").select("*").eq("id", id).maybeSingle();
   if (!ev || ev.status !== "approved") return answer("Этот ивент уже недоступен", true);
   const day = day0 >= bkkToday() ? day0 : nextDay(ev);
+  if ((ev.skip || []).includes(day)) return answer("В этот день ивента не будет", true);
   const { data: ex } = await admin.from("csignups").select("user_id").eq("event_id", id).eq("day", day).eq("user_id", prof.id).maybeSingle();
   if (ex) await answer("Ты уже записан ✓");
   else { const { error } = await admin.from("csignups").insert({ event_id: id, day, user_id: prof.id }); if (error) return answer(/blocked/.test(error.message) ? "Долг 1000 ฿ и больше — сначала пополни баланс в приложении" : "Не получилось, попробуй в приложении", true); await answer(`Записал тебя, ${prof.nick} ✓`); }
@@ -1223,6 +1249,7 @@ Deno.serve(async (req) => {
   if (body.action === "fund_notify") return fundNotify(req, body);
   if (body.action === "cevent_submitted") return ceventSubmitted(req, body);
   if (body.action === "cevent_decide") return ceventDecide(req, body);
+  if (body.action === "event_off") return eventOff(req, body);
   if (body.action === "wallet_notify") return walletNotify(req, body);
   if (body.action === "tomato_notify") return tomatoNotify(req, body);
   if (body.action === "coin_notify") return coinNotify(req, body);
