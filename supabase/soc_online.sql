@@ -4,7 +4,8 @@ create table if not exists so_online (user_id uuid primary key references profil
 alter table so_online enable row level security; revoke all on so_online from public, anon, authenticated;
 
 -- p_do: 'look' только посмотреть, 'on' я здесь (и продлить), 'bye' приложение свернули (настройка остаётся), 'off' выключить
-create or replace function so_here(p_do text, p_mode text default null, p_n text default null, p_cc text default null, p_la double precision default null, p_ln double precision default null) returns jsonb language plpgsql security definer set search_path to 'public' as $$
+drop function if exists so_here(text, text, text, text, double precision, double precision);
+create or replace function so_here(p_do text, p_mode text default null, p_n text default null, p_cc text default null, p_la double precision default null, p_ln double precision default null, p_k text default null) returns jsonb language plpgsql security definer set search_path to 'public' as $$
 declare u uuid := auth.uid(); x so_online; md text := case when p_mode in ('city', 'spot') then p_mode end; k int;
 begin
   if not so_on() then raise exception 'closed'; end if;
@@ -18,6 +19,8 @@ begin
     -- точное место стираем сразу, грубый город помним, чтобы не спрашивать снова
     update so_online set on_ = case when p_do = 'off' then false else on_ end, seen_at = null, la = case when mode = 'spot' then null else la end, ln = case when mode = 'spot' then null else ln end where user_id = u;
   end if;
+  -- дача, в которой человек сейчас: её определил телефон. 'out' — вне дач
+  if p_do = 'on' and (so_dacha_ok(p_k) or p_k = 'out') then insert into so_dacha (user_id, dacha) values (u, p_k) on conflict (user_id) do update set dacha = excluded.dacha, updated_at = now() where so_dacha.dacha is distinct from excluded.dacha; end if;
   -- один выключатель на всё: на старой карте человек виден так же, как здесь. Точное место — только пока он сам его показывает
   if p_do = 'on' and md = 'spot' then if p_la is not null then update world_presence set lat = p_la, lng = p_ln, visible = true, pos_at = now(), updated_at = now() where user_id = u; end if;
   elsif p_do in ('on', 'off', 'bye') then update world_presence set visible = false, lat = null, lng = null where user_id = u and visible; end if;
@@ -27,5 +30,5 @@ begin
     'list', (select coalesce(jsonb_agg(jsonb_build_object('u', o.user_id, 'n', o.n, 'cc', o.cc, 'la', o.la, 'ln', o.ln, 'x', o.mode = 'spot') order by o.seen_at desc), '[]') from so_online o join profiles p on p.id = o.user_id
       where o.on_ and o.la is not null and o.seen_at > now() - interval '150 seconds' and not coalesce(p.locked, false)));
 end $$;
-revoke all on function so_here(text, text, text, text, double precision, double precision) from public, anon, authenticated;
-grant execute on function so_here(text, text, text, text, double precision, double precision) to authenticated;
+revoke all on function so_here(text, text, text, text, double precision, double precision, text) from public, anon, authenticated;
+grant execute on function so_here(text, text, text, text, double precision, double precision, text) to authenticated;
