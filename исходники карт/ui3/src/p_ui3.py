@@ -5,7 +5,7 @@ s=subprocess.run(["git","show",BASE+":index.html"],cwd=R,capture_output=True,che
 css=io.open(S+"/ui3.css",encoding="utf-8").read(); js=io.open(S+"/ui3.js",encoding="utf-8").read()
 css+=io.open(S+"/giv.css",encoding="utf-8").read(); js+=io.open(S+"/giv.js",encoding="utf-8").read()
 css+=io.open(S+"/hb.css",encoding="utf-8").read(); js+=io.open(S+"/hb.js",encoding="utf-8").read()
-import os; css+="\n".join(io.open(S+"/"+f,encoding="utf-8").read().rstrip("\n") for f in ("soc.css","css_a.css","css_b.css","css_c.css") if os.path.exists(S+"/"+f))+"\n"; js+="".join(io.open(S+"/"+f,encoding="utf-8").read() for f in ("soc.js","soc3.js","veh_names.js","soc4.js","soc2.js"))
+import os; css+="\n".join(io.open(S+"/"+f,encoding="utf-8").read().rstrip("\n") for f in ("soc.css","css_a.css","css_b.css","css_c.css","evc.css","dlogo.css","rkc.css","onl.css","css_h.css","css_m.css","css_g.css","css_j.css","css_p.css","css_o.css") if os.path.exists(S+"/"+f))+"\n"; js+="".join(io.open(S+"/"+f,encoding="utf-8").read() for f in ("soc.js","soc3.js","veh_names.js","soc4.js","soc2.js","evc.js","dlogo.js","rkc.js","onl.js","evh.js","evm.js","globe.js","games.js","rank.js","mafp.js","mafo.js") if os.path.exists(S+"/"+f))
 def r(a,b,n=1):
     global s; c=s.count(a); assert c==n,(c,a[:90]); s=s.replace(a,b)
 r("\n</style>","\n"+css+"</style>")
@@ -222,7 +222,7 @@ r("  const go = (view, arg) => {\n    if (FN.open) fonClose();","  const go = (v
 r("worldT = setTimeout(async () => { if (S.view === \"game\") return refreshGame();","worldT = setTimeout(async () => { if (window.__dw?.g) dwNews(); if (S.view === \"game\") return refreshGame();")
 r('["online", "Игры", "pad"], ["crew", "Дачники", "faces"]','["online", "WORLD", "world"], ["crew", "Дачники", "faces"]')
 r('"home ticket pad faces','"home ticket world pad faces')
-r('nm = on ? "Ивенты" : "Игры"; if (b)','nm = on ? "Ивенты" : u3On() ? "WORLD" : "Игры"; if (b)')
+r('nm = on ? "Ивенты" : "Игры"; if (b)','nm = socOn() ? "Игры" : on ? "Ивенты" : u3On() ? "WORLD" : "Игры"; if (b)')
 r('${GAMES_W[k].code}${G.local ? " · вдвоём" : ""}<','${GAMES_W[k].code}${G.local ? (G.local.bot ? " · с ботом" : " · вдвоём") : ""}<')
 # 22.12 общий чат: текст и голос
 r("  start();\n})();",io.open(S3+"/chat.js",encoding="utf-8").read().rstrip("\n")+"\n  start();\n})();")
@@ -284,4 +284,76 @@ r('(e.weekly || e.day >= bkkToday())','(e.weekly || e.day >= addDays(bkkToday(),
 r('sb.from("places").select("id, name, maps_url").order("name")','sb.from("places").select("id, name, maps_url, lat, lng").order("name")')
 r('pl:places(id,name,maps_url)','pl:places(id,name,maps_url,lat,lng)',2)
 r('sp.places.push({ id: data.id, name, maps_url: url });','sp.places.push({ id: data.id, name, maps_url: url, lat: m ? +m[1] : null, lng: m ? +m[2] : null });')
+# 30.12 ивенты Дачи-соцсети: открываются страницей-афишей, создаются своим конструктором, добавка к ивентам грузится вместе с ними
+r('  const evCardClick = async (e) => {\n','  const evCardClick = async (e) => {\n    if (socOn()) { const c0 = e.target.closest("[data-kind]"); if (c0 && e.target.closest("[data-wopen], .wk-faces, .wk-n")) { haptic("tap"); return evOpen({ kind: c0.dataset.kind, id: c0.dataset.id, day: c0.dataset.day }); } }\n')
+r('  const renderCev = async () => {\n','  const renderCev = async () => {\n    if (socOn() && me && sb) { const id0 = ceId, d0 = ceDay; go("hub"); return evOpen({ kind: "community", id: id0, day: d0 }); }\n')
+r('  const openCevCreate = (edit, kind0) => {\n','  const openCevCreate = (edit, kind0) => {\n    if (socOn()) return evMake({ edit, trip: kind0 === "trip" });\n')
+r('  const renderPlans = () => { if (!u3On()) return go("online");','  const renderPlans = () => { if (!u3On()) return go("online"); if (socOn()) return evWall();')
+r("  const loadCevents = () => ce.loading || (ce.loading = (async () => {\n    if (!sb || !me) return;\n","  const loadCevents = () => ce.loading || (ce.loading = (async () => {\n    if (!sb || !me) return; const xw = socOn() ? evwLoad(true).catch(() => {}) : 0;\n")
+r("    ce.loaded = true;\n  })().finally(() => { ce.loading = null; }));","    await xw; ce.loaded = true;\n  })().finally(() => { ce.loading = null; }));")
+# полоска «Ты онлайн» рисуется вместе с вкладками
+r('    if (u3On()) try { u3Seg(); u3Badges(); } catch {}\n','    if (u3On()) try { u3Seg(); u3Badges(); } catch {}\n    if (u3On()) try { onlDraw(); onlBeat(); } catch {}\n')
+# >>> wr
+# 30.12 «Игры» и «Рейтинг» нового вида; прежние экраны рейтингов и «к играм» ведут на новые вкладки
+_k=io.open(S+"/css_k.css",encoding="utf-8").read().rstrip("\n")
+if _k not in s: r("\n</style>","\n"+_k+"\n</style>")
+r('vWld: () => renderSocWorld(),','vWld: () => (socOn() ? renderGames() : renderSocWorld()),')
+r('const socWorldDraw = () => { const box = $("vWld"),','const socWorldDraw = () => { if (socOn() && $("igrBar")) return gmDraw(); const box = $("vWld"),')
+r('    if (dwGo(view, arg)) return;\n','    if (socOn()) try { [view, arg] = rrWay(view, arg); } catch (e) { console.warn("way", e); }\n    if (dwGo(view, arg)) return;\n')
+r('if (S.view === "game") return refreshGame(); if (S.view === "hub"','if (S.view === "game") return refreshGame(); if (S.view === "wld" && socOn()) return gmLoad(); if (S.view === "hub"')
+# бильярд и бункер в новом виде не предлагаем: создание, анонсы, уведомления, ведущие, личный рейтинг, проверка игр
+r('...Object.keys(SPORTS).filter((k) => isSportHost(k))].filter(Boolean)','...Object.keys(SPORTS).filter((k) => isSportHost(k) && !gmHid(k))].filter(Boolean)',2)
+r('${NK.map(([k, l]) => `<button type="button" data-nk=','${NK.filter(([k]) => !gmHid(k) || nKinds.includes(k)).map(([k, l]) => `<button type="button" data-nk=')
+r('          ${Object.values(SPORTS).map((x) => { const on = sp.hosts.some((h) => h.sport === x.id && h.user_id === id);','          ${Object.values(SPORTS).filter((x) => !gmHid(x.id)).map((x) => { const on = sp.hosts.some((h) => h.sport === x.id && h.user_id === id);')
+r('const tabs = ["mafia", ...Object.values(SPORTS).map((x) => x.id), "online"].filter((k) => k === tab || has(k));','const tabs = ["mafia", ...Object.values(SPORTS).map((x) => x.id), "online"].filter((k) => k === tab || (has(k) && !gmHid(k)));')
+r('if (st && +st.games) played.push({ k: x.id,','if (st && +st.games && !gmHid(x.id)) played.push({ k: x.id,')
+r('const sport = Object.keys(SPORTS).filter((k) => isSportHost(k)), maf','const sport = Object.keys(SPORTS).filter((k) => isSportHost(k) && !gmHid(k)), maf')
+r('<h2>Ведущие и PREMIUM</h2>${HB.map(([k, n])','<h2>Ведущие и PREMIUM</h2>${HB.filter(([k]) => !gmHid(k)).map(([k, n])')
+r('${rows.map(([k, t, d]) => `<button class="lab-row"','${rows.filter(([k]) => k !== "shron" || !socOn()).map(([k, t, d]) => `<button class="lab-row"')
+r('["Пришёл на волейбол, футбол, бункерные", "+80"]','[socOn() ? "Волейбол или футбол" : "Пришёл на волейбол, футбол, бункерные", "+80"]')
+# ник только в именительном: «Отправлено, Паша увидит приглашение»
+r('toast(`Позвал ${personOf(opp).nick} на реванш`)','toast(socOn() ? `Отправлено, ${personOf(opp).nick} увидит приглашение на реванш` : `Позвал ${personOf(opp).nick} на реванш`)')
+r('toast(`Позвал ${personOf(u).nick}. Как примет — начнёте`)','toast(socOn() ? `Отправлено, ${personOf(u).nick} увидит приглашение` : `Позвал ${personOf(u).nick}. Как примет — начнёте`)')
+r('toast(planAt ? `Стол','toast(socOn() && !planAt ? (ids.length > 1 ? `Отправлено, приглашены ${ids.length} ${plural(ids.length, "человек", "человека", "человек")}` : `Отправлено, ${personOf(ids[0]).nick} увидит приглашение`) : planAt ? `Стол')
+# сбор стола в новом виде — тот же лист, что и приглашение; у остальных прежний
+r('const openTableSetup = async (k, pre) => {\n    if (!me) return go("auth");\n','const openTableSetup = async (k, pre) => {\n    if (!me) return go("auth");\n    if (socOn() && GM_H[k]) return gmAsk(k, pre);\n')
+# <<< wr
+# >>> wp
+# карта и стол мафии в новом виде: рисует mafp.js, при ошибке остаётся прежний экран
+r('try { if (sqBack()) return; } catch {}','try { if (sqBack() || mpBack()) return; } catch {}')
+r('  const renderCard = () => {\n','  const renderCard = () => {\n    if (mpCard()) return;\n')
+r('    const ps = S.notes.players || [], box = $("players");\n','    if (mpNotes()) return;\n    const ps = S.notes.players || [], box = $("players");\n')
+# ночной ход: имена целиком, места без нулей, роль не подписана
+r('<small>Ночь ${r}, ${esc(s.role_name)}</small>','<small>Ночь ${r}${socOn() ? "" : `, ${esc(s.role_name)}`}</small>')
+r('<small>${esc(x.name || "")}</small>${x.seat === s.seat','${socOn() ? mpNm(x.name, "small") : `<small>${esc(x.name || "")}</small>`}${x.seat === s.seat')
+r('return t ? `${pad(n)} ${t.name}` : pad(n); };','return t ? `${socOn() ? n : pad(n)} ${t.name}` : pad(n); };')
+r('<div class="nx-g">${L.map','<div class="nx-g${socOn() && L.some((x) => mpW(x.name) > 13) ? " w3" : ""}">${L.map')
+# всплывающие плашки мафии: короче и без точек
+r('title: "Тебе пришла карта", sub: "Мафия · открой и посмотри свою роль"','title: "Тебе пришла карта", sub: socOn() ? "Открой, пока никто не смотрит" : "Мафия · открой и посмотри свою роль"')
+r('sub: "Мафия · открой и посмотри"','sub: socOn() ? "Открой и посмотри" : "Мафия · открой и посмотри"')
+r('sub: `Мафия · ${NX_T[nxKinds(s)[0]][0].toLowerCase()}`','sub: socOn() ? "Выбери игрока" : `Мафия · ${NX_T[nxKinds(s)[0]][0].toLowerCase()}`')
+# <<< wp
+# >>> wo
+r('  const drawHomeEvent = () => {\n','  const drawHomeEvent = () => {\n    if (socOn() && moTry("vHome", moHome)) return;\n')
+r('    if (u3On()) return u3Pick(t, signed);\n','    if (socOn() && moTry("vPick", (s) => moPick(s, t, signed))) return;\n    if (u3On()) return u3Pick(t, signed);\n')
+r('  const openSeating = () => {\n','  const openSeating = () => {\n    if (moSeatOn()) return;\n')
+r('    $("nVal").textContent = n;\n','    if (socOn() && moTry("vCount", moCount)) return;\n    $("nVal").textContent = n;\n')
+r('    if (!c) return setPhase(online() ? "pick" : "count");\n','    if (!c) return setPhase(online() ? "pick" : "count");\n    if (socOn() && moTry("vRoles", moRoles)) { $("toDeal").disabled = used() > n; return renderPromoBox(); }\n')
+r('    const gid = S.on.gameId;\n    $("liveSeats").innerHTML =','    const gid = S.on.gameId;\n    if (socOn() && !(live.game?.id === gid && live.seats.length)) moTry("vLive", (s) => moWait(s));\n    $("liveSeats").innerHTML =')
+r('      live.retry = (live.retry || 0) + 1;\n','      if (socOn() && !(live.game?.id === gid && live.seats.length)) moTry("vLive", (s) => moWait(s, true));\n      live.retry = (live.retry || 0) + 1;\n')
+r('    const box = $("console"); if (!box || !live.game) return;\n','    const box = $("console"); if (!box || !live.game) return;\n    if (socOn() && moTry("vLive", moLive)) return;\n')
+r('    const x = seatBy(n); if (!x) return; const out = x.alive === false;\n','    const x = seatBy(n); if (!x) return; if (moPlayer(x)) return; const out = x.alive === false;\n')
+r('      return choose({ eyebrow: `Итог ночи ${g.round}`','      return (b.dataset.yes && socOn() ? (q) => q.options[0].run() : choose)({ eyebrow: `Итог ночи ${g.round}`')
+r('    const hasSolo = live.seats.some((s) => s.team === "solo");\n','    if (moFinish()) return;\n    const hasSolo = live.seats.some((s) => s.team === "solo");\n')
+r('forgetGame(gid); go("host"); toast(msg);\n','forgetGame(gid); go("host"); if (!moEnd(patch, msg)) toast(msg);\n')
+r('  const showGuestCard = (s) => {\n','  const showGuestCard = (s) => {\n    if (moGuest(s)) return;\n')
+r('L.map((p) => pkTile(p, `data-to="${p.id}"`, signed.has(p.id) ? "записан" : "")).join("")','L.map((p) => (socOn() ? pTile(p, { attr: `data-to="${p.id}"`, sub: signed.has(p.id) ? "Есть запись" : "" }) : pkTile(p, `data-to="${p.id}"`, signed.has(p.id) ? "записан" : ""))).join("")')
+r('<div class="eyebrow">Замена · место ${pad(s.seat)}</div>','<div class="eyebrow">${socOn() ? `Место ${s.seat}, сейчас ${esc(seatName(s))}` : `Замена · место ${pad(s.seat)}`}</div>')
+r('<h2 class="h1">Кто сядет вместо ${esc(seatName(s))}?</h2>','<h2 class="h1">${socOn() ? "Кто сядет сюда?" : `Кто сядет вместо ${esc(seatName(s))}?`}</h2>')
+r('<p class="lead">Карта на месте останется та же. Новому игроку она придёт в «Дачу», у ${esc(seatName(s))} пропадёт.</p>','<p class="lead">${socOn() ? "Карта останется та же и придёт новому игроку" : `Карта на месте останется та же. Новому игроку она придёт в «Дачу», у ${esc(seatName(s))} пропадёт.`}</p>')
+r('placeholder="или имя гостя" aria-label','placeholder="${socOn() ? "Имя гостя" : "или имя гостя"}" aria-label')
+r('    if (!total) return setPhase("roles");\n','    if (!total) return setPhase("roles");\n    if (socOn() && moTry("vDeal", moDeal)) return;\n')
+r('    const d = S.host.deal;\n    $("doneTitle")','    const d = S.host.deal;\n    if (socOn() && moTry("vDone", moDone)) return;\n    $("doneTitle")')
+r('`Время вышло · ${label()}` : T.paused ? `Пауза · ${label()}`','`Время вышло${socOn() ? ", " : " · "}${label()}` : T.paused ? `Пауза${socOn() ? ", " : " · "}${label()}`')
+# <<< wo
 io.open(R+"/index.html","w",encoding="utf-8",newline="\n").write(s); print("ok",len(s))
