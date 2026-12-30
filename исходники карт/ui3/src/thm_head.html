@@ -1,0 +1,17 @@
+<script>
+/* 30.12 тема: «как в телефоне», светлая или тёмная. Тёмные цвета лежат отдельно в dark.css, его собирает gen_dark.py */
+(() => { const R = document.documentElement, tg = window.Telegram?.WebApp, K = "dachaTheme", V = "__DV__", D = "#0A1238";
+  const T = window.dachaThm = { prof: false, last: {},
+    mode() { try { return localStorage.getItem(K) || "auto"; } catch { return "auto"; } },
+    sys() { if (tg?.initData && tg.colorScheme) return tg.colorScheme === "dark"; return matchMedia("(prefers-color-scheme: dark)").matches; },
+    want() { const m = T.mode(); return m === "dark" || (m !== "light" && T.sys()); },
+    on() { return T.prof || T.want(); },
+    set(m) { try { localStorage.setItem(K, m); } catch {} T.apply(); },
+    bar(c) { const h = String(c || ""); if (!T.on() || !/^#[0-9a-f]{6}$/i.test(h)) return c; const n = parseInt(h.slice(1), 16); return ((n >> 16) * .3 + ((n >> 8) & 255) * .59 + (n & 255) * .11) > 90 ? D : c; },
+    apply(first) { const on = T.on(); let l = document.getElementById("darkCss"); if (on && !l) { if (first) document.write('<link rel="stylesheet" id="darkCss" href="dark.css?v=' + V + '">'); else { l = document.createElement("link"); l.rel = "stylesheet"; l.id = "darkCss"; l.href = "dark.css?v=" + V; document.getElementById("mainCss").after(l); } } else if (l) l.media = on ? "all" : "not all"; const was = R.classList.contains("dark"); R.classList.toggle("dark", on); if (!first && was !== on) setTimeout(() => dispatchEvent(new Event("dachathm")));
+      const m = document.querySelector('meta[name="theme-color"]'); if (m) { if (!T.mc) { T.mc = m.content; let d = Object.getOwnPropertyDescriptor(HTMLMetaElement.prototype, "content"); Object.defineProperty(m, "content", { get: () => T.mc, set: (c) => { T.mc = c; d.set.call(m, T.bar(c)); } }); } m.content = T.mc; }
+      for (const f in T.last) try { tg[f](T.last[f]); } catch {} } };
+  if (tg) for (const f of ["setHeaderColor", "setBackgroundColor", "setBottomBarColor"]) { const o = tg[f]; if (typeof o === "function") try { tg[f] = (c) => { T.last[f] = c; return o.call(tg, T.bar(c)); }; } catch {} }
+  T.apply(true); try { tg?.onEvent?.("themeChanged", () => T.apply()); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => T.apply()); } catch {}
+})();
+</script>

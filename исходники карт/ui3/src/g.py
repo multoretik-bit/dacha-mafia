@@ -26,6 +26,11 @@ with sync_playwright() as p:
     def pick():
         q("()=>document.querySelector('[data-gb=dacha]').click()"); w(700); sh("choose"); q("()=>[...document.querySelectorAll('.dc-l button')].find(x=>/Бали/.test(x.innerText)).click()"); w(3200); ready(); w(700); sh("bali"); ok("мафии Пхукета нет",q("()=>!/Мафия/.test(document.querySelector('.gb-row').innerText)&&/Батур/.test(document.querySelector('.gb-row').innerText)"),q("()=>document.querySelector('.gb-row').innerText.slice(0,200)")); ok("запомнилась",q("()=>window.DSET?.join()")=="bali"); print(q("()=>[__t.GB.map.getZoom(),__t.GB.map.getCenter().lng]"))
         q("()=>__t.dchSet('phuket')"); w(3200); ready(); w(700); sh("phuket"); q("()=>document.querySelector('[data-gb=far]').click()"); w(2200); sh("far")
+    def dachas():   # на главной выбрана дача — карта сразу открывается на ней
+        G={"phuket":(98.35,7.88),"danang":(108.2,16.05),"bali":(115.2,-8.6),"moscow":(37.6,55.75),"spb":(30.3,59.9)}
+        for k in ("danang","moscow","spb","bali","phuket","danang"):
+            q("()=>__t.go('hub')"); w(500); q("k=>__t.dchSet(k)",k); w(700); q("()=>__t.go('map')"); w(1500); ready(); w(1200)
+            c=q("()=>{const c=__t.GB.map.getCenter();return[c.lng,c.lat,__t.GB.map.getZoom()]}"); x,y=G[k]; ok("карта: "+k,abs(c[0]-x)<1.2 and abs(c[1]-y)<1.2 and c[2]>7,str(c)); sh("d_"+k)
     def club(): q("()=>__t.go('map')"); ready(); w(1500); ok("пять дач",q("()=>[...__t.GB.N.keys()].filter(k=>/^d\\|/.test(k)).length")==5,q("()=>[...__t.GB.N.keys()].join(' ')")); q("()=>document.querySelectorAll('.gb-p.club')[2].click()"); w(3000); sh("club"); q("()=>document.querySelector('.gb-c.ppl').click()"); w(700); ok("плитка дачников",q("()=>!!document.querySelector('.pl-sh')")); rm(); q("()=>__t.socMapGo({people:1})"); w(1500); sh("ppl"); rm()
     def online(): q("()=>{const r=document.querySelector('.gb-row'),c=[...r.children].find(x=>/зомби/.test(x.innerText));r.scrollTo({left:c.offsetLeft-14,behavior:'smooth'})}"); w(3000); sh("online")
     def last(): q("()=>{const r=document.querySelector('.gb-row');r.scrollTo({left:r.scrollWidth})}"); w(900); sh("last")
@@ -51,7 +56,7 @@ with sync_playwright() as p:
         q("()=>__t.go('map')"); ready(); print(q("()=>{const r=document.querySelector('.gb-row');r.style.alignItems='flex-start';const o=[...r.children].map(c=>[c.offsetHeight,c.innerText.slice(0,30).replace(/\\n/g,' ')]);r.style.alignItems='';return o}")); L=q("()=>document.querySelector('.gb-row').children.length"); im=[]
         for i in range(L-1): q("(i)=>{const r=document.querySelector('.gb-row');r.style.scrollSnapType='none';r.scrollLeft=r.children[i].offsetLeft-14}",i); w(250); f=f"{SP}/_card{i}.png"; el=pg.query_selector_all('.gb-c')[i].screenshot(path=f); im.append(Image.open(f).convert("RGB"))
         W0=im[0].width; c=3; hh=max(i.height for i in im); s=Image.new("RGB",(c*(W0+10),-(-len(im)//c)*(hh+10)),"#777"); [s.paste(m,((i%c)*(W0+10),(i//c)*(hh+10))) for i,m in enumerate(im)]; s.save(f"{SP}/g_{T}_cards.png")
-    for n,f in [("cards",cards),("mode",mode),("cpu",cpu),("drop",drop),("join",join),("calm",calm),("nogl",nogl),("bad",bad),("twice",twice),("planet",planet),("spin",spin),("pick",pick),("online",online),("last",last),("zoom",zoom),("club",club),("pt",pt),("togo",togo)]:
+    for n,f in [("cards",cards),("mode",mode),("cpu",cpu),("drop",drop),("join",join),("calm",calm),("nogl",nogl),("bad",bad),("twice",twice),("planet",planet),("spin",spin),("pick",pick),("online",online),("last",last),("zoom",zoom),("club",club),("pt",pt),("togo",togo),("dachas",dachas)]:
         if (only and n not in only) or (not only and n in('nogl','bad','twice','cards')): continue
         try: f()
         except Exception as e: print("FAIL",n,str(e)[:300].replace("\n"," "))

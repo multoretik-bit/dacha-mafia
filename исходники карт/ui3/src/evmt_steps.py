@@ -1,0 +1,65 @@
+def make():
+    q("()=>{localStorage.removeItem('dachaEvDraft');__t.evMake()}"); w(900); sh("ideas"); c("[data-evk='idea:1']"); w(700); sh("look")
+    ok("поставила идея", q("()=>document.querySelector('.evk .evp-t').textContent")=="Шашлык у моря")
+    a=q("()=>document.querySelector('.evk .evp').getAttribute('style')"); c("[data-evk='c:violet']"); w(100); ok("цвет",a!=q("()=>document.querySelector('.evk .evp').getAttribute('style')"))
+    c("[data-evk='p:star']"); pg.locator("[data-evk='s:beach']").scroll_into_view_if_needed(); w(100); c("[data-evk='s:beach']"); w(500); sh("pic1"); ok("наклейка добавилась к шашлыку",q("()=>document.querySelectorAll('.evk .evp [data-st]').length")==2)
+    c("[data-evk='s:boat']"); w(450); c("[data-evk='s:surf']"); w(450); sh("pic3")
+    bx=pg.locator(".evk .evp [data-st='2']").bounding_box(); x=bx['x']+bx['width']/2; y=bx['y']+bx['height']/2
+    pg.mouse.move(x,y); pg.mouse.down(); pg.mouse.move(x+20,y+20,steps=3); pg.mouse.move(x+60,y+46,steps=5); w(60); sh("drag"); pg.mouse.up(); w(100)
+    b2=pg.locator(".evk .evp [data-st='2']").bounding_box(); ok("картинка сдвинулась",abs(b2['x']-bx['x'])>30,(bx,b2))
+    h=pg.locator(".evk-sel [data-hd]").bounding_box(); x=h['x']+22;y=h['y']+22; pg.mouse.move(x,y); pg.mouse.down(); pg.mouse.move(x+18,y+30,steps=6); pg.mouse.up(); w(100); b3=pg.locator(".evk .evp [data-st='2']").bounding_box(); ok("картинка выросла",b3['width']>b2['width'],(b2,b3)); sh("scaled")
+    c(".evk-sel [data-evk=rm]"); w(100); ok("убрать",q("()=>document.querySelectorAll('.evk .evp [data-st]').length")==3)
+    n=q("()=>document.querySelector('.evk .evp').className"); c("[data-evk=lay]"); w(300); ok("макет",n!=q("()=>document.querySelector('.evk .evp').className")); sh("lay")
+    pg.set_input_files  # своя картинка
+    with pg.expect_file_chooser() as fc: c("[data-evk=photo]")
+    fc.value.set_files(SP+"/t_alpha.png"); w(900); sh("own")
+    c("[data-evk=dice]"); w(700); sh("dice")
+    t=pg.locator(".evk .evp-t"); t.click(); w(200); pg.keyboard.press("Control+A"); pg.keyboard.type("Закат на Януе"); w(100); sh("title"); pg.keyboard.press("Enter"); w(200)
+    ok("название",q("()=>document.querySelector('.evk .evp-t').textContent")=="Закат на Януе")
+    c(".evk .evp-w"); w(400); sh("when"); pg.locator(".evk-row.days button").nth(3).click(); w(100); pg.locator("[data-wh=h] [data-w='17']").click(); w(700); c("[data-evk='t:17:30']"); w(700); ok("время на афише","17:30" in q("()=>document.querySelector('.evk .evp-w').textContent"),q("()=>document.querySelector('.evk .evp-w').textContent"))
+    tab("where"); w(500); sh("where"); c("[data-evk='on:1']"); w(300); sh("online"); c("[data-evk='ok:table']"); w(150); sh("table"); c("[data-evk='om:chess']"); w(100); c("[data-evk='ok:link']"); w(100); sh("link"); c("[data-evk='on:0']"); w(150)
+    c("[data-evk=planet]"); w(200); w(900); pg.locator(".gb-pick input").fill("Куи Нуй") if 0 else pg.locator(".gb-pick input").fill("Денпасар"); w(1200); sh("rplan"); pg.locator(".gb-pick [data-p]").first.click(); w(2500); pg.locator(".gb-pick [data-ok]").click(); w(600); sh("where2"); ok("место на афише","Бали" in q("()=>document.querySelector('.evk .evp-a').textContent"))
+    tab("when"); ok("пояс","Пхукете" in q("()=>document.querySelector('.evk-tz').textContent")); sh("tz")
+    tab("more"); sh("more"); c("[data-evk='pr:200']"); w(80); c("[data-evk='inc:cap']"); c("[data-evk='inc:min']"); pg.locator(".evk-ad input").fill("Гриль"); c(".evk-ad button"); w(120); c(".evk-c.sg button >> nth=0"); w(100); pg.fill("[data-f=chat]","@dacha"); pg.fill("[data-f=de]","Берём пледы и едем смотреть закат"); w(500); sh("more2")
+    ok("черновик",q("()=>!!localStorage.getItem('dachaEvDraft')")); c("[data-evk=fin]"); w(500); sh("fin")
+    c("[data-evk='send:all']"); w(300); sh("confirm"); pg.locator(".choices button >> nth=0").click(); w(650); sh("joy"); w(2600); sh("made")
+    P=q("()=>window.PUT.map(x=>x)"); ok("создание одно",len(P)==1,len(P)); L=P[0]["p"]; print(json.dumps(L,ensure_ascii=False)); print(q("()=>JSON.stringify([INV,window.UPL])"))
+    ok("черновика нет",q("()=>!localStorage.getItem('dachaEvDraft')")); ok("страница нового",q("()=>document.querySelector('.evo .evo-pg[data-id=cNEW] .evp-t')?.textContent")=="Закат на Януе")
+def page():
+    ev("c3"); w(900); sh("p_c3"); c(".evo-pg[data-id=c3] [data-evm=all]"); w(200); sh("p_all"); c(".evo-pg[data-id=c3] [data-evm='take:0']"); w(400); ok("взять",q("()=>TAKE.length==1&&TAKE[0].p_on")); sh("p_take"); c(".evo-pg[data-id=c3] [data-evm='give:0']"); w(300); ok("отдать",q("()=>TAKE.length==2&&!TAKE[1].p_on"))
+    q("()=>{const e=document.querySelector('.evo-pg[data-id=c3]'),r=e.querySelector('.evo-r');e.scrollTop=9999;r.scrollTop=9999}"); w(200); sh("p_c3b")
+    n=q("()=>document.querySelectorAll('.evo-pg').length"); q("()=>{const t=document.querySelector('.evo-tr');t.scrollTo({left:t.clientWidth*3,behavior:'instant'})}"); w(500); sh("p_next"); q("()=>{const t=document.querySelector('.evo-tr');t.scrollTo({left:1e6,behavior:'instant'})}"); w(500); sh("p_last"); print("страниц",n)
+    ev("c8"); w(700); sh("p_c8"); c(".evo-pg[data-id=c8] [data-wjoin]"); w(900); ok("запись",q("()=>!!document.querySelector('.evo-pg[data-id=c8] .evo-in')")); sh("p_c8in"); c(".evo-pg[data-id=c8] [data-wleave]"); w(300); pg.locator(".choices button >> nth=0").click(); w(1200); ok("отмена",q("()=>!document.querySelector('.evo-pg[data-id=c8] .evo-in')"))
+    for i in ("c4","c5","c9","c10","c6"): ev(i); w(700); sh("p_"+i)
+    q("()=>__t.evOpen({kind:'mafia',id:'m1'})"); w(700); sh("p_maf"); q("()=>__t.evOpen({kind:'volley',id:'s0'})"); w(700); sh("p_vol"); ev("nope"); w(1200); sh("p_none")
+def edit():
+    q("()=>{const e=__t.ce.list.find(x=>x.id=='c3');__t.evMake({edit:e})}"); w(900); sh("edit"); t=pg.locator(".evk .evp-t"); t.click(); pg.keyboard.press("Control+End"); pg.keyboard.type(" 2"); pg.keyboard.press("Enter"); n=q("()=>PUT.length"); c("[data-evk='send:save']"); w(1500); P=q("()=>PUT[PUT.length-1]"); ok("правка",q("()=>PUT.length")==n+1 and P["p_id"]=="c3" and P["p"]["title"].endswith(" 2") and P["p"]["cap"]==8 and len(P["p"]["need"])==4 and P["p"]["look"]=={"c":"night","p":"star","s":"cinema","f":"base"},P); ok("закрылся",q("()=>!document.querySelector('.evk')"))
+def role():
+    q("()=>{localStorage.removeItem('dachaEvDraft');__t.setGrant(false);__t.evMake({online:{k:'world',m:'cocos'}})}"); w(800); sh("r_world"); c("[data-evk=fin]"); w(400); sh("r_fin"); n=q("()=>PUT.length"); pg.locator("[data-evk='send:check']").dblclick(); w(3300); ok("один раз",q("()=>PUT.length")==n+1); ok("на проверку",q("()=>INV.some(x=>x.action=='cevent_submitted')&&!INV.slice(-1).some(x=>x.action=='cevent_decide')")); sh("r_made"); q("()=>__t.setGrant(true)")
+def errsx():
+    q("()=>{localStorage.removeItem('dachaEvDraft');__t.evMake()}"); w(800); c("[data-evk='idea:-1']"); w(500); sh("e_empty"); pg.keyboard.press("Enter"); w(400); c("[data-evk=fin]"); w(400); sh("e_title"); pg.keyboard.type("Прогулка"); pg.keyboard.press("Enter"); w(200)
+    q("()=>{window.PUTERR='check: ссылка на онлайн-встречу выглядит неправильно'}"); tab("where"); c("[data-evk='on:1']"); w(100); c("[data-evk='ok:link']"); w(100); c("[data-evk=fin]"); w(400); sh("e_link"); pg.fill("[data-f=url]","meet.google.com/abc"); c("[data-evk=fin]"); w(400); c("[data-evk='send:quiet']"); w(700); sh("e_srv"); ok("ошибка у поля",q("()=>/нлайн/.test(document.querySelector('.evk-er')?.textContent||'')"))
+    c(".evk [data-close]"); w(300); sh("e_leave"); pg.locator(".choices button >> nth=0").click(); w(500); q("()=>__t.evMake()"); w(800); sh("e_draft"); c("[data-evk=draft]"); w(500); ok("черновик вернулся",q("()=>document.querySelector('.evk .evp-t').textContent.trim()")=="Прогулка")
+def hard():
+    from PIL import Image
+    Image.new("RGB",(700,1200),"#1b8f6a").save(SP+"/t_tall.jpg"); Image.new("RGB",(1200,1500),"#c65a2b").save(SP+"/t_bg.jpg")
+    q("()=>{localStorage.removeItem('dachaEvDraft');__t.evMake()}"); w(700); c("[data-evk='idea:0']"); w(500)
+    for k in ("surf","mask","camp","trip","scoot"): pg.locator(f"[data-evk='s:{k}']").scroll_into_view_if_needed(); c(f"[data-evk='s:{k}']"); w(120)
+    w(400); ok("шесть картинок",q("()=>document.querySelectorAll('.evk .evp [data-st]').length")==6); sh("h_six"); c("[data-evk=lay]"); w(350); sh("h_six2"); c("[data-evk=lay]"); w(350)
+    for i in range(4):
+        c(".evk-sel [data-evk=rm]"); w(150)
+        if i<3: pg.locator("[data-evk^='s:'][aria-pressed=true]").last.scroll_into_view_if_needed(); pg.locator("[data-evk^='s:'][aria-pressed=true]").last.click(); w(150)
+    n=q("()=>document.querySelectorAll('.evk .evp [data-st]').length"); ok("убрали четыре",n==2,n)
+    q("()=>{document.querySelector('.evk-body').scrollTop=0}")
+    with pg.expect_file_chooser() as fc: c("[data-evk=photo]")
+    fc.value.set_files(SP+"/t_tall.jpg"); w(900); sh("h_tall")
+    b=pg.locator(".evk .evp [data-st='2']").bounding_box(); x=b['x']+b['width']/2; y=b['y']+b['height']/2; pg.mouse.move(x,y); pg.mouse.down(); pg.mouse.move(x+30,y,steps=3); pg.mouse.move(W-6,y+20,steps=6); pg.mouse.up(); w(200); sh("h_edge")
+    ok("ручка на экране",q("()=>{const r=document.querySelector('.evk-sel [data-hd]').getBoundingClientRect(),x=r.x+22,y=r.y+22;return x>0&&x<innerWidth&&document.elementFromPoint(x,y)?.closest('[data-hd]')!=null}")); q("()=>{document.querySelector('.evk-body').scrollTop=0}")
+    with pg.expect_file_chooser() as fc: c("[data-evk=photobg]")
+    fc.value.set_files(SP+"/t_bg.jpg"); w(900); sh("h_bg")
+    r=pg.locator(".evk .evp").bounding_box(); pg.mouse.move(r['x']+20,r['y']+r['height']*.62); pg.mouse.down(); pg.mouse.move(r['x']+110,r['y']+r['height']*.62,steps=6); pg.mouse.up(); w(400); c("[data-evk=dice]"); w(300); ok("фото фона цело",q("()=>!!document.querySelector('.evk .evp-i')")); n=q("()=>PUT.length"); c("[data-evk=fin]"); w(350); q("()=>{const b=document.querySelector('[data-evk=\"send:quiet\"]');b.click();b.click();b.click()}"); w(3400); ok("тройное нажатие — один ивент",q("()=>PUT.length")==n+1); sh("h_made")
+def names():
+    q("""()=>{const X=`<img src=x onerror=window.XSS=1>"'`;const L=__t.ce.list,e=L.find(x=>x.id=='c3');const P=__t.people?.()||null;e.title='Гонка '+X;e.place=X;e.description=X+' https://ya.ru/"onmouseover=XSS=2';e.links=[{label:X,url:'javascript:window.XSS=3'}];
+      e.csignups.forEach((s,i)=>{s.profiles={id:s.user_id,nick:['АлександраВладимировна','Константин Константинопольский','Max',X,'Дениска','Соня','Лёша'][i%7]}});SX.ev.c3.need=[X,'Плед'];__t.EVW.ev.c3.need=[X,'Плед'];__t.EVW.ev.c3.city=X;}"""); ev("c3"); w(900); sh("x_page"); c(".evo-pg[data-id=c3] [data-evm=all]"); w(200); c(".evo-pg[data-id=c3] [data-evm=rms]"); w(200); q("()=>{const e=document.querySelector('.evo-pg[data-id=c3]');e.scrollTop=360}"); w(300); sh("x_all"); q("()=>{const e=document.querySelector('.evo-pg[data-id=c3]');e.scrollTop=9999}"); w(300); sh("x_end"); q("()=>{const t=document.querySelector('.evo-tr');t.scrollTo({left:t.clientWidth*2,behavior:'instant'})}"); w(400); sh("x_next"); q("()=>{document.querySelectorAll('.evo').forEach(x=>x.remove());__t.evMake({edit:__t.ce.list.find(x=>x.id=='c3')})}"); w(700); tab("where"); sh("x_where"); tab("more"); w(200); ok("чужой код не сработал",q("()=>window.XSS===undefined"),q("()=>window.XSS"))
+    ok("многоточий нет",q("()=>[...document.querySelectorAll('.evm-full *')].filter(e=>getComputedStyle(e).textOverflow=='ellipsis'&&e.scrollWidth>e.clientWidth&&getComputedStyle(e).overflowX!='visible').length")==0,q("()=>[...document.querySelectorAll('.evm-full *')].filter(e=>getComputedStyle(e).textOverflow=='ellipsis'&&e.scrollWidth>e.clientWidth).map(e=>e.className+':'+e.textContent.slice(0,40))"))
+for n,f in [("make",make),("page",page),("edit",edit),("role",role),("errs",errsx),("hard",hard),("names",names)]: step(n,f)

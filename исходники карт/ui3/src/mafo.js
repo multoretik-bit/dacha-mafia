@@ -198,9 +198,9 @@
   /* ---------- страница мафии ---------- */
   const moHome = () => {
     const box = $("homeEvent"), e = ev.list.find((x) => x.status === "open" && (x.day >= bkkToday() || stillOn(x))), rk = rksOf(me.id, "mafia"), lv = canHost() && S.on.gameId, mine = my.seat; if (!RKS.d && !MO.rk) { MO.rk = 1; rksLoad().then(() => { if (S.view === "home") drawHomeEvent(); }).catch(() => {}); }
-    if (!box._mo) { box._mo = 1; box.addEventListener("click", moHomeClick); }
+    lvsLoad().catch(() => {}); if (!box._mo) { box._mo = 1; box.addEventListener("click", moHomeClick); }
     const hosts = e ? (e.hosts || []) : [], L = e ? e.signups || [] : [], n = heads(L), by = hosts.map((q) => esc((q.profiles || personOf(q.user_id)).nick || "")).filter(Boolean).join(" и "), P = (q) => ({ ...personOf(q.user_id), ...(q.profiles || {}), id: q.user_id });
-    const tile = (q, h) => pTile(P(q), { r: rksOf(q.user_id, "mafia")?.r, sub: h ? "Ведёт" : +q.plus ? `и ещё ${q.plus}` : "", attr: `data-moh="p:${q.user_id}"` });
+    const tile = (q, h) => pTile(P(q), { lv: 1, sub: h ? "Ведёт" : +q.plus ? `и ещё ${q.plus}` : "", attr: `data-moh="p:${q.user_id}"` });
     const h = `<div class="mo-top day">${moHead("Мафия")}</div>
       ${lv || mine ? `<button class="mo-hc${lv ? "" : " b"}" type="button" data-moh="${lv ? "host" : "card"}">${stk("cards")}<span><b>${lv ? "Твоя игра идёт" : mine.seen_at ? "Игра идёт" : "Пришла твоя карта"}</b><small>${lv ? "Вернуться к столу" : `Твоё место ${mine.seat}`}</small></span>${moI("go")}</button>` : ""}
       ${e ? `<article class="mo-ev" data-ev="${e.id}">${evPoster({ kind: "mafia", e, day: e.day, time: hm(e.start_time) }, "wide")}<div class="mo-in">${by ? `<span>Ведёт ${by}</span>` : ""}${e.gather_time ? `<span>Сбор в ${hm(e.gather_time)}</span>` : ""}<span>${+e.price ? `${e.price} ฿` : "Бесплатно"}</span>${placeChip(e)}</div>${e.note ? `<p class="mo-p">${esc(e.note)}</p>` : ""}${u3Acts("mafia", e, { join: "data-join", leave: "data-wleave", lead: canHost() })}</article>` : `<article class="mo-ev e">${stk("mafia")}<b>Дат пока нет</b><p class="mo-p">Как только ведущий назначит игру, она появится здесь</p></article>`}

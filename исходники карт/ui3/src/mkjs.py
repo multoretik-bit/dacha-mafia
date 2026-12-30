@@ -126,5 +126,10 @@ for a,b in [
  ('u3T("lab", "flask", "Тест игр", "Боты и вход новичка") : ""}','u3T("lab", "flask", "Тест игр", "Боты и вход новичка") + u3T("soc", "home", socOn() ? "Прежняя Дача" : "Новая Дача", socOn() ? "Посмотреть, как у всех" : "Лента и режимы, видишь только ты") : ""}'),
  ('if (card.nextElementSibling !== el) card.after(el);\n    const plans','{ const an = (socOn() && $("sqPage")) || card; if (an.nextElementSibling !== el) an.after(el); }\n    const plans'),
  ('${u3T("lvl", "star", "Мой уровень", "Как он растёт")}${u3T("pass"','${socOn() ? "" : u3T("lvl", "star", "Мой уровень", "Как он растёт")}${u3T("pass"'),
+ # 30.12 под ачивками ничего нет и на своей страничке: планы на главной, ведущему блок «Ведущим», запросы в уведомлениях
+ ('if (!u3On() || !me || id !== me.id) { el?.remove(); return; }','if (!u3On() || socOn() || !me || id !== me.id) { el?.remove(); return; }'),
+ # 30.12 «Запросы» живут в уведомлениях, а не в магазине
+ ('["4", canGrant ? REQN : 0]','["4", canGrant && !socOn() ? REQN : 0]'),
+ ('socOn() && ["plans", "home", "player",','socOn() && ["requests", "plans", "home", "player",'),
 ]: r(a,b)
 io.open("ui3.js","w",encoding="utf-8",newline="\n").write(s); print(len(s))

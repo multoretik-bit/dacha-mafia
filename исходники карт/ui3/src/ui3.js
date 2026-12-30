@@ -13,7 +13,7 @@
       : /волейбол/.test(t) ? "volley" : /футбол/.test(t) ? "foot" : /бильярд/.test(t) ? "pool" : "pack"; };
   function u2Tabs() { return socOn() ? SOC_TABS : u3On() ? U3_TABS : U2_TABS; }
   const U3_ROOT = ["hub", "plans", "online", "crew", "ratings", "map", "wld", "rank", "shop"];
-  const u3Tab = (v) => (socOn() && v === "profile" ? -1 : socOn() && ["rank", "ratings", "people", "month", "sportrate"].includes(v) ? 3 : v === "shop" ? 4 : v === "map" ? 1 : v === "wld" ? 2 : socOn() && ["plans", "home", "player", "sport", "sportorg", "sportlist", "cevent", "events", "deck", "tree", "fm", "crew"].includes(v) ? 0 : ["hub", "inbox"].includes(v) ? 0 : ["plans", "home", "player", "sport", "sportorg", "sportlist", "sportrate", "cevent", "events", "deck"].includes(v) ? 1 : v === "online" ? 2
+  const u3Tab = (v) => (socOn() && v === "profile" ? -1 : socOn() && ["rank", "ratings", "people", "month", "sportrate"].includes(v) ? 3 : v === "shop" ? 4 : v === "map" ? 1 : v === "wld" ? 2 : socOn() && ["requests", "plans", "home", "player", "sport", "sportorg", "sportlist", "cevent", "events", "deck", "tree", "fm", "crew"].includes(v) ? 0 : ["hub", "inbox"].includes(v) ? 0 : ["plans", "home", "player", "sport", "sportorg", "sportlist", "sportrate", "cevent", "events", "deck"].includes(v) ? 1 : v === "online" ? 2
     : ["crew", "ratings", "people", "month"].includes(v) || (v === "profile" && profileId !== me?.id) ? 3 : 4);
   const u3IsRoot = (v) => U3_ROOT.includes(v) || (v === "profile" && profileId === me?.id);
   const u3Move = (view) => { const U = ui2St(), R = document.documentElement, i = u3Tab(view), root = u3IsRoot(view), was = U.u3;
@@ -48,7 +48,7 @@
   // значки на вкладках: где ждут моего хода; у владельца — новые запросы
   const u3Wait = () => (me ? W.games.filter((g) => gInv(g) || (g.status === "active" && (g.turn === me.id || seaMustPlace(g)))) : []);
   const u3Badges = () => { if (!u3On()) return; const bar = document.getElementById("ui2Tab"); if (!bar) return;
-    [["2", u3Wait().length], ["4", canGrant ? REQN : 0]].forEach(([t, n]) => { const b = bar.querySelector(`[data-t="${t}"]`); let em = b.querySelector("em"); if (!em) { em = document.createElement("em"); b.append(em); } em.hidden = !n; em.textContent = n > 9 ? "9+" : n; });
+    [["2", u3Wait().length], ["4", canGrant && !socOn() ? REQN : 0]].forEach(([t, n]) => { const b = bar.querySelector(`[data-t="${t}"]`); let em = b.querySelector("em"); if (!em) { em = document.createElement("em"); b.append(em); } em.hidden = !n; em.textContent = n > 9 ? "9+" : n; });
     u3Turn(); };
   const u3Turn = () => { let el = $("u3Turn"); if (!u3On()) { el?.remove(); return; }
     if (!el) { el = document.createElement("div"); el.id = "u3Turn"; $("hubActs").after(el); el.onclick = (e) => { const b = e.target.closest("[data-g]"); if (b) { haptic("tap"); go("game", b.dataset.g); } else if (e.target.closest("button")) { haptic("tap"); go("online"); } }; }
@@ -161,17 +161,17 @@
   // «Я»: мои планы, инструменты ведущего и остальное — подписанными строками
   const u3T = (a, s, t, d, n = 0, cls = "") => `<button class="u3-t ${cls}" type="button" data-u3="${a}">${stk(s)}<b>${t}</b><small>${d}</small>${n ? `<i class="mk-n">${n > 9 ? "9+" : n}</i>` : ""}</button>`;
   const u3Me = (id) => { try { sqPage(id); } catch {}
-    let el = $("u3Me"); if (!u3On() || !me || id !== me.id) { el?.remove(); return; }
+    let el = $("u3Me"); if (!u3On() || socOn() || !me || id !== me.id) { el?.remove(); return; }
     if (!el) { el = document.createElement("div"); el.id = "u3Me"; el.onclick = (e) => { const b = e.target.closest("[data-u3]"); if (!b) return evCardClick(e); haptic("tap"); const [a, x] = b.dataset.u3.split(":");
         if (a === "go") return go(x); if (a === "org") return x === "bunker" ? go("shron", "host") : go("sportorg", x); if (a === "pass") return dxPassOpen(me.id); if (a === "soc") return socToggle(); if (a === "make") return openMake(); if (a === "lab") return openLab(); if (a === "lvl") return ui2LvlInfo(); }; }
-    const card = document.querySelector("#vProfile .prof-card"); if (card.nextElementSibling !== el) card.after(el);
+    const card = document.querySelector("#vProfile .prof-card"); { const an = (socOn() && $("sqPage")) || card; if (an.nextElementSibling !== el) an.after(el); }
     const plans = ev.loaded && sp.loaded ? weekAll(0, 30).filter((x) => (x.kind === "community" ? ceMine(x.e, x.day) : isMine(x.e))) : null;
     const sport = Object.keys(SPORTS).filter((k) => isSportHost(k)), maf = canHost();
     const host = !isAnyHost() ? "" : `<section><h2 class="hs-h">Ведущему</h2><div class="u3-ts${maf ? "" : " one"}">
       ${maf ? u3T("go:host", "cards", "Раздать карты", "Собрать стол и вести мафию", 0, "main") + u3T("go:events", "list", "Запись и оплата", "Кто идёт и кто заплатил") : ""}${u3T("make", "horn", "Создать игру", "Дата и анонс в боте")}
       ${canGrant ? u3T("go:requests", "mail", "Запросы", REQN ? `Ждут ответа: ${REQN}` : "Новых нет", REQN) + u3T("lab", "flask", "Тест игр", "Боты и вход новичка") + u3T("soc", "home", socOn() ? "Прежняя Дача" : "Новая Дача", socOn() ? "Посмотреть, как у всех" : "Лента и режимы, видишь только ты") : ""}</div>
       ${sport.length ? `<div class="u3-sp"><small>Итоги дня и расписание</small><div>${sport.map((k) => `<button type="button" data-u3="org:${k}">${stk(k)}${meta(k).name}</button>`).join("")}</div></div>` : ""}</section>`;
-    const more = `<section><h2 class="hs-h">Ещё</h2><div class="u3-ts one">${u3T("lvl", "star", "Мой уровень", "Как он растёт")}${u3T("pass", "pass", "Паспорт дачника", "Игры, победы, дачи")}${u3T("go:fm", "vinyl", "DACHA FM", "Музыка и подкасты дачников")}</div></section>`;
+    const more = `<section><h2 class="hs-h">Ещё</h2><div class="u3-ts one">${socOn() ? "" : u3T("lvl", "star", "Мой уровень", "Как он растёт")}${u3T("pass", "pass", "Паспорт дачника", "Игры, победы, дачи")}${u3T("go:fm", "vinyl", "DACHA FM", "Музыка и подкасты дачников")}</div></section>`;
     const h = `<section><h2 class="hs-h">Мои планы</h2>${plans == null ? `<div class="wk-load" aria-label="Загружаю"></div>` : plans.length ? u3Sched(plans.slice(0, 4)) : `<div class="u3-none">${stk("ticket")}<b>Планов пока нет</b><p>Выбери игру или встречу и нажми «Я буду»</p><button class="u3-all blue" type="button" data-u3="go:plans">Выбрать ивент</button></div>`}</section>${host}${more}`;
     if (el.dataset.h !== h) { el.innerHTML = h; el.dataset.h = h; }
     if (plans == null && !el.dataset.l) { el.dataset.l = "1"; u3Load(); }

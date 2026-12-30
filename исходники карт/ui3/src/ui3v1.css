@@ -1,0 +1,91 @@
+/* ========== 22.12 UI3: пересборка приложения в стиле логотипа (золото, ромбы, наклейки с синим контуром). Пока только у владельца: html.ui3 ========== */
+#u3Seg, .u3-kinds, .u3-games, #u3Me, #u3Turn { box-sizing: border-box; }
+html.ui3 { --o: #0B1B4D; --stk: 0 4px 0 #0B1B4D; --u3-dia: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 3 53 28 28 53 3 28z' fill='%23fff' opacity='.17'/%3E%3C/svg%3E"); }
+/* шапка: одно золото на всех экранах; только сама игра, стол и бункер остаются со своим фоном */
+html.ui3:not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]):not([data-v="fmplayer"]) { --sky1: #FFC533 !important; --sky2: #FFC533 !important; --sky-ink: #0B1B4D !important; }
+html.ui3:not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]) body:not(.pdark) .ground { background: var(--u3-dia) 50% 0 / 56px 56px, linear-gradient(180deg, #FFC533, #FBB21C) !important; }
+html.win.ui2.ui3:not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]) body:not(.pdark) .topbar { background: url(win/lights.svg) 50% -4px / 120px 26px repeat-x, var(--u3-dia) 50% 0 / 56px 56px, #FFC533 !important; }
+html.ui3:not(.win):not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]) body:not(.pdark) .topbar { background: var(--u3-dia) 50% 0 / 56px 56px, #FFC533 !important; }
+html.ui3:not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]) body:not(.pdark) .top-title { color: #0B1B4D !important; }
+html.ui3:not([data-v="hub"]) .ground > .w-snow { display: none !important; }
+html.ui3 .back-btn { border: 2.5px solid var(--o); box-shadow: 0 3px 0 var(--o) !important; }
+html.ui3 .back-btn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--o) !important; }
+html.ui3[data-v="plans"] .back-btn, html.ui3.u3-root .back-btn { display: none; }
+html.ui3[data-v="plans"] #meBtn { display: none; }
+/* главная */
+html.ui3[data-v="hub"]:not(.dx-away) .ground { background: var(--u3-dia) 50% 0 / 56px 56px, linear-gradient(180deg, #FFC533 0 46%, #FFD666 74%, #F3F5FA 95%) !important; }
+html.ui3 #vHub > .sec-title, html.ui3 #vHub > #hubCev, html.ui3 #vHub > #hubGames, html.ui3 #goFmMini { display: none !important; }
+html.ui3:not(.dx-away) .dx-pg { color: #0B1B4D; } html.ui3:not(.dx-away) .dx-sl.cur .dx-hello { color: #0B1B4D; text-shadow: none; }
+html.ui3 .hub-top .top-cap { border: 2.5px solid var(--o); box-shadow: 0 3px 0 var(--o); }
+html.ui3 #mkTop { display: none; } html.ui3.mk-on[data-v="plans"] .topbar #mkTop { display: inline-flex; border: 2.5px solid var(--o); box-shadow: 0 3px 0 var(--o); }
+html.ui3 #mkTop:active { transform: translateY(3px); box-shadow: none; }
+html.ui3 #mkTop .mk-n, html.ui3 #hubActs .mk-n, html.ui3 .mk2-more .mk-req, html.ui3 .mk2-more .mk-lab { display: none; }
+/* наклейки: контур и твёрдая тень у всего, что можно нажать или открыть целиком */
+html.ui3 .ha button, html.ui3 .u2r-tile, html.ui3 #vHome .mode, html.ui3 #vPlayer .mode, html.ui3 #vSport .mode { border: 2.5px solid var(--o); box-shadow: var(--stk); transition: transform .09s, box-shadow .09s; }
+html.ui3 #vHome .mode, html.ui3 #vPlayer .mode, html.ui3 #vSport .mode { border-radius: 26px; background: #fff; overflow: hidden; } html.ui3 .mode .ticket, html.ui3 .mode .ticket-in { filter: none; box-shadow: none; }
+html.ui3 .ha button:active, html.ui3 .u2r-tile:active, html.ui3 .mode:active { transform: translateY(4px); box-shadow: 0 0 0 var(--o); }
+html.ui3 .sr-l, html.ui3 .u2-set-list { border: 2.5px solid var(--o); box-shadow: none; }
+html.ui3 .sr .sr-go { background: #0A3BFF; color: #fff; }
+html.ui3 .topbar { min-height: 68px; box-sizing: border-box; } html.ui3 .topbar .top-title { font-size: 22px !important; } html.ui3:not(.u3-root) .topbar .top-title { font-size: 20px !important; }
+html.ui3 .wk-ic.u3 svg { width: 28px; height: 28px; color: #fff; }
+html.ui3 #vHub .wk { box-shadow: none !important; }
+html.ui3 .hs-h { font-size: 21px; } html.ui3 .hs-h + * { margin-top: 0; }
+.u3-all { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin-top: 12px; border: 2.5px solid #0B1B4D; border-radius: 99px; background: #fff; color: #0B1B4D; font: 800 15px/1 var(--f-body); box-shadow: 0 3px 0 #0B1B4D; transition: transform .09s, box-shadow .09s; }
+.u3-all:active { transform: translateY(3px); box-shadow: 0 0 0 #0B1B4D; } .u3-all.blue { background: #0A3BFF; color: #fff; }
+.u3-all svg { width: 19px; height: 19px; }
+#u3Turn { display: grid; gap: 8px; } #u3Turn[hidden] { display: none; }
+.u3-turn { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 9px 14px 9px 10px; border: 2.5px solid #0B1B4D; border-radius: 22px; background: #0A3BFF; color: #fff; text-align: left; box-shadow: 0 4px 0 #0B1B4D; }
+.u3-turn:active { transform: translateY(4px); box-shadow: 0 0 0 #0B1B4D; } .u3-turn .u2-emb { width: 42px; height: 42px; flex: none; } .u3-turn span { flex: 1; min-width: 0; display: grid; gap: 3px; } .u3-turn b { font: 800 16px/1.15 var(--f-body); } .u3-turn small { font: 600 13px/1.2 var(--f-body); opacity: .85; } .u3-turn > svg:last-child { width: 20px; height: 20px; flex: none; }
+/* нижняя панель */
+html.ui3 .u2-tab { border: 2.5px solid #fff; box-shadow: 0 10px 22px -12px rgba(11,27,77,.8); background: #0B1B4D; height: 68px; }
+html.ui3 .u2-tab button { font-size: 11px; color: #C3CEF2; } html.ui3 .u2-tab button[aria-current="page"] { color: #0B1B4D; }
+.u2-tab em.y { background: #FFC533; color: #0B1B4D; }
+/* Ивенты */
+#vPlans { gap: 18px; }
+.u3-kinds { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.u3-kinds button { display: grid; justify-items: center; gap: 7px; min-width: 0; padding: 0; border: 0; background: none; color: #0B1B4D; font: 800 11.5px/1 var(--f-body); letter-spacing: -.02em; }
+.u3-kinds i { box-sizing: border-box; display: grid; place-items: center; width: 100%; max-width: 72px; aspect-ratio: 1; border: 2.5px solid #0B1B4D; border-radius: 20px; background: var(--gc); color: #fff; box-shadow: 0 4px 0 #0B1B4D; transition: transform .09s, box-shadow .09s; }
+.u3-kinds button:active i { transform: translateY(4px); box-shadow: 0 0 0 #0B1B4D; } .u3-kinds svg { width: 56%; height: 56%; }
+.u3-none { display: grid; justify-items: center; gap: 6px; padding: 24px 20px 22px; border: 2.5px solid #0B1B4D; border-radius: 24px; background: #fff; text-align: center; color: #0B1B4D; }
+.u3-none b { font: 800 18px/1.2 var(--f-display); } .u3-none p { margin: 0; max-width: 30ch; font: 600 14px/1.45 var(--f-body); color: #4E5A82; } .u3-none .u3-all { width: auto; padding: 0 22px; margin-top: 10px; }
+/* Игры */
+html.ui3 #hubOnline { display: flex; flex-direction: column; } html.ui3 #hubOnline > .w-gtiles { display: none !important; } html.ui3 #hubOnline > .ticket { order: -1; margin: 0 0 18px !important; } html.ui3 #hubOnline > .ticket .eyebrow { font: 800 19px/1.1 var(--f-display); letter-spacing: -.02em; text-transform: none; color: #0B1B4D; }
+.u3-games { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+.u3-g { position: relative; display: grid; align-content: end; aspect-ratio: 1.12; padding: 14px; border: 2.5px solid #0B1B4D; border-radius: 24px; background: #0A3BFF 88% 50% / cover no-repeat; color: #fff; text-align: left; overflow: hidden; box-shadow: 0 4px 0 #0B1B4D; transition: transform .09s, box-shadow .09s; }
+.u3-g:active { transform: translateY(4px); box-shadow: 0 0 0 #0B1B4D; } .u3-g::before { content: ""; position: absolute; inset: 38% 0 0; background: linear-gradient(0deg, rgba(4,12,60,.9), rgba(4,12,60,0)); }
+.u3-g b { position: relative; font: 800 17px/1.1 var(--f-display); letter-spacing: -.02em; } .u3-g small { position: relative; margin-top: 4px; font: 700 12.5px/1.2 var(--f-body); }
+.u3-g:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 2.3; }
+.u3-gs { display: grid; gap: 14px; } .u3-gs > div > .u2-btn { width: 100%; box-sizing: border-box; } .u3-gs-art { height: 132px; margin: -4px 0 0; border: 2.5px solid #0B1B4D; border-radius: 22px; background: center / cover no-repeat; } .u3-gs h2 { margin: 0; font: 800 24px/1.1 var(--f-display); letter-spacing: -.02em; color: #0B1B4D; } .u3-gs p { margin: -6px 0 0; font: 600 15px/1.45 var(--f-body); color: #4E5A82; }
+/* Дачники: три вкладки сверху */
+html.ui3 .crew-tabs { display: none !important; }
+#u3Seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin-bottom: 14px; border: 2.5px solid #0B1B4D; border-radius: 20px; background: #fff; }
+#u3Seg button { min-height: 42px; border-radius: 14px; color: #0B1B4D; font: 800 14.5px/1 var(--f-body); transition: background .16s, color .16s; } #u3Seg button[aria-selected="true"] { background: #0A3BFF; color: #fff; }
+/* Я */
+#u3Me { display: grid; gap: 22px; padding-top: 4px; } #u3Me .hs-h { margin: 0 2px 10px; } #vProfile.th-dark #u3Me .hs-h { color: #fff; }
+html.ui3 #vProfile .prof-card .stub { display: none; }
+#u3Me .u2-set-row { width: 100%; box-sizing: border-box; } #u3Me .u2-set-row > .mk-n { position: static; }
+#u3Me .u2-set-row.main .ic { background: #0A3BFF; color: #fff; }
+.u3-sp { padding: 12px 16px 14px; border-top: 1px solid #ECEEF3; } .u3-sp > small { display: block; margin-bottom: 9px; font: 700 13px/1.3 var(--f-body); color: #4E5A82; } .u3-sp div { display: flex; flex-wrap: wrap; gap: 8px; }
+.u3-sp button { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 14px 0 11px; border-radius: 99px; background: #EEF2FB; color: #0B1B4D; font: 800 14px/1 var(--f-body); } .u3-sp button svg { width: 18px; height: 18px; color: #0A3BFF; } .u3-sp button:active { transform: scale(.96); }
+.pf-cor.u3 { width: auto; padding: 0 12px 0 7px; display: inline-flex; align-items: center; gap: 6px; color: #fff; font: 800 13px/1 var(--f-body); } .pf-cor.u3 svg { width: 25px; height: 25px; }
+/* страница игры: сначала «ты идёшь» и оплата, потом «позвать» */
+html.ui3 article.ev .ticket-in { display: flex; flex-direction: column; } html.ui3 article.ev .ev-act.ea:has(.ea-l) { display: contents; }
+html.ui3 article.ev .ea-l { order: 1; margin: 2px 16px 12px; } html.ui3 article.ev .wk-pay { order: 2; } html.ui3 article.ev .ev-act.ea:has(.ea-l) > .pill { order: 3; margin: 0 16px 16px; background: #EAF0FF; color: #0A3BFF; }
+html.ui3[data-v="card"] #vCard .stub b { display: none; }
+html.ui3 article.ev { border: 2.5px solid #0B1B4D; border-radius: 26px; overflow: hidden; filter: none; box-shadow: none; } html.ui3 article.ev .ticket-in { box-shadow: none; border-radius: 0; }
+html.ui3 .ev-act.ea .ea-l { order: -1; }
+html.ui3[data-v="sportorg"] .pill.pm-btn { background: #0A3BFF; color: #fff; }
+html.ui3[data-v="sportorg"] #spHero > * { background: #0B1B4D !important; }
+html.ui3[data-v="sport"] #goList { display: none; }
+html.ui3 .nf-empty { display: none; }
+.u3-nf { margin-bottom: 16px; }
+html .pm-money { display: grid; gap: 12px; } html .pm-money[hidden] { display: none; }
+.pm-tiles span svg { width: 26px; height: 26px; }
+/* движение: вкладка едет в ту сторону, куда нажали; глубже — вперёд, назад — обратно */
+html.ui3 .app > section.u2-in { animation: none; }
+html.ui3[data-mv="r"] .app > section.u2-in, html.ui3[data-mv="fwd"] .app > section.u2-in { animation: u3R .24s cubic-bezier(.2,.8,.2,1); }
+html.ui3[data-mv="l"] .app > section.u2-in, html.ui3[data-mv="back"] .app > section.u2-in { animation: u3L .24s cubic-bezier(.2,.8,.2,1); }
+@keyframes u3R { from { opacity: 0; transform: translateX(26px); } } @keyframes u3L { from { opacity: 0; transform: translateX(-26px); } }
+@media (max-width: 379px) { html.ui3 .ha button { gap: 7px; padding: 9px 6px 9px 8px; } html.ui3 .ha-i { width: 34px; height: 34px; } html.ui3 .ha-t b { font-size: 14.5px; } html.ui3 .ha-t small { font-size: 12px; } }
+@media (max-width: 370px) { .u3-kinds { gap: 6px; } .u3-kinds button { font-size: 10.4px; } #u3Seg button { font-size: 13.5px; } }
+@media (prefers-reduced-motion: reduce) { html.ui3 .app > section.u2-in { animation: none !important; } html.ui3 *, .u3-all, .u3-g { transition: none !important; } }

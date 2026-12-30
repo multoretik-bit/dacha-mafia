@@ -1,27 +1,36 @@
-import sys, json; from hm import *
-# hst.py TAG W : пульт ведущего — выбор, список идущих игр, ночь, день, раздача
-TAG=sys.argv[1]; W=int(sys.argv[2]) if len(sys.argv)>2 else 390; H=int(sys.argv[3]) if len(sys.argv)>3 else 844; UI3=(sys.argv[4]!="old") if len(sys.argv)>4 else True
-R=[("don","Дон мафии","mafia"),("maf","Мафия","mafia"),("maf","Мафия","mafia"),("kom","Комиссар","city"),("doc","Доктор","city"),("kur","Любовница","city"),("man","Маньяк","solo")]+[("civ","Мирный житель","city")]*4
-seats=[{"id":f"st{i+1}","game_id":"g1","seat":i+1,"user_id":f"u{i+3}","guest_name":None,"role_id":r[0],"role_name":r[1],"team":r[2],"alive":i not in(8,),"fouls":[0,1,3,0,2,0,0,0,0,0,0][i],"seen_at":None if i in (4,9) else "2026-12-22T14:00:00Z","died_round":1 if i==8 else None,"died_how":"night" if i==8 else None,"profiles":{"nick":P[i+2]["nick"],"tg_username":f"nick{i}"}} for i,r in enumerate(R)]
-LG=[{"id":"g1","created_at":"2026-12-22T14:20:00Z","round":2,"phase":"day","host_id":"u1","status":"live","profiles":{"nick":"Тигран"},"seats":[{"count":11}]},{"id":"g2","created_at":"2026-12-21T16:05:00Z","round":0,"phase":"setup","host_id":"u2","status":"live","profiles":{"nick":"Матвей Константинопольский"},"seats":[{"count":8}]}]
-G={"phase":"setup","round":0}
-def h(r):
-    u=r.request.url; one="vnd.pgrst.object" in (r.request.headers.get("accept") or "") or "id=eq.g" in u
-    if r.request.method!="GET": return r.fulfill(status=200,body="[]",headers={"content-type":"application/json"})
-    r.fulfill(status=200,body=json.dumps(({**LG[0],**G}) if one else LG),headers={"content-type":"application/json"})
+# экраны ведущего и удаление: python hst.py W H T [шаги]
+import sys,io
+src=io.open("soc.py",encoding="utf8").read().split("with sync_playwright() as p:")[0]
+exec(src)
+only=sys.argv[4].split(",") if len(sys.argv)>4 else None
+bad=0; fs=[]
+def ok(n,c,x=""):
+    global bad
+    if not c: bad+=1
+    print("OK " if c else "FAIL",n,"" if c else x)
 with sync_playwright() as p:
-    b,pg,errs=launch(p,"rich",W,H)
-    pg.route("**/rest/v1/games*",h); pg.route("**/rest/v1/seats*",lambda r:r.fulfill(status=200,body=json.dumps(seats) if r.request.method=="GET" else "[]",headers={"content-type":"application/json"}))
-    pg.evaluate("(u)=>{__t.setMe({...window.__M.leaderboard[0],canHost:true,is_host:true});__t.setGrant(u);__t.ui3Set(u)}",UI3)
-    def snap(n):
-        pg.wait_for_timeout(900); pg.evaluate("()=>document.querySelectorAll('.toast.show').forEach(x=>0)")
-        of=pg.evaluate("()=>document.documentElement.scrollWidth-innerWidth"); full=pg.evaluate("()=>document.documentElement.scrollHeight"); pg.screenshot(path=f"{SP}/h_{TAG}_{n}.png",full_page=True); print(n,full,"OVERFLOW" if of>0 else "")
-    pg.evaluate("()=>{const s=__t.S();s.on.gameId=null;s.on.lineup=[];s.on.phase='pick';__t.go('host')}"); pg.wait_for_timeout(1500); snap("pick")
-    pg.evaluate("()=>{const s=__t.S();s.on.lineup=[];s.on.touched=Date.now();__t.go('hub');__t.go('host')}"); snap("pick0")
-    pg.evaluate("()=>{const s=__t.S();s.on.lineup=[2,5,7,9,11,13].map(i=>({u:'u'+i}));s.on.lineup.push({g:'Гость Витя'});__t.go('hub');__t.go('host')}"); snap("pickm"); pg.click("#pickNext"); pg.wait_for_timeout(300); snap("roles")
-    for ph,rd in (("setup",0),("night",2),("day",2)):
-        G.update(phase=ph,round=rd)
-        pg.evaluate("()=>{__t.go('hub')}"); pg.wait_for_timeout(200)
-        pg.evaluate("()=>{const s=__t.S();s.on.gameId='g1';s.on.phase='live';__t.go('host')}"); pg.wait_for_timeout(700); snap(ph)
-    pg.evaluate("()=>{__t.go('hub')}"); pg.wait_for_timeout(700); pg.screenshot(path=f"{SP}/h_{TAG}_hub.png"); pg.evaluate("()=>{__t.go('home')}"); snap("home")
-    print("ERRS",errs); b.close()
+    b,pg,errs=launch(p,"rich",W,H); pg.on("console",lambda m:errs.append(m.text[:240]) if m.type in("error","warning") and "WebApp" not in m.text and "ERR_" not in m.text and "404" not in m.text and "performance warning" not in m.text and "GL Driver" not in m.text else None)
+    pg.evaluate(SEED); pg.evaluate("()=>{__t.setMe({...window.__M.leaderboard[0],canHost:true});window.INV=[];const f=async(n,o)=>{INV.push(o.body);return{data:{ok:true},error:null}};try{__t.sb.functions.invoke=f}catch(e){};if(__t.sb.functions.invoke!==f)Object.defineProperty(__t.sb,'functions',{value:{invoke:f}})}"); pg.wait_for_timeout(2300)
+    q=lambda j,*a:pg.evaluate(j,*a); w=pg.wait_for_timeout; c=lambda s:pg.click(s,timeout=5000)
+    def sh(n,full=False):
+        f=f"{SP}/hst_{T}_{n}.png"; pg.screenshot(path=f,full_page=full,timeout=40000); fs.append(f)
+        if q("()=>document.documentElement.scrollWidth>innerWidth"): ok("ширина "+n,False)
+        el=q("()=>[...document.querySelectorAll('.bank *,#vSport.mo *,.evk *')].filter(e=>getComputedStyle(e).textOverflow=='ellipsis'&&e.scrollWidth>e.clientWidth+1&&e.offsetParent).map(e=>e.className+':'+e.textContent.slice(0,30))"); 
+        if el: ok("многоточие "+n,False,el[:4])
+    def step(n,fn):
+        if only and n not in only: return
+        try: fn()
+        except Exception as e:
+            global bad; bad+=1; print("FAIL",n,str(e)[:700].replace("\n"," "))
+        q("()=>document.querySelectorAll('.veil,.toast').forEach(x=>x.remove())")
+    exec(io.open("hst_steps.py",encoding="utf-8").read())
+    ims=[Image.open(f).convert("RGB") for f in fs]
+    if ims:
+        n=6 if len(ims)>6 else len(ims); hh=min(3000,max(i.height for i in ims)); rows=[ims[i:i+n] for i in range(0,len(ims),n)]; o=Image.new("RGB",(n*(ims[0].width+16),sum(min(3000,max(i.height for i in r))+16 for r in rows)),"#777"); y=0
+        for r in rows:
+            x=0; h=min(3000,max(i.height for i in r))
+            for i in r: o.paste(i.crop((0,0,i.width,min(h,i.height))),(x,y)); x+=ims[0].width+16
+            y+=h+16
+        k=min(1,2000/o.width); o.resize((int(o.width*k),int(o.height*k)),Image.LANCZOS).save(f"{SP}/hst_{T}.jpg",quality=88)
+    ok("ошибок нет",not errs,errs[:6]); b.close()
+print("ПЛОХО:",bad)

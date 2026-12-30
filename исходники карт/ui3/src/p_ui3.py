@@ -5,7 +5,7 @@ s=subprocess.run(["git","show",BASE+":index.html"],cwd=R,capture_output=True,che
 css=io.open(S+"/ui3.css",encoding="utf-8").read(); js=io.open(S+"/ui3.js",encoding="utf-8").read()
 css+=io.open(S+"/giv.css",encoding="utf-8").read(); js+=io.open(S+"/giv.js",encoding="utf-8").read()
 css+=io.open(S+"/hb.css",encoding="utf-8").read(); js+=io.open(S+"/hb.js",encoding="utf-8").read()
-import os; css+="\n".join(io.open(S+"/"+f,encoding="utf-8").read().rstrip("\n") for f in ("soc.css","css_a.css","css_b.css","css_c.css","evc.css","dlogo.css","rkc.css","onl.css","css_h.css","css_m.css","css_g.css","css_d.css","css_j.css","css_p.css","css_o.css","css_pf.css") if os.path.exists(S+"/"+f))+"\n"; js+="".join(io.open(S+"/"+f,encoding="utf-8").read() for f in ("soc.js","soc3.js","veh_names.js","soc4.js","soc2.js","evc.js","dch.js","dlogo.js","rkc.js","onl.js","evh.js","evm.js","globe.js","games.js","rank.js","mafp.js","mafo.js","ppl.js","prf.js") if os.path.exists(S+"/"+f))
+import os; css+="\n".join(io.open(S+"/"+f,encoding="utf-8").read().rstrip("\n") for f in ("soc.css","css_a.css","css_b.css","css_c.css","evc.css","dlogo.css","rkc.css","lvl.css","onl.css","css_h.css","css_m.css","css_g.css","css_d.css","css_j.css","css_p.css","css_o.css","css_pf.css","pfe.css","hst.css","nfq.css") if os.path.exists(S+"/"+f))+"\n"; js+="".join(io.open(S+"/"+f,encoding="utf-8").read() for f in ("soc.js","soc3.js","veh_names.js","soc4.js","soc2.js","evc.js","dch.js","dlogo.js","rkc.js","lvl.js","onl.js","evh.js","evm.js","globe.js","games.js","rank.js","mafp.js","mafo.js","ppl.js","prf.js","pfe.js","hst.js","nfq.js") if os.path.exists(S+"/"+f))
 def r(a,b,n=1):
     global s; c=s.count(a); assert c==n,(c,a[:90]); s=s.replace(a,b)
 r("\n</style>","\n"+css+"</style>")
@@ -367,5 +367,55 @@ r('function setPdark(on) { // hoisted: go() may run before this line\n','functio
 r('(socOn() && ["wld", "rank", "shop"].includes(view));','(socOn() && ["wld", "rank", "shop", "profile"].includes(view));')
 # два вызова подряд больше не открывают один канал дважды
 r('    await loadInvites(); drawHubInvites();\n    const upsert','    await loadInvites(); drawHubInvites(); if (INV.chan) return;\n    const upsert')
+# тёмная тема
+r('\n</style>\n</head>','\n</style>\n'+io.open(S+"/thm_head.html",encoding="utf-8").read()+'</head>')
+i0=s.index('<style>\n'); s=s[:i0]+'<style id="mainCss">\n'+s[i0+8:]
+r('$("vProfile").classList.toggle("th-dark", dark && !socOn());','$("vProfile").classList.toggle("th-dark", dark && !socOn() && !dachaThm.want());')
+r('    setPdark(dark && S.view === "profile");\n','    setPdark(dark && S.view === "profile" && (socOn() || !dachaThm.want()));\n')
+r('      <h3>Мой профиль</h3><div class="u2-set-list">${rows.map','      <h3>Тема</h3><div class="thm-s" role="radiogroup" aria-label="Тема приложения">${[["auto", inTG ? "Как в Telegram" : "Как в телефоне"], ["light", "Светлая"], ["dark", "Тёмная"]].map(([k, t]) => `<button type="button" role="radio" data-thm="${k}" aria-checked="${dachaThm.mode() === k}"><i class="${k}"></i>${t}</button>`).join("")}</div>\n      <h3>Мой профиль</h3><div class="u2-set-list">${rows.map')
+r('      const b0 = e.target.closest("[data-us]"); if (!b0) return; const k = b0.dataset.us; haptic("tap");\n','      const tb = e.target.closest("[data-thm]"); if (tb) { haptic("tap"); dachaThm.set(tb.dataset.thm); sh.querySelectorAll("[data-thm]").forEach((x) => x.setAttribute("aria-checked", x === tb)); return; }\n      const b0 = e.target.closest("[data-us]"); if (!b0) return; const k = b0.dataset.us; haptic("tap");\n')
 # <<< wq
+# >>> wt 30.12: уровень дачника вместо прежнего окна, подаренные вещи в истории монет, наклейки-картинки на обложке
+r('async function ui2LvlInfo(uid) {','async function ui2LvlInfo(uid) { if (socOn()) return lvSheet(uid);')
+r('if (!r || !me || r.user_id !== me.id || !(r.amount > 0) || !COIN_IN.includes(r.kind)) return;','const gift = r?.kind === "gift_in" && !+r.amount && r.item; if (!r || !me || r.user_id !== me.id || !(r.amount > 0 || gift) || !COIN_IN.includes(r.kind)) return;')
+r('const title = `+${n} ${w}`;\n','const title = gift ? `Подарок: ${coinThing(r.item)}` : `+${n} ${w}`;\n')
+r('`${from.nick} ${live ? "перевёл" : "перевёл тебе, пока тебя не было"}${r.note ? ` · «${r.note}»` : ""}`','`От дачника ${from.nick}${r.note ? `: «${r.note}»` : ""}`')
+r('.select("id, user_id, amount, kind, peer_id, note, created_at").eq("user_id", me.id).in("kind", COIN_IN).gt("amount", 0)','.select("id, user_id, amount, kind, peer_id, item, note, created_at").eq("user_id", me.id).in("kind", COIN_IN).or("amount.gt.0,item.not.is.null")')
+r('{ kind: "coin", title: `+${coinN(sum)} ${coinWord(sum)}`, life: 7000 }','{ kind: "coin", title: sum ? `+${coinN(sum)} ${coinWord(sum)}` : "Тебе подарки", life: 7000 }')
+r('const coinItem = (k) => COIN_NAME[k] || k || "";','const coinItem = (k) => COIN_NAME[k] || k || "", coinThing = (k) => { try { return sqhName(k); } catch { return coinItem(k); } };')
+r('const title = t.kind === "gift_in" ? `Подарок · ${who}` : t.kind === "gift_out" ? `Перевод · ${who}`','const thing0 = !+t.amount && t.item && /^gift_/.test(t.kind), title = thing0 ? `${coinThing(t.item)}, ${t.kind === "gift_in" ? "подарок от" : "подарок для"} ${who}` : t.kind === "gift_in" ? `Подарок · ${who}` : t.kind === "gift_out" ? `Перевод · ${who}`')
+r('<span class="tx-amt ${t.amount < 0 ? "neg" : "pos"}">${t.amount > 0 ? "+" : "−"}${coinN(Math.abs(t.amount))}</span></div>`;\n    };\n    const histHTML','${thing0 ? "" : `<span class="tx-amt ${t.amount < 0 ? "neg" : "pos"}">${t.amount > 0 ? "+" : "−"}${coinN(Math.abs(t.amount))}</span>`}</div>`;\n    };\n    const histHTML')
+r('--s:${+x.s || 1}">${esc(x.e)}${editing','--s:${+x.s || 1}">${prfSt(x)}${editing')
+# пропущенные даты еженедельного ивента не показываются нигде: ни в календаре, ни в афише
+r('const ceNext = (e, from = bkkToday()) => { if (!e.weekly) return e.day; let d = e.day; while (d < from) d = addDays(d, 7); return d; };','const ceNext = (e, from = bkkToday()) => { if (!e.weekly) return e.day; let d = e.day; while (d < from || e.skip?.includes(d)) d = addDays(d, 7); return d; };')
+r('while (d >= from && d <= to) { out.push(d); if (!e.weekly) break; d = addDays(d, 7); } return out; };','while (d >= from && d <= to) { if (!e.weekly || !e.skip?.includes(d)) out.push(d); if (!e.weekly) break; d = addDays(d, 7); } return out; };')
+# экран ведущего волейбола и футбола в новом виде (hst.js); не нарисовался — остаётся прежний
+r('const org = sp.mode === "org", rate = sp.mode === "rate", lst = sp.mode === "list";','const org = sp.mode === "org", rate = sp.mode === "rate", lst = sp.mode === "list"; { const nw = org && socOn() && !X.auto; $("vSport").classList.toggle("mo", nw); if (nw) $("topbar").hidden = true; }')
+r('const box = $("soDay"); if (!box || sp.mode !== "org") return;\n','const box = $("soDay"); if (!box || sp.mode !== "org") return; if (hsOrg()) return;\n')
+r('  const drawSportNew = () => {\n','  const drawSportNew = () => {\n    if (sp.mode === "org" && hsSer()) return;\n')
+# кнопка из сообщения «Не состоится» открывает афишу
+r('if (deep === "fm") startView = "fm";','if (deep === "fm") startView = "fm"; if (deep === "plans") startView = "plans";')
+# анонс игры в новом виде: то же окно, что у простого анонса, с афишей и готовым текстом
+r('const openAnnounce = (preset, presetDay) => {\n    if (!isAnyHost()) return;','const openAnnounce = (preset, presetDay, presetId) => {\n    if (!isAnyHost()) return; if (preset && socOn() && hsCan(preset)) { const x = hsAnnX(preset, presetDay, presetId); return x ? openNews(x) : evMake({ game: { kind: preset }, day: presetDay }); }')
+r('const openNews = () => {\n    if (!canGrant) return;','const openNews = (gx) => {\n    if (gx ? !hsCan(gx.kind) : !canGrant) return; const GK = gx ? gx.kind : "news", DR = gx ? `${NW_DRAFT}.${gx.e.id}` : NW_DRAFT;')
+r('<div class="nw-h"><h2 class="h2">Новый анонс</h2><small>Придёт всем дачникам в бот и в группу DACHA</small>${stk("horn")}</div>','${gx ? hsAnnH(gx) : `<div class="nw-h"><h2 class="h2">Новый анонс</h2><small>Придёт всем дачникам в бот и в группу DACHA</small>${stk("horn")}</div>`}')
+r('<span>Добавить картинку или видео</span></button></div>\n      <input type="file" id="nwFile"','<span>Добавить картинку или видео</span></button>${gx ? `<p class="nw-nt">Под анонсом будет кнопка «Я буду»</p>` : ""}</div>\n      <input type="file" id="nwFile"')
+r('try { ta.value = localStorage.getItem(NW_DRAFT) || ""; } catch {}','try { ta.value = localStorage.getItem(DR) || ""; } catch {} if (gx && !ta.value) ta.value = hsAnnT(gx);')
+r('try { localStorage.setItem(NW_DRAFT, ta.value); } catch {}','try { localStorage.setItem(DR, ta.value); } catch {}')
+r('try { localStorage.removeItem(NW_DRAFT); } catch {}','try { localStorage.removeItem(DR); } catch {}')
+r('body: { action: "broadcast", game: "news", text,','body: { action: "broadcast", game: GK, ...(gx ? { event_id: gx.e.id, button: true } : {}), text,')
+r('body: { action: "announce_list", game: "all" } }); list = data?.list || []; } catch { list = []; } drawSent(); };\n    const send','body: { action: "announce_list", game: gx ? GK : "all" } }); list = data?.list || []; } catch { list = []; } drawSent(); };\n    const send')
+r('text: "Анонс придёт каждому в бот и появится в группе DACHA.", ok: "Отправить", onOk: () => send(false) });','text: canGrant ? "Анонс придёт каждому в бот и появится в группе DACHA." : "Анонс придёт каждому в бот.", ok: "Отправить", onOk: () => send(false) });')
+# «Уведомления», «Запросы» и приглашение в новом виде (nfq.js)
+r('const drawInbox = () => {\n','const drawInbox = () => {\n    if (nqInbox()) return;\n')
+r('const renderReq = async () => {\n    const box = $("reqBody");\n','const renderReq = async () => {\n    if (socOn() && sb && me && canGrant) return nqReq(); const box = $("reqBody");\n')
+r('return inv + games + FN.unread + DM.threads','return inv + games + (socOn() ? nqN() : FN.unread) + DM.threads')
+r('const drawBell = () => { const b = $("bellN");','const drawBell = () => { nqBell(); const b = $("bellN");')
+r('REQN = count; try { drawMakeBtn(); u3Badges(); u3Refresh(); } catch {}','REQN = count; try { drawMakeBtn(); u3Badges(); u3Refresh(); drawBell(); if (S.view === "inbox") nqInbox(); } catch {}')
+r('const invWhat = (w) => ','const invWhat = (w) => socOn() ? nqWhat(w) : ')
+r('const x = INV.list.find((y) => y.id === id); if (!x) return;\n    const mine','const x = INV.list.find((y) => y.id === id); if (!x) return; if (socOn()) return nqInvite(x);\n    const mine')
+r('    if (cb) {\n      cb.disabled = true;\n','    if (cb) {\n      if (cb.dataset.ok !== "1" && socOn() && !cb._sure) return sheet({ eyebrow: "Запрос", title: "Отклонить ивент?", text: "В афишу он не попадёт.", ok: "Отклонить", okClass: "red", onOk: () => { cb._sure = 1; cb.click(); } });\n      cb.disabled = true;\n')
+r('const run = async () => {\n      const { error } = await decideReq(b.dataset.rq, ok);\n      if (error) return toast(','const run = async () => {\n      if (b.disabled) return; b.disabled = true; const { error } = await decideReq(b.dataset.rq, ok);\n      if (error) b.disabled = false; if (error) return toast(')
+r('const pickPerson = ({ title, sub = "", exclude = [], onPick }) => {\n','const pickPerson = ({ title, sub = "", exclude = [], onPick }) => { if (socOn()) return ppPick({ title, sub, exclude, onPick });\n')
+# <<< wt
 io.open(R+"/index.html","w",encoding="utf-8",newline="\n").write(s); print("ok",len(s))

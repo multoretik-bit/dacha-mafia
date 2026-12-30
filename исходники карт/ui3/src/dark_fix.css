@@ -1,0 +1,32 @@
+/* ===== тёмная тема: ручные правки ===== */
+:root { color-scheme: dark; --dt: #EEF2FF; --dm: #AEBBE8; --db: #8FAEFF; }
+html.ui3 body:not(.pdark) { background: var(--pg) 50% 0 / 72px 72px, #0A1238 !important; color: #EEF2FF; }
+html.ui3 { --pg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M36 4 68 36 36 68 4 36z' fill='%23101A4A'/%3E%3C/svg%3E"); --lift: 0 18px 34px -22px rgba(0,2,20,.9); } html.ui2 { --sh: 0 14px 30px -18px rgba(0,2,20,.9); }
+.thm-s button { background: #1B2760; color: #EEF2FF; } .thm-s [aria-checked="true"] { background: #0A3BFF; color: #fff; }
+#dw { color-scheme: light; color: #0B1B4D; --dt: #0B1B4D; --dm: #46527C; --db: #0A3BFF; }
+/* переключатели: белый ползунок, цветная дорожка */
+.switch::after, #onlBar .os i::after, .mo-sw > i::after { background: #fff !important; }
+#onlBar .os i { background: #4257AE !important; } #onlBar .on .os i { background: #14B85A !important; }
+/* шапки и фоны, которые днём жёлтые, ночью тёмно-синие */
+html.ui2.ui3 :is(#topbar, .sq-bar, #igrBar, .sh-n, .mo-top), html.ui2.ui3 #ehMini > div { --dt: #EEF2FF; --dm: #AEBBE8; --db: #8FAEFF; color: #EEF2FF; }
+html.ui2.ui3 body:not(.pdark) :is(.sq-bar, #igrBar, .sh-n) { background: rgba(16,24,74,.96) !important; } html.ui2.ui3 #ehMini > div, html.ui2.ui3 .mo-top { background: var(--pg) 50% 0 / 56px 56px, #10184A !important; }
+html.ui2.ui3:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv) body:not(.pdark) #topbar { background-color: #10184A !important; }
+html.ui2.ui3:not(#z) body:not(.pdark) .ground { background: var(--pg) 50% 0 / 56px 56px, #141E58 !important; }
+html.ui2.ui3 .sq-bar .ic em { box-shadow: 0 0 0 2px #10184A; }
+#vMap { background: var(--pg) 0 0 / 72px, linear-gradient(#16205E, #0A1238) !important; }
+#vTree { --dt: #0B1B4D; --dm: #3D3A2A; --db: #0A3BFF; }
+.evo-ft { box-shadow: 0 -14px 18px -8px #141E48 !important; }
+html.ui2.ui3 .sh-n [aria-pressed="true"], html.ui2.ui3 .sh-n [aria-selected="true"], html.ui2.ui3 .sh-n .on { background: #0A3BFF !important; color: #fff !important; }
+/* мафия */
+html.soc:not(.zz) .mo-seg [aria-pressed="true"] { background: #0A3BFF; color: #fff; } html.soc .mo-seg [aria-pressed="true"] i { background: #fff; color: #0A3BFF; }
+html.soc:not(.zz) .mo-go, html.soc:not(.zz) .mo-go.s { box-shadow: 0 0 0 5px #0A1238; } html.soc:not(.zz) .mo-go.w { box-shadow: 0 0 0 5px #0A1238; }
+.mo-n > div button { background: #141E58; color: #fff; }
+html.soc .mp-own > span { background: #fff; }
+/* зимняя картинка на главной: ночь */
+.ground > .w-scene { filter: brightness(.52) saturate(1.2); } .ground > .w-snow { opacity: .55; }
+.ew-h [aria-pressed="true"] { background: #0A3BFF !important; color: #fff !important; }
+/* доски, карты и образцы чужих приложений остаются в своих цветах */
+.g-board, .nd-board, .dk-card, .dk-tchip, .dk-stack, .pk-d, .mg-board, .mg-card, .mg-deed, .gm { --dt: #0B1B4D; --dm: #5D6890; --db: #0A3BFF; color-scheme: light; }
+.u3-g.dk { --dt: #0B1B4D; --dm: #3D3A2A; color: #0B1B4D; }
+/* значок «Тема»: половина светлая, половина тёмная в обеих темах */
+.pfe-t .pfe-th { background: linear-gradient(115deg, #fff 50%, #0A1238 50.5%) !important; border-color: #fff !important; } .pfe-t [aria-selected="true"] .pfe-th { border-color: #0B1B4D !important; }
