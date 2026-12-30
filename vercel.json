@@ -28,7 +28,7 @@
       ]
     },
     {
-      "source": "/(logo-dacha-hub.webp|logo-dacha-mini.webp|logo-dacha-white.png|logo-dacha.png|icon-180.png|icon-192.png|icon-512.png|phuket.json)",
+      "source": "/(dark.css|logo-dacha-hub.webp|logo-dacha-mini.webp|logo-dacha-white.png|logo-dacha.png|icon-180.png|icon-192.png|icon-512.png|phuket.json)",
       "headers": [
         {
           "key": "Cache-Control",
