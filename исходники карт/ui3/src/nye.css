@@ -1,0 +1,8 @@
+/* ========== 30.12 Новый год: ёлка на новой главной, билеты одним окном ========== */
+html.soc #hubTree:not(:empty) { flex: none; margin: 16px -4px 0; } html.soc #hubTree .tr-tile { margin: 0; }
+.nye-b { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 58px; padding: 7px 14px 7px 9px; border: 0; border-radius: 24px; background: #FFF0C4; color: #0B1B4D; text-align: left; cursor: pointer; transition: transform .16s; } .nye-b:active { transform: scale(.98); }
+.nye-b > .u3s { flex: none; width: 46px; height: 46px; } .nye-b > span { flex: 1; min-width: 0; display: grid; gap: 3px; } .nye-b b { font: 800 16px/1.1 var(--f-body); } .nye-b small { font: 700 14px/1.15 var(--f-body); color: #A55A00; } .nye-b > svg { flex: none; width: 21px; height: 21px; stroke-width: 2.8; }
+.nye { position: relative; width: 100%; max-width: 460px; animation: rise .3s cubic-bezier(.2,.8,.2,1); padding-bottom: env(safe-area-inset-bottom, 0px); } .nye > .ny { margin: 0; border-radius: 34px; } .nye .ny-hero { max-height: 190px; }
+.nye-x { position: absolute; z-index: 4; right: 12px; top: 12px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(4,18,63,.62); color: #fff; cursor: pointer; } .nye-x svg { width: 22px; height: 22px; stroke-width: 2.8; } .nye-x:active { transform: scale(.93); }
+.nye-ok { display: grid; gap: 4px; margin: 0; padding: 14px 16px; border-radius: 20px; background: rgba(34,197,94,.18); font: 600 14.5px/1.35 var(--f-body); color: #E6FFF0; } .nye-ok b { font: 800 18px/1.1 var(--f-display); letter-spacing: -.02em; color: #7CF0A6; }
+#weekList [data-nyslot] > .ny { margin: 0; }

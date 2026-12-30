@@ -30,3 +30,7 @@ html.soc .mp-own > span { background: #fff; }
 .u3-g.dk { --dt: #0B1B4D; --dm: #3D3A2A; color: #0B1B4D; }
 /* значок «Тема»: половина светлая, половина тёмная в обеих темах */
 .pfe-t .pfe-th { background: linear-gradient(115deg, #fff 50%, #0A1238 50.5%) !important; border-color: #fff !important; } .pfe-t [aria-selected="true"] .pfe-th { border-color: #0B1B4D !important; }
+/* жёлтая плашка «Ты идёшь» и ночью жёлтая: кнопка внутри неё светлая, как днём */
+.u3-in button, .evo-in button{background:rgba(255,255,255,.6);color:#0B1B4D}
+/* кнопка во всплывающей подсказке ночью светлая, буквы на ней тёмные */
+.toast:not(.t-bad) button{color:#0B1B4D}

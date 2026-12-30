@@ -128,7 +128,7 @@ def mapv(v,mode):
 P_BG=("background","background-color","background-image"); P_FG=("color","fill","stroke","-webkit-text-fill-color","caret-color","text-decoration-color")
 P_BD=re.compile(r"^(border|outline)(-(top|right|bottom|left|block|inline)(-(start|end))?)?(-color)?$|^column-rule"); P_SH=("box-shadow","text-shadow","filter","-webkit-filter")
 HAS=re.compile(r"#[0-9a-fA-F]{3,8}\b|rgba?\(|var\(--|\b(?:white|black|transparent|none|inherit|currentColor|unset|initial)\b",re.I)
-SKIP=re.compile(r"\.(?:sq|pc|ck|crd|gm)(?![\w-])|\.gm-|\.(?:g-board|g-dot|gp-took)\b|\.nd-(?!stat)|\.sea-(?:ship|c|cells|water|grid)\b|\.dk-(?:card|back|felt|stack|tchip|out|pair|empty|row|lim)\b|\.pk-(?:table|logo|d|bet|bl|pot|street)\b|\.mg-(?:board|c|band|die|mid|card|pawn|deed|flag|pr|cn|h|end)\b|\.mgc\b|\.thm-s|\.evp|#dw\b|\.dw-|#pdw|html\.hw\b|\.th-dark|\.pdark(?!\))|\[data-ph=\"night\"\]|\.poster|\.pr-print")
+SKIP=re.compile(r"\.(?:sq|pc|ck|crd|gm)(?![\w-])|\.gm-|\.(?:g-board|g-dot|gp-took)\b|\.nd-(?!stat)|\.sea-(?:ship|c|cells|water|grid)\b|\.dk-(?:card|back|felt|stack|tchip|out|pair|empty|row|lim)\b|\.pk-(?:table|logo|d|bet|bl|pot|street)\b|\.mg-(?:board|c|band|die|mid|card|pawn|deed|flag|pr|cn|h|end)\b|\.mgc\b|\.thm-s|\.evp|#dw\b|\.dw-|#pdw|html\.hw\b|\.th-dark|\.pdark(?!\))|\[data-ph=\"night\"\]|\.poster|\.pr-print|\.ny(?![\w-])|\.ny-(?!list|ppl)|\.tr-snow")
 # выбранная кнопка: днём тёмно-синяя, ночью такая же сливается с фоном — делаем ярко-синей
 PICKED=re.compile(r"""\[aria-(?:selected|pressed|checked|current)=["']?true["']?\]|\.(?:on|act|sel)(?![\w-])"""); NAVY=re.compile(r"^(?:var\(--(?:k|ink|navy-ink|u-ink)(?:\s*,[^)]*)?\)|#0b1b4d|#071b4d|#0b1a5e|#0f0f11|#092f80)$",re.I)
 SKIPOK=re.compile(r":not\(\.(?:pdark|th-dark|hw)\)")
@@ -167,6 +167,7 @@ def gen(css):
                     if re.search(r"^0|none",v): D.append(f"{k}:{v}{i}")
                     continue
                 nv,_=mapv(v,"bd"); D.append(f"{k}:{nv}{i}")
+            elif re.match(r"^border(-\w+)*-(width|style)$",k): D.append(f"{k}:{v}{i}")   # сокращённая запись border выше сбрасывает толщину сторон: повторяем её следом
             elif k in P_SH:
                 nv,_=mapv(v,"sh"); D.append(f"{k}:{nv}{i}")
             elif k=="--tb": D.append(f"{k}:{mapv(v,'bg')[0]}")

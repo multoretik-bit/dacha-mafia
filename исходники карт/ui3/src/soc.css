@@ -56,7 +56,7 @@ html.soc[data-v="hub"] .ground .hg, html.soc[data-v="hub"] .ground > .w-snow { d
 #vWld .sw-pic .u3s, .sq-sh .sw-pic .u3s, .sq-post .sw-pic .u3s { position: static; aspect-ratio: auto; min-height: 0; object-fit: contain; background: none; border-radius: 0; } .sw-hero > .sw-pic { background: #7CCBFF !important; } .sw-hero > .sw-pic .u3s { width: 58% !important; height: 74% !important; margin: 0 0 22% !important; } .sw-m > .sw-pic .u3s { width: 52%; height: 78%; margin-bottom: 6%; } .sw-top > .sw-pic .u3s { width: 40%; height: 66%; margin-bottom: 14%; } .sq-sh .sw-ks .sw-pic .u3s { width: 62px; height: 62px; }
 /* ===== вторая версия ===== */
 html.soc { --st: max(env(safe-area-inset-top), calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px))); }
-html.soc #vHub > :not(.eh):not(#gameOnHub):not(#hubHello):not(#hubInv) { display: none !important; }
+html.soc #vHub > :not(.eh):not(#gameOnHub):not(#hubHello):not(#hubInv):not(#hubTree) { display: none !important; }
 html.soc #vHub { gap: 0; } html.soc #vHub > :is(#gameOnHub, #hubHello, #hubInv):not(:empty) { margin: 0 0 14px; } #vHub > *, #vRank > *, #vShop > *, #rkBody > *, #shBody > * { min-width: 0; }
 html.soc:is([data-v="hub"], [data-v="wld"], [data-v="rank"], [data-v="shop"]) .ground :is(.hg, .w-snow), html.soc:is([data-v="hub"], [data-v="wld"], [data-v="rank"], [data-v="shop"]) .ground > .w-snow { display: none; }
 html.soc:is([data-v="hub"], [data-v="wld"], [data-v="rank"], [data-v="shop"]) .app { padding-top: 0 !important; }
