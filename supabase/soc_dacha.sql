@@ -5,7 +5,9 @@ alter table so_dacha enable row level security; revoke all on so_dacha from anon
 create or replace function so_dacha_ok(k text) returns boolean language sql immutable set search_path to 'public' as $$ select coalesce(k in ('phuket', 'danang', 'bali', 'moscow', 'spb'), false) $$;
 create or replace function so_dacha_set(p_k text) returns void language plpgsql security definer set search_path to 'public' as $$
 begin if not so_on() then raise exception 'closed'; end if; if not so_dacha_ok(p_k) then raise exception 'bad dacha'; end if;
-  insert into so_dacha (user_id, dacha) values (auth.uid(), p_k) on conflict (user_id) do update set dacha = excluded.dacha, updated_at = now(); end $$;
+  insert into so_dacha (user_id, dacha) values (auth.uid(), p_k) on conflict (user_id) do update set dacha = excluded.dacha, updated_at = now();
+  -- последний выбор главнее: сменил дачу, и названный раньше город больше не про «где я сейчас»
+  delete from so_city where user_id = auth.uid(); end $$;
 
 -- создание и правка ивента: прежнее действие плюс дача. Если дача не пришла, остаётся та, что была
 create or replace function so_ev_put(p_id uuid, p jsonb) returns uuid language plpgsql security definer set search_path to 'public' as $$

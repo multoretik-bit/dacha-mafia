@@ -18,6 +18,9 @@ begin
     -- точное место стираем сразу, грубый город помним, чтобы не спрашивать снова
     update so_online set on_ = case when p_do = 'off' then false else on_ end, seen_at = null, la = case when mode = 'spot' then null else la end, ln = case when mode = 'spot' then null else ln end where user_id = u;
   end if;
+  -- один выключатель на всё: на старой карте человек виден так же, как здесь. Точное место — только пока он сам его показывает
+  if p_do = 'on' and md = 'spot' then if p_la is not null then update world_presence set lat = p_la, lng = p_ln, visible = true, pos_at = now(), updated_at = now() where user_id = u; end if;
+  elsif p_do in ('on', 'off', 'bye') then update world_presence set visible = false, lat = null, lng = null where user_id = u and visible; end if;
   -- у кого связь пропала, точное место тоже не храним
   update so_online set la = null, ln = null where mode = 'spot' and la is not null and seen_at < now() - interval '10 minutes';
   return jsonb_build_object('me', (select jsonb_build_object('on', on_, 'mode', mode, 'n', n, 'cc', cc, 'la', la, 'ln', ln) from so_online where user_id = u),
