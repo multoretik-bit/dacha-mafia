@@ -142,6 +142,7 @@ button{border:0;background:none;--dt:inherit;--dm:inherit;--db:inherit}
 .pass{background:#192457;box-shadow:0 18px 36px -16px rgba(0,4,28,0.73);--dt:#EEF2FF;--dm:#AEBBE8;--db:#8FAEFF}
 .pass-in{border:.7cqw solid var(--ink);color:var(--dt,#EEF2FF)}
 .pass-head{color:var(--dm,#AEBBE8)}
+.pass-head .flag{border-width:.35cqw}
 .pass-icon{color:#fff}
 .pass-name{color:var(--dt,#EEF2FF)}
 .pass-desc{color:var(--dt,#EEF2FF)}
@@ -227,6 +228,7 @@ button{border:0;background:none;--dt:inherit;--dm:inherit;--db:inherit}
 .pl-who .ava{box-shadow:none}
 .pl-who b{color:var(--dt,#EEF2FF)}
 .pl-who small{color:var(--dm,#AEBBE8)}
+.pl.is-self .pl-in{border-style:dashed}
 .notes-status{color:var(--dt,#EEF2FF);background:#192457;box-shadow:0 0 0 2px var(--ink);--dt:#EEF2FF;--dm:#AEBBE8;--db:#8FAEFF}
 .pl.is-out .pl-out{background:var(--ink);color:var(--paper);--dt:#fff;--dm:#DCE5FF;--db:#fff}
 .pl.dragging{box-shadow:0 0 0 3px var(--navy), 0 22px 40px -14px rgba(0,4,28,0.75)}
@@ -437,10 +439,11 @@ html:not(.hw) .topbar{background:color-mix(in srgb, #2D3D86 80%, transparent);--
 .ava{box-shadow:0 0 0 2px #fff}
 .game-on{box-shadow:var(--sh)}
 .ev-date{background:var(--navy-ink);--dt:#fff;--dm:#DCE5FF;--db:#fff}
-.chip, .pick{border-color:#2B3A78}
+.chip, .pick{border-width:1.5px;border-color:#2B3A78}
 .chip[aria-pressed="true"], .pick[aria-pressed="true"], .pick.on{border-color:transparent}
 .ev-pay, .add-role, .guest-box, .toggle-row, .layout-list{border-top:1px solid #2B3A78;background:#172251;--dt:#EEF2FF;--dm:#AEBBE8;--db:#8FAEFF}
 .tw-bar{border:0}
+.dtimer, .night-sum{border-width:1.5px}
 .mode-seg{border:0!important;box-shadow:none!important}
 .pgi{background:color-mix(in srgb, var(--gc) 8%, #141E48);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(--gc) 20%, #fff);color:var(--dt,#EEF2FF);--dt:#EEF2FF;--dm:#AEBBE8;--db:#8FAEFF}
 .pgi[aria-pressed="true"]{background:var(--gc);color:#fff;box-shadow:0 10px 18px -12px var(--gc)}
@@ -1211,7 +1214,7 @@ html:has(body.pdark){background:#0A0D16;--dt:#fff;--dm:#DCE5FF;--db:#fff}
 .ts-row .ts-check{border:2px solid #2B3A78}
 .ts-row[aria-pressed="true"]{background:#172251;--dt:#EEF2FF;--dm:#AEBBE8;--db:#8FAEFF}
 .ts-row[aria-pressed="true"] .ts-check{background:#0033FF;border-color:#0033FF;--dt:#fff;--dm:#DCE5FF;--db:#fff}
-.ts-row[aria-pressed="true"] .ts-check::after{border:solid #fff}
+.ts-row[aria-pressed="true"] .ts-check::after{border:solid #fff;border-width:0 0 2.5px 2.5px}
 .pchip{filter:drop-shadow(0 1px 1px rgba(0,4,28,0.468))}
 .pchip circle:first-child{fill:var(--chip, #E3263A)}
 .pchip .ce{fill:none;stroke:#fff}
@@ -1809,6 +1812,7 @@ html.ui2[data-v="hub"] .ground{background:repeating-conic-gradient(from 45deg, r
 html.ui2 .topbar{background:color-mix(in srgb, #FFD15C 93%, transparent)!important;--dt:#0B1B4D;--dm:#3D3A2A;--db:#0A3BFF;color:var(--dt)}
 .u2-meava .prem{box-shadow:none!important}
 html.ui2 #profStats{border-top:0}
+html.ui2 #profStats > div + div{border-left-style:solid}
 .u2-new{background:#141E48;box-shadow:var(--sh);color:var(--db,#8FAEFF);--dt:#EEF2FF;--dm:#AEBBE8;--db:#8FAEFF}
 .u2-new span{background:var(--u-blue, #0A3BFF);color:#fff;--dt:#fff;--dm:#DCE5FF;--db:#fff}
 .bell-n{box-shadow:0 0 0 2px #fff}
@@ -2193,7 +2197,7 @@ html[data-dx] #vHub .week-empty{background:#141E48;--dt:#EEF2FF;--dm:#AEBBE8;--d
 .sr-w{color:var(--dt,#EEF2FF)}
 .sr-go{background:#192559;color:var(--db,#8FAEFF);--dt:#EEF2FF;--dm:#AEBBE8;--db:#8FAEFF}
 .sr-in{background:#1E492D;color:#83ECAE;--dt:#EEF2FF;--dm:#AEBBE8;--db:#8FAEFF}
-.sr-in::before{border:solid currentColor}
+.sr-in::before{border:solid currentColor;border-width:0 0 2.2px 2.2px}
 .u2-inv-ev button{background:#182456;color:var(--dt,#EEF2FF);--dt:#EEF2FF;--dm:#AEBBE8;--db:#8FAEFF}
 .u2-inv-ev i{background:var(--gc)}
 .u2-inv-ev small{color:var(--dm,#AEBBE8)}
@@ -2286,7 +2290,7 @@ html[data-dx] #vHub .wk .wk-joins .pill:last-child{background:#141E48!important;
 .mk-t small{color:var(--dm,#AEBBE8)}
 .mk-btn em, .mk-row em{color:#AEB6C8}
 .mk-tplus{background:#0A3BFF;color:#fff;box-shadow:0 10px 18px -10px rgba(0,4,28,0.75);--dt:#fff;--dm:#DCE5FF;--db:#fff}
-.mk-tplus:focus-visible, .ha button:focus-visible, .sr button:focus-visible, .ny-more:focus-visible{outline:2.5px solid #0A3BFF}
+.mk-tplus:focus-visible, .ha button:focus-visible, .sr button:focus-visible{outline:2.5px solid #0A3BFF}
 .ha .mk-n, .mk-tplus .mk-n{box-shadow:0 0 0 2px #fff}
 .mk-n{background:#FF4D5E;color:#fff;--dt:#0B1B4D;--dm:#3D3A2A;--db:#0A3BFF}
 .mk-row{background:#141E48;color:var(--dt,#EEF2FF);box-shadow:0 0 0 1px rgba(0,4,28,0.163);--dt:#EEF2FF;--dm:#AEBBE8;--db:#8FAEFF}
@@ -2475,51 +2479,11 @@ html[data-dx] #vHub .wk .wk-joins .pill:last-child{background:#141E48!important;
 .toast.t-coin.t-tap, .toast.t-coin:has(.t-ava){background:linear-gradient(100deg, #141E48 55%, #182356);--dt:#EEF2FF;--dm:#AEBBE8;--db:#8FAEFF}
 .toast.t-bad button{background:#0B1B4D;--dt:#fff;--dm:#DCE5FF;--db:#fff}
 .coin-pill.got::after{background:#E5243B;box-shadow:0 0 0 2px #fff;--dt:#fff;--dm:#DCE5FF;--db:#fff}
-.ny{color:#fff;background:#04123F;box-shadow:0 22px 40px -22px rgba(0,4,28,0.75);--dt:#fff;--dm:#DCE5FF;--db:#fff}
-.ny-fws > g:nth-child(1) .ny-fw{stroke:#FFC83D;fill:#FFE7A3}
-.ny-fws > g:nth-child(2) .ny-fw{stroke:#fff;fill:#fff}
-.ny-fws > g:nth-child(3) .ny-fw{stroke:#FF9EC4;fill:#FFD3E4}
-.ny-snow i{background:#141E48;--dt:#EEF2FF;--dm:#AEBBE8;--db:#8FAEFF}
-.ny-as{background:linear-gradient(100deg, var(--g), var(--g2) 50%, var(--g));color:var(--n);box-shadow:0 6px 16px -6px rgba(0,4,28,0.73)}
-.ny-as svg{fill:var(--n)}
-.ny-k{color:rgba(255,255,255,.66)}
-.ny-h span + span{color:#BFD3FF}
-.ny-p{color:rgba(255,255,255,.8)}
-.ny-who{border:0;background:none;color:rgba(255,255,255,.86);--dt:inherit;--dm:inherit;--db:inherit}
-.ny-who b{color:#fff}
-.ny-who.none{color:rgba(255,255,255,.66)}
-.ny-who .wk-faces > .ava, .ny-who .wk-faces > .prem{box-shadow:0 0 0 2px #04123F}
-.ny-will{border:0;background:var(--g);color:var(--n);box-shadow:0 10px 20px -12px rgba(0,4,28,0.75)}
-.ny-in b{background:rgba(34,197,94,.16);color:#7CF0A6}
-.ny-in b::before{border:solid currentColor}
-.ny-out{border:0;background:none;color:rgba(255,255,255,.66);--dt:inherit;--dm:inherit;--db:inherit}
 .ny-list h2{color:var(--dt,#EEF2FF)}
 .ny-list > p{color:var(--dm,#AEBBE8)}
 .ny-ppl button{border:0;background:none;color:var(--dt,#EEF2FF);--dt:inherit;--dm:inherit;--db:inherit}
 .ny-ppl button:active{background:#192559;--dt:#EEF2FF;--dm:#AEBBE8;--db:#8FAEFF}
 .ny-ppl i{color:#AEB6C8}
-.ny-more{background:rgba(255,255,255,.12);color:#fff}
-.ny-more em{color:#FFC83D}
-.ny-more i{border:solid currentColor}
-.ny-t{background:#141E48;color:var(--n);--dt:#EEF2FF;--dm:#AEBBE8;--db:#8FAEFF}
-.ny-tn em{background:var(--n);color:var(--g)}
-.ny-th small{color:var(--dm,#AEBBE8)}
-.ny-mb, .ny-pay{border:0}
-.ny-mb{background:#192559;color:var(--n);--dt:#EEF2FF;--dm:#AEBBE8;--db:#8FAEFF}
-.ny-mb i{border:solid currentColor}
-.ny-pay{background:#0A3BFF;color:#fff;box-shadow:0 10px 20px -12px rgba(0,4,28,0.75);--dt:#fff;--dm:#DCE5FF;--db:#fff}
-.ny-vip{background:linear-gradient(160deg, #FFE08A 0%, var(--g) 45%, var(--g2) 100%)}
-.ny-vip .ny-th small{color:var(--dt,#EEF2FF)}
-.ny-vip .ny-mb{background:rgba(20,30,72,0.55);--dt:#EEF2FF;--dm:#AEBBE8;--db:#8FAEFF}
-.ny-vip .ny-pay{background:var(--n);box-shadow:0 10px 20px -12px rgba(0,4,28,0.75)}
-.ny-t h3{color:var(--db,#8FAEFF)}
-.ny-ul li::before{background:var(--g2)}
-.ny-zl{color:var(--dm,#AEBBE8)}
-.ny-vip .ny-zl{color:var(--dt,#EEF2FF)}
-.ny-zones span{background:#192559;--dt:#EEF2FF;--dm:#AEBBE8;--db:#8FAEFF}
-.ny-big li::before{background:var(--n)}
-.ny-note{color:rgba(255,255,255,.7)}
-.ny-mb:focus-visible, .ny-pay:focus-visible{outline:3px solid var(--g)}
 .dx-mini.tk > button{background:#141E48;color:var(--dt,#EEF2FF);box-shadow:inset 0 0 0 2.500px #111, 0 12px 20px -14px rgba(0,4,28,0.678);--dt:#EEF2FF;--dm:#AEBBE8;--db:#8FAEFF}
 .dx-tk-l small{color:var(--dm,#AEBBE8)}
 .dx-tk-l small i{background:var(--gc, #0A3BFF)}
@@ -2738,7 +2702,6 @@ html.blk-on[data-v="hub"] #blk{background:#000;color:#fff;--dt:#fff;--dm:#DCE5FF
 .tr-ttl b{color:var(--dt,#EEF2FF)}
 .tr-ttl small{color:var(--dt,#EEF2FF)}
 .tr-stage{background:var(--tr-sky, #FEC231)}
-.tr-snow i{background:#141E48;--dt:#EEF2FF;--dm:#AEBBE8;--db:#8FAEFF}
 .tr-toy.sel > .tr-sw{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px #FFE27A)}
 .tr-ring{fill:rgba(255,255,255,.14)}
 .tr-ring.ok{stroke:#fff}
@@ -3625,7 +3588,7 @@ html.soc .mp-cd.turn .mp-ft{background:none;--dt:inherit;--dm:inherit;--db:inher
 html.soc .mp-cd.turn .mp-go{background:rgba(255,255,255,.15);color:#fff}
 html.soc .mp-tb{background:#141E48;--dt:#EEF2FF;--dm:#AEBBE8;--db:#8FAEFF}
 html.soc .mp-mc{background:#182354;color:var(--dt,#EEF2FF);--dt:#EEF2FF;--dm:#AEBBE8;--db:#8FAEFF}
-html.soc .mp-mc .mp-b{box-shadow:0 0 0 1px rgba(0,4,28,0.363)}
+html.soc .mp-mc .mp-b{border-width:2.5px;box-shadow:0 0 0 1px rgba(0,4,28,0.363)}
 html.soc .mp-mc.new{background:var(--y);--dt:#0B1B4D;--dm:#3D3A2A;--db:#0A3BFF;color:var(--dt)}
 html.soc .mp-mc.new::after{background:#E3263A;box-shadow:0 0 0 2.5px #fff;--dt:#fff;--dm:#DCE5FF;--db:#fff}
 html.soc .mp-ln path{fill:none}
@@ -4029,6 +3992,11 @@ button.nq-r:active{background:#182354;--dt:#EEF2FF;--dm:#AEBBE8;--db:#8FAEFF}
 .nq-p label:focus-within{box-shadow:inset 0 0 0 2.500px var(--b)}
 .nq-p0{color:var(--dt,#EEF2FF)}
 .nq-p input::placeholder{color:var(--dm,#AEBBE8)}
+.nye-b{border:0;background:#2E3F89;color:var(--dt,#EEF2FF);--dt:#EEF2FF;--dm:#AEBBE8;--db:#8FAEFF}
+.nye-b small{color:#FFBE70}
+.nye-x{border:0;background:rgba(4,18,63,.62);color:#fff;--dt:#fff;--dm:#DCE5FF;--db:#fff}
+.nye-ok{background:rgba(34,197,94,.18);color:#E6FFF0}
+.nye-ok b{color:#7CF0A6}
 #liveGames .lg-info b{color:var(--dt,#EEF2FF)}
 #liveGames .lg-info small{color:var(--dm,#AEBBE8)}
 .u3-lg{color:#fff;background:var(--dia) 0 0 / 56px 56px, #E5243B;--dt:#fff;--dm:#DCE5FF;--db:#fff}
@@ -4202,3 +4170,7 @@ html.soc .mp-own > span { background: #fff; }
 .u3-g.dk { --dt: #0B1B4D; --dm: #3D3A2A; color: #0B1B4D; }
 /* значок «Тема»: половина светлая, половина тёмная в обеих темах */
 .pfe-t .pfe-th { background: linear-gradient(115deg, #fff 50%, #0A1238 50.5%) !important; border-color: #fff !important; } .pfe-t [aria-selected="true"] .pfe-th { border-color: #0B1B4D !important; }
+/* жёлтая плашка «Ты идёшь» и ночью жёлтая: кнопка внутри неё светлая, как днём */
+.u3-in button, .evo-in button{background:rgba(255,255,255,.6);color:#0B1B4D}
+/* кнопка во всплывающей подсказке ночью светлая, буквы на ней тёмные */
+.toast:not(.t-bad) button{color:#0B1B4D}
