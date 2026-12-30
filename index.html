@@ -6182,6 +6182,7 @@ html.soc .w-scene { display: none !important; } html.soc .bank-veil > .bank { bo
 .sh-r > * { flex: none; min-width: 0; }
 .sh-c q { font-size: 15px; overflow-wrap: anywhere; hyphens: auto; padding: 0 6px; }
 .sw-hero > :not(.sw-pic) { min-width: 0; } @media (max-width: 374px) { .sw-hero h2, .sw-hero b { font-size: 23px !important; } }
+.hi-sh .wl-l { margin: 6px 0 2px; } .hi-sh .wl-l button > svg { flex: none; width: 20px; height: 20px; color: #7C89B4; } .hi-c { display: flex; align-items: center; gap: 10px; margin: 8px 0 14px; font: 600 14px/1.35 var(--f-body); color: #46527C; } .hi-c svg { flex: none; width: 30px; height: 30px; }
 /* рейтинг и магазин: правки после проверки */
 .rk-top.no { padding-bottom: 16px; }
 .rk-l .rk-c, .rk-l button > i { flex: 0 0 auto; min-width: 54px; box-sizing: border-box; }
@@ -7003,7 +7004,7 @@ html.soc #rkBody { gap: 20px; padding-top: 14px; } #rkBody:empty { display: none
 </style>
 <script>
 /* 30.12 тема: «как в телефоне», светлая или тёмная. Тёмные цвета лежат отдельно в dark.css, его собирает gen_dark.py */
-(() => { const R = document.documentElement, tg = window.Telegram?.WebApp, K = "dachaTheme", V = "4c8cd339", D = "#0A1238";
+(() => { const R = document.documentElement, tg = window.Telegram?.WebApp, K = "dachaTheme", V = "4d047170", D = "#0A1238";
   const T = window.dachaThm = { prof: false, last: {},
     mode() { try { return localStorage.getItem(K) || "auto"; } catch { return "auto"; } },
     sys() { if (tg?.initData && tg.colorScheme) return tg.colorScheme === "dark"; return matchMedia("(prefers-color-scheme: dark)").matches; },
@@ -7560,7 +7561,7 @@ html.soc #rkBody { gap: 20px; padding-top: 14px; } #rkBody:empty { display: none
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261230143946"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20261230160112"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -7735,15 +7736,15 @@ html.soc #rkBody { gap: 20px; padding-top: 14px; } #rkBody:empty { display: none
   const premLook = (p) => isPremium(p) || (!!p && dwPerks.look.has(p.id));
   const loadPremium = async () => {
     if (!sb || !me) return;
-    const [{ data: ids }, { data: g }, { data: ic }, { data: lk }, { data: cf }, { data: pk }] = await Promise.all([sb.rpc("premium_ids"), sb.rpc("can_grant_premium"),
+    const [{ data: ids }, { data: g }, { data: ic }, { data: lk }, { data: cf }, { data: pk }, { data: so }] = await Promise.all([sb.rpc("premium_ids"), sb.rpc("can_grant_premium"),
       sb.from("profiles").select("id, prem_icon").not("prem_icon", "is", null), sb.from("profiles").select("id").eq("locked", true),
-      sb.from("profiles").select("id, coin_frame, coin_title, coin_phone").or("coin_frame.not.is.null,coin_title.not.is.null,coin_phone.not.is.null"), sb.rpc("dw_perk_list")]);
+      sb.from("profiles").select("id, coin_frame, coin_title, coin_phone").or("coin_frame.not.is.null,coin_title.not.is.null,coin_phone.not.is.null"), sb.rpc("dw_perk_list"), sb.rpc("so_on")]);
     if (Array.isArray(pk)) { dwPerks.noads.clear(); dwPerks.look.clear(); pk.forEach((x) => dwPerks[x.kind]?.add(x.id)); }
     if (cf) { coinFrames.clear(); coinTitles.clear(); coinPhones.clear(); cf.forEach((r) => { if (r.coin_phone) coinPhones.set(r.id, r.coin_phone); if (r.coin_frame) coinFrames.set(r.id, r.coin_frame.replace(/^frame_/, "")); if (r.coin_title) coinTitles.set(r.id, r.coin_title); }); }
     premiumIds = new Set((ids || []).map((x) => (typeof x === "string" ? x : x.premium_ids)));
     premIcons.clear(); (ic || []).forEach((r) => premIcons.set(r.id, r.prem_icon));
     lockedIds.clear(); (lk || []).forEach((r) => lockedIds.add(r.id));
-    canGrant = !!g; try { socSync(); } catch {}
+    canGrant = !!g; try { socGate(so); socSync(); } catch {}
     try { ui2Set(canGrant); } catch {}
     try { dxBoot(); } catch {}
   };
@@ -11229,6 +11230,7 @@ html.soc #rkBody { gap: 20px; padding-top: 14px; } #rkBody:empty { display: none
     dxPrep().then(() => {
       if (!dxOn()) return;
       if (S.view === "hub") { const b0 = $("dxBar"); if (b0) b0.dataset.key = ""; try { dxHub(); } catch {} }
+      if (socOn()) return socFirst();
       if (dxGet("dachaSeen", 0) === DX_SEEN) return;                                                            // the dacha is chosen once, on the first entry
       if (S.on.gameId || my.seat || S.view !== "hub" || document.querySelector(".veil, .inv-pop, .dx-open")) return;   // only over the home page: never over a game, a card or a screen opened from a link
       dxWelcome();
@@ -12995,7 +12997,7 @@ ${!u3On() ? "" : (() => { const live = e.status === "open" && stillOn(e), L = ro
     // не поверх игры, чужого окна или открытой карты
     if (S.view !== "hub" || document.querySelector(".veil") || document.hidden) { if (tries < 40) setTimeout(() => coinIntro(tries + 1), 1500); return; }
     try { localStorage.setItem(key, "1"); } catch {}
-    if (me.created_at && Date.now() - Date.parse(me.created_at) < 10 * 864e5) return howItWorks(true);
+    const fresh10 = me.created_at && Date.now() - Date.parse(me.created_at) < 10 * 864e5; if (socOn()) return fresh10 ? socHi() : undefined; if (fresh10) return howItWorks(true);
     const n = +(coin.d?.balance ?? 0);
     const v = document.createElement("div"); v.className = "veil bank-veil";
     v.innerHTML = `<div class="bank coin-intro" role="dialog" aria-modal="true" aria-label="Появились Dacha Coins">
@@ -18683,13 +18685,13 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
   const u3Me = (id) => { try { sqPage(id); } catch {}
     let el = $("u3Me"); if (!u3On() || socOn() || !me || id !== me.id) { el?.remove(); return; }
     if (!el) { el = document.createElement("div"); el.id = "u3Me"; el.onclick = (e) => { const b = e.target.closest("[data-u3]"); if (!b) return evCardClick(e); haptic("tap"); const [a, x] = b.dataset.u3.split(":");
-        if (a === "go") return go(x); if (a === "org") return x === "bunker" ? go("shron", "host") : go("sportorg", x); if (a === "pass") return dxPassOpen(me.id); if (a === "soc") return socToggle(); if (a === "make") return openMake(); if (a === "lab") return openLab(); if (a === "lvl") return ui2LvlInfo(); }; }
+        if (a === "go") return go(x); if (a === "org") return x === "bunker" ? go("shron", "host") : go("sportorg", x); if (a === "pass") return dxPassOpen(me.id); if (a === "make") return openMake(); if (a === "lab") return openLab(); if (a === "lvl") return ui2LvlInfo(); }; }
     const card = document.querySelector("#vProfile .prof-card"); { const an = (socOn() && $("sqPage")) || card; if (an.nextElementSibling !== el) an.after(el); }
     const plans = ev.loaded && sp.loaded ? weekAll(0, 30).filter((x) => (x.kind === "community" ? ceMine(x.e, x.day) : isMine(x.e))) : null;
     const sport = Object.keys(SPORTS).filter((k) => isSportHost(k) && !gmHid(k)), maf = canHost();
     const host = !isAnyHost() ? "" : `<section><h2 class="hs-h">Ведущему</h2><div class="u3-ts${maf ? "" : " one"}">
       ${maf ? u3T("go:host", "cards", "Раздать карты", "Собрать стол и вести мафию", 0, "main") + u3T("go:events", "list", "Запись и оплата", "Кто идёт и кто заплатил") : ""}${u3T("make", "horn", "Создать игру", "Дата и анонс в боте")}
-      ${canGrant ? u3T("go:requests", "mail", "Запросы", REQN ? `Ждут ответа: ${REQN}` : "Новых нет", REQN) + u3T("lab", "flask", "Тест игр", "Боты и вход новичка") + u3T("soc", "home", socOn() ? "Прежняя Дача" : "Новая Дача", socOn() ? "Посмотреть, как у всех" : "Лента и режимы, видишь только ты") : ""}</div>
+      ${canGrant ? u3T("go:requests", "mail", "Запросы", REQN ? `Ждут ответа: ${REQN}` : "Новых нет", REQN) + u3T("lab", "flask", "Тест игр", "Боты и вход новичка") : ""}</div>
       ${sport.length ? `<div class="u3-sp"><small>Итоги дня и расписание</small><div>${sport.map((k) => `<button type="button" data-u3="org:${k}">${stk(k)}${meta(k).name}</button>`).join("")}</div></div>` : ""}</section>`;
     const more = `<section><h2 class="hs-h">Ещё</h2><div class="u3-ts one">${socOn() ? "" : u3T("lvl", "star", "Мой уровень", "Как он растёт")}${u3T("pass", "pass", "Паспорт дачника", "Игры, победы, дачи")}${u3T("go:fm", "vinyl", "DACHA FM", "Музыка и подкасты дачников")}</div></section>`;
     const h = `<section><h2 class="hs-h">Мои планы</h2>${plans == null ? `<div class="wk-load" aria-label="Загружаю"></div>` : plans.length ? u3Sched(plans.slice(0, 4)) : `<div class="u3-none">${stk("ticket")}<b>Планов пока нет</b><p>Выбери игру или встречу и нажми «Я буду»</p><button class="u3-all blue" type="button" data-u3="go:plans">Выбрать ивент</button></div>`}</section>${host}${more}`;
@@ -18894,16 +18896,23 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
     draw(); document.body.append(v); if (prem) dates().then(() => v.isConnected && !busy && draw(), () => {});
   };
 
-  /* ========== 30.12 Дача-соцсеть: страничка, поиск, «кто был», общие листы. Видит только владелец (can_grant_premium + so_on в базе), выключается в «Я» ========== */
+  /* ========== 30.12 Дача-соцсеть: страничка, поиск, «кто был», общие листы. С вечера 30.12 у всех. Закрыть можно в базе: select so_open(false), тогда со следующего входа у людей прежний вид ========== */
   const SQ = { pulse: [], at: 0, pages: new Map(), pmore: new Map(), bad: new Set(), who: [], whoAt: 0, whoOff: new Map(), busy: null, err: false };
   function socOn() { return document.documentElement.classList.contains("soc") && u3On() && !!me; }
   const SOC_TABS = [["hub", "Главная", "home"], ["map", "Планета", "planet"], ["wld", "Игры", "pad"], ["rank", "Рейтинг", "cup"], ["shop", "Магазин", "coin"]];
+  let socShut = false; try { socShut = localStorage.getItem("dachaSoc") === "off"; } catch {}
+  // ответ базы so_on(): true или false; нет ответа — ничего не меняем
+  const socGate = (ok) => { if (typeof ok !== "boolean") return; socShut = !ok; try { if (ok) localStorage.removeItem("dachaSoc"); else localStorage.setItem("dachaSoc", "off"); } catch {} };
   function socSync() {
-    const R = document.documentElement; let ls = null; try { ls = localStorage.getItem("dachaSoc"); } catch {}
-    const on = !!me && u3On() && ls !== "off" && (canGrant || ls === me.id); if (canGrant && me && ls !== "off" && ls !== me.id) try { localStorage.setItem("dachaSoc", me.id); } catch {}
+    const R = document.documentElement, on = !!me && u3On() && !socShut;
     if (on === R.classList.contains("soc")) return; R.classList.toggle("soc", on); document.getElementById("ui2Tab")?.remove(); document.querySelectorAll("#vHub > .eh, #sqPage").forEach((x) => x.remove()); delete $("vProfile").dataset.seg;
     if (!on && ["map", "wld", "rank", "shop"].includes(S.view)) return go("hub"); if (S.view) { ui2Nav(S.view); if (S.view === "hub") renderHub(); } }
-  const socToggle = () => { const on = socOn(); try { localStorage.setItem("dachaSoc", on ? "off" : me.id); } catch {} haptic("card"); socSync(); go("hub"); toast(on ? "Прежний вид. Вернуть новый можно тут же, во вкладке «Я»" : "Новая Дача включена, её видишь только ты"); };
+  // первый вход: сначала дача (люди и ивенты уже посчитаны), потом «С чего начать». Прежние ворота с билетами в новом виде не нужны
+  const socFirst = async (n = 0) => { if (!socOn() || dxGet("dachaSeen", 0) === DX_SEEN) return; if (!n) await Promise.allSettled([people.length ? 0 : loadPeople(), ev.loaded ? 0 : loadEvents(), sp.loaded ? 0 : loadSports(), ce.loaded ? 0 : loadCevents()]);
+    if (S.view !== "hub" || document.hidden || document.querySelector(".veil, .inv-pop")) return n < 20 ? setTimeout(() => socFirst(n + 1), 1500) : 0; dxSet("dachaSeen", DX_SEEN); dchSheet(); };
+  const socHi = () => { const row = (k, i, t, d) => `<button type="button" data-hi="${k}"><i>${stk(i)}</i><span><b>${t}</b><small>${d}</small></span>${u3Svg(U3_GO)}</button>`;
+    const v = sqSheet("С чего начать", `<h2 class="h2">С чего начать</h2><div class="wl-l">${row("day", "ticket", "Сходи на ивент", "Выбери день на главной и нажми «Я буду»")}${row("map", "planet", "Покажись на планете", "Включи «Ты онлайн», и дачники увидят, где ты")}${row("wld", "pad", "Сыграй с дачниками", "Шахматы, нарды, покер и Dacha World")}${row("make", "horn", "Собери своих", "Придумай ивент, и его увидят все дачники")}</div><p class="hi-c">${COIN_SVG}<span>За игры и ивенты приходят монеты, трать их в магазине</span></p><button class="u3-all blue" type="button" data-hi="ok">Понятно</button>`, "hi-sh");
+    v.addEventListener("click", (e) => { const k = e.target.closest("[data-hi]")?.dataset.hi; if (!k) return; haptic("tap"); v.remove(); if (k === "map" || k === "wld") go(k); if (k === "make") evMake({}); if (k === "day") document.getElementById("ehCal")?.scrollIntoView({ behavior: "smooth", block: "center" }); }); };
   const sqRpc = async (n, a) => { const { data, error } = await sb.rpc(n, a || {}); if (error) throw error; return data; };
   const sqErr = (e) => toast(/too fast/.test(e?.message) ? "Слишком быстро, подожди минутку" : /empty/.test(e?.message) ? "Напиши пару слов или добавь фото" : "Не получилось: " + humanErr(e));
   const SQ_I = {
@@ -20703,7 +20712,7 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
       title: () => { const w = worn("title"), L = SQH.d ? mine("title") : null; return `<div class="pfe-l"><button type="button" data-pfe="ti:" aria-pressed="${!w}"><b>Без титула</b></button>${L ? L.map((k) => `<button type="button" data-pfe="ti:${k}" aria-pressed="${w === k}"><b>${esc(sqhName(k))}</b>${price(k, w === k)}</button>`).join("") : wait}</div>`; },
       thm: () => `<h3>Тема приложения</h3><div class="thm-s" role="radiogroup" aria-label="Тема приложения">${[["auto", inTG ? "Как в Telegram" : "Как в телефоне"], ["light", "Светлая"], ["dark", "Тёмная"]].map(([k, l]) => `<button type="button" role="radio" data-pfe="thm:${k}" aria-checked="${dachaThm.mode() === k}"><i class="${k}"></i>${l}</button>`).join("")}</div>
         <h3>Моя страничка для всех</h3>${prem() ? `<button class="pfe-s" type="button" role="switch" data-pfe="dark" aria-checked="${!!T.dark}"><span><b>Всегда тёмная</b><small>${T.dark ? "Все гости видят её тёмной" : "Сейчас у каждого гостя его тема"}</small></span><i></i></button>` : premB("Всегда тёмная страничка")}
-        ${inTG && !canGrant ? "" : `<div class="pfe-o">${canGrant ? `<button type="button" data-pfe="lab">Тест игр</button><button type="button" data-pfe="old">Прежняя Дача</button>` : ""}${inTG ? "" : `<button type="button" data-pfe="out">Выйти из аккаунта</button>`}</div>`}`,
+        ${inTG && !canGrant ? "" : `<div class="pfe-o">${canGrant ? `<button type="button" data-pfe="lab">Тест игр</button>` : ""}${inTG ? "" : `<button type="button" data-pfe="out">Выйти из аккаунта</button>`}</div>`}`,
       qr: () => { const one = (n, u, l, s) => `<section class="pfe-qr">${u ? `<img src="${esc(u)}" alt="${l}">` : PFE_QR}<span><b>${l}</b><small>${s}</small><label class="u3-all blue${busy === "qr" + n ? " w" : ""}">${busy === "qr" + n ? "Загружаю" : u ? "Заменить" : "Загрузить"}<input type="file" accept="image/*" data-pfqr="${n}" hidden></label>${u ? `<button type="button" data-pfe="qrdel:${n}">Убрать</button>` : ""}</span></section>`; return one(1, X.pay_qr, "Мой скан", "По нему дачники платят за игры, которые ты ведёшь") + (canGrant ? one(2, X.pay_qr2, "Скан для рублей", "Его видят те, кто платит в рублях") : ""); } };
     const body = (top) => { const y = top ? 0 : P.scrollTop, x = P.querySelector(".pfe-r")?.scrollLeft || 0; P.innerHTML = TAB[t](); P.scrollTop = y; const r = P.querySelector(".pfe-r"); if (r && !top) r.scrollLeft = x; }, draw = (top) => { if (!v.isConnected) return; view(); body(top); };
     tabs(); draw(true); PFE.on = () => draw(); if (!SQH.d || !coin.loaded) Promise.all([sqhLoad(), coin.loaded ? 0 : loadCoins()]).then(() => draw(), () => {});
@@ -20721,7 +20730,7 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
       if (k === "cv") { if (/^cover_/.test(a)) return shOwn(a) ? put("cover", a) : shOpen(a); T.cover = a === "dacha" ? null : a; T.img = null; save(); return worn("cover") ? put("cover", null) : draw(); }
       if (k === "fr" || k === "ti") return !a || shOwn(a) ? put(k === "fr" ? "frame" : "title", a || null) : shOpen(a);
       if (k === "thm") { dachaThm.set(a); return P.querySelectorAll("[data-pfe^='thm:']").forEach((q) => q.setAttribute("aria-checked", q === b)); } if (k === "dark") { T.dark = !T.dark; save(); return body(); }
-      if (k === "lab") { close(); return openLab(); } if (k === "old") { close(); return socToggle(); }
+      if (k === "lab") { close(); return openLab(); }
       if (k === "out") return sheet({ eyebrow: "Аккаунт", title: "Выйти из аккаунта?", text: "Карты и записи останутся, а войти можно в любой момент.", ok: "Выйти", onOk: async () => { close(); await sb.auth.signOut(); me = null; afterLogout(); go("home"); toast("Ты вышел из аккаунта"); } });
       if (k === "qrdel") return sheet({ eyebrow: "Скан", title: "Убрать скан?", text: "Дачники больше не смогут платить по нему.", ok: "Убрать", okClass: "red", onOk: async () => { const { error } = await sb.rpc("set_pay_qr_slot", { slot: +a, url: null, label: null }); if (error) return toast("Не получилось: " + humanErr(error)); X[a === "1" ? "pay_qr" : "pay_qr2"] = null; draw(); } }); });
     v.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.querySelector(".veil.pfe ~ .veil")) close(); });

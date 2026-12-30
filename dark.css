@@ -3148,6 +3148,8 @@ html.ui3 .u2-set-list{box-shadow:var(--lift)}
 .sm-pin.evt u{background:var(--k);color:#fff;box-shadow:0 0 0 2.500px #fff;--dt:#fff;--dm:#DCE5FF;--db:#fff}
 .sm-sh{background:#141E48;--dt:#EEF2FF;--dm:#AEBBE8;--db:#8FAEFF}
 .rk-pod .p1 > .ava:not(.cf){box-shadow:0 0 0 5px #fff!important}
+.hi-sh .wl-l button > svg{color:var(--dm,#AEBBE8)}
+.hi-c{color:var(--dm,#AEBBE8)}
 #sqNx h3{color:var(--dt,#EEF2FF)}
 .sq-who{background:#141E48;box-shadow:var(--lift);color:var(--dt,#EEF2FF);--dt:#EEF2FF;--dm:#AEBBE8;--db:#8FAEFF}
 .sq-who small{color:var(--dm,#AEBBE8)}
