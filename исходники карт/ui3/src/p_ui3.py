@@ -5,7 +5,7 @@ s=subprocess.run(["git","show",BASE+":index.html"],cwd=R,capture_output=True,che
 css=io.open(S+"/ui3.css",encoding="utf-8").read(); js=io.open(S+"/ui3.js",encoding="utf-8").read()
 css+=io.open(S+"/giv.css",encoding="utf-8").read(); js+=io.open(S+"/giv.js",encoding="utf-8").read()
 css+=io.open(S+"/hb.css",encoding="utf-8").read(); js+=io.open(S+"/hb.js",encoding="utf-8").read()
-import os; css+="\n".join(io.open(S+"/"+f,encoding="utf-8").read().rstrip("\n") for f in ("soc.css","css_a.css","css_b.css","css_c.css","evc.css","dlogo.css","rkc.css","onl.css","css_h.css","css_m.css","css_g.css","css_j.css","css_p.css","css_o.css") if os.path.exists(S+"/"+f))+"\n"; js+="".join(io.open(S+"/"+f,encoding="utf-8").read() for f in ("soc.js","soc3.js","veh_names.js","soc4.js","soc2.js","evc.js","dlogo.js","rkc.js","onl.js","evh.js","evm.js","globe.js","games.js","rank.js","mafp.js","mafo.js") if os.path.exists(S+"/"+f))
+import os; css+="\n".join(io.open(S+"/"+f,encoding="utf-8").read().rstrip("\n") for f in ("soc.css","css_a.css","css_b.css","css_c.css","evc.css","dlogo.css","rkc.css","onl.css","css_h.css","css_m.css","css_g.css","css_d.css","css_j.css","css_p.css","css_o.css","css_pf.css") if os.path.exists(S+"/"+f))+"\n"; js+="".join(io.open(S+"/"+f,encoding="utf-8").read() for f in ("soc.js","soc3.js","veh_names.js","soc4.js","soc2.js","evc.js","dch.js","dlogo.js","rkc.js","onl.js","evh.js","evm.js","globe.js","games.js","rank.js","mafp.js","mafo.js","ppl.js","prf.js") if os.path.exists(S+"/"+f))
 def r(a,b,n=1):
     global s; c=s.count(a); assert c==n,(c,a[:90]); s=s.replace(a,b)
 r("\n</style>","\n"+css+"</style>")
@@ -356,4 +356,16 @@ r('    if (!total) return setPhase("roles");\n','    if (!total) return setPhase
 r('    const d = S.host.deal;\n    $("doneTitle")','    const d = S.host.deal;\n    if (socOn() && moTry("vDone", moDone)) return;\n    $("doneTitle")')
 r('`Время вышло · ${label()}` : T.paused ? `Пауза · ${label()}`','`Время вышло${socOn() ? ", " : " · "}${label()}` : T.paused ? `Пауза${socOn() ? ", " : " · "}${label()}`')
 # <<< wo
+# >>> wq
+# 30.12 страничка дачника и список всех дачников нового вида
+r('    if (socOn()) try { [view, arg] = rrWay(view, arg); }','    if (socOn()) try { if (pplWay(view)) return; } catch (e) { console.warn("ppl", e); }\n    if (socOn()) try { [view, arg] = rrWay(view, arg); }')
+r('    if (!sb || !me) return;\n    const [{ data: stats }, , { data: sstats }','    if (!sb || !me) return; if (socOn()) try { document.querySelector("#vProfile .prof-card").classList.remove("is-locked"); prfDraw(id); if (id !== me.id) $("u3Me")?.remove(); } catch (e) { console.warn("prf", e); }\n    const [{ data: stats }, , { data: sstats }')
+r('const ava = document.querySelector("#profHead .ph-top .ava.lg"), host = document.querySelector("#profHead .ph-top");','const ava = socOn() ? document.querySelector("#sqPage .pp-av :is(.prem, .ava)") : document.querySelector("#profHead .ph-top .ava.lg"), host = socOn() ? document.querySelector("#sqPage .pp-av") : document.querySelector("#profHead .ph-top");')
+r('b2.onclick = () => openCoinAdmin(id, d, () => drawProfBal(id, isMe));','b2.onclick = () => openCoinAdmin(id, d, () => drawProfBal(id, isMe)); if (socOn()) { PRF.bal = { id, n: d.balance }; prfAgain(id); }')
+r('$("vProfile").classList.toggle("th-dark", dark);','$("vProfile").classList.toggle("th-dark", dark && !socOn());')
+r('function setPdark(on) { // hoisted: go() may run before this line\n','function setPdark(on) { // hoisted: go() may run before this line\n    if (document.documentElement.classList.contains("soc")) { thProf(on); on = false; }\n')
+r('(socOn() && ["wld", "rank", "shop"].includes(view));','(socOn() && ["wld", "rank", "shop", "profile"].includes(view));')
+# два вызова подряд больше не открывают один канал дважды
+r('    await loadInvites(); drawHubInvites();\n    const upsert','    await loadInvites(); drawHubInvites(); if (INV.chan) return;\n    const upsert')
+# <<< wq
 io.open(R+"/index.html","w",encoding="utf-8",newline="\n").write(s); print("ok",len(s))

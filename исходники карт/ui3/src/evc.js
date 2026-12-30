@@ -1,7 +1,7 @@
   /* ========== 30.12 ивенты, общее ядро: вид афиши, где и во сколько, места, кто что берёт. Экраны (главная, стена афиш, конструктор, планета) берут всё отсюда ========== */
   // EVW.ev[id] — добавка к cevents: { look:{c,p,s,l,img}, online:{k,m,url}, la, ln, city, tz, cap, min, need[] }; take — [{e,d,i,u}]; city — [{u,n,cc,la,ln}]
-  const EVW = { ev: {}, take: [], city: [], at: 0, busy: null };
-  const evwLoad = (force) => EVW.busy || (EVW.busy = (async () => { if (!socOn() || !sb || (!force && Date.now() - EVW.at < 15000)) return; const d = await sqRpc("so_world"); EVW.ev = d?.ev || {}; EVW.take = Array.isArray(d?.take) ? d.take : []; EVW.city = Array.isArray(d?.city) ? d.city.filter((c) => c && Number.isFinite(+c.la) && Number.isFinite(+c.ln)) : []; EVW.at = Date.now(); })().finally(() => { EVW.busy = null; }));
+  const EVW = { ev: {}, take: [], city: [], dof: {}, dacha: null, at: 0, busy: null };
+  const evwLoad = (force) => EVW.busy || (EVW.busy = (async () => { if (!socOn() || !sb || (!force && Date.now() - EVW.at < 15000)) return; const d = await sqRpc("so_world"); EVW.ev = d?.ev || {}; EVW.take = Array.isArray(d?.take) ? d.take : []; EVW.city = Array.isArray(d?.city) ? d.city.filter((c) => c && Number.isFinite(+c.la) && Number.isFinite(+c.ln)) : []; EVW.dof = d?.dof || {}; EVW.dacha = d?.dacha || null; EVW.at = Date.now(); })().finally(() => { EVW.busy = null; }));
   const evX = (x) => (x.kind === "community" && EVW.ev[x.e.id]) || {};
   // [название, цвет сверху, цвет снизу, чернила: 0 белые, 1 тёмно-синие]
   const EV_C = { blue: ["Синий", "#4C7BFF", "#0A3BFF", 0], sky: ["Небо", "#A5E3FF", "#45BBFF", 1], sun: ["Золото", "#FFDF7E", "#FFB800", 1], orange: ["Мандарин", "#FFA63D", "#F9640E", 0], red: ["Красный", "#FF5C62", "#D9182E", 0], pink: ["Розовый", "#FFB4D6", "#FF6FAE", 1],
@@ -38,7 +38,7 @@
   // места и порог: { cap, min, n, full, left, need } — need: сколько ещё человек до «состоится»
   const evSeats = (x) => { const X = evX(x), n = evN(x), cap = +X.cap || 0, min = +X.min || 0; return { cap, min, n, full: !!cap && n >= cap, left: cap ? Math.max(0, cap - n) : null, need: min ? Math.max(0, min - n) : 0 }; };
   const evTakes = (x) => (evX(x).need || []).map((t, i) => ({ t, i, u: EVW.take.find((q) => q.e === x.e.id && q.d === x.day && q.i === i)?.u || null }));
-  const evByKey = (k) => sqEvs(90).find((x) => sqKey(x) === k);
+  const evByKey = (k) => sqEvs(90, 1).find((x) => sqKey(x) === k);
 
   /* ---------- афиша. Одна разметка на всё: стена, главная, страница ивента, конструктор. Размер — от ширины коробки, cls: "" 3:4, "wide" лежачая, "mini" ---------- */
   const evPosterH = (o, cls = "") => { const t = String(o.t || ""), k = t.length > 34 ? "s4" : t.length > 20 ? "s3" : t.length > 11 ? "s2" : "s1", w = Math.max(4, ...t.split(/[\s-]+/).map((q) => q.length));   // w — самое длинное слово: по нему кегль, чтобы слова не рвались

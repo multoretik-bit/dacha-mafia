@@ -124,5 +124,7 @@ for a,b in [
  ('const u3Me = (id) => {','const u3Me = (id) => { try { sqPage(id); } catch {}'),
  ('return dxPassOpen(me.id); if','return dxPassOpen(me.id); if (a === "soc") return socToggle(); if'),
  ('u3T("lab", "flask", "Тест игр", "Боты и вход новичка") : ""}','u3T("lab", "flask", "Тест игр", "Боты и вход новичка") + u3T("soc", "home", socOn() ? "Прежняя Дача" : "Новая Дача", socOn() ? "Посмотреть, как у всех" : "Лента и режимы, видишь только ты") : ""}'),
+ ('if (card.nextElementSibling !== el) card.after(el);\n    const plans','{ const an = (socOn() && $("sqPage")) || card; if (an.nextElementSibling !== el) an.after(el); }\n    const plans'),
+ ('${u3T("lvl", "star", "Мой уровень", "Как он растёт")}${u3T("pass"','${socOn() ? "" : u3T("lvl", "star", "Мой уровень", "Как он растёт")}${u3T("pass"'),
 ]: r(a,b)
 io.open("ui3.js","w",encoding="utf-8",newline="\n").write(s); print(len(s))
