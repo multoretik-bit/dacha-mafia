@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1A8"/><stop offset=".45" stop-color="#F2C230"/><stop offset="1" stop-color="#9A6A00"/></linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B2BB8"/><stop offset=".45" stop-color="#E0559B"/><stop offset=".75" stop-color="#FFB46B"/></linearGradient>
+    <linearGradient id="heart" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A9C"/><stop offset="1" stop-color="#E5262C"/></linearGradient>
+    <linearGradient id="crown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1A8"/><stop offset="1" stop-color="#F5A800"/></linearGradient>
+    <clipPath id="inner"><circle cx="60" cy="60" r="43"/></clipPath>
+  </defs>
+  <circle cx="60" cy="60" r="57" fill="url(#rim)"/>
+  <circle cx="60" cy="60" r="57" fill="none" stroke="#6B4300" stroke-width="2"/>
+  <circle cx="60" cy="60" r="50" fill="none" stroke="#FFF8D6" stroke-opacity=".8" stroke-width="1.2" stroke-dasharray="1.6 3.2"/>
+  <circle cx="60" cy="60" r="44" fill="url(#face)" stroke="#6B4300" stroke-width="2"/>
+  <g clip-path="url(#inner)">
+    <!-- Phuket: evening sea and two palms -->
+    <path d="M10 74h100v40H10z" fill="#1E5BE0"/>
+    <path d="M12 79h20M88 79h20" stroke="#BFE0FF" stroke-width="1.600" stroke-linecap="round"/>
+    <g fill="none" stroke="#071B4D" stroke-linecap="round" stroke-linejoin="round">
+      <g id="palm"><path d="M22 88c0-14 1-22 5-31" stroke-width="3.600"/><path d="M27 57c-5-4-10-3-13 1M27 57c-3-6-8-8-12-6M27 57c0-7 3-10 8-11M27 57c4-3 8-2 10 2" stroke-width="3.600"/></g>
+      <use href="#palm" transform="matrix(-1 0 0 1 120 0)"/>
+    </g>
+    <!-- the kind heart -->
+    <path d="M60 89C45 79 36 70 36 58.500 36 50 42 45 48.500 45c5 0 9 2.500 11.500 7 2.500-4.500 6.500-7 11.500-7C78 45 84 50 84 58.500 84 70 75 79 60 89z" fill="url(#heart)" stroke="#071B4D" stroke-width="2.200" stroke-linejoin="round"/>
+    <path d="M41.500 57c.4-4 3-6.500 6.500-7" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.200" stroke-linecap="round"/>
+    <ellipse cx="46" cy="67.500" rx="3.600" ry="2.300" fill="#FFC2D2"/><ellipse cx="74" cy="67.500" rx="3.600" ry="2.300" fill="#FFC2D2"/>
+    <g fill="none" stroke="#071B4D" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M47 62.500c1.400-3.200 6-3.200 7.400 0M65.600 62.500c1.400-3.200 6-3.200 7.400 0"/><path d="M54.500 68.500c2.500 4.200 8.500 4.200 11 0"/></g>
+    <!-- the crown -->
+    <g stroke="#071B4D" stroke-width="2" stroke-linejoin="round"><path d="M44 46.500L41 27.500l10.500 7.500L60 22.500 68.500 35 79 27.500l-3 19c-10-3-22-3-32 0z" fill="url(#crown)"/><g fill="#fff" stroke-width="1.500"><circle cx="41" cy="27" r="2.400"/><circle cx="60" cy="22.500" r="2.600"/><circle cx="79" cy="27" r="2.400"/></g></g>
+    <path d="M60 34.500l3 4-3 4-3-4z" fill="#0A3BFF"/><circle cx="50" cy="40.500" r="1.500" fill="#E5262C"/><circle cx="70" cy="40.500" r="1.500" fill="#E5262C"/>
+    <!-- sparkles -->
+    <g fill="#fff"><path d="M30 34l1.200 3 3 1.200-3 1.200L30 42.400l-1.200-3-3-1.200 3-1.200zM91 32l1.200 3 3 1.200-3 1.200L91 40.400l-1.200-3-3-1.200 3-1.200z"/><circle cx="36" cy="28" r="1"/><circle cx="86" cy="45" r="1"/></g>
+  </g>
+  <path d="M10 84h100l-5 7 5 7H10l5-7z" fill="#D81E5B" stroke="#071B4D" stroke-width="1.600" stroke-linejoin="round"/>
+  <text x="60" y="94.200" text-anchor="middle" textLength="82" lengthAdjust="spacingAndGlyphs" font-family="Arial, sans-serif" font-weight="700" font-size="8" fill="#fff">КРАСИВАЯ И ДОБРАЯ</text>
+  <path d="M27 42a36 36 0 0 1 30-23" fill="none" stroke="#FFFBE0" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+</svg>
