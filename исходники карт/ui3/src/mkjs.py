@@ -122,8 +122,6 @@ for a,b in [
  ('const u3Tab = (v) => (["hub", "inbox"].includes(v) ? 0 :','const u3Tab = (v) => (socOn() && v === "profile" ? -1 : socOn() && ["rank", "ratings", "people", "month", "sportrate"].includes(v) ? 3 : v === "shop" ? 4 : v === "map" ? 1 : v === "wld" ? 2 : socOn() && ["plans", "home", "player", "sport", "sportorg", "sportlist", "cevent", "events", "deck", "tree", "fm", "crew"].includes(v) ? 0 : ["hub", "inbox"].includes(v) ? 0 :'),
  ('if (S.view === "plans") u3Plans(); if (S.view === "profile" && profileId === me?.id && $("u3Me")) u3Me(me.id); }','if (socOn()) try { sqHome(); if (S.view === "map") { socMapDraw(); socMapUi(); } } catch {} if (S.view === "plans") socOn() ? evWallDraw() : u3Plans(); if (S.view === "profile" && profileId === me?.id && $("u3Me")) u3Me(me.id); }'),
  ('const u3Me = (id) => {','const u3Me = (id) => { try { sqPage(id); } catch {}'),
- ('return dxPassOpen(me.id); if','return dxPassOpen(me.id); if (a === "soc") return socToggle(); if'),
- ('u3T("lab", "flask", "Тест игр", "Боты и вход новичка") : ""}','u3T("lab", "flask", "Тест игр", "Боты и вход новичка") + u3T("soc", "home", socOn() ? "Прежняя Дача" : "Новая Дача", socOn() ? "Посмотреть, как у всех" : "Лента и режимы, видишь только ты") : ""}'),
  ('if (card.nextElementSibling !== el) card.after(el);\n    const plans','{ const an = (socOn() && $("sqPage")) || card; if (an.nextElementSibling !== el) an.after(el); }\n    const plans'),
  ('${u3T("lvl", "star", "Мой уровень", "Как он растёт")}${u3T("pass"','${socOn() ? "" : u3T("lvl", "star", "Мой уровень", "Как он растёт")}${u3T("pass"'),
  # 30.12 под ачивками ничего нет и на своей страничке: планы на главной, ведущему блок «Ведущим», запросы в уведомлениях

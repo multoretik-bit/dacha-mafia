@@ -438,4 +438,10 @@ r('const c = document.querySelector("#hubPoster .ny");','const c = socOn() ? nye
 r('<span class="ny-k">Дача · 31 декабря · Пхукет</span>\n        <h2 class="ny-h"><span>Новый год</span> <span>на Пхукете</span></h2>','<span class="ny-k">31 декабря, 20:00, вилла на Пхукете</span>\n        <h2 class="ny-h"><span>Новый год</span> <span>на Даче</span></h2>')
 r('aria-label="Новый год на Пхукете, ALL STARS"','aria-label="Новый год на Даче"')
 # <<< wt
+# 30.12 вечер: новая Дача у всех (слово владельца). Флажок в базе главный: so_on() = false возвращает прежний вид
+r('{ data: cf }, { data: pk }] = await','{ data: cf }, { data: pk }, { data: so }] = await')
+r('sb.rpc("dw_perk_list")]);','sb.rpc("dw_perk_list"), sb.rpc("so_on")]);')
+r('canGrant = !!g; try { socSync(); } catch {}','canGrant = !!g; try { socGate(so); socSync(); } catch {}')
+r('      if (dxGet("dachaSeen", 0) === DX_SEEN) return;','      if (socOn()) return socFirst();\n      if (dxGet("dachaSeen", 0) === DX_SEEN) return;')
+r('    if (me.created_at && Date.now() - Date.parse(me.created_at) < 10 * 864e5) return howItWorks(true);','    const fresh10 = me.created_at && Date.now() - Date.parse(me.created_at) < 10 * 864e5; if (socOn()) return fresh10 ? socHi() : undefined; if (fresh10) return howItWorks(true);')
 io.open(R+"/index.html","w",encoding="utf-8",newline="\n").write(s); print("ok",len(s))

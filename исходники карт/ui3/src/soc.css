@@ -121,3 +121,4 @@ html.soc .w-scene { display: none !important; } html.soc .bank-veil > .bank { bo
 .sh-r > * { flex: none; min-width: 0; }
 .sh-c q { font-size: 15px; overflow-wrap: anywhere; hyphens: auto; padding: 0 6px; }
 .sw-hero > :not(.sw-pic) { min-width: 0; } @media (max-width: 374px) { .sw-hero h2, .sw-hero b { font-size: 23px !important; } }
+.hi-sh .wl-l { margin: 6px 0 2px; } .hi-sh .wl-l button > svg { flex: none; width: 20px; height: 20px; color: #7C89B4; } .hi-c { display: flex; align-items: center; gap: 10px; margin: 8px 0 14px; font: 600 14px/1.35 var(--f-body); color: #46527C; } .hi-c svg { flex: none; width: 30px; height: 30px; }

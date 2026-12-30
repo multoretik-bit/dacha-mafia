@@ -1,14 +1,21 @@
 
-  /* ========== 30.12 Дача-соцсеть: страничка, поиск, «кто был», общие листы. Видит только владелец (can_grant_premium + so_on в базе), выключается в «Я» ========== */
+  /* ========== 30.12 Дача-соцсеть: страничка, поиск, «кто был», общие листы. С вечера 30.12 у всех. Закрыть можно в базе: select so_open(false), тогда со следующего входа у людей прежний вид ========== */
   const SQ = { pulse: [], at: 0, pages: new Map(), pmore: new Map(), bad: new Set(), who: [], whoAt: 0, whoOff: new Map(), busy: null, err: false };
   function socOn() { return document.documentElement.classList.contains("soc") && u3On() && !!me; }
   const SOC_TABS = [["hub", "Главная", "home"], ["map", "Планета", "planet"], ["wld", "Игры", "pad"], ["rank", "Рейтинг", "cup"], ["shop", "Магазин", "coin"]];
+  let socShut = false; try { socShut = localStorage.getItem("dachaSoc") === "off"; } catch {}
+  // ответ базы so_on(): true или false; нет ответа — ничего не меняем
+  const socGate = (ok) => { if (typeof ok !== "boolean") return; socShut = !ok; try { if (ok) localStorage.removeItem("dachaSoc"); else localStorage.setItem("dachaSoc", "off"); } catch {} };
   function socSync() {
-    const R = document.documentElement; let ls = null; try { ls = localStorage.getItem("dachaSoc"); } catch {}
-    const on = !!me && u3On() && ls !== "off" && (canGrant || ls === me.id); if (canGrant && me && ls !== "off" && ls !== me.id) try { localStorage.setItem("dachaSoc", me.id); } catch {}
+    const R = document.documentElement, on = !!me && u3On() && !socShut;
     if (on === R.classList.contains("soc")) return; R.classList.toggle("soc", on); document.getElementById("ui2Tab")?.remove(); document.querySelectorAll("#vHub > .eh, #sqPage").forEach((x) => x.remove()); delete $("vProfile").dataset.seg;
     if (!on && ["map", "wld", "rank", "shop"].includes(S.view)) return go("hub"); if (S.view) { ui2Nav(S.view); if (S.view === "hub") renderHub(); } }
-  const socToggle = () => { const on = socOn(); try { localStorage.setItem("dachaSoc", on ? "off" : me.id); } catch {} haptic("card"); socSync(); go("hub"); toast(on ? "Прежний вид. Вернуть новый можно тут же, во вкладке «Я»" : "Новая Дача включена, её видишь только ты"); };
+  // первый вход: сначала дача (люди и ивенты уже посчитаны), потом «С чего начать». Прежние ворота с билетами в новом виде не нужны
+  const socFirst = async (n = 0) => { if (!socOn() || dxGet("dachaSeen", 0) === DX_SEEN) return; if (!n) await Promise.allSettled([people.length ? 0 : loadPeople(), ev.loaded ? 0 : loadEvents(), sp.loaded ? 0 : loadSports(), ce.loaded ? 0 : loadCevents()]);
+    if (S.view !== "hub" || document.hidden || document.querySelector(".veil, .inv-pop")) return n < 20 ? setTimeout(() => socFirst(n + 1), 1500) : 0; dxSet("dachaSeen", DX_SEEN); dchSheet(); };
+  const socHi = () => { const row = (k, i, t, d) => `<button type="button" data-hi="${k}"><i>${stk(i)}</i><span><b>${t}</b><small>${d}</small></span>${u3Svg(U3_GO)}</button>`;
+    const v = sqSheet("С чего начать", `<h2 class="h2">С чего начать</h2><div class="wl-l">${row("day", "ticket", "Сходи на ивент", "Выбери день на главной и нажми «Я буду»")}${row("map", "planet", "Покажись на планете", "Включи «Ты онлайн», и дачники увидят, где ты")}${row("wld", "pad", "Сыграй с дачниками", "Шахматы, нарды, покер и Dacha World")}${row("make", "horn", "Собери своих", "Придумай ивент, и его увидят все дачники")}</div><p class="hi-c">${COIN_SVG}<span>За игры и ивенты приходят монеты, трать их в магазине</span></p><button class="u3-all blue" type="button" data-hi="ok">Понятно</button>`, "hi-sh");
+    v.addEventListener("click", (e) => { const k = e.target.closest("[data-hi]")?.dataset.hi; if (!k) return; haptic("tap"); v.remove(); if (k === "map" || k === "wld") go(k); if (k === "make") evMake({}); if (k === "day") document.getElementById("ehCal")?.scrollIntoView({ behavior: "smooth", block: "center" }); }); };
   const sqRpc = async (n, a) => { const { data, error } = await sb.rpc(n, a || {}); if (error) throw error; return data; };
   const sqErr = (e) => toast(/too fast/.test(e?.message) ? "Слишком быстро, подожди минутку" : /empty/.test(e?.message) ? "Напиши пару слов или добавь фото" : "Не получилось: " + humanErr(e));
   const SQ_I = {
