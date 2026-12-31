@@ -444,4 +444,8 @@ r('sb.rpc("dw_perk_list")]);','sb.rpc("dw_perk_list"), sb.rpc("so_on")]);')
 r('canGrant = !!g; try { socSync(); } catch {}','canGrant = !!g; try { socGate(so); socSync(); } catch {}')
 r('      if (dxGet("dachaSeen", 0) === DX_SEEN) return;','      if (socOn()) return socFirst();\n      if (dxGet("dachaSeen", 0) === DX_SEEN) return;')
 r('    if (me.created_at && Date.now() - Date.parse(me.created_at) < 10 * 864e5) return howItWorks(true);','    const fresh10 = me.created_at && Date.now() - Date.parse(me.created_at) < 10 * 864e5; if (socOn()) return fresh10 ? socHi() : undefined; if (fresh10) return howItWorks(true);')
+# 31.12 Дананг: красный виден с первой секунды, полоса Telegram перекрашивается вместе с дачей
+r('.classList.add("win");\n  } catch {}','.classList.add("win");\n    if (localStorage.getItem("dachaTint") === "danang") { document.documentElement.classList.add("dn"); document.documentElement.dataset.dc = "danang"; }\n  } catch {}')
+r('attributeFilter: ["data-v", "data-g", "data-s"]','attributeFilter: ["data-v", "data-g", "data-s", "data-dc"]')
+r("* .11) > 90 ? D : c",'* .11) > 90 ? (R.classList.contains("dn") ? "#3B1218" : D) : c')
 io.open(R+"/index.html","w",encoding="utf-8",newline="\n").write(s); print("ok",len(s))

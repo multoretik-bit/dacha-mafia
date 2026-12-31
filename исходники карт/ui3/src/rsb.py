@@ -55,4 +55,4 @@ def start(p,role="member",w=390,h=844,theme="light",session=True,seen=True,deep=
         if "tg_id" in u and "id=eq." in u: return F(me)(r)
         return prof_base.route(r)
     pg.route("**/rest/v1/profiles*",prof); pg.route("**/telegram.org/**",lambda r:r.fulfill(status=200,body="",content_type="text/javascript"))
-    pg.goto(f"http://127.0.0.1:{srv.server_port}/__r{q}",timeout=45000); return b,pg,errs
+    pg.route("**/?build=*",lambda r:r.abort()); pg.goto(f"http://127.0.0.1:{srv.server_port}/__r{q}",timeout=45000); return b,pg,errs

@@ -8,7 +8,7 @@
   const socGate = (ok) => { if (typeof ok !== "boolean") return; socShut = !ok; try { if (ok) localStorage.removeItem("dachaSoc"); else localStorage.setItem("dachaSoc", "off"); } catch {} };
   function socSync() {
     const R = document.documentElement, on = !!me && u3On() && !socShut;
-    if (on === R.classList.contains("soc")) return; R.classList.toggle("soc", on); document.getElementById("ui2Tab")?.remove(); document.querySelectorAll("#vHub > .eh, #sqPage").forEach((x) => x.remove()); delete $("vProfile").dataset.seg;
+    if (on === R.classList.contains("soc")) return; R.classList.toggle("soc", on); dchTint(); document.getElementById("ui2Tab")?.remove(); document.querySelectorAll("#vHub > .eh, #sqPage").forEach((x) => x.remove()); delete $("vProfile").dataset.seg;
     if (!on && ["map", "wld", "rank", "shop"].includes(S.view)) return go("hub"); if (S.view) { ui2Nav(S.view); if (S.view === "hub") renderHub(); } }
   // первый вход: сначала дача (люди и ивенты уже посчитаны), потом «С чего начать». Прежние ворота с билетами в новом виде не нужны
   const socFirst = async (n = 0) => { if (!socOn() || dxGet("dachaSeen", 0) === DX_SEEN) return; if (!n) await Promise.allSettled([people.length ? 0 : loadPeople(), ev.loaded ? 0 : loadEvents(), sp.loaded ? 0 : loadSports(), ce.loaded ? 0 : loadCevents()]);

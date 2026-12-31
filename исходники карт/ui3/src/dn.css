@@ -1,0 +1,37 @@
+/* ========== 31.12 Дананг: красный с флага, золото звезды, чешуя дракона с Моста Дракона вместо ромбов ========== */
+html.dn:not([data-v="game"]) { --red1: #E22B22; --dia: %%DIA%%; --pg: %%PG%%; }
+html.dn:not(.dark).ui3:not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]):not([data-v="fmplayer"]) { --sky1: #E22B22 !important; --sky2: #E22B22 !important; --sky-ink: #fff !important; }
+html.dn:not(.dark).ui3:not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]):not([data-v="hub"]) body:not(.pdark) .ground { height: %%FH%%px !important; background: %%FADE%% 50% 0 / 36px %%FH%%px repeat-x !important; }
+html.dn:not(.dark).win.ui2.ui3:not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]) body:not(.pdark) .topbar { background: url(win/lights.svg) 50% -4px / 120px 26px repeat-x, #E22B22 !important; }
+html.dn:not(.dark).ui3:not(.win):not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]) body:not(.pdark) .topbar { background: #E22B22 !important; }
+html.dn:not(.dark).ui3:not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]) body:not(.pdark) .top-title { color: #fff !important; }
+html.dn:not(.dark).soc.ui3:is([data-v="hub"], [data-v="plans"], [data-v="wld"]):not([data-x="1"]):not([data-x="2"]):not(.dx-away):not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]) body:not(.pdark) .ground { background: var(--dia) 50% 0 / 56px 56px, #E22B22 !important; }
+html.dn:not(.dark).soc.ui3[data-v="hub"]:not([data-x="1"]):not([data-x="2"]):not(.dx-away):not([data-v="game"]):not([data-v="shron"]) body:not(.pdark) .ground { height: var(--ehh, calc(178px + var(--st))) !important; }
+html.dn:not(.dark).soc.ui3[data-v="plans"]:not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]):not([data-v="hub"]) body:not(.pdark) .ground { height: calc(138px + var(--st)) !important; }
+html.dn:not(.dark) .eh-n { color: #fff; }
+html.dn:not(.dark) #ehMini > div { background: var(--dia) 50% 0 / 56px 56px, #E22B22; }
+html.dn:not(.dark) :is(.sq-bar, .sh-n) { background: rgba(226,43,34,.95); color: #fff; }
+html.dn:not(.dark) #vMap { background: %%DIA%% 0 0 / 72px, linear-gradient(#F4473A, #C81A14); }
+html.dn:not(.dark) .veil.gb-pick { background: #E22B22; }
+.dc-l .c-danang[aria-checked="true"], .dc-l .c-danang[aria-checked="true"] small { color: #fff; } .dc-l .c-danang[aria-checked="true"] { background: %%DIA%% 0 0 / 48px 48px, #E22B22; }
+html.dn:not(.dark) #igrBar { background: var(--dia) 50% 0 / 56px 56px, #E22B22; } html.dn:not(.dark) .sq-bar .ic, html.dn:not(.dark) .ew-h h1 { color: #fff; }
+html.dn:not(.dark) .mo-top:not(.setup):not(.night) { background: var(--dia) 0 0 / 56px 56px, #E22B22; color: #fff; } html.dn:not(.dark) .mo-top .mo-c { color: var(--k); }
+html.dn:not(.dark) #homeEvent > .mo-top + * { box-shadow: 0 0 0 4px #fff, 0 22px 40px -24px rgba(90,10,8,.7); }
+/* логотип, монетки и лица людей остаются синими, как в Пхукете: это знак Дачи, а не цвет дачи */
+html.dn .sq-w { background: #0A3BFF; } html.dn .ava { --blue: #0033FF; --b: #0A3BFF; }
+html.dn .rr-top { --d9: %%DIA%%; background: var(--d9) 50% 0 / 56px 56px, linear-gradient(#EE3A2E, #C81A14); }
+html.dn .pp-m { background: var(--dia) 0 0 / 60px 60px, radial-gradient(120% 90% at 50% 0, #A3170F 0, #6E0E0B 55%, #430706 100%); }
+html.dn:not(.dark) .bank-veil { background: rgba(56,8,8,.56); }
+html.dn .pp-c { background: #0A3BFF; }
+/* пагода вместо домика в нижнем меню; дракон сидит на карточке «Все ивенты» */
+html.dn .u2-tab img[src*="ui3/home.webp"] { content: url(ui3/dn-home.webp?v=1); }
+.dn-drg { display: block; width: 230px; height: auto; margin: 8px 8px -22px auto; position: relative; z-index: 1; pointer-events: none; }
+.dn-fly { position: fixed; inset: 0; z-index: 9000; overflow: hidden; pointer-events: none; background: %%DIA%% 50% 0 / 64px 64px, linear-gradient(#EE3A2E, #C81A14); clip-path: circle(0 at var(--x) var(--y0)); }
+.dn-fly.go { animation: dnFly 1.9s both; } .dn-fly img { position: absolute; left: 0; top: 50%; width: min(86vw, 460px); height: auto; margin-top: -90px; transform: translateX(-110%); } .dn-fly.go img { animation: dnDrg 1.65s .12s cubic-bezier(.35,.1,.5,.95) both; }
+.dn-fly b { position: absolute; left: 0; right: 0; top: calc(50% + 96px); text-align: center; color: #fff; font: 800 clamp(40px, 13vw, 64px)/1 var(--f-display); letter-spacing: -.05em; opacity: 0; } .dn-fly.go b { animation: dnTx 1.5s .3s cubic-bezier(.2,1.3,.4,1) both; }
+@keyframes dnTx { 0% { opacity: 0; transform: translateY(26px) scale(.86); } 30%, 100% { opacity: 1; transform: none; } }
+@keyframes dnFly { 0% { clip-path: circle(0 at var(--x) var(--y0)); animation-timing-function: cubic-bezier(.3,.7,.2,1); } 24% { clip-path: circle(150vmax at var(--x) var(--y0)); opacity: 1; } 78% { clip-path: circle(150vmax at var(--x) var(--y0)); opacity: 1; } 100% { clip-path: circle(150vmax at var(--x) var(--y0)); opacity: 0; } }
+@keyframes dnDrg { 0% { transform: translate(-110%, 26px) rotate(-5deg); } 25% { transform: translate(-30%, -22px) rotate(4deg); } 50% { transform: translate(calc(50vw - 50%), 14px) rotate(-3deg); } 75% { transform: translate(78vw, -20px) rotate(4deg); } 100% { transform: translate(112vw, 10px) rotate(-2deg); } }
+/*DARK*/
+html.dn.ui3:not([data-v="game"]):not([data-v="shron"]):not([data-v="card"]):not([data-v="notes"]):not([data-v="fmplayer"]) { --sky1: #E22B22 !important; --sky2: #E22B22 !important; }
+html.dn:not([data-v="game"]) { --pg: %%PGD%%; }
