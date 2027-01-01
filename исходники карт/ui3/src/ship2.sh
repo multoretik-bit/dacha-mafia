@@ -1,7 +1,7 @@
 #!/bin/bash
 # ship2.sh "сообщение" строка-для-проверки файлы...
 cd "/c/Users/ТИВИЩКА/Documents/DACHA MAFIA" || exit 1
-S="C:/Users/ТИВИЩКА/AppData/Local/Temp/claude/facca66202fec819/b836e148-f081-4d9c-abbd-5d050e98396e/scratchpad"
+S="$(mktemp -d)"
 MSG="$1"; KEY="$2"; shift 2
 node -e "const s=require('fs').readFileSync('index.html','utf8');for(const m of s.matchAll(/<script(?![^>]*src)[^>]*>([\s\S]*?)<\/script>/g)){new Function(m[1])}" || exit 1
 python -X utf8 tools/db.py gate || { echo "идёт игра — не выкладываю"; exit 2; }

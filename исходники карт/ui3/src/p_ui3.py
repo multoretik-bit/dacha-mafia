@@ -449,3 +449,5 @@ r('.classList.add("win");\n  } catch {}','.classList.add("win");\n    if (localS
 r('attributeFilter: ["data-v", "data-g", "data-s"]','attributeFilter: ["data-v", "data-g", "data-s", "data-dc"]')
 r("* .11) > 90 ? D : c",'* .11) > 90 ? (R.classList.contains("dn") ? "#3B1218" : D) : c')
 io.open(R+"/index.html","w",encoding="utf-8",newline="\n").write(s); print("ok",len(s))
+# 01.01.2027 ёлка желаний и Новый год убраны навсегда
+import subprocess,sys; subprocess.run([sys.executable,"-X","utf8",R+"/исходники карт/ui3/src/ny_off.py",R+"/index.html"],check=True)

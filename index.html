@@ -4588,7 +4588,7 @@ html[data-dx] #vHub #weekTitle { font-size: 24px; } #weekSub { font: 700 14px/1.
 .wk-at { flex: none; display: grid; justify-items: end; gap: 3px; text-align: right; } .wk-at b { font: 800 22px/1 var(--f-display); letter-spacing: -.01em; font-variant-numeric: tabular-nums; } .wk-at small { font: 700 12.5px/1.15 var(--f-body); opacity: .92; }
 html[data-dx] #vHub #weekList .wk-place { margin-top: 2px; }
 .sr-w .wk-faces .ava, .sr-w .wk-faces .prem, html[data-dx] #vHub .sr-w .wk-faces .ava, html[data-dx] #vHub .sr-w .wk-faces .prem { box-shadow: 0 0 0 2px #fff !important; }
-@media (max-width: 379px) { .ny-go .wk-faces > :nth-child(n+4) { display: none; } .ha button { gap: 9px; padding: 10px; } .ha-i { width: 38px; height: 38px; } .ha-t b { font-size: 15px; } }
+@media (max-width: 379px) { .ha button { gap: 9px; padding: 10px; } .ha-i { width: 38px; height: 38px; } .ha-t b { font-size: 15px; } }
 .wk-load { height: 148px; border-radius: 24px; background: rgba(11,27,77,.06); }
 .ha { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .ha[hidden] { display: none; }
 .ha button { position: relative; display: flex; align-items: center; gap: 11px; min-width: 0; min-height: 66px; padding: 11px 12px; border-radius: 22px; background: #fff; color: #0B1B4D; text-align: left; box-shadow: 0 12px 22px -18px var(--n30); transition: transform .12s; }
@@ -4835,7 +4835,7 @@ html.mk-ev[data-v="online"] .topbar .mk-tplus { display: inline-flex; }
 .mk-tplus { position: relative; flex: none; align-items: center; gap: 6px; height: 42px; margin-left: auto; padding: 0 18px 0 13px; border-radius: 999px; background: var(--n35); color: #fff; font: 800 15px/1 var(--f-body); box-shadow: 0 10px 18px -10px var(--n118); transition: transform .12s; }
 .mk-tplus svg { width: 19px; height: 19px; }
 .mk-tplus:active { transform: scale(.94); }
-.mk-tplus:focus-visible, .ha button:focus-visible, .sr button:focus-visible, .ny-more:focus-visible { outline: 2.5px solid #0A3BFF; outline-offset: 3px; }
+.mk-tplus:focus-visible, .ha button:focus-visible, .sr button:focus-visible { outline: 2.5px solid #0A3BFF; outline-offset: 3px; }
 .ha .mk-n, .mk-tplus .mk-n { position: absolute; top: -5px; right: -5px; min-width: 20px; height: 20px; padding: 0 5px; font-size: 11px; line-height: 20px; box-shadow: 0 0 0 2px #fff; }
 .mk-n { min-width: 24px; height: 24px; padding: 0 7px; box-sizing: border-box; border-radius: 99px; background: #FF4D5E; color: #fff; font: 800 12px/24px var(--f-body); font-style: normal; text-align: center; }
 .mk-sheet { gap: 14px; }
@@ -5124,96 +5124,6 @@ html.gp-on body:has(.inv-pop) .toast { bottom: calc(236px + env(safe-area-inset-
 .coin-pill { position: relative; }
 .coin-pill.got::after { content: ""; position: absolute; top: -2px; right: -2px; width: 10px; height: 10px; border-radius: 50%; background: #E5243B; box-shadow: 0 0 0 2px #fff; }
 @media (prefers-reduced-motion: reduce) { .toast::after, .toast .t-ic, .t-spin { animation: none !important; } }
-
-/* ---------- 14.12: Новый год на Пхукете · ALL STARS ---------- */
-.ny { --g: #FFC83D; --g2: #FFB020; --n: #071B4D; position: relative; margin: 0 0 14px; border-radius: 24px; overflow: hidden; isolation: isolate; color: #fff; background: #04123F; box-shadow: 0 22px 40px -22px rgba(7,27,77,.9); }
-.ny-hero { position: relative; aspect-ratio: 400 / 180; max-height: 210px; width: 100%; overflow: hidden; }
-.ny-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.ny-fw { transform-box: fill-box; transform-origin: center; opacity: 0; animation: nyFw 3.4s cubic-bezier(.15,.7,.3,1) var(--d) infinite; stroke-width: 2.2; stroke-linecap: round; }
-.ny-fws > g:nth-child(1) .ny-fw { stroke: #FFC83D; fill: #FFE7A3; } .ny-fws > g:nth-child(2) .ny-fw { stroke: #fff; fill: #fff; } .ny-fws > g:nth-child(3) .ny-fw { stroke: #FF9EC4; fill: #FFD3E4; }
-.ny-tw { animation: nyTw 2.6s ease-in-out var(--d) infinite alternate; }
-.ny-rf { opacity: .25; animation: nyRf 3.4s ease-in-out var(--d) infinite; }
-.ny-palm { transform-box: fill-box; transform-origin: 50% 100%; animation: nySway 6s ease-in-out infinite alternate; } .ny-palm.l { animation-duration: 7s; animation-direction: alternate-reverse; }
-.ny-snow { position: absolute; inset: 0; pointer-events: none; }
-.ny-yacht { animation: nyBob 4s ease-in-out infinite alternate; }
-@keyframes nyBob { to { transform: translate(6px, 1px); } }
-.ny-snow i { position: absolute; top: -8px; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: .85; animation: nySnow var(--t) linear var(--d) infinite; }
-.ny-as { position: absolute; left: 16px; bottom: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 8px; border-radius: 99px; background: linear-gradient(100deg, var(--g), var(--g2) 50%, var(--g)); background-size: 220% 100%; color: var(--n); font: 600 15px/1 var(--f-code); letter-spacing: .06em; animation: nyShine 4s ease-in-out infinite; box-shadow: 0 6px 16px -6px rgba(0,0,0,.6); }
-.ny-as svg { width: 17px; height: 17px; fill: var(--n); }
-.ny-txt { display: grid; gap: 6px; padding: 14px 18px 4px; }
-.ny-k { font: 700 12px/1 var(--f-body); color: rgba(255,255,255,.66); }
-.ny-h { margin: 0; font: 800 26px/1.05 var(--f-display); letter-spacing: -.02em; } .ny-h span { display: block; } .ny-h span + span { color: #BFD3FF; }
-.ny-p { margin: 0; font: 600 13px/1.4 var(--f-body); color: rgba(255,255,255,.8); }
-.ny-go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 8px; min-height: 44px; }
-.ny-who { display: inline-flex; align-items: center; gap: 8px; min-width: 0; flex: 1 0 auto; padding: 0; border: 0; background: none; color: rgba(255,255,255,.86); font: 600 13px/1.25 var(--f-body); text-align: left; cursor: pointer; }
-.ny-who b { color: #fff; font-weight: 800; }
-.ny-who.none { cursor: default; color: rgba(255,255,255,.66); }
-.ny-who .wk-faces { display: inline-flex; flex: none; }
-.ny-who .wk-faces > .ava, .ny-who .wk-faces > .prem { width: 28px; height: 28px; font-size: 12px; margin-left: -8px; box-shadow: 0 0 0 2px #04123F; border-radius: 50%; }
-.ny-who .wk-faces > .prem > .ava { width: 28px; height: 28px; }
-.ny-who .wk-faces > :first-child { margin-left: 0; }
-.ny-who .prem-ic { display: none !important; }
-.ny-will { flex: none; min-height: 42px; padding: 0 22px; border: 0; border-radius: 99px; background: var(--g); color: var(--n); font: 800 14px/1 var(--f-body); cursor: pointer; box-shadow: 0 10px 20px -12px rgba(255,176,32,.9); }
-.ny-will:active { transform: scale(.97); }
-.ny-in { flex: none; display: inline-flex; align-items: center; gap: 10px; }
-.ny-in b { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 99px; background: rgba(34,197,94,.16); color: #7CF0A6; font: 800 13px/1 var(--f-body); }
-.ny-in b::before { content: ""; width: 9px; height: 5px; border: solid currentColor; border-width: 0 0 2.2px 2.2px; transform: translateY(-2px) rotate(-45deg); }
-.ny-in { margin-left: auto; }
-.ny-out { padding: 6px 2px; border: 0; background: none; color: rgba(255,255,255,.66); font: 700 12.5px/1 var(--f-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.ny-list h2 { margin: 6px 0 4px; font: 800 20px/1.15 var(--f-display); color: #0B1B4D; }
-.ny-list > p { margin: 0 0 10px; font: 600 13px/1.4 var(--f-body); color: #6B7392; }
-.ny-ppl { display: grid; gap: 2px; }
-.ny-ppl button { display: flex; align-items: center; gap: 12px; padding: 8px 4px; border: 0; border-radius: 14px; background: none; color: #0B1B4D; text-align: left; cursor: pointer; }
-.ny-ppl button:active { background: #F1F3F8; }
-.ny-ppl .ava, .ny-ppl .prem, .ny-ppl .prem > .ava { width: 40px; height: 40px; font-size: 16px; flex: none; }
-.ny-ppl b { flex: 1; min-width: 0; font: 700 15px/1.2 var(--f-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ny-ppl i { color: #AEB6C8; font: 700 20px/1 var(--f-body); font-style: normal; }
-.ny-all { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .4s cubic-bezier(.3,.8,.3,1), visibility 0s .4s; } .ny.full .ny-all { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .4s cubic-bezier(.3,.8,.3,1); }
-.ny-all > .ny-ts { min-height: 0; overflow: hidden; padding-top: 0; padding-bottom: 0; } .ny.full .ny-all > .ny-ts { padding-bottom: 12px; } .ny-ts > .ny-p { padding: 4px 6px; }
-.ny-more { display: flex; align-items: center; gap: 8px; min-height: 46px; margin: 4px 0 12px; padding: 0 16px; border-radius: 99px; background: rgba(255,255,255,.12); color: #fff; font: 800 14px/1 var(--f-body); text-align: left; } .ny-more span { flex: 1; } .ny-more em { font: 700 13px/1 var(--f-body); font-style: normal; color: #FFC83D; } .ny-more i { width: 7px; height: 7px; border: solid currentColor; border-width: 0 2.2px 2.2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .3s; } .ny.full .ny-more i { transform: translateY(2px) rotate(-135deg); }
-@media (prefers-reduced-motion: reduce) { .ny-all { transition: none !important; } }
-.ny-ts { display: grid; gap: 10px; padding: 12px; }
-.ny-t { display: grid; padding: 14px; border-radius: 20px; background: #fff; color: var(--n); }
-.ny-th { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; }
-.ny-tn { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.ny-tn b { font: 600 20px/1 var(--f-code); letter-spacing: .05em; }
-.ny-tn em { padding: 4px 8px; border-radius: 99px; background: var(--n); color: var(--g); font: 800 11px/1 var(--f-body); font-style: normal; white-space: nowrap; }
-.ny-th strong { font: 800 21px/1 var(--f-body); letter-spacing: -.01em; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.ny-th small { grid-column: 1 / -1; font: 600 12.5px/1.35 var(--f-body); color: #5B6690; }
-.ny-det { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.3,.8,.3,1); }
-.ny-t.open .ny-det { grid-template-rows: 1fr; }
-.ny-det-in { min-height: 0; overflow: hidden; display: grid; gap: 6px; }
-.ny-t.open .ny-det-in { padding-top: 6px; }
-.ny-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-.ny-mb, .ny-pay { min-height: 44px; border: 0; border-radius: 99px; font: 800 14px/1 var(--f-body); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-.ny-mb { background: #EEF2FB; color: var(--n); }
-.ny-mb i { width: 7px; height: 7px; border: solid currentColor; border-width: 0 2.2px 2.2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .3s; }
-.ny-t.open .ny-mb i { transform: translateY(2px) rotate(-135deg); }
-.ny-pay { background: #0A3BFF; color: #fff; box-shadow: 0 10px 20px -12px rgba(10,59,255,.9); }
-.ny-mb:active, .ny-pay:active { transform: scale(.97); }
-.ny-vip { background: linear-gradient(160deg, #FFE08A 0%, var(--g) 45%, var(--g2) 100%); }
-.ny-vip .ny-th small { color: rgba(7,27,77,.72); }
-.ny-vip .ny-mb { background: rgba(255,255,255,.55); }
-.ny-vip .ny-pay { background: var(--n); box-shadow: 0 10px 20px -12px rgba(7,27,77,.9); }
-.ny-t h3 { margin: 6px 0 0; font: 800 13.5px/1.2 var(--f-body); color: #0A3BFF; }
-.ny-ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
-.ny-ul li { position: relative; padding-left: 16px; font: 600 13.5px/1.35 var(--f-body); }
-.ny-ul li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 6px; height: 6px; border-radius: 50%; background: var(--g2); }
-.ny-zl { margin: 6px 0 0; font: 700 12.5px/1.2 var(--f-body); color: #5B6690; }
-.ny-vip .ny-zl { color: rgba(7,27,77,.72); }
-.ny-zones { display: flex; flex-wrap: wrap; gap: 5px; }
-.ny-zones span { padding: 6px 10px; border-radius: 99px; background: #EEF2FB; font: 700 12px/1 var(--f-body); }
-.ny-plus { margin: 0; font: 700 13px/1.3 var(--f-body); }
-.ny-big li { font-size: 15px; } .ny-big li::before { background: var(--n); } .ny-big b { font-weight: 800; }
-.ny-note { margin: 0; padding: 0 6px 2px; text-align: center; font: 600 12px/1.4 var(--f-body); color: rgba(255,255,255,.7); }
-.ny-mb:focus-visible, .ny-pay:focus-visible { outline: 3px solid var(--g); outline-offset: 2px; }
-@keyframes nyShine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
-@keyframes nySway { from { transform: rotate(-1.5deg); } to { transform: rotate(1.8deg); } }
-@keyframes nySnow { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: .9; } 100% { transform: translate(14px, 190px); opacity: .1; } }
-@keyframes nyFw { 0% { opacity: 0; transform: scale(.15); } 6% { opacity: 1; } 38% { opacity: 1; transform: scale(1); } 62%, 100% { opacity: 0; transform: scale(1.12); } }
-@keyframes nyTw { from { opacity: .25; } to { opacity: .95; } }
-@keyframes nyRf { 0%, 100% { opacity: .15; } 20%, 45% { opacity: .7; } }
-@media (prefers-reduced-motion: reduce) { .ny *, .ny { animation: none !important; transition: none !important; } .ny-snow { display: none; } .ny-fw { opacity: 1; } }
 
 /* 8. a tall ticket on a short screen scrolls instead of being cut at the top */
 .dx-open { align-content: safe center; }
@@ -5668,160 +5578,6 @@ html.blk-on[data-v="hub"] body { overflow: hidden; }
 #blk .blk-n b { color: #fff; font-weight: 800; }
 #blk .blk-out { margin-top: 10px; padding: 8px 14px; color: rgba(255,255,255,.45); font: 700 14px/1 var(--f-body); text-decoration: underline; text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { #blk .blk-t i { animation: none; } }
-/* ========== 21–22.12 Ёлка желаний ========== */
-#vTree:not([hidden]) { position: fixed; inset: 0; z-index: 70; display: grid; grid-template-rows: auto auto minmax(0, 1fr); overflow: hidden; color: #0B1B4D; background: var(--tr-sky, #FEC231); }
-.tr-top { position: relative; z-index: 3; display: grid; grid-template-columns: 46px minmax(0, 1fr); align-items: center; gap: 12px; padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 6px 14px; }
-.tr-back { width: 46px; height: 46px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #0B1B4D; transition: transform .2s cubic-bezier(.3,1.7,.5,1); } .tr-back:active { transform: scale(.88); }
-.tr-back svg { width: 22px; height: 22px; }
-.tr-ttl { display: grid; gap: 3px; min-width: 0; }
-.tr-ttl b { font: 800 25px/1 var(--f-display); letter-spacing: -.035em; color: #0B1B4D; }
-.tr-ttl small { font: 700 13.5px/1.25 var(--f-body); color: rgba(11,27,77,.82); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tr-stage { position: relative; min-height: 0; overflow: hidden; background: var(--tr-sky, #FEC231); }
-.tr-stage > svg.tr-scene { position: absolute; left: 50%; bottom: 0; width: 112%; height: 100%; overflow: visible; transform: translateX(-50%); display: block; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-.tr-stage.placing > svg.tr-scene { touch-action: none; cursor: crosshair; }
-.tr-snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.tr-snow i { position: absolute; top: -10px; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: .8; animation: trSnow var(--t) linear var(--d) infinite; }
-@keyframes trSnow { to { transform: translate(var(--dx), 110vh); } }
-.tr-star-g { mix-blend-mode: screen; transform-box: fill-box; transform-origin: center; animation: trGlow 3.2s ease-in-out infinite alternate; }
-@keyframes trGlow { from { opacity: 0; transform: scale(.8); } to { opacity: .45; transform: scale(1.15); } }
-.tr-bulb { mix-blend-mode: screen; animation: trBulb var(--t) ease-in-out var(--d) infinite alternate; }
-@keyframes trBulb { 0% { opacity: .12; } 60% { opacity: 1; } 100% { opacity: .8; } }
-.tr-sw { transform-box: fill-box; transform-origin: 50% 0; animation: trSway var(--t) ease-in-out var(--d) infinite alternate; }
-@keyframes trSway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
-.tr-toy.new > .tr-sw { animation: trDrop .9s cubic-bezier(.3,1.5,.5,1) both, trSway var(--t) ease-in-out .9s infinite alternate; }
-@keyframes trDrop { 0% { transform: translateY(-60px) rotate(-30deg); opacity: 0; } 30% { opacity: 1; } 100% { transform: rotate(-5deg); } }
-.tr-toy.sel > .tr-sw { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px #FFE27A); }
-.tr-toy.dim { opacity: .35; }
-.tr-ghost > .tr-sw { animation: none; }
-.tr-ring { fill: rgba(255,255,255,.14); stroke-width: 1.8; stroke-dasharray: 4 3; }
-.tr-ring.ok { stroke: #fff; } .tr-ring.bad { stroke: #FF3B3B; fill: rgba(255,60,60,.22); }
-.tr-gift.me > .tr-hop { animation: trHop 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
-@keyframes trHop { 0%, 70%, 100% { transform: none; } 80% { transform: translateY(-5px); } 90% { transform: translateY(0) scaleY(.96); } }
-.tr-bar { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; height: 80px; box-sizing: border-box; padding: 10px 14px 12px; }
-.tr-bar.one { grid-template-columns: minmax(0, 1fr); }
-.tr-go { min-height: 56px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 14px; border: 0; border-radius: 99px; background: #0A3BFF; color: #fff; font: 800 16px/1 var(--f-body); white-space: nowrap; box-shadow: 0 14px 22px -14px rgba(10,43,184,.9); transition: transform .2s cubic-bezier(.3,1.7,.5,1); } .tr-go:active, .tr-gifts:active, .tr-x:active { transform: scale(.95); }
-.tr-sheet .tr-go { box-shadow: none; }
-.tr-go .tr-timg { width: 40px; height: 49px; object-fit: contain; flex: none; margin: -14px 0 -8px -4px; transform: rotate(-8deg); }
-.tr-go:disabled { background: #E3EAFF; color: #7C88B5; box-shadow: none; }
-.tr-go.ghost, .tr-sheet .tr-go.ghost { background: #E3EAFF; color: #0B1B4D; box-shadow: none; }
-.tr-gifts { position: relative; min-height: 56px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 16px 0 10px; border: 0; border-radius: 99px; background: #fff; color: #0B1B4D; font: 800 15.5px/1 var(--f-body); white-space: nowrap; box-shadow: 0 14px 22px -14px rgba(120,60,0,.8); transition: transform .2s cubic-bezier(.3,1.7,.5,1); }
-.tr-gifts .tr-gimg { width: 42px; height: 51px; object-fit: contain; flex: none; margin: -14px 0 -4px -4px; transform: rotate(-6deg); }
-.tr-gifts i { position: absolute; top: -7px; right: -3px; min-width: 25px; height: 25px; padding: 0 7px; box-sizing: border-box; display: grid; place-items: center; border-radius: 99px; background: #E5243B; color: #fff; font: 800 13px/1 var(--f-body); font-style: normal; }
-.tr-hint { display: flex; align-items: center; gap: 10px; min-width: 0; margin: 0; }
-.tr-hint span { display: grid; gap: 3px; min-width: 0; }
-.tr-hint .tr-timg { width: 42px; height: 52px; object-fit: contain; flex: none; }
-.tr-hint b { font: 800 16px/1.2 var(--f-body); }
-.tr-hint small { font: 700 13px/1.3 var(--f-body); color: rgba(11,27,77,.78); }
-.tr-sheet .tr-hint small { color: #46527C; }
-.tr-hint small.bad { color: #B3001B; }
-.tr-x { min-height: 50px; padding: 0 20px; border: 0; border-radius: 99px; background: #fff; color: #0B1B4D; font: 800 15px/1 var(--f-body); transition: transform .2s cubic-bezier(.3,1.7,.5,1); }
-.tr-who { position: absolute; left: 12px; right: 12px; top: 4px; display: grid; grid-template-columns: 66px minmax(0, 1fr) 40px; align-items: center; gap: 12px; padding: 12px 12px 14px 12px; border-radius: 30px; background: #fff; color: #0B1B4D; box-shadow: 0 24px 40px -22px rgba(90,45,0,.75); animation: trPop .32s cubic-bezier(.3,1.5,.5,1); }
-@keyframes trPop { from { opacity: 0; transform: translateY(-10px) scale(.94); } to { opacity: 1; transform: none; } }
-.tr-wp { position: relative; width: 66px; height: 72px; display: grid; place-items: center; border-radius: 22px; background: #F2F5FD; } .tr-wp .tr-timg { height: 62px; width: auto; } .tr-wp > .ava, .tr-wp > .prem { position: absolute; right: -8px; bottom: -4px; } .tr-wp > .ava, .tr-wp > .prem, .tr-wp > .prem > .ava { width: 32px; height: 32px; font-size: 13px; } .tr-wp > .ava, .tr-wp > .prem > .ava { box-shadow: 0 0 0 3px #fff; }
-.tr-who > span { display: grid; gap: 4px; min-width: 0; }
-.tr-who b { font: 800 18px/1.15 var(--f-body); letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tr-who small { font: 600 13.5px/1.25 var(--f-body); color: #46527C; }
-.tr-who .tr-wx { align-self: start; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: #F2F5FD; color: #0B1B4D; font: 700 25px/1 var(--f-body); }
-.tr-acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
-.tr-acts button { flex: 1 1 0; min-height: 48px; min-width: 0; padding: 0 10px; border: 0; border-radius: 99px; background: #E3EAFF; color: #0B1B4D; font: 800 14.5px/1 var(--f-body); white-space: nowrap; transition: transform .2s cubic-bezier(.3,1.7,.5,1); } .tr-acts button:active { transform: scale(.94); }
-.tr-acts button.main { background: #0A3BFF; color: #fff; }
-.tr-acts button.red { flex: 0 1 auto; padding: 0 16px; background: none; color: #C81E33; }
-/* шторки ёлки */
-.tr-veil { position: fixed; inset: 0; z-index: 85; display: flex; align-items: flex-end; justify-content: center; background: rgba(3,8,32,.6); animation: fade .2s; }
-.tr-sheet { position: relative; width: 100%; max-width: 480px; max-height: 92dvh; display: flex; flex-direction: column; box-sizing: border-box; border-radius: 34px 34px 0 0; background: #fff; color: #0B1B4D; overflow: hidden; animation: rise .3s cubic-bezier(.2,.8,.2,1); }
-.tr-sh-h { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: 10px; padding: 16px 14px 14px 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 3 53 28 28 53 3 28z' fill='%23fff' opacity='.2'/%3E%3C/svg%3E") 50% 0 / 56px 56px, #FFC533; }
-.tr-sh-h h2 { margin: 0; font: 800 24px/1.05 var(--f-display); letter-spacing: -.035em; color: #0B1B4D; }
-.tr-sh-x { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #0B1B4D; font: 700 27px/1 var(--f-body); }
-.tr-sh-b { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 18px 18px 16px; display: grid; gap: 20px; align-content: start; }
-.tr-sh-f { flex: none; padding: 10px 18px calc(14px + env(safe-area-inset-bottom, 0px)); background: #fff; display: grid; gap: 8px; box-shadow: 0 -14px 20px -18px rgba(10,43,184,.45); } .tr-sh-f[hidden] { display: none; }
-.tr-sh-f .tr-go { width: 100%; }
-.tr-lab { margin: 0 0 10px; font: 800 15px/1.2 var(--f-body); color: #0B1B4D; }
-.tr-prev { position: relative; height: 196px; display: grid; place-items: start center; padding-top: 26px; box-sizing: border-box; border-radius: 28px; overflow: hidden; background: #0BA80B url(tree/scene.webp?v=3) 50% 44% / 300% auto no-repeat; }
-.tr-prev .tr-timg { height: 122px; width: auto; transform-origin: 50% 0; transition: height .25s cubic-bezier(.3,1.7,.5,1); animation: trSway 3.4s ease-in-out infinite alternate; }
-.tr-prev.s1 .tr-timg { height: 88px; } .tr-prev.s3 .tr-timg { height: 154px; }
-.tr-prev b { position: absolute; left: 12px; bottom: 12px; padding: 8px 14px; border-radius: 99px; background: #fff; color: #0B1B4D; font: 800 14px/1 var(--f-body); }
-.tr-kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.tr-kinds button { aspect-ratio: 1; display: grid; place-items: center; padding: 6px; border: 0; border-radius: 22px; background: #F2F5FD; min-width: 0; transition: transform .2s cubic-bezier(.3,1.7,.5,1); } .tr-kinds button:active { transform: scale(.9); }
-.tr-kinds .tr-timg { height: 62px; width: auto; max-width: 100%; }
-.tr-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 4px; border-radius: 99px; background: #F2F5FD; }
-.tr-seg button { min-height: 44px; border: 0; border-radius: 99px; background: none; color: #46527C; font: 800 14.5px/1 var(--f-body); }
-.tr-seg button[aria-pressed="true"] { background: #0A3BFF; color: #fff; }
-.tr-kinds button[aria-pressed="true"], .tr-pats button[aria-pressed="true"] { background: #E3EAFF; color: #0B1B4D; box-shadow: inset 0 0 0 3px #0A3BFF; }
-.tr-sw7 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
-.tr-sw7 button { aspect-ratio: 1; min-height: 36px; padding: 0; border: 0; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1.5px rgba(11,27,77,.16); }
-.tr-sw7 button[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px rgba(11,27,77,.16), 0 0 0 2.5px #fff, 0 0 0 5.5px #0A3BFF; }
-.tr-pats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-.tr-pats button { display: grid; justify-items: center; gap: 5px; padding: 9px 2px 9px; border: 0; border-radius: 20px; background: #F2F5FD; color: #0B1B4D; font: 700 11.5px/1.1 var(--f-body); min-width: 0; }
-.tr-pats .tr-timg { height: 42px; width: auto; }
-.tr-tabs { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 0 14px 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 3 53 28 28 53 3 28z' fill='%23fff' opacity='.2'/%3E%3C/svg%3E") 50% -18px / 56px 56px, #FFC533; }
-.tr-tabs button { min-height: 44px; border: 0; border-radius: 99px; background: rgba(255,255,255,.45); color: #0B1B4D; font: 800 14.5px/1 var(--f-body); white-space: nowrap; }
-.tr-tabs button[aria-selected="true"] { background: #0B1B4D; color: #fff; }
-.tr-wait { display: grid; justify-items: center; gap: 10px; padding: 8px 0 4px; text-align: center; }
-.tr-row { display: flex; justify-content: center; align-items: flex-end; } .tr-row .tr-gimg { height: 128px; width: auto; margin: 0 -9px; } .tr-row.empty .tr-gimg { opacity: 1; }
-.tr-wait b { font: 800 24px/1.1 var(--f-display); letter-spacing: -.03em; }
-.tr-wait p { margin: 0; max-width: 32ch; font: 600 15px/1.45 var(--f-body); color: #46527C; }
-.tr-days { display: inline-flex; align-items: baseline; gap: 8px; padding: 12px 22px; border-radius: 99px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 3 53 28 28 53 3 28z' fill='%23fff' opacity='.2'/%3E%3C/svg%3E") 50% 0 / 56px 56px, #FFC533; color: #0B1B4D; font: 800 15px/1 var(--f-body); }
-.tr-days strong { font: 800 32px/1 var(--f-display); color: #0B1B4D; }
-.tr-ppl-s { width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 20px; border: 0; border-radius: 99px; background: #F2F5FD; color: #0B1B4D; font: 600 16px/1 var(--f-body); }
-.tr-ppl-s::placeholder { color: #5D6890; }
-.tr-ppl { display: grid; gap: 2px; }
-.tr-ppl button { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 56px; padding: 6px 8px; border: 0; border-radius: 20px; background: none; color: #0B1B4D; text-align: left; }
-.tr-ppl button:active { background: #F2F5FD; }
-.tr-ppl .ava, .tr-ppl .prem, .tr-ppl .prem > .ava { width: 42px; height: 42px; font-size: 16px; }
-.tr-ppl b { font: 700 15px/1.2 var(--f-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tr-ppl em { font: 700 12.5px/1 var(--f-body); font-style: normal; color: #0A3BFF; white-space: nowrap; }
-.tr-ppl small { grid-column: 2 / -1; margin-top: -6px; font: 600 12.5px/1.3 var(--f-body); color: #46527C; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tr-to { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 12px; }
-.tr-to .ava, .tr-to .prem, .tr-to .prem > .ava { width: 46px; height: 46px; font-size: 18px; }
-.tr-to b { font: 800 16px/1.2 var(--f-body); } .tr-to small { display: block; font: 600 12.5px/1.3 var(--f-body); color: #46527C; }
-.tr-to button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 99px; background: #E3EAFF; color: #0B1B4D; font: 800 14px/1 var(--f-body); }
-.tr-ta { width: 100%; box-sizing: border-box; min-height: 130px; padding: 16px 18px; border: 0; border-radius: 24px; background: #F2F5FD; color: #0B1B4D; font: 600 16.5px/1.45 var(--f-body); resize: vertical; } .tr-ta::placeholder { color: #5D6890; } .tr-ta:focus, .tr-ppl-s:focus { outline: 3px solid #0A3BFF; outline-offset: 0; }
-.tr-cnt { margin: 6px 2px 0; text-align: right; font: 600 12px/1 var(--f-body); color: #5D6890; }
-.tr-wrapline { display: grid; gap: 12px; }
-#trWrapPrev { display: grid; place-items: center; }
-.tr-wrapline .tr-gimg { height: 120px; width: auto; display: block; }
-.tr-chk { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; padding: 14px 16px; border-radius: 22px; background: #F2F5FD; cursor: pointer; }
-.tr-chk input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: #0A3BFF; }
-.tr-chk b { display: block; font: 700 14.5px/1.3 var(--f-body); } .tr-chk small { display: block; margin-top: 2px; font: 600 12.5px/1.35 var(--f-body); color: #46527C; }
-.tr-drop { min-height: 44px; border: 0; border-radius: 99px; background: none; color: #C81E33; font: 800 14.5px/1 var(--f-body); }
-.tr-sent { display: grid; gap: 2px; }
-.tr-sent button { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 60px; padding: 6px 8px; border: 0; border-radius: 20px; background: none; color: #0B1B4D; text-align: left; }
-.tr-sent .ava, .tr-sent .prem, .tr-sent .prem > .ava { width: 42px; height: 42px; font-size: 16px; }
-.tr-sent span { display: grid; gap: 3px; min-width: 0; } .tr-sent b { font: 700 15px/1.2 var(--f-body); } .tr-sent small { font: 600 12.5px/1.3 var(--f-body); color: #46527C; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tr-sent em { font: 700 12px/1 var(--f-body); font-style: normal; color: #46527C; white-space: nowrap; } .tr-sent em.ok { color: #0A7A3C; }
-.tr-boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.tr-boxes button { display: grid; justify-items: center; gap: 6px; padding: 12px 4px 12px; border: 0; border-radius: 24px; background: #FFF1C9; color: #0B1B4D; font: 800 13.5px/1.2 var(--f-body); }
-.tr-boxes .tr-gimg { height: 80px; width: auto; }
-.tr-boxes button.done { background: #F2F5FD; color: #46527C; }
-.tr-open { display: grid; justify-items: center; gap: 14px; text-align: center; }
-.tr-obox { display: grid; place-items: center; height: 190px; transition: height .45s .3s; } .tr-obox .tr-gimg { height: 190px; width: auto; }
-.tr-open.op .tr-obox { height: 112px; } .tr-open.op .tr-obox .tr-gimg { animation: trUnwrap .8s cubic-bezier(.3,1.3,.5,1) both; }
-.tr-open.was .tr-obox { transition: none; } .tr-open.was .tr-obox .tr-gimg { animation: none; height: 96px; }
-@keyframes trUnwrap { 0% { transform: none; } 16% { transform: rotate(-7deg) scale(1.05); } 32% { transform: rotate(7deg) scale(1.09); } 48% { transform: rotate(-4deg) scale(1.11); } 100% { transform: scale(.5); } }
-.tr-card { width: 100%; box-sizing: border-box; display: grid; gap: 14px; padding: 22px 20px; border-radius: 28px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 3 53 28 28 53 3 28z' fill='%23fff' opacity='.2'/%3E%3C/svg%3E") 50% 0 / 56px 56px, #FFD666; color: #0B1B4D; text-align: left; animation: rise .5s .25s cubic-bezier(.2,.8,.2,1) both; }
-.tr-card p { margin: 0; font: 600 17px/1.5 var(--f-body); white-space: pre-wrap; overflow-wrap: anywhere; }
-.tr-from { display: flex; align-items: center; gap: 10px; } .tr-from span { display: grid; gap: 2px; } .tr-from small { font: 600 12.5px/1.2 var(--f-body); color: rgba(11,27,77,.8); } .tr-from b { font: 800 15px/1.2 var(--f-body); color: #0B1B4D; }
-.tr-from .ava, .tr-from .prem, .tr-from .prem > .ava { width: 34px; height: 34px; font-size: 14px; }
-.tr-from i { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #0B1B4D; color: #FFC533; font: 800 16px/1 var(--f-display); font-style: normal; }
-/* плитка на главной */
-.tr-tile { position: relative; width: 100%; display: block; aspect-ratio: 2 / 1.06; max-height: 250px; margin: 0 0 14px; padding: 0; border: 0; border-radius: 34px; overflow: hidden; isolation: isolate; background: #FEC62E; color: #0B1B4D; text-align: left; box-shadow: 0 22px 32px -24px rgba(120,60,0,.75); box-sizing: border-box; transition: transform .2s cubic-bezier(.3,1.7,.5,1); } .tr-tile:active { transform: scale(.98); }
-.tr-tl-art { position: absolute; right: 0; bottom: 0; height: 94%; aspect-ratio: 2 / 1; display: block; }
-@keyframes trZoom { to { transform: scale(1.06); } }
-.tr-tl-art > img { position: absolute; inset: 0; width: 100%; height: 100%;  }
-.tr-tl-art > u { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: radial-gradient(circle, #fff 0, rgba(255,233,163,.75) 30%, rgba(255,197,51,0) 70%); mix-blend-mode: screen; animation: trBulb var(--t) ease-in-out var(--d) infinite alternate; }
-.tr-tl-art > u.st { width: 64px; height: 64px; margin: -32px 0 0 -32px; animation: trGlow 3.2s ease-in-out infinite alternate; }
-.tr-tl-tx { position: absolute; left: 18px; top: 0; bottom: 0; width: 56%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 5px; }
-.tr-tl-logo { height: 34px; width: auto; margin: 0 0 2px -3px; filter: drop-shadow(0 2px 0 rgba(11,27,77,.18)); }
-.tr-tl-tx b { font: 800 20px/1.02 var(--f-display); letter-spacing: -.035em; color: #0B1B4D; }
-.tr-tl-tx small { max-width: 22ch; font: 700 13px/1.3 var(--f-body); color: rgba(11,27,77,.82); }
-.tr-tl-tx em { position: relative; margin-top: 5px; min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 99px; background: #0A3BFF; color: #fff; font: 800 15px/1 var(--f-body); font-style: normal; white-space: nowrap; }
-.tr-tl-tx em i { position: absolute; top: -9px; right: -9px; min-width: 22px; height: 22px; padding: 0 5px; box-sizing: border-box; display: grid; place-items: center; border-radius: 99px; background: #E5243B; color: #fff; font: 800 12px/1 var(--f-body); font-style: normal; }
-.tr-closed { grid-row: 2 / -1; display: grid; place-items: center; align-content: center; gap: 12px; padding: 24px; text-align: center; }
-.tr-closed p { margin: 0; max-width: 30ch; font: 700 15px/1.45 var(--f-body); color: #0B1B4D; }
-@media (max-width: 370px) { .tr-sh-h { padding-left: 18px; } .tr-sh-h h2 { font-size: 21px; } .tr-tl-tx { left: 14px; } .tr-tl-logo { height: 28px; } .tr-tl-tx b { font-size: 16px; } .tr-tl-tx small { font-size: 12px; } .tr-tl-tx em { min-height: 38px; padding: 0 13px; font-size: 13px; } .tr-go { font-size: 14.5px; padding: 0 12px; gap: 6px; } .tr-gifts { padding: 0 14px 0 8px; font-size: 14.5px; } .tr-bar { gap: 8px; padding: 8px 12px 10px; } .tr-kinds .tr-timg { height: 54px; } }
-.tr-open.op .tr-obox .tr-gimg { height: 106px; transition: height .4s; animation-name: trUnwrap3; }
-@keyframes trUnwrap3 { 0% { transform: none; } 25% { transform: rotate(-9deg) scale(1.1); } 50% { transform: rotate(9deg) scale(1.14); } 75% { transform: rotate(-4deg) scale(1.05); } 100% { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .tr-snow, .tr-sw, .tr-bulb, .tr-star-g, .tr-gift.me > .tr-hop, .tr-toy.new > .tr-sw, .tr-tl-art, .tr-tl-art > u, .tr-prev .tr-timg, .tr-open.op .tr-obox .tr-gimg { animation: none !important; } .tr-snow { display: none; } .tr-obox { transition: none; } .tr-open.op .tr-obox .tr-gimg { height: 96px; } .tr-card { animation: none; } }
 /* ========== 22.12 UI3, второй вид: лента дачи. Белое и золото с ромбами, наклейки в стиле логотипа (ui3/*.webp), без рамок. Пока только у владельца: html.ui3 ========== */
 html.ui3 { --bg: #fff; --k: #0B1B4D; --b: var(--n35); --y: #FFC533; --mist: var(--n179); --lift: 0 1px 0 var(--n146), 0 18px 34px -24px var(--n180);
   --dia: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 3 53 28 28 53 3 28z' fill='%23fff' opacity='.17'/%3E%3C/svg%3E");
@@ -6122,7 +5878,7 @@ html.soc[data-v="hub"] .ground .hg, html.soc[data-v="hub"] .ground > .w-snow { d
 #vWld .sw-pic .u3s, .sq-sh .sw-pic .u3s, .sq-post .sw-pic .u3s { position: static; aspect-ratio: auto; min-height: 0; object-fit: contain; background: none; border-radius: 0; } .sw-hero > .sw-pic { background: #7CCBFF !important; } .sw-hero > .sw-pic .u3s { width: 58% !important; height: 74% !important; margin: 0 0 22% !important; } .sw-m > .sw-pic .u3s { width: 52%; height: 78%; margin-bottom: 6%; } .sw-top > .sw-pic .u3s { width: 40%; height: 66%; margin-bottom: 14%; } .sq-sh .sw-ks .sw-pic .u3s { width: 62px; height: 62px; }
 /* ===== вторая версия ===== */
 html.soc { --st: max(env(safe-area-inset-top), calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px))); }
-html.soc #vHub > :not(.eh):not(#gameOnHub):not(#hubHello):not(#hubInv):not(#hubTree) { display: none !important; }
+html.soc #vHub > :not(.eh):not(#gameOnHub):not(#hubHello):not(#hubInv) { display: none !important; }
 html.soc #vHub { gap: 0; } html.soc #vHub > :is(#gameOnHub, #hubHello, #hubInv):not(:empty) { margin: 0 0 14px; } #vHub > *, #vRank > *, #vShop > *, #rkBody > *, #shBody > * { min-width: 0; }
 html.soc:is([data-v="hub"], [data-v="wld"], [data-v="rank"], [data-v="shop"]) .ground :is(.hg, .w-snow), html.soc:is([data-v="hub"], [data-v="wld"], [data-v="rank"], [data-v="shop"]) .ground > .w-snow { display: none; }
 html.soc:is([data-v="hub"], [data-v="wld"], [data-v="rank"], [data-v="shop"]) .app { padding-top: 0 !important; }
@@ -6846,14 +6602,6 @@ html.soc #vSport.mo .sp-form { display: grid; grid-template-columns: 1fr 1fr; ga
 .evk-ft, .mo-f { transition: opacity .16s; } body:has(> .sq-veil) :is(.evk-ft, .mo-f) { opacity: 0; } body:has(> .sq-veil) .sq-veil .mo-f { opacity: 1; }
 /* узкий телефон: сумма не прижимается к краю, жёлтый фон не выглядывает из-под обложки странички */
 html.soc[data-v="profile"] .ground { visibility: hidden; } @media (max-width: 374px) { .sq-w b.l { font-size: 13px !important; } }
-/* ========== 30.12 Новый год: ёлка на новой главной, билеты одним окном ========== */
-html.soc #hubTree:not(:empty) { flex: none; margin: 16px -4px 0; } html.soc #hubTree .tr-tile { margin: 0; }
-.nye-b { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 58px; padding: 7px 14px 7px 9px; border: 0; border-radius: 24px; background: #FFF0C4; color: #0B1B4D; text-align: left; cursor: pointer; transition: transform .16s; } .nye-b:active { transform: scale(.98); }
-.nye-b > .u3s { flex: none; width: 46px; height: 46px; } .nye-b > span { flex: 1; min-width: 0; display: grid; gap: 3px; } .nye-b b { font: 800 16px/1.1 var(--f-body); } .nye-b small { font: 700 14px/1.15 var(--f-body); color: #A55A00; } .nye-b > svg { flex: none; width: 21px; height: 21px; stroke-width: 2.8; }
-.nye { position: relative; width: 100%; max-width: 460px; animation: rise .3s cubic-bezier(.2,.8,.2,1); padding-bottom: env(safe-area-inset-bottom, 0px); } .nye > .ny { margin: 0; border-radius: 34px; } .nye .ny-hero { max-height: 190px; }
-.nye-x { position: absolute; z-index: 4; right: 12px; top: 12px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(4,18,63,.62); color: #fff; cursor: pointer; } .nye-x svg { width: 22px; height: 22px; stroke-width: 2.8; } .nye-x:active { transform: scale(.93); }
-.nye-ok { display: grid; gap: 4px; margin: 0; padding: 14px 16px; border-radius: 20px; background: rgba(34,197,94,.18); font: 600 14.5px/1.35 var(--f-body); color: #E6FFF0; } .nye-ok b { font: 800 18px/1.1 var(--f-display); letter-spacing: -.02em; color: #7CF0A6; }
-#weekList [data-nyslot] > .ny { margin: 0; }
 /* ========== 22.12 пульт ведущего: кто играет, идущие игры, ночь и день ========== */
 /* у всех ведущих: список идущих игр был собран по сетке покерной ведомости */
 #liveGames .lg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 16px; }
@@ -7108,7 +6856,6 @@ html.dn .u2-tab img[src*="ui3/home.webp"] { content: url(ui3/dn-home.webp?v=1); 
       <div class="week-h"><h2 class="h2" id="weekTitle">Сегодня</h2><span id="weekSub"></span></div>
       <div class="week-list" id="weekList"></div>
     </div></div>
-    <div id="hubTree"></div>
     <div id="hubActs" class="ha" hidden></div>
     <div id="hubSoon" hidden></div>
     <div id="hubPoster"></div>
@@ -7135,7 +6882,6 @@ html.dn .u2-tab img[src*="ui3/home.webp"] { content: url(ui3/dn-home.webp?v=1); 
   </section>
 
   <section id="vFmP" hidden></section>
-  <section id="vTree" hidden></section>
   <section id="vPlans" class="col" hidden></section>
   <section id="vMap" hidden></section>
   <section id="vWld" class="col" hidden></section>
@@ -7601,7 +7347,7 @@ html.dn .u2-tab img[src*="ui3/home.webp"] { content: url(ui3/dn-home.webp?v=1); 
 <script>
 (() => {
   const KEY = "dachaMafia.v1";
-  const BUILD = "20261231065541"; // set on every commit by .githooks/pre-commit
+  const BUILD = "20270101091744"; // set on every commit by .githooks/pre-commit
   const SB_URL = "https://uiaxlwlllrbulirhtdlo.supabase.co";
   const SB_KEY = "sb_publishable_5KvuUsrQBMTHYfwibw0Dxg_n645biRf";
   // 12.12: if the sign-in silently dropped (the app sends requests as a guest → «permission denied») or the token expired,
@@ -8001,7 +7747,7 @@ html.dn .u2-tab img[src*="ui3/home.webp"] { content: url(ui3/dn-home.webp?v=1); 
   });
 
   /* ---------- navigation ---------- */
-  const VIEWS = ["vFmP", "vTree", "vPlans", "vMap", "vWld", "vRank", "vShop", "vFm", "vShron", "vInbox", "vChat", "vOnline", "vGame", "vWorld", "vRat", "vCev", "vReq", "vPremium", "vPay", "vHub", "vCrew", "vSport", "vHome", "vAuth", "vProfile", "vPeople", "vMonth", "vDeck", "vPick", "vCount", "vRoles", "vLive", "vDeal", "vDone", "vCard", "vNotes", "vEvents", "vPlayer"];
+  const VIEWS = ["vFmP", "vPlans", "vMap", "vWld", "vRank", "vShop", "vFm", "vShron", "vInbox", "vChat", "vOnline", "vGame", "vWorld", "vRat", "vCev", "vReq", "vPremium", "vPay", "vHub", "vCrew", "vSport", "vHome", "vAuth", "vProfile", "vPeople", "vMonth", "vDeck", "vPick", "vCount", "vRoles", "vLive", "vDeal", "vDone", "vCard", "vNotes", "vEvents", "vPlayer"];
   let profileId = null;
   const online = () => S.hostMode === "online";
   const hostView = () => {
@@ -8050,18 +7796,17 @@ html.dn .u2-tab img[src*="ui3/home.webp"] { content: url(ui3/dn-home.webp?v=1); 
     if (view === "pay" && S.view !== "pay") payFrom = S.view;
     if (view === "profile" && !profileId) view = "auth";
     S.view = view;
-    const id = { tree: "vTree", plans: "vPlans", map: "vMap", wld: "vWld", rank: "vRank", shop: "vShop", fmplayer: "vFmP", fm: "vFm", shron: "vShron", inbox: "vInbox", chat: "vChat", online: "vOnline", game: "vGame", world: "vWorld", ratings: "vRat", cevent: "vCev", sportlist: "vSport", sportrate: "vSport", sportorg: "vSport", requests: "vReq", premium: "vPremium", pay: "vPay", hub: "vHub", crew: "vCrew", sport: "vSport", home: "vHome", auth: "vAuth", profile: "vProfile", people: "vPeople", month: "vMonth", deck: "vDeck", host: null, card: "vCard", notes: "vNotes", events: "vEvents", player: "vPlayer" }[view] || hostView();
+    const id = { plans: "vPlans", map: "vMap", wld: "vWld", rank: "vRank", shop: "vShop", fmplayer: "vFmP", fm: "vFm", shron: "vShron", inbox: "vInbox", chat: "vChat", online: "vOnline", game: "vGame", world: "vWorld", ratings: "vRat", cevent: "vCev", sportlist: "vSport", sportrate: "vSport", sportorg: "vSport", requests: "vReq", premium: "vPremium", pay: "vPay", hub: "vHub", crew: "vCrew", sport: "vSport", home: "vHome", auth: "vAuth", profile: "vProfile", people: "vPeople", month: "vMonth", deck: "vDeck", host: null, card: "vCard", notes: "vNotes", events: "vEvents", player: "vPlayer" }[view] || hostView();
     VIEWS.forEach((v) => ($(v).hidden = v !== id));
-    $("topbar").hidden = view === "hub" || view === "fmplayer" || view === "tree" || view === "map" || (socOn() && ["wld", "rank", "shop", "profile"].includes(view));
+    $("topbar").hidden = view === "hub" || view === "fmplayer" || view === "map" || (socOn() && ["wld", "rank", "shop", "profile"].includes(view));
     fpBar(view);
     if (typeof checkBlock === "function") try { checkBlock(); } catch {}
     try { if (inTG && tg?.BackButton) view === "hub" ? tg.BackButton.hide() : tg.BackButton.show(); } catch {}
     renderTabs(view);
     try { ui2Nav(view); } catch {}
     if (id !== "vLive") stopLive();
-    if (id !== "vTree") try { trStop(); } catch {}
     ({
-      vTree: renderTree, vPlans: () => renderPlans(), vMap: () => renderSocMap(), vWld: () => (socOn() ? renderGames() : renderSocWorld()), vRank: () => renderRank(), vShop: () => renderShop(), vFmP: renderFmP, vFm: renderFm, vShron: renderShron, vInbox: () => renderInbox(), vChat: () => renderChat(), vOnline: () => drawHubOnline(), vGame: () => renderGame(), vWorld: () => renderWorld(), vRat: renderRat, vCev: renderCev, vReq: renderReq, vPremium: renderPremium, vPay: renderPay, vHub: renderHub, vCrew: renderCrew, vSport: () => renderSport(),
+      vPlans: () => renderPlans(), vMap: () => renderSocMap(), vWld: () => (socOn() ? renderGames() : renderSocWorld()), vRank: () => renderRank(), vShop: () => renderShop(), vFmP: renderFmP, vFm: renderFm, vShron: renderShron, vInbox: () => renderInbox(), vChat: () => renderChat(), vOnline: () => drawHubOnline(), vGame: () => renderGame(), vWorld: () => renderWorld(), vRat: renderRat, vCev: renderCev, vReq: renderReq, vPremium: renderPremium, vPay: renderPay, vHub: renderHub, vCrew: renderCrew, vSport: () => renderSport(),
       vHome: renderHome, vAuth: renderAuth, vProfile: renderProfile, vPeople: renderPeople, vMonth: () => { boardMonth = null; drawMonth(); }, vDeck: renderDeck,
       vPick: renderPick, vCount: renderCount, vRoles: renderRoles, vLive: renderLive, vDeal: renderDeal, vDone: renderDone,
       vCard: renderCard, vNotes: () => renderNotes(false), vEvents: renderEvents, vPlayer: renderPlayer,
@@ -11288,7 +11033,7 @@ html.dn .u2-tab img[src*="ui3/home.webp"] { content: url(ui3/dn-home.webp?v=1); 
     $("hubHello").innerHTML = me ? "" : loginPrompt();
     try { ui2Home(); } catch {}
     setTimeout(autoHere, 2500);
-    drawCrewBtn(); drawWeek(); drawHubGames(); drawBalPill(); drawHubOnline(); drawTreeTile().catch(() => {}); gvDraw().catch(() => {}); startInvites().then(() => { drawHubInvites(); startDM(); refreshBell(); });
+    drawCrewBtn(); drawWeek(); drawHubGames(); drawBalPill(); drawHubOnline(); gvDraw().catch(() => {}); startInvites().then(() => { drawHubInvites(); startDM(); refreshBell(); });
     $("hubPrem").hidden = !me || isPremium(me);
     if (!me) return;
     const need = [];
@@ -11386,144 +11131,10 @@ html.dn .u2-tab img[src*="ui3/home.webp"] { content: url(ui3/dn-home.webp?v=1); 
     if (x.target.closest("[data-blkout]") && e) { haptic("tap"); return leaveDate("mafia", e.id, () => drawBlk()); }
     if (x.target.closest("[data-blkin]") && e) { haptic("tap"); return openEvent("mafia", e.id); }
   };
-  /* ---------- 14.12: анонс «Новый год на Пхукете · ALL STARS» на месте афиши (до 01.01.2027) ---------- */
-  const NY_END = Date.parse("2027-01-01T00:00:00+07:00"), NY_PAY = "erchi_rb";
-  const NY_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
-  const NY_PALM = '<path d="M125 74Q116 132 139 200h12Q128 132 133 74z"/><path d="M129 71Q100 55 70 80Q102 66 129 76z"/><path d="M129 71Q104 36 74 42Q106 50 129 74z"/><path d="M129 71Q140 34 172 32Q147 48 131 74z"/><path d="M129 71Q161 57 188 78Q157 66 131 76z"/><path d="M129 73Q153 80 163 110Q146 85 129 78z"/><path d="M129 73Q107 84 98 113Q111 86 129 78z"/>';
-  const nyScene = () => {
-    const fw = (x, y, r, c, d) => `<g transform="translate(${x} ${y})"><g class="ny-fw" style="--d:${d}s">${Array.from({ length: 12 }, (_, i) => {
-      const a = i * Math.PI / 6, c1 = Math.cos(a), s1 = Math.sin(a);
-      return `<line x1="${(c1 * r * .3).toFixed(1)}" y1="${(s1 * r * .3).toFixed(1)}" x2="${(c1 * r * .9).toFixed(1)}" y2="${(s1 * r * .9).toFixed(1)}"/><circle cx="${(c1 * r * 1.08).toFixed(1)}" cy="${(s1 * r * 1.08).toFixed(1)}" r="1.5" stroke="none"/>`;
-    }).join("")}<circle r="${(r * .12).toFixed(1)}"/></g></g>`;
-    const stars = [[22, 18], [64, 34], [110, 12], [150, 40], [188, 20], [236, 30], [318, 16], [372, 30], [96, 62], [176, 74], [30, 70]]
-      .map(([x, y], i) => `<circle class="ny-tw" style="--d:${(i * .37) % 3}s" cx="${x}" cy="${y}" r="${i % 3 ? 1 : 1.5}"/>`).join("");
-    const refl = [[268, 120, 34], [276, 127, 22], [334, 123, 26], [206, 125, 20], [212, 132, 12], [282, 135, 14]]
-      .map(([x, y, w], i) => `<rect class="ny-rf" transform="translate(-40 9)" style="--d:${(i * .45).toFixed(2)}s" x="${x}" y="${y}" width="${w}" height="1.6" rx=".8"/>`).join("");
-    return `<svg class="ny-scene" viewBox="0 0 400 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <defs><linearGradient id="nySky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030A2A"/><stop offset=".6" stop-color="#10308F"/><stop offset="1" stop-color="#3D6BFF"/></linearGradient>
-        <linearGradient id="nySea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D2E92"/><stop offset="1" stop-color="#04123F"/></linearGradient>
-        <radialGradient id="nyGlow" cx=".55" cy="1" r=".6"><stop offset="0" stop-color="#FFC83D" stop-opacity=".32"/><stop offset="1" stop-color="#FFC83D" stop-opacity="0"/></radialGradient></defs>
-      <rect width="400" height="123" fill="url(#nySky)"/><rect width="400" height="123" fill="url(#nyGlow)"/>
-      <g fill="#fff">${stars}</g>
-      <g class="ny-fws">${fw(214, 44, 30, "", 0)}${fw(292, 28, 19, "", 1.2)}${fw(146, 76, 17, "", 2.2)}</g>
-      <g fill="#071A5C" transform="translate(0 9)"><path d="M0 114V97q7-9 13-5 4-13 12-9 6 7 13 17l10 14z"/><path d="M96 114q6-17 14-19 4-16 14-12 8 4 10 18 6 4 12 13z"/><path d="M258 114q5-9 11-9 4-9 10-5l8 14z"/><path d="M300 114q4-6 9-6 3-5 7-2l5 8z"/></g>
-      <rect y="122" width="400" height="58" fill="url(#nySea)"/>
-      <g fill="#FFC83D">${refl}</g>
-      <g class="ny-yacht"><path fill="#020A26" d="M168 139h58l-7 8h-45z"/><rect fill="#020A26" x="181" y="132" width="27" height="7" rx="2"/><path stroke="#020A26" stroke-width="1.6" d="M194 132V117"/>
-        <g fill="#FFE08A"><circle cx="186" cy="135.5" r="1.1"/><circle cx="191" cy="135.5" r="1.1"/><circle cx="196" cy="135.5" r="1.1"/><circle cx="201" cy="135.5" r="1.1"/><circle cx="194" cy="117" r="1.3"/></g>
-        <g fill="#FFC83D" opacity=".45"><rect x="178" y="151" width="34" height="1.4" rx=".7"/><rect x="186" y="156" width="20" height="1.2" rx=".6"/></g></g>
-      <g class="ny-palm r" fill="#020A26"><g transform="translate(226 -19) scale(.97)">${NY_PALM}</g></g>
-      <g class="ny-palm l" fill="#020A26"><g transform="translate(143 13) scale(-.8 .8)">${NY_PALM}</g></g>
-    </svg>`;
-  };
-  const nyOpen = { std: false, vip: false, all: false };
-  const nyGo = { list: [], at: 0, busy: false };
-  const nyMine = () => !!me && nyGo.list.some((x) => x.user_id === me.id);
-  const nyPerson = (x) => ({ ...personOf(x.user_id), ...(x.profiles || {}), id: x.user_id });
-  const nyGoHTML = () => {
-    const L = nyGo.list, n = L.length, mine = nyMine();
-    const faces = L.slice(0, 5).map((x) => avaP(nyPerson(x))).join("");
-    const who = n ? `<button class="ny-who" type="button" data-nywho aria-label="Кто идёт: ${n}"><span class="wk-faces">${faces}</span><span>${mine && n === 1 ? "Пока только ты" : `${plural(n, "Идёт", "Идут", "Идут")} <b>${n}</b> ${plural(n, "человек", "человека", "человек")}`}</span></button>`
-      : `<span class="ny-who none">Отметься первым</span>`;
-    const act = mine ? `<span class="ny-in"><b>Ты идёшь</b><button class="ny-out" type="button" data-nyout>Не смогу</button></span>`
-      : `<button class="ny-will" type="button" data-nyjoin>Я буду</button>`;
-    return who + act;
-  };
-  const nyGoDraw = () => document.querySelectorAll("#nyGo, [data-nygo]").forEach((b) => { b.innerHTML = nyGoHTML(); });
-  const nyGoLoad = async (force) => {
-    if (!sb || !me || (!force && Date.now() - nyGo.at < 30000)) return;
-    nyGo.at = Date.now();
-    const { data, error } = await sb.from("ny_going").select("user_id, created_at, profiles(id, nick, tg_photo)").order("created_at");
-    if (error) return;
-    nyGo.list = data || []; nyGoDraw();
-  };
-  const nyWhoSheet = () => {
-    const v = document.createElement("div"); v.className = "veil bank-veil";
-    v.innerHTML = `<div class="bank ny-list" role="dialog" aria-modal="true" aria-label="Кто идёт на Новый год">
-      <button class="bank-x" type="button" data-close aria-label="Закрыть">×</button>
-      <h2>Кто идёт на Новый год</h2><p>${nyGo.list.length} ${plural(nyGo.list.length, "человек отметился", "человека отметились", "человек отметились")}. Это не оплата, а примерный список.</p>
-      <div class="ny-ppl">${nyGo.list.map((x) => { const p = nyPerson(x); return `<button type="button" data-prof="${esc(p.id)}">${avaP(p)}<b>${esc(p.nick || "Дачник")}</b><i>›</i></button>`; }).join("")}</div></div>`;
-    v.addEventListener("click", (e) => {
-      if (e.target === v || e.target.closest("[data-close]")) return v.remove();
-      const pr = e.target.closest("[data-prof]"); if (pr) { v.remove(); document.querySelectorAll(".nye-v, .veil.evo").forEach((q) => q.remove()); haptic("tap"); go("profile", pr.dataset.prof); }
-    });
-    document.body.append(v);
-  };
-  const nyList = (a) => `<ul class="ny-ul">${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
-  const nyHTML = () => {
-    const snow = Array.from({ length: 16 }, (_, i) => `<i style="--x:${(i * 37 + 11) % 100}%;--d:${((i * 0.53) % 7).toFixed(2)}s;--t:${(6 + (i * 1.7) % 5).toFixed(1)}s;--s:${2 + (i % 3)}px"></i>`).join("");
-    const zones = ["Танцпол и несколько диджеев", "Шоу танцоров", "Дед Мороз", "Конкурсы с ведущим", "Настолки", "Бильярд", "PlayStation", "Кальяны", "Чайная церемония", "Таро и предсказания на год"];
-    const card = (k, name, price, sub, tag, det) => `<section class="ny-t ny-${k}${nyOpen[k] ? " open" : ""}" data-nyt="${k}">
-        <div class="ny-th"><span class="ny-tn"><b>${name}</b>${tag ? `<em>${tag}</em>` : ""}</span><strong>${price}&nbsp;฿</strong><small>${sub}</small></div>
-        <div class="ny-det" id="nyDet-${k}"><div class="ny-det-in">${det}</div></div>
-        <div class="ny-btns"><button class="ny-mb" type="button" data-nymore="${k}" aria-expanded="${nyOpen[k]}" aria-controls="nyDet-${k}"><span>${nyOpen[k] ? "Скрыть" : "Что входит"}</span><i aria-hidden="true"></i></button>
-          <button class="ny-pay" type="button" data-nypay="${name}" data-price="${price}">Оплатить</button></div>
-      </section>`;
-    return `<article class="ny${nyOpen.all ? " full" : ""}" aria-label="Новый год на Даче">
-      <div class="ny-hero">${nyScene()}<span class="ny-snow" aria-hidden="true">${snow}</span>
-        <span class="ny-as">${NY_STAR}ALL STARS</span></div>
-      <div class="ny-txt">
-        <span class="ny-k">31 декабря, 20:00, вилла на Пхукете</span>
-        <h2 class="ny-h"><span>Новый год</span> <span>на Даче</span></h2>
-        <div class="ny-go" id="nyGo">${nyGoHTML()}</div>
-        <button class="ny-more" type="button" data-nyall aria-expanded="${nyOpen.all}" aria-controls="nyAll"><span>${nyOpen.all ? "Свернуть" : "Программа и билеты"}</span><em>от 6 000 ฿</em><i aria-hidden="true"></i></button>
-      </div>
-      <div class="ny-all" id="nyAll"><div class="ny-ts">
-        <p class="ny-p">Самый большой ивент Дачи за два года. Съезжаются дачники со всех дач: из Москвы, Питера и с Бали.</p>
-        ${card("std", "STANDARD", "6 000", "Вилла на два дня, новогодняя ночь и семейный вечер", "", `
-          <h3>Вилла на два дня</h3>${nyList(["Шикарная ёлка", "Бармены и безлимитные напитки: с алкоголем и без", "Официанты", "Еда на оба дня"])}
-          <h3>День 1 · новогодняя ночь</h3>${nyList(["Красная дорожка, фотозона и голливудская аллея славы", "Фейерверк", "Снег в полночь", "Бенгальские огни и хлопушки"])}
-          <p class="ny-zl">Зоны для пьющих и непьющих</p><div class="ny-zones">${zones.map((z) => `<span>${esc(z)}</span>`).join("")}</div>
-          <h3>День 2 · семейный вечер</h3>${nyList(["Новогодний фильм или мультфильм", "Попкорн и пицца", "Запуск фонариков желаний"])}
-          <p class="ny-zl">Мест без ограничений</p>`)}
-        ${card("vip", "VIP", "8 000", "Всё из STANDARD, плюс яхта и диджей Даянч", "60 мест", `
-          <p class="ny-plus">Всё, что в STANDARD, и ещё:</p>
-          <ul class="ny-ul ny-big"><li><b>Яхта</b> на целый день</li><li><b>Диджей Даянч</b></li><li><b>Еда и напитки</b> весь день</li></ul>
-          <p class="ny-zl">Только 60 мест</p>`)}
-        <p class="ny-note">«Оплатить» откроет чат с @${NY_PAY} с готовым сообщением.</p>
-      </div></div>
-    </article>`;
-  };
-  const drawNY = (box) => {
-    if (Date.now() > NY_END || nyeTop()) { box.innerHTML = ""; box.dataset.h = ""; return; }
-    if (box.dataset.h !== "ny") { box.innerHTML = nyHTML(); box.dataset.h = "ny"; }
-    nyGoLoad().catch(() => {});
-  };
-  const nyAll = (card, on) => { nyOpen.all = on; card.classList.toggle("full", on); const b = card.querySelector("[data-nyall]"); b.setAttribute("aria-expanded", on); b.querySelector("span").textContent = on ? "Свернуть" : "Программа и билеты"; };
-  const nyClick = async (x, card) => {
-    if (x.target.closest("[data-nyall]")) { haptic("tap"); return nyAll(card, !nyOpen.all); }
-    const pay = x.target.closest("[data-nypay]");
-    if (pay) {
-      haptic("tap");
-      const url = `https://t.me/${NY_PAY}?text=${encodeURIComponent(`Привет! Хочу на Новый год с Дачей на Пхукете, тариф ${pay.dataset.nypay} (${pay.dataset.price} ฿). Как оплатить?`)}`;
-      try { tg?.openTelegramLink ? tg.openTelegramLink(url) : window.open(url, "_blank"); } catch { window.open(url, "_blank"); }
-      return;
-    }
-    if (x.target.closest("[data-nywho]")) { haptic("tap"); return nyWhoSheet(); }
-    if (x.target.closest("[data-nyjoin], [data-nyout]")) {
-      haptic("tap");
-      if (!me) return go("auth");
-      if (nyGo.busy) return; nyGo.busy = true;
-      const join = !!x.target.closest("[data-nyjoin]");
-      const { error } = join ? await sb.from("ny_going").insert({ user_id: me.id }) : await sb.from("ny_going").delete().eq("user_id", me.id);
-      nyGo.busy = false;
-      if (error && !/duplicate key/i.test(error.message || "")) return toast("Не получилось: " + humanErr(error));
-      await nyGoLoad(true); loadCevents().then(() => { if (S.view === "hub") drawWeek(); u3Refresh(); }).catch(() => {});
-      if (join) { haptic("card"); toast("Все увидят, что ты будешь. Место закрепит оплата", { label: "Оплатить", run: () => { nyAll(card, true); setTimeout(() => card.querySelector(".ny-ts")?.scrollIntoView({ behavior: "smooth", block: "start" }), 60); } }, { kind: "ok", title: "Отметил: ты идёшь на Новый год" }); }
-      else toast("Убрал тебя из списка на Новый год", null, { kind: "ok" });
-      return;
-    }
-    const m = x.target.closest("[data-nymore]"); if (!m) return;
-    const k = m.dataset.nymore, t = card.querySelector(`[data-nyt="${k}"]`); if (!t) return;
-    haptic("tap"); nyOpen[k] = !nyOpen[k];
-    t.classList.toggle("open", nyOpen[k]); m.setAttribute("aria-expanded", nyOpen[k]);
-    m.querySelector("span").textContent = nyOpen[k] ? "Скрыть" : "Что входит";
-    if (nyOpen[k]) setTimeout(() => t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" }), 420);
-  };
   const drawPoster = () => {
     const box = $("hubPoster"); if (!box) return;
     const e = ev.list.find((x) => x.day === LZ_DAY && x.status === "open");
-    if (!me || !e || Date.now() > Date.parse(`${LZ_DAY}T23:30:00+07:00`)) { drawNY(box); return; }
+    if (!me || !e || Date.now() > Date.parse(`${LZ_DAY}T23:30:00+07:00`)) { box.innerHTML = ""; box.dataset.h = ""; return; }
     const faces = lzFaces(e), list = e.signups || [], mine = isMine(e), html = `<article class="lz" data-ev="${e.id}" aria-label="Последний заезд, 12 декабря">
       ${faces.length >= 3 ? `<div class="lz-img lz-sb" aria-hidden="true"></div>` : `<div class="lz-img"><video src="poster-lz.mp4?v=2" poster="poster-lz-wide.webp?v=1" muted loop playsinline ${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : "autoplay"} preload="auto" aria-hidden="true"></video></div>`}
       <div class="lz-t"><h2 class="lz-h"><span>Последний</span><span>заезд</span></h2><div class="lz-cd" role="timer" aria-label="до игры"></div></div>
@@ -11548,7 +11159,6 @@ html.dn .u2-tab img[src*="ui3/home.webp"] { content: url(ui3/dn-home.webp?v=1); 
   };
   let lzTimer = 0;
   $("hubPoster").onclick = async (x) => {
-    const ny = x.target.closest(".ny"); if (ny) return nyClick(x, ny);
     const card = x.target.closest("[data-ev]"); if (!card) return;
     const id = card.dataset.ev, redraw = () => { if (S.view === "hub") { drawWeek(); drawHubGames(); } };
     if (x.target.closest("[data-wleave]")) return leaveDate("mafia", id, redraw);
@@ -11569,7 +11179,6 @@ html.dn .u2-tab img[src*="ui3/home.webp"] { content: url(ui3/dn-home.webp?v=1); 
   const wkAt = (x) => { const t = bkkToday(), ms = dxWhen(x.day, x.time) - Date.now();
     return x.kind !== "community" && x.e.status === "done" ? "" : x.day === t || (ms <= 0 && socOn()) ? (ms > 0 ? dxLeft(ms) : "уже идёт") : x.day === addDays(t, 1) ? "завтра" : dxLeft(ms); };
   const weekCard = (x) => {
-    if (nyeIs(x.e)) return `<div data-nyslot></div>`;
     if (u3On()) return u3Post(x);
     const at = `<span class="wk-at"><b>${x.time}</b><small data-wkat>${wkAt(x)}</small></span>`;
     if (x.kind === "community") {
@@ -11632,8 +11241,8 @@ html.dn .u2-tab img[src*="ui3/home.webp"] { content: url(ui3/dn-home.webp?v=1); 
       $("weekTitle").textContent = top.today || off ? "Сегодня" : "Сегодня ивентов нет";
       $("weekSub").textContent = top.today || !x0 ? date : `Ближайший: ${dayLabel(x0.day)}`;
       const wkH = top.list.length ? top.list.map(weekCard).join("") : `<div class="week-empty">${off ? "Расписание не загрузилось. Проверь интернет и открой ещё раз" : "Новые даты скоро появятся. Можно собрать свой ивент"}</div>`;
-      u3Put($("weekList"), wkH); nyeSlot();
-      const free = (x) => !nyeIs(x.e) && (top.today || !x0 || x.e.id !== x0.e.id || x.day !== x0.day);
+      u3Put($("weekList"), wkH);
+      const free = (x) => top.today || !x0 || x.e.id !== x0.e.id || x.day !== x0.day;
       const week = weekAll(1, 6).filter(free), far = weekAll(7, 30).filter((x) => free(x) && (x.kind === "community" || x.kind === "mafia")).slice(0, 4);
       soon.hidden = !week.length && !far.length;
       if (u3On()) u3Put(soon, `<h2 class="hs-h">Скоро</h2><div class="sr-l">${week.concat(far).slice(0, 4).map(u3Row).join("")}</div><button class="u3-all" type="button" data-u3all>Все ивенты</button>`);
@@ -11643,7 +11252,6 @@ html.dn .u2-tab img[src*="ui3/home.webp"] { content: url(ui3/dn-home.webp?v=1); 
     try { u3Refresh(); } catch {}
   };
   const evCardClick = async (e) => {
-    { const ny = e.target.closest(".ny"); if (ny) return nyClick(e, ny); }
     if (socOn()) { const c0 = e.target.closest("[data-kind]"); if (c0 && e.target.closest("[data-wopen], .wk-faces, .wk-n")) { haptic("tap"); return evOpen({ kind: c0.dataset.kind, id: c0.dataset.id, day: c0.dataset.day }); } }
     if (e.target.closest("[data-u3all]")) { haptic("tap"); return go("plans"); }
     const card = e.target.closest("[data-kind]"); if (!card) return;
@@ -13646,8 +13254,8 @@ ${!u3On() ? "" : (() => { const live = e.status === "open" && stillOn(e), L = ro
   const ceJoin = async (e, day, on) => {
     const { error } = on ? await sb.from("csignups").insert({ event_id: e.id, day, user_id: me.id }) : await sb.from("csignups").delete().eq("event_id", e.id).eq("day", day).eq("user_id", me.id);
     if (error) { toast("Не получилось: " + humanErr(error)); return false; }
-    haptic("tap"); const ny = nyeIs(e); if (!ny || !on) toast(on ? "Записал тебя ✓" : "Запись отменена"); if (ny && on) nyeSheet(true);
-    await loadCevents(); if (ny) nyGoLoad(true).catch(() => {}); return true;
+    haptic("tap"); toast(on ? "Записал тебя ✓" : "Запись отменена");
+    await loadCevents(); return true;
   };
   const TRIP_HOW = [["bike", "🏍", "На байке"], ["car", "🚗", "На машине"], ["need", "🙋", "Нужно место"], ["self", "🚶", "Доберусь сам"]];
   const isTrip = (e) => e.kind === "trip";
@@ -13702,8 +13310,8 @@ ${!u3On() ? "" : (() => { const live = e.status === "open" && stillOn(e), L = ro
     const mvD = $("ceMvD")?.value || ceDay, mvT = $("ceMvT")?.value || hm(e.start_time), canMove = (mineOrg || canGrant) && e.status !== "rejected";
     if (u3On()) { const trip = isTrip(e), H = `${dates.length > 1 ? `<div class="ev-days so-days" role="group" aria-label="Дата">${dates.map((d) => `<button class="chip" type="button" data-ceday="${d}" aria-pressed="${d === ceDay}">${esc(dayLabel(d))}</button>`).join("")}</div>` : ""}
       <article class="u3-post u3-pg" style="--gc:${CE_COLOR}">${u3Banner("community", e, esc(e.title), "", hm(e.start_time), u3Cap(dayLabel(ceDay)) + (e.weekly ? ", каждую неделю" : ""))}
-      <div class="u3-pc">${ok ? "" : `<p class="u3-note">${e.status === "pending" ? "На проверке. Дачники увидят ивент, когда его одобрят" : "Не прошёл проверку" + (e.reject_reason ? ": " + esc(e.reject_reason) : "")}</p>`}<button class="u3-po" type="button" data-orgp="${e.created_by}"><span class="wk-faces">${avaP(org)}</span><span>Собирает <b>${esc(org.nick)}</b></span></button><div class="u3-pi">${placeChip(e)}<span>${+e.price ? `${e.price} ฿` : nyeIs(e) ? "билеты от 6 000 ฿" : "бесплатно"}</span></div>${e.description ? `<p class="ce-desc">${ceRich(e.description)}</p>` : ""}${ceLinks(e)}
-        ${!ok ? "" : trip ? tripCtl(e, ceDay) + `<div class="u3-a2">${callBtn("community", e.id, ceDay, "")}</div>` : u3Acts("community", e, { join: "data-cejoin", leave: "data-leave", mine: going, day: ceDay })}${ok && nyeIs(e) ? nyeBtn() : ""}</div>
+      <div class="u3-pc">${ok ? "" : `<p class="u3-note">${e.status === "pending" ? "На проверке. Дачники увидят ивент, когда его одобрят" : "Не прошёл проверку" + (e.reject_reason ? ": " + esc(e.reject_reason) : "")}</p>`}<button class="u3-po" type="button" data-orgp="${e.created_by}"><span class="wk-faces">${avaP(org)}</span><span>Собирает <b>${esc(org.nick)}</b></span></button><div class="u3-pi">${placeChip(e)}<span>${+e.price ? `${e.price} ฿` : "бесплатно"}</span></div>${e.description ? `<p class="ce-desc">${ceRich(e.description)}</p>` : ""}${ceLinks(e)}
+        ${!ok ? "" : trip ? tripCtl(e, ceDay) + `<div class="u3-a2">${callBtn("community", e.id, ceDay, "")}</div>` : u3Acts("community", e, { join: "data-cejoin", leave: "data-leave", mine: going, day: ceDay })}</div>
       <section class="u3-who"><h2 class="hs-h">${g.length ? `${trip ? "Кто едет" : "Кто идёт"}<em>${g.length}</em>` : trip ? "Пока никто не едет" : "Пока никто не записался"}</h2><div class="u3-fg">${g.map((x) => u3Face(personOf(x.user_id), trip ? tripHowTag(e, ceDay, x.user_id) : "", mineOrg && x.user_id !== me.id ? `<button class="x" type="button" data-cerm="${x.user_id}" aria-label="Убрать">×</button>` : "")).join("")}</div></section>${mineOrg || canGrant ? u3Org() : ""}</article>`; box.innerHTML = H; return; }
     box.innerHTML = `<div class="ce-hero"><span class="ce-big">${esc(e.emoji)}</span><div class="pm-mark">${isTrip(e) ? "Поездка" : "Ивент дачников"}${e.weekly ? " · каждую неделю" : ""}</div><h1>${esc(e.title)}</h1>
         <button class="ce-org" type="button" data-orgp="${e.created_by}">${avaP(org)}<span>организатор <b>${esc(org.nick)}</b></span></button>
@@ -18189,7 +17797,6 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
     if (deep === "events") startView = "events";
     if (deep === "mafia") startView = "home";
     if (deep === "fm") startView = "fm"; if (deep === "plans") startView = "plans";
-    if (deep === "tree") startView = "tree";
     if (deep === "premium" || deep === "requests") startView = deep;
     if (deep === "coins" || deep === "fund" || deep === "pay") { const t0 = Date.now(); const soon = () => (me ? openCoins() : Date.now() - t0 < 15000 && setTimeout(soon, 500)); setTimeout(soon, 1200); }
     if (deep === "phone") { const pu = new URLSearchParams(location.search).get("u"), t0 = Date.now(); const soon = () => (me && FN.on && people.length ? fonOpen(people.some((x) => x.id === pu) ? pu : null) : Date.now() - t0 < 15000 && setTimeout(soon, 500)); setTimeout(soon, 1200); }
@@ -18233,336 +17840,6 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
     if (startView !== "hub") navStack.push({ v: "hub" });
     if (startView === "fmplayer") navStack.push({ v: "fm" });
   };
-  /* =================== 21.12 Ёлка желаний: общая ёлка с игрушками дачников и подарки-пожелания, которые откроются 31 декабря =================== */
-  // v2: ёлка, игрушки и подарки нарисованы (tree/scene.webp, tree/toys.webp); стеклянные игрушки и коробки перекрашиваются в два цвета на лету
-  const TRE = { on: null, toys: [], st: null, chan: null, place: null, sel: null, skew: 0, tile: 0, busy: false, im: null, imP: null };
-  const TR_END = Date.parse("2027-01-15T00:00:00+07:00");   // после праздников ёлка уходит с главной
-  const TR_G = {"w":400,"h":600,"sky":"#FEB91D","ground":"#F0F5FD","cx":199.5,"prof":[[113.6,30.4],[135.8,59.9],[158.1,52.2],[180.4,64.5],[202.6,93.5],[224.9,72.9],[247.2,86.0],[269.4,116.9],[291.7,105.1],[314.0,95.4],[336.2,97.1],[358.5,129.9],[380.8,110.0],[403.0,123.9],[425.3,169.0],[447.6,162.4],[469.8,139.4]],"lamps":[[118.5,448.5],[281.8,448.2],[320.2,432.8],[160.2,458.2],[80.2,433.0],[240.0,458.0],[200.5,461.5],[235.5,380.0],[165.8,380.0],[200.5,383.2],[296.0,357.8],[105.5,358.0],[200.5,225.5],[200.8,301.0],[267.2,370.8],[133.8,370.8],[133.5,207.5],[236.5,220.0],[231.5,297.5],[286.2,278.5],[115.8,279.0],[170.2,298.0],[142.5,290.5],[259.5,290.0],[267.0,207.0],[153.5,144.0],[164.0,220.5],[175.2,152.5],[200.2,156.0],[225.0,152.5],[246.5,144.0]],"star":[199.5,54.8,45.6],"snow":[515.5,589.0],"banner":{"lamps":[[80.4,52.1],[77.9,67.2],[90.2,76.6],[83.2,65.4],[88.0,62.6],[66.8,49.2],[77.5,38.3],[83.2,35.9],[71.8,22.0],[62.2,76.6],[80.5,66.8],[70.9,66.3],[72.0,31.0],[85.7,49.3],[75.6,38.4],[79.9,37.9],[69.2,35.8],[83.0,51.1],[72.4,51.8],[75.9,67.5],[78.6,23.2],[72.8,37.7],[72.9,38.2],[73.6,23.6],[77.5,52.8],[77.4,52.4],[64.9,63.0]],"star":[76.0,7.8]}};
-  const TR_PAL = ["#E5243B", "#FF7A1A", "#FFC533", "#F3E2B3", "#7ED957", "#13A36B", "#19B5C9", "#4DA3FF", "#2A4BFF", "#8A4DFF", "#FF5FA8", "#FFFFFF", "#C9D1DE", "#0B1B4D"];
-  const TR_GLASS = [["ball", "Шар"], ["drop", "Капля"], ["icicle", "Сосулька"], ["star", "Звезда"], ["bell", "Колокольчик"], ["cone", "Шишка"], ["heart", "Сердце"], ["lantern", "Фонарик"]];
-  const TR_DACHA = [["pineapple", "Ананас"], ["coconut", "Кокос"], ["palm", "Пальма"], ["flamingo", "Фламинго"], ["tuktuk", "Тук-тук"], ["flipflops", "Шлёпанцы"], ["surf", "Сёрф"], ["house", "Домик"], ["mask", "Маска"], ["tomato", "Помидор"], ["globe", "Глобус"], ["ticket", "Талон"]];
-  const TR_KIND = [...TR_GLASS, ...TR_DACHA];
-  const TR_PAT = [["none", "Гладкий"], ["stripe", "Полоски"], ["snow", "Снежинки"], ["dots", "Горошек"], ["zig", "Зигзаг"]];
-  const TR_SIZE = [[1, "Маленькая"], [2, "Средняя"], [3, "Большая"]];
-  const TR_R = { 1: 10, 2: 13, 3: 16 };
-  // чем больше игрушек, тем ближе их можно вешать, дальше и внахлёст: места хватает всем (то же число в tree_scale на сервере)
-  const trK = (n) => Math.max(.2, Math.min(1, 45 / Math.max(1, n)));
-  // порядок клеток в tree/toys.webp: 12 перекрашиваемых, 12 дачных в своих цветах, 6 коробок
-  const TR_SPR = ["ball", "ball_stripe", "ball_snow", "ball_dots", "ball_zig", "drop", "icicle", "star", "bell", "cone", "heart", "lantern", ...TR_DACHA.map((k) => k[0]), "gift0", "gift1", "gift2", "gift3", "gift4", "gift5"];
-  const TR_AT = { src: "tree/toys.webp?v=3", cw: 180, ch: 220, cols: 6 };
-  const trHex = (c, d) => (/^#[0-9a-f]{6}$/i.test(c || "") ? c.toUpperCase() : d);
-  const trHash = (s) => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
-  const trNow = () => Date.now() + TRE.skew;
-  const trHW = (y) => { const P = TR_G.prof; if (y < P[0][0] || y > P[P.length - 1][0]) return -1;
-    for (let i = 1; i < P.length; i++) if (y <= P[i][0]) { const [y0, w0] = P[i - 1], [y1, w1] = P[i]; return w0 + (w1 - w0) * (y - y0) / (y1 - y0); } return -1; };
-  const trInside = (x, y) => Math.abs(x - TR_G.cx) <= trHW(y) - .5;
-  const trFree = (x, y, size, skip) => TRE.toys.every((t) => t.id === skip || Math.hypot(t.x - x, t.y - y) >= 0.8 * trK(TRE.toys.length + (skip ? 0 : 1)) * (TR_R[size] + (TR_R[t.size] || 13)));
-  const trPaintable = (kind) => TR_GLASS.some((k) => k[0] === kind);
-  const trKindName = (kind) => (TR_KIND.find((k) => k[0] === kind) || TR_KIND[0])[1];
-
-  // ---------- картинки: лист игрушек грузится один раз, перекрашенные клетки запоминаются ----------
-  const trAssets = () => TRE.im ? Promise.resolve() : (TRE.imP = TRE.imP || new Promise((res, rej) => { const im = new Image(); im.onload = () => { TRE.im = im; res(); }; im.onerror = () => { TRE.imP = null; rej(new Error("нет связи")); }; im.src = TR_AT.src; }));
-  const trTint = new Map();
-  const trRGB = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
-  // серое тело красится в первый цвет, красный декор — во второй; тени и блики остаются, золотой колпачок и синий контур не трогаем
-  const trSprite = (name, c1 = "#E5243B", c2 = "#FFFFFF") => {
-    let i = TR_SPR.indexOf(name); if (i < 0) i = 0;
-    const tint = i < 12 || i >= 24, key = tint ? `${i}|${c1}|${c2}` : String(i);
-    if (trTint.has(key)) return trTint.get(key);
-    if (!TRE.im) return "";
-    const { cw, ch, cols } = TR_AT, cv = document.createElement("canvas"); cv.width = cw; cv.height = ch;
-    const cx = cv.getContext("2d", { willReadFrequently: true });
-    cx.drawImage(TRE.im, (i % cols) * cw, Math.floor(i / cols) * ch, cw, ch, 0, 0, cw, ch);
-    if (tint) {
-      const d = cx.getImageData(0, 0, cw, ch), a = d.data, A = trRGB(c1), B = trRGB(c2);
-      for (let p = 0; p < a.length; p += 4) {
-        if (!a[p + 3]) continue;
-        const R = a[p], G = a[p + 1], L = a[p + 2], mx = Math.max(R, G, L), mn = Math.min(R, G, L), sat = mx ? (mx - mn) / mx : 0;
-        if (R > 90 && G > L + 34 && G > R * .5) continue;                                   // золото
-        const red = R > G + 24 && R > L + 24 ? Math.min(1, (R - Math.max(G, L)) / (R * .62)) : 0;
-        const navy = !red && L > R + 14 ? 1 - Math.min(1, Math.max(0, (R - 4) / 180)) : red ? Math.max(0, 1 - R / 130) : mx < 60 ? 1 : 0;
-        const f = red ? Math.min(1, R / 226) : Math.min(1, mn / 192), hl = red ? 0 : Math.max(0, (mn - 200) / 48), sh = .22 + .78 * f;
-        for (let k = 0; k < 3; k++) { const body = A[k] * sh, col = (red ? B[k] * sh * red + body * (1 - red) : navy ? A[k] : body); a[p + k] = Math.round((col + (255 - col) * Math.min(1, hl)) * (1 - navy) + [6, 20, 58][k] * navy); }
-      }
-      cx.putImageData(d, 0, 0);
-    }
-    const u = cv.toDataURL("image/png"); trTint.set(key, u); return u;
-  };
-  const trToyKey = (t) => t.kind === "ball" ? (t.pat && t.pat !== "none" ? "ball_" + t.pat : "ball") : (TR_SPR.indexOf(t.kind) > 0 && TR_SPR.indexOf(t.kind) < 24 ? t.kind : "ball");
-  const trToySrc = (t) => trSprite(trToyKey(t), trHex(t.c1, "#E5243B"), trHex(t.c2, "#FFFFFF"));
-  const trToyG = (t, cls = "") => { const h = trHash(t.id || "x"), H = (TR_R[t.size] || 13) * 3.3, W = H * TR_AT.cw / TR_AT.ch;
-    return `<g class="tr-toy${cls}" data-toy="${esc(t.id || "")}" transform="translate(${(+t.x).toFixed(1)} ${(+t.y).toFixed(1)})"><g class="tr-sw" style="--d:${-(h % 50) / 10}s;--t:${(3 + (h % 19) / 10).toFixed(1)}s"><image href="${trToySrc(t)}" x="${(-W / 2).toFixed(1)}" y="${(-H / 2).toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}"/></g></g>`; };
-  const trMini = (t) => `<img class="tr-timg" src="${trToySrc(t)}" alt="" draggable="false">`;
-  const trGiftSrc = (w, r, seed) => trSprite("gift" + (trHash(seed) % 6), trHex(w, "#E5243B"), trHex(r, "#FFC533"));
-  const trGiftImg = (g, seed, cls = "") => `<img class="tr-gimg${cls ? " " + cls : ""}" src="${trGiftSrc(g.w, g.r, seed)}" alt="" draggable="false">`;
-
-  // ---------- подарки под ёлкой: три ряда на снегу ----------
-  const TR_SLOTS = (() => { const [y0, y1] = TR_G.snow, a = [];
-    [[.12, 6, 50], [.5, 7, 50], [.94, 6, 56]].forEach(([k, n, gap], row) => { for (let i = 0; i < n; i++) a.push({ x: TR_G.cx + (i - (n - 1) / 2) * gap + (row % 2 ? 0 : 6), y: y0 + (y1 - y0) * k, row }); });
-    return a.sort((p, q) => Math.abs(p.x - TR_G.cx) + p.row * 30 - Math.abs(q.x - TR_G.cx) - q.row * 30); })();
-  const trGiftsSVG = () => {
-    const u = (TRE.st?.under || []).slice(0, TR_SLOTS.length), pick = u.map((g, i) => ({ g, s: TR_SLOTS[i], h: trHash(i + (g.w || "") + (g.r || "")), seed: i + (g.w || "") + (g.r || "") }));
-    return pick.sort((a, b) => a.s.y - b.s.y).map(({ g, s, h, seed }) => { const H = 56 + h % 12 + s.row * 5, W = H * TR_AT.cw / TR_AT.ch;
-      return `<g class="tr-gift${g.me ? " me" : ""}" transform="translate(${s.x.toFixed(1)} ${s.y.toFixed(1)})"><g class="tr-hop"><image href="${trGiftSrc(g.w, g.r, seed)}" x="${(-W / 2).toFixed(1)}" y="${(-H).toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}"/>${g.me ? `<path d="M0 ${(-H - 12).toFixed(1)}l2.4 4.8 5.2.8-3.8 3.7.9 5.2-4.7-2.5-4.7 2.5.9-5.2-3.8-3.7 5.2-.8z" fill="#FFE27A" stroke="#B37A00" stroke-width=".6"/>` : ""}</g></g>`; }).join("")
-      + ((TRE.st?.total || 0) > TR_SLOTS.length ? `<g transform="translate(${TR_G.cx + 150} ${TR_G.snow[1] - 6})"><rect x="-26" y="-14" width="52" height="24" rx="12" fill="#0B1B4D" opacity=".88"/><text x="0" y="3" text-anchor="middle" fill="#fff" font-size="12" font-weight="800" font-family="Manrope, sans-serif">+${TRE.st.total - TR_SLOTS.length}</text></g>` : "");
-  };
-  // огоньки гирлянды и сияние звезды поверх рисунка
-  const trFxSVG = () => `<defs><radialGradient id="trLampG"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#FFE9A3" stop-opacity=".7"/><stop offset="1" stop-color="#FFC533" stop-opacity="0"/></radialGradient></defs>`
-    + `<circle class="tr-star-g" cx="${TR_G.star[0]}" cy="${TR_G.star[1]}" r="${TR_G.star[2]}" fill="url(#trLampG)"/>`
-    + TR_G.lamps.map(([x, y], i) => `<circle class="tr-bulb" style="--d:${-((i * .37) % 3).toFixed(2)}s;--t:${(1.3 + (i % 5) * .35).toFixed(2)}s" cx="${x}" cy="${y}" r="9" fill="url(#trLampG)"/>`).join("");
-  const TR_IC = { back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>' };
-  const trCount = (n) => `${n} ${plural(n, "игрушка", "игрушки", "игрушек")}`;
-  const trDaysLeft = () => Math.max(0, Math.ceil((Date.parse(TRE.st?.open_at || "2027-01-01T00:00:00+07:00") - trNow()) / 86400000));
-  const trLate = () => trNow() >= Date.parse(TRE.st?.close_at || "2027-01-01T00:00:00+07:00");
-  const trErr = (e) => { const m = e?.message || "";
-    return /closed/.test(m) ? "Ёлка пока закрыта" : /too late/.test(m) ? "2026 год закончился: ёлку уже нарядили" : /not on tree/.test(m) ? "Повесь игрушку на саму ёлку" : /three max/.test(m) ? "У каждого одна игрушка. Свою можно изменить или перевесить"
-      : /busy place/.test(m) ? "Тут уже висит игрушка. Выбери место посвободнее" : /empty/.test(m) ? "Напиши пожелание" : /bad person/.test(m) ? "Этому дачнику подарок положить нельзя" : /too fast/.test(m) ? "Не так быстро, подожди минуту"
-      : /cannot/.test(m) ? "Подарок уже открыли, его не забрать" : /not yours/.test(m) ? "Это не твоя игрушка" : "Не получилось: " + humanErr(e); };
-
-  // ---------- данные ----------
-  const trOn = async () => { if (TRE.on !== null) return TRE.on; if (!sb || !me) return false; const { data } = await sb.rpc("tree_on"); TRE.on = data === true; return TRE.on; };
-  const trLoad = async () => {
-    const [{ data: st, error: e1 }, { data: toys, error: e2 }] = await Promise.all([sb.rpc("tree_state"), sb.from("tree_toys").select("id, user_id, kind, size, c1, c2, pat, x, y, created_at").order("created_at")]);
-    if (e1 || e2) throw e1 || e2;
-    TRE.st = st || { on: false }; TRE.on = !!TRE.st.on; TRE.toys = toys || [];
-    if (st?.now) TRE.skew = Date.parse(st.now) - Date.now();
-    clearTimeout(TRE.mid); const wait = Date.parse(st?.open_at) - trNow();
-    if (!st?.open && wait > 0 && wait < 20 * 3600e3) TRE.mid = setTimeout(async () => { TRE.tile = 0; if (S.view === "tree") { try { await trLoad(); trPaint(); if ((TRE.st.mine || []).length && !document.querySelector(".tr-veil")) trGiftSheet("mine"); } catch {} } else if (S.view === "hub") drawTreeTile(); }, wait + 1500);
-  };
-  const trStop = () => { if (TRE.chan) { try { sb.removeChannel(TRE.chan); } catch {} TRE.chan = null; } TRE.place = null; TRE.sel = null; document.querySelectorAll(".tr-veil").forEach((x) => x.remove()); };
-  const trListen = () => {
-    if (TRE.chan || !sb) return;
-    let t = 0; const again = (fresh) => { clearTimeout(t); t = setTimeout(async () => { if (S.view !== "tree") return; const was = new Set(TRE.toys.map((x) => x.id)); try { await trLoad(); } catch { return; } trPaint(fresh ? TRE.toys.filter((x) => !was.has(x.id)).map((x) => x.id) : []); }, 400); };
-    TRE.chan = sb.channel("tree-toys").on("postgres_changes", { event: "*", schema: "public", table: "tree_toys" }, (p) => again(p.eventType === "INSERT")).subscribe();
-  };
-
-  // ---------- экран: шапка, под ней кнопки, ниже рисунок ёлки ----------
-  const trSnowHTML = (n = 22) => Array.from({ length: n }, (_, i) => `<i style="--x:${(i * 41 + 7) % 100}%;--d:${-((i * 0.83) % 9).toFixed(2)}s;--t:${(8 + (i * 1.3) % 6).toFixed(1)}s;--s:${2 + (i % 3)}px;--dx:${(i % 2 ? 1 : -1) * (10 + i % 20)}px"></i>`).join("");
-  const trHead = (sub) => `<div class="tr-top"><button class="tr-back" type="button" data-trback aria-label="Назад">${TR_IC.back}</button><div class="tr-ttl"><b>Ёлка желаний</b>${sub ? `<small>${sub}</small>` : ""}</div></div>`;
-  const renderTree = async () => {
-    const box = $("vTree"); if (!box) return;
-    if (!me) return go("auth");
-    TRE.place = null; TRE.sel = null;
-    box.style.setProperty("--tr-sky", TR_G.sky); box.style.setProperty("--tr-snow", TR_G.ground);
-    if (!$("trScene")) box.innerHTML = `${trHead("Загружаю ёлку…")}<div class="tr-bar one" id="trBar"></div>
-      <div class="tr-stage" id="trStage"><svg class="tr-scene" id="trScene" viewBox="0 0 ${TR_G.w} ${TR_G.h}" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Ёлка желаний">${[-1, 1].map((k) => `<image href="tree/scene.webp?v=3" width="${TR_G.w}" height="${TR_G.h}" preserveAspectRatio="none" transform="translate(${k < 0 ? 0.5 : TR_G.w * 2 - 0.5} 0) scale(-1 1)" aria-hidden="true"/>`).join("")}<image href="tree/scene.webp?v=3" width="${TR_G.w}" height="${TR_G.h}" preserveAspectRatio="none"/><g id="trFx">${trFxSVG()}</g><g id="trGifts"></g><g id="trToys"></g><g id="trGhost"></g></svg><div class="tr-snow" aria-hidden="true">${trSnowHTML()}</div></div>`;
-    $("trStage")?.classList.remove("placing");
-    try { await Promise.all([trLoad(), trAssets()]); } catch (e) { const b = $("trBar"); if (b) b.innerHTML = `<p class="tr-hint"><b>Ёлка не загрузилась</b><small>${esc(humanErr(e))}</small></p>`; return; }
-    if (S.view !== "tree") return;
-    if (!TRE.st.on) { box.innerHTML = `${trHead("")}<div class="tr-closed"><p>Ёлку ещё наряжают. Скоро она появится здесь у всех.</p></div>`; return; }
-    trPaint(); trListen();
-  };
-  const trPaint = (fresh = []) => {
-    if (S.view !== "tree" || !$("trToys")) return;
-    const sub = document.querySelector("#vTree .tr-ttl small"); if (sub) sub.textContent = `${trCount(TRE.toys.length)}, ${TRE.st?.open ? "подарки открылись" : "подарки в Новый год"}`;
-    $("trToys").innerHTML = [...TRE.toys].sort((a, b) => a.y - b.y).map((t) => trToyG(t, `${fresh.includes(t.id) ? " new" : ""}${TRE.sel === t.id ? " sel" : ""}${TRE.place?.id === t.id ? " dim" : ""}`)).join("");
-    $("trGifts").innerHTML = trGiftsSVG();
-    trGhost(); trBar();
-  };
-  const trMine = () => TRE.toys.filter((t) => t.user_id === me?.id);
-  const trBar = () => {
-    const bar = $("trBar"); if (!bar) return;
-    const st = TRE.st || {}, late = trLate(), mineN = trMine().length, forMe = (st.mine || []).filter((g) => !g.opened).length;
-    if (TRE.place) {
-      const p = TRE.place, ok = p.x != null && trInside(p.x, p.y) && trFree(p.x, p.y, p.t.size, p.id);
-      bar.className = "tr-bar";
-      bar.innerHTML = p.x == null ? `<p class="tr-hint">${trMini(p.t)}<span><b>Нажми на ёлку, куда повесить</b><small>Потом можно сдвинуть пальцем</small></span></p><button class="tr-x" type="button" data-trcancel>Отмена</button>`
-        : ok ? `<button class="tr-go" type="button" data-trhere>${trMini(p.t)}Повесить сюда</button><button class="tr-x" type="button" data-trcancel>Отмена</button>`
-        : `<p class="tr-hint">${trMini(p.t)}<span><b>Сюда не получится</b><small class="bad">${trInside(p.x, p.y) ? "Тут уже висит игрушка. Сдвинь чуть в сторону" : "Повесь на ветки ёлки"}</small></span></p><button class="tr-x" type="button" data-trcancel>Отмена</button>`;
-      return;
-    }
-    if (TRE.sel) {
-      const t = TRE.toys.find((x) => x.id === TRE.sel); if (!t) { TRE.sel = null; return trBar(); }
-      const p = personOf(t.user_id), mine = t.user_id === me?.id, kind = trKindName(t.kind);
-      const day = new Date(t.created_at).toLocaleDateString("ru-RU", { day: "numeric", month: "long", timeZone: "Asia/Bangkok" });
-      bar.className = "tr-bar one";
-      bar.innerHTML = `<div class="tr-who"><span class="tr-wp">${trMini(t)}${avaP({ ...p, id: t.user_id })}</span><span><b>${mine ? "Твоя игрушка" : esc(p.nick || "Дачник")}</b><small>${esc(kind)}, на ёлке с ${day}</small></span><button class="tr-wx" type="button" data-trunsel aria-label="Закрыть">×</button>
-        <div class="tr-acts">${mine && !late ? `<button class="main" type="button" data-tredit>Изменить</button><button type="button" data-trmove>Перевесить</button><button class="red" type="button" data-trdel>Снять</button>`
-          : `<button class="main" type="button" data-trprof="${esc(t.user_id)}">Профиль</button>${canGrant && !mine ? `<button class="red" type="button" data-trdel>Снять</button>` : ""}`}</div></div>`;
-      return;
-    }
-    bar.className = late ? "tr-bar one" : "tr-bar two";
-    const gifts = `<button class="tr-gifts" type="button" data-trgifts aria-label="Подарки${forMe ? `, тебе ${forMe}` : ""}">${trGiftImg({ w: "#E5243B", r: "#FFC533" }, "bar")}Подарки${forMe ? `<i>${forMe}</i>` : ""}</button>`;
-    bar.innerHTML = late ? gifts
-      : `${mineN ? `<button class="tr-go" type="button" data-trmy>${trMini(trMine()[0])}Моя игрушка</button>` : `<button class="tr-go" type="button" data-trnew>${trMini({ kind: "ball", pat: "snow", c1: "#E5243B", c2: "#FFFFFF" })}Повесить игрушку</button>`}${gifts}`;
-  };
-  const trGhost = () => {
-    const g = $("trGhost"); if (!g) return;
-    const p = TRE.place; if (!p || p.x == null) { g.innerHTML = ""; return; }
-    const ok = trInside(p.x, p.y) && trFree(p.x, p.y, p.t.size, p.id), r = TR_R[p.t.size] * 1.9;
-    g.innerHTML = `<circle class="tr-ring ${ok ? "ok" : "bad"}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r.toFixed(1)}"/>${trToyG({ ...p.t, id: "ghost", x: p.x, y: p.y }, " tr-ghost")}`;
-  };
-  const trPt = (e) => { const sv = $("trScene"), m = sv?.getScreenCTM(); if (!m) return null; const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()); return [q.x, q.y]; };
-  let trDrag = false;
-  const trDown = (e) => {
-    const pt = trPt(e); if (!pt) return;
-    if (TRE.place) { e.preventDefault(); trDrag = true; TRE.place.x = pt[0]; TRE.place.y = pt[1]; trGhost(); return; }
-    let best = null, bd = 1e9;
-    TRE.toys.forEach((t) => { const d = Math.hypot(t.x - pt[0], t.y - pt[1]); if (d < (TR_R[t.size] || 11) + 9 && d < bd) { bd = d; best = t; } });
-    if (best) { haptic("tap"); TRE.sel = TRE.sel === best.id ? null : best.id; trPaint(); }
-    else if (TRE.sel) { TRE.sel = null; trPaint(); }
-  };
-  const trMoveP = (e) => { if (!TRE.place || !trDrag) return; const pt = trPt(e); if (!pt) return; TRE.place.x = pt[0]; TRE.place.y = pt[1]; trGhost(); };
-  const trUp = () => { if (!TRE.place || !trDrag) return; trDrag = false; trBar(); };
-  const trHang = async () => {
-    const p = TRE.place; if (!p || TRE.busy) return; TRE.busy = true;
-    const { data, error } = await sb.rpc("tree_hang", { kind_: p.t.kind, size_: p.t.size, c1_: p.t.c1, c2_: p.t.c2, pat_: p.t.pat, x_: +p.x.toFixed(1), y_: +p.y.toFixed(1), id_: p.id || null });
-    TRE.busy = false;
-    if (error) return toast(trErr(error));
-    haptic("card"); TRE.place = null; $("trStage")?.classList.remove("placing");
-    try { await trLoad(); } catch {}
-    trPaint([data]); if (!p.id && u3On()) u3Burst(); toast(p.id ? "Игрушка перевешена" : "Игрушка на ёлке");
-  };
-  const trStartPlace = (t, id = null) => { TRE.sel = null; TRE.place = { t, id, x: null, y: null }; $("trStage")?.classList.add("placing"); trPaint(); };
-  // ---------- шторки ----------
-  const trSheet = (title, body, foot) => {
-    document.querySelectorAll(".tr-veil").forEach((x) => x.remove());
-    const v = document.createElement("div"); v.className = "tr-veil";
-    v.innerHTML = `<div class="tr-sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="tr-sh-h"><h2>${esc(title)}</h2><button class="tr-sh-x" type="button" data-trshx aria-label="Закрыть">×</button></div><div class="tr-sh-b">${body}</div><div class="tr-sh-f"${foot ? "" : " hidden"}>${foot || ""}</div></div>`;
-    v.addEventListener("click", (e) => { if (e.target === v || e.target.closest("[data-trshx]")) v.remove(); });
-    document.body.append(v); return v;
-  };
-  // ---------- редактор игрушки: сверху игрушка на ветке, ниже выбор картинками ----------
-  const trEditor = (base = null) => {
-    const ed = base ? { kind: base.kind, size: base.size, c1: trHex(base.c1, "#E5243B"), c2: trHex(base.c2, "#FFFFFF"), pat: base.pat || "none" } : { kind: "ball", size: 2, c1: TR_PAL[trHash(me.id) % 11], c2: "#FFFFFF", pat: "snow" };
-    const sw = (k, lab) => `<div class="tr-sw7" role="radiogroup" aria-label="${lab}">${TR_PAL.map((c) => `<button type="button" role="radio" data-tred="${k}" data-v="${c}" style="--c:${c}" aria-pressed="${ed[k] === c}" aria-checked="${ed[k] === c}" aria-label="${c}"></button>`).join("")}</div>`;
-    const tile = ([k, l]) => `<button type="button" data-tred="kind" data-v="${k}" aria-pressed="${ed.kind === k}" aria-label="${l}">${trMini({ ...ed, kind: k, pat: k === "ball" ? ed.pat : "none" })}</button>`;
-    const body = () => { const paint = trPaintable(ed.kind);
-      return `<div class="tr-prev s${ed.size}">${trMini(ed)}<b>${esc(trKindName(ed.kind))}</b></div>
-      <div><p class="tr-lab">Стеклянные: цвет выбираешь сам</p><div class="tr-kinds">${TR_GLASS.map(tile).join("")}</div></div>
-      <div><p class="tr-lab">Дачные</p><div class="tr-kinds">${TR_DACHA.map(tile).join("")}</div></div>
-      <div><p class="tr-lab">Размер</p><div class="tr-seg">${TR_SIZE.map(([k, l]) => `<button type="button" data-tred="size" data-v="${k}" aria-pressed="${ed.size === k}">${l}</button>`).join("")}</div></div>
-      ${paint ? `<div><p class="tr-lab">Цвет</p>${sw("c1", "Цвет")}</div>` : ""}
-      ${ed.kind === "ball" ? `<div><p class="tr-lab">Узор</p><div class="tr-pats">${TR_PAT.map(([k, l]) => `<button type="button" data-tred="pat" data-v="${k}" aria-pressed="${ed.pat === k}">${trMini({ ...ed, pat: k })}${l}</button>`).join("")}</div></div>` : ""}
-      ${paint ? `<div><p class="tr-lab">${ed.kind === "ball" && ed.pat === "none" ? "Цвет колпачка" : "Цвет узора"}</p>${sw("c2", "Цвет узора")}</div>` : ""}`; };
-    const foot = base ? `<button class="tr-go" type="button" data-trsave>Сохранить</button>` : `<button class="tr-go" type="button" data-trpick>Выбрать место на ёлке</button>`;
-    const v = trSheet(base ? "Твоя игрушка" : "Новая игрушка", body(), foot);
-    const b = v.querySelector(".tr-sh-b");
-    const out = () => ({ ...ed, pat: ed.kind === "ball" ? ed.pat : "none" });
-    v.addEventListener("click", async (e) => {
-      const o = e.target.closest("[data-tred]");
-      if (o) { haptic("tap"); const k = o.dataset.tred; ed[k] = k === "size" ? +o.dataset.v : o.dataset.v; const top = b.scrollTop; b.innerHTML = body(); b.scrollTop = top; return; }
-      if (e.target.closest("[data-trpick]")) { v.remove(); trStartPlace(out()); return; }
-      if (e.target.closest("[data-trsave]")) {
-        if (TRE.busy) return; TRE.busy = true; const t = out();
-        const { error } = await sb.rpc("tree_hang", { kind_: t.kind, size_: t.size, c1_: t.c1, c2_: t.c2, pat_: t.pat, x_: base.x, y_: base.y, id_: base.id });
-        TRE.busy = false;
-        if (error) { if (/busy place/.test(error.message || "")) { v.remove(); toast("Большая тут не помещается. Выбери новое место"); return trStartPlace(t, base.id); } return toast(trErr(error)); }
-        v.remove(); haptic("card"); try { await trLoad(); } catch {} TRE.sel = base.id; trPaint(); toast("Игрушка обновлена");
-      }
-    });
-  };
-
-  // ---------- подарки: мне / подарить / я подарил ----------
-  const trGiftSheet = (tab0 = null) => {
-    const st = TRE.st || {}, mine = st.mine || [], sent = st.sent || [];
-    let tab = tab0 || (mine.length ? "mine" : "give"), q = "", to = null, form = null;
-    const tabs = () => `<div class="tr-tabs" role="tablist">${[["mine", `Мне${mine.length ? " " + mine.length : ""}`], ["give", "Подарить"], ["sent", `От меня${sent.length ? " " + sent.length : ""}`]].map(([k, l]) => `<button type="button" role="tab" data-trtab="${k}" aria-selected="${tab === k}">${l}</button>`).join("")}</div>`;
-    const mineHTML = () => {
-      if (!mine.length) return `<div class="tr-wait"><div class="tr-row empty">${["#FFC533", "#0A3BFF", "#E5243B"].map((w, i) => trGiftImg({ w, r: "#FFFFFF" }, "e" + i)).join("")}</div><b>Пока пусто</b><p>Подарки от дачников появятся здесь. Положи подарок кому-нибудь сам: так обычно и начинается.</p></div>`;
-      if (!st.open) { const left = Date.parse(st.open_at) - trNow(), hh = left < 86400000, d = hh ? Math.max(1, Math.ceil(left / 3600000)) : trDaysLeft(), xs = mine.slice(0, 5);
-        return `<div class="tr-wait"><div class="tr-row">${xs.map((g) => trGiftImg(g, g.id)).join("")}</div>
-          <b>${mine.length} ${plural(mine.length, "подарок ждёт", "подарка ждут", "подарков ждут")} тебя</b><span class="tr-days"><strong>${d}</strong>${hh ? plural(d, "час", "часа", "часов") : plural(d, "день", "дня", "дней")} до Нового года</span><p>Пожелания откроются в новогоднюю ночь, ровно в полночь по Пхукету. До этого их не видит никто, кроме тех, кто их написал.</p></div>`; }
-      return `<div class="tr-boxes">${mine.map((g) => `<button type="button" data-tropen="${esc(g.id)}" class="${g.opened ? "done" : ""}">${trGiftImg(g, g.id)}${g.opened ? (g.from ? esc(personOf(g.from).nick) : "Тайный дачник") : "Открыть"}</button>`).join("")}</div>`;
-    };
-    const sentHTML = () => sent.length ? `<div class="tr-sent">${sent.map((g) => { const p = personOf(g.to); return `<button type="button" data-trto="${esc(g.to)}">${avaP({ ...p, id: g.to })}<span><b>${esc(p.nick || "Дачник")}</b><small>${esc(g.body)}</small></span><em class="${g.opened ? "ok" : ""}">${g.opened ? "открыто" : st.open ? "не открыто" : "ждёт полуночи"}</em></button>`; }).join("")}</div>`
-      : `<div class="tr-wait"><b>От тебя пока нет подарков</b><p>Выбери дачника во вкладке «Подарить» и напиши пожелание на 2027 год.</p></div>`;
-    const giveList = () => {
-      const has = new Set(sent.map((g) => g.to)), s = q.trim().toLowerCase();
-      const list = people.filter((p) => p.id !== me.id && !lockedIds.has(p.id) && (!s || String(p.nick || "").toLowerCase().includes(s) || String(p.tg_username || "").toLowerCase().includes(s)))
-        .sort((a, b) => (b.games || 0) - (a.games || 0)).slice(0, 80);
-      return `<input class="tr-ppl-s" type="search" placeholder="Найти дачника" value="${esc(q)}" data-trq aria-label="Найти дачника"><div class="tr-ppl">${list.map((p) => `<button type="button" data-trto="${esc(p.id)}">${avaP(p)}<b>${esc(p.nick || "Дачник")}</b>${has.has(p.id) ? "<em>подарок лежит</em>" : "<em></em>"}</button>`).join("") || `<p class="tr-hint"><span><small>Никого не нашёл</small></span></p>`}</div>`;
-    };
-    const formHTML = () => { const p = personOf(to);
-      return `<div class="tr-to">${avaP({ ...p, id: to })}<span><b>${esc(p.nick || "Дачник")}</b><small>${st.open ? "Откроет сразу" : "Откроет в новогоднюю ночь"}</small></span><button type="button" data-trother>Другой</button></div>
-        <div><textarea class="tr-ta" maxlength="400" placeholder="Что ты пожелаешь на 2027 год?" data-trbody aria-label="Пожелание">${esc(form.body)}</textarea><p class="tr-cnt" id="trCnt">${form.body.length} / 400</p></div>
-        <div class="tr-wrapline"><span id="trWrapPrev">${trGiftImg(form, to)}</span><div><p class="tr-lab">Упаковка</p><div class="tr-sw7">${TR_PAL.map((c) => `<button type="button" data-trw="w" data-v="${c}" style="--c:${c}" aria-pressed="${form.w === c}" aria-label="${c}"></button>`).join("")}</div>
-          <p class="tr-lab" style="margin-top:12px">Лента</p><div class="tr-sw7">${TR_PAL.map((c) => `<button type="button" data-trw="r" data-v="${c}" style="--c:${c}" aria-pressed="${form.r === c}" aria-label="${c}"></button>`).join("")}</div></div></div>
-        <label class="tr-chk"><input type="checkbox" data-tranon ${form.anon ? "checked" : ""}><span><b>Не подписывать</b><small>${esc(p.nick || "Дачник")} увидит, что подарок от Тайного дачника</small></span></label>
-        ${form.had ? `<button class="tr-drop" type="button" data-trdrop>Забрать подарок</button>` : ""}`;
-    };
-    const v = trSheet("Подарки под ёлкой", "", "");
-    const sh = v.querySelector(".tr-sheet"), b = v.querySelector(".tr-sh-b"), f = v.querySelector(".tr-sh-f");
-    sh.querySelector(".tr-sh-h").insertAdjacentHTML("afterend", tabs());
-    const draw = () => {
-      sh.querySelector(".tr-tabs").outerHTML = tabs();
-      b.innerHTML = tab === "mine" ? mineHTML() : tab === "sent" ? sentHTML() : trLate() ? `<div class="tr-wait"><b>2026 год закончился</b><p>Новые подарки положить уже нельзя.</p></div>` : to ? formHTML() : giveList();
-      f.innerHTML = tab === "give" && to && !trLate() ? `<button class="tr-go" type="button" data-trsend>${form.had ? "Сохранить подарок" : "Положить под ёлку"}</button>` : ""; f.hidden = !f.innerHTML; b.scrollTop = 0;
-    };
-    const pickTo = (id) => { to = id; const g = sent.find((x) => x.to === id); form = g ? { body: g.body, w: g.w, r: g.r, anon: !!g.anon, had: true } : { body: "", w: TR_PAL[trHash(id) % 11], r: "#FFC533", anon: false, had: false }; };
-    v.addEventListener("input", (e) => {
-      if (e.target.matches("[data-trq]")) { q = e.target.value; const pos = e.target.selectionStart; b.innerHTML = giveList(); const i = b.querySelector("[data-trq]"); i.focus(); try { i.setSelectionRange(pos, pos); } catch {} }
-      if (e.target.matches("[data-trbody]")) { form.body = e.target.value; const c = $("trCnt"); if (c) c.textContent = `${form.body.length} / 400`; }
-      if (e.target.matches("[data-tranon]")) form.anon = e.target.checked;
-    });
-    v.addEventListener("click", async (e) => {
-      const t = e.target.closest("[data-trtab]"); if (t) { haptic("tap"); tab = t.dataset.trtab; to = null; return draw(); }
-      const p = e.target.closest("[data-trto]"); if (p) { haptic("tap"); tab = "give"; pickTo(p.dataset.trto); return draw(); }
-      if (e.target.closest("[data-trother]")) { to = null; return draw(); }
-      const w = e.target.closest("[data-trw]"); if (w) { haptic("tap"); form[w.dataset.trw] = w.dataset.v; w.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === w)); $("trWrapPrev").innerHTML = trGiftImg(form, to); return; }
-      if (e.target.closest("[data-trsend]")) {
-        if (TRE.busy) return; if (!form.body.trim()) { toast("Напиши пожелание"); return b.querySelector("[data-trbody]")?.focus(); }
-        TRE.busy = true; const { data, error } = await sb.rpc("tree_gift_send", { to_: to, body_: form.body, wrap_: form.w, ribbon_: form.r, anon_: form.anon }); TRE.busy = false;
-        if (error) return toast(trErr(error));
-        haptic("card"); sb.functions.invoke("tg", { body: { action: "tree_gift_notify", id: data } }).catch(() => {});
-        const nick = personOf(to).nick, had = form.had; try { await trLoad(); } catch {} v.remove(); trPaint(); toast(had ? "Подарок обновлён" : `Подарок под ёлкой. ${nick} ${TRE.st?.open ? "уже может открыть" : "откроет в новогоднюю ночь"}`); return;
-      }
-      if (e.target.closest("[data-trdrop]")) {
-        const { error } = await sb.rpc("tree_gift_drop", { to_: to }); if (error) return toast(trErr(error));
-        try { await trLoad(); } catch {} v.remove(); trPaint(); toast("Подарок забран"); return;
-      }
-      const o = e.target.closest("[data-tropen]"); if (o) return trOpenGift(mine.find((g) => g.id === o.dataset.tropen), v);
-    });
-    draw();
-  };
-  const trOpenGift = (g, v) => {
-    if (!g) return;
-    const b = v.querySelector(".tr-sh-b"), f = v.querySelector(".tr-sh-f"), from = g.from ? personOf(g.from) : null;
-    b.innerHTML = `<div class="tr-open${g.opened ? " op was" : ""}"><span class="tr-obox">${trGiftImg(g, g.id)}</span>
-      ${g.opened ? "" : `<button class="tr-go" type="button" data-trunwrap style="width:100%">Открыть подарок</button>`}
-      <div class="tr-card"${g.opened ? "" : " hidden"}><p>${esc(g.body || "")}</p><div class="tr-from">${from ? `${avaP({ ...from, id: g.from })}<span><small>От кого</small><b>${esc(from.nick || "Дачник")}</b></span>` : `<i>?</i><span><small>От кого</small><b>Тайный дачник</b></span>`}</div></div></div>`;
-    f.innerHTML = `<button class="tr-go ghost" type="button" data-trtab="mine">Все подарки</button>`; f.hidden = false;
-    const u = b.querySelector("[data-trunwrap]");
-    if (u) u.onclick = () => { haptic("card"); u.remove(); b.querySelector(".tr-open").classList.add("op"); setTimeout(() => { const c = b.querySelector(".tr-card"); if (c) c.hidden = false; }, 520); g.opened = new Date().toISOString(); sb.rpc("tree_gift_open", { id_: g.id }).then(() => { if (S.view === "tree") trBar(); }, () => {}); };
-  };
-
-  // ---------- нажатия на экране ёлки ----------
-  $("vTree").addEventListener("pointerdown", (e) => { if (e.target.closest("#trScene")) trDown(e); });
-  $("vTree").addEventListener("pointermove", (e) => { if (TRE.place && trDrag) trMoveP(e); });
-  $("vTree").addEventListener("pointerup", trUp); $("vTree").addEventListener("pointercancel", trUp);
-  $("vTree").addEventListener("click", async (e) => {
-    const b = e.target.closest("button"); if (!b) return;
-    if (b.hasAttribute("data-trback")) return goBack();
-    if (b.hasAttribute("data-trnew")) { haptic("tap"); return trEditor(); }
-    if (b.hasAttribute("data-trmy")) { haptic("tap"); TRE.sel = trMine()[0]?.id || null; return trPaint(); }
-    if (b.hasAttribute("data-trgifts")) { haptic("tap"); if (!people.length) await loadPeople().catch(() => {}); return trGiftSheet(); }
-    if (b.hasAttribute("data-trcancel")) { TRE.place = null; $("trStage")?.classList.remove("placing"); return trPaint(); }
-    if (b.hasAttribute("data-trhere")) return trHang();
-    if (b.hasAttribute("data-trunsel")) { TRE.sel = null; return trPaint(); }
-    if (b.hasAttribute("data-trprof")) return go("profile", b.dataset.trprof);
-    const t = TRE.toys.find((x) => x.id === TRE.sel); if (!t) return;
-    if (b.hasAttribute("data-tredit")) return trEditor(t);
-    if (b.hasAttribute("data-trmove")) return trStartPlace({ kind: t.kind, size: t.size, c1: t.c1, c2: t.c2, pat: t.pat }, t.id);
-    if (b.hasAttribute("data-trdel")) return choose({ eyebrow: "Ёлка желаний", title: t.user_id === me.id ? "Снять игрушку?" : "Снять чужую игрушку?", text: t.user_id === me.id ? "Место освободится, потом можно повесить новую." : "Она пропадёт с ёлки у всех.", options: [{ label: "Снять", cls: "red", run: async () => {
-      const { error } = await sb.rpc("tree_unhang", { id_: t.id }); if (error) return toast(trErr(error));
-      TRE.sel = null; try { await trLoad(); } catch {} trPaint(); toast("Игрушка снята"); } }] });
-  });
-
-  // ---------- плашка на главной: рисунок с наряженной ёлкой, огоньки мигают, идёт снег ----------
-  const drawTreeTile = async () => {
-    const box = $("hubTree"); if (!box) return;
-    if (!me || Date.now() > TR_END || !(await trOn())) { box.innerHTML = ""; box.dataset.h = ""; return; }
-    if (!TRE.st || Date.now() - TRE.tile > 60000) { try { await trLoad(); TRE.tile = Date.now(); } catch { return; } }
-    if (S.view !== "hub" || !TRE.st?.on) return;
-    const forMe = (TRE.st.mine || []).filter((g) => !g.opened).length, open = TRE.st.open, B = TR_G.banner;
-    const fx = B.lamps.map(([x, y], i) => `<u style="left:${x}%;top:${y}%;--d:${-((i * .41) % 3).toFixed(2)}s;--t:${(1.3 + (i % 4) * .4).toFixed(2)}s"></u>`).join("") + `<u class="st" style="left:${B.star[0]}%;top:${B.star[1]}%"></u>`;
-    const html = `<button class="tr-tile" type="button" data-trgo><span class="tr-tl-art" aria-hidden="true"><img src="tree/banner.webp?v=3" alt="" draggable="false">${fx}<span class="tr-snow">${trSnowHTML(12)}</span></span>
-      <span class="tr-tl-tx"><img class="tr-tl-logo" src="logo-dacha-mini.webp?v=2" alt="DACHA" draggable="false"><b>Ёлка желаний</b><small>${open ? (forMe ? `Тебе ${forMe} ${plural(forMe, "подарок", "подарка", "подарков")}. Открой!` : "Подарки открылись") : (trMine().length ? `Твоя игрушка уже на ёлке. Положи подарок другу` : `Повесь свою игрушку. Уже ${trCount(TRE.toys.length)}`)}</small>
-      <em>${open && forMe ? "Открыть подарки" : "Украсить ёлку"}${forMe ? `<i aria-label="Тебе подарков: ${forMe}">${forMe}</i>` : ""}</em></span></button>`;
-    if (box.dataset.h !== html) { box.innerHTML = html; box.dataset.h = html; }
-  };
-  $("hubTree").addEventListener("click", (e) => { if (e.target.closest("[data-trgo]")) { haptic("tap"); go("tree"); } });
-
   /* ========== 22.12 UI3 — пересборка: Дом · Ивенты · Игры · Дачники · Я. С 22.12 у всех ========== */
   function u3On() { return document.documentElement.classList.contains("ui3"); }
   const u3Svg = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -18577,7 +17854,7 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
       : /волейбол/.test(t) ? "volley" : /футбол/.test(t) ? "foot" : /бильярд/.test(t) ? "pool" : "pack"; };
   function u2Tabs() { return socOn() ? SOC_TABS : u3On() ? U3_TABS : U2_TABS; }
   const U3_ROOT = ["hub", "plans", "online", "crew", "ratings", "map", "wld", "rank", "shop"];
-  const u3Tab = (v) => (socOn() && v === "profile" ? -1 : socOn() && ["rank", "ratings", "people", "month", "sportrate"].includes(v) ? 3 : v === "shop" ? 4 : v === "map" ? 1 : v === "wld" ? 2 : socOn() && ["requests", "plans", "home", "player", "sport", "sportorg", "sportlist", "cevent", "events", "deck", "tree", "fm", "crew"].includes(v) ? 0 : ["hub", "inbox"].includes(v) ? 0 : ["plans", "home", "player", "sport", "sportorg", "sportlist", "sportrate", "cevent", "events", "deck"].includes(v) ? 1 : v === "online" ? 2
+  const u3Tab = (v) => (socOn() && v === "profile" ? -1 : socOn() && ["rank", "ratings", "people", "month", "sportrate"].includes(v) ? 3 : v === "shop" ? 4 : v === "map" ? 1 : v === "wld" ? 2 : socOn() && ["requests", "plans", "home", "player", "sport", "sportorg", "sportlist", "cevent", "events", "deck", "fm", "crew"].includes(v) ? 0 : ["hub", "inbox"].includes(v) ? 0 : ["plans", "home", "player", "sport", "sportorg", "sportlist", "sportrate", "cevent", "events", "deck"].includes(v) ? 1 : v === "online" ? 2
     : ["crew", "ratings", "people", "month"].includes(v) || (v === "profile" && profileId !== me?.id) ? 3 : 4);
   const u3IsRoot = (v) => U3_ROOT.includes(v) || (v === "profile" && profileId === me?.id);
   const u3Move = (view) => { const U = ui2St(), R = document.documentElement, i = u3Tab(view), root = u3IsRoot(view), was = U.u3;
@@ -18763,7 +18040,7 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
       url: () => GV.st?.chat_url, go: "Открыть чат", ok: "Я уже в чате",
       art: () => gvTg('<i><img src="logo-dacha-mini.webp?v=2" alt=""></i>', "Дача Пхукет", "чат", "Вступить", "Ты в чате", '<i class="gm-bb" style="top:14px"></i><i class="gm-bb" style="top:33px;right:96px"></i><i class="gm-bb r" style="top:58px"></i>') },
     { k: "party", t: "Приходи на Новый год Дачи", p: () => "31 декабря, там и выберем победителя. <b>Отметка бесплатная, но билет на вечеринку отдельно, от 6 000 ฿.</b>", go: "Я приду",
-      art: () => `<div class="gm-ny"><div class="gm-tk"><div><b>Новый год на Пхукете</b><small>${nyGo.list.length ? `${plural(nyGo.list.length, "Идёт", "Идут", "Идут")} ${nyGo.list.length} ${plural(nyGo.list.length, "человек", "человека", "человек")}` : "Самый большой ивент Дачи"}</small></div><span>31<small>декабря</small></span></div></div>` },
+      art: () => `<div class="gm-ny"><div class="gm-tk"><div><b>Новый год на Пхукете</b><small>Самый большой ивент Дачи</small></div><span>31<small>декабря</small></span></div></div>` },
     { k: "tgch", t: "Подпишись на канал LETO", p: () => "Откроется канал. Нажми «Подписаться» внизу экрана и вернись сюда.", url: () => "https://t.me/leto_finance", go: "Открыть канал", ok: "Подписка есть",
       art: () => gvTg(GV_LT, "LETO", "канал", "Подписаться", "Ты в канале", '<img class="cd" src="ads/leto-card.webp" alt="">') },
     { k: "post", t: "Поставь реакцию под постом", p: () => GV.st?.post_url ? "Откроется пост о розыгрыше. Нажми на любую реакцию под ним." : "Найди в чате «Дача Пхукет» пост с этой картинкой и нажми на любую реакцию под ним.", url: () => GV.st?.post_url, go: "Открыть пост", ok: "Реакция стоит",
@@ -18845,11 +18122,11 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
         b.innerHTML = `${top()}<div class="gv-end"><div class="gv-pass"><img src="giv/efoil.webp?v=1" alt=""><div><span><small>Участник</small><b>${esc(me.nick || "Дачник")}</b></span><span><small>Итоги</small><b>31 декабря</b></span></div></div></div><div class="gv-tx"><h2>Ты участвуешь!</h2><p>Победителя выберем случайно на новогодней вечеринке. Приз на двоих, так что возьмёшь с собой друга.</p></div><div class="gv-ac"><button class="gv-go" type="button" data-close>Отлично</button></div>${ownBtn()}`; return; }
       const s = GV_STEPS[i], done = gvHas(s.k), url = s.url?.(), was = GV.away[s.k];
       const main = done ? `<button class="gv-go" type="button" data-gnext>Дальше</button><button class="gv-2" type="button" data-gundo>${s.k === "party" ? "Не смогу прийти" : "Отметить как несделанное"}</button>`
-        : s.k === "party" ? `<button class="gv-go" type="button" data-gok>${s.go}</button><button class="gv-2" type="button" data-gny>Программа и билеты</button>`
+        : s.k === "party" ? `<button class="gv-go" type="button" data-gok>${s.go}</button>`
         : !url ? `<button class="gv-go" type="button" data-gok>${s.ok}</button>`
         : was ? `<button class="gv-go" type="button" data-gok>${s.ok}</button><button class="gv-2" type="button" data-gurl>${s.go} ещё раз</button>`
         : `<button class="gv-go" type="button" data-gurl>${s.go}</button><button class="gv-2" type="button" data-gok>${s.ok}</button>`;
-      const key = s.k + (s.k === "party" ? nyGo.list.length : "");
+      const key = s.k;
       if (shown === key && b.querySelector(".gv-st")) { b.querySelector(".gv-top").outerHTML = top(); b.querySelector(".gv-tx").innerHTML = `<h2>${s.t}</h2><p>${s.p()}</p>${s.x?.() || ""}`; b.querySelector(".gv-ac").innerHTML = main; return; }
       shown = key; b.innerHTML = `${top()}<div class="gv-st" aria-hidden="true">${s.art()}</div><div class="gv-tx"><h2>${s.t}</h2><p>${s.p()}</p>${s.x?.() || ""}</div><div class="gv-ac">${main}</div>${ownBtn()}`;
     };
@@ -18859,7 +18136,6 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
       busy = false; if (GV.v !== v) return;
       if (error && !/duplicate key/i.test(error.message || "")) return toast(/giveaway closed/.test(error.message || "") ? "Приём участников уже закончился" : "Не получилось: " + humanErr(error));
       GV.st = GV.st || { mine: [], n: 0 }; GV.st.mine = GV.st.mine.filter((k) => k !== s.k).concat(on ? [s.k] : []); try { localStorage.setItem(GV_LS(), JSON.stringify(GV.st)); } catch {}
-      if (s.k === "party") nyGoLoad(true).catch(() => {});
       if (!on) { GV.away[s.k] = 0; return draw(); }
       haptic("card"); u3Burst(); const nx = GV_STEPS.findIndex((q, j) => j > i && !gvHas(q.k)); i = nx < 0 ? gvNext() : nx; draw(); gvLoad().then(() => gvTile());
     };
@@ -18876,11 +18152,10 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
       const g = q("[data-gi]"); if (g) { haptic("tap"); i = +g.dataset.gi; return draw(); }
       if (q("[data-gurl]")) { haptic("tap"); const s = GV_STEPS[i]; GV.away[s.k] = 1; gvOpenUrl(s.url()); return setTimeout(() => { if (GV.v === v && !own) draw(); }, 700); }
       if (q("[data-gok]")) return mark(true); if (q("[data-gundo]")) return mark(false); if (q("[data-gnext]")) { haptic("tap"); const nx = GV_STEPS.findIndex((s, j) => j > i && !gvHas(s.k)); i = nx < 0 ? gvNext() : nx; return draw(); }
-      if (q("[data-gny]")) { close(); const c = socOn() ? nyeSheet() : document.querySelector("#hubPoster .ny, #weekList .ny"); if (c) { nyAll(c, true); setTimeout(() => c.querySelector(".ny-ts")?.scrollIntoView({ behavior: "smooth", block: "start" }), 80); } return; }
       if (q("[data-gown]")) { haptic("tap"); return owner(); } if (q("[data-gback]")) { own = false; shown = ""; i = gvNext(); return draw(); }
       if (q("[data-gsave]")) { const fix = (x) => { x = x.trim(); return x && !/^https?:/i.test(x) ? "https://" + x.replace(/^\/+/, "") : x.replace(/^http:/i, "https:"); }, ch = fix($("gvChat").value), po = fix($("gvPost").value), { error } = await sb.rpc("giv_links", { g: "efoil", chat_: ch, post_: po }); if (error) return toast(/bad link/.test(error.message || "") ? "Ссылка должна начинаться с https://t.me/" : "Не получилось: " + humanErr(error)); if (GV.st) { GV.st.chat_url = ch || null; GV.st.post_url = po || null; } haptic("card"); toast("Ссылки сохранены", null, { kind: "ok" }); }
     });
-    draw(); nyGoLoad().then(() => { if (GV.v === v && !own && GV_STEPS[i]?.k === "party") draw(); }).catch(() => {});
+    draw();
     if (Date.now() - GV.at > 3000) { const was = gvNext(); await gvLoad(); if (GV.v === v && !own) { if (i === was) i = gvNext(); draw(); } }
   };
   /* ========== 26.12 «Дачники»: кто что ведёт и у кого PREMIUM. Только владелец: видит, забирает, выдаёт ========== */
@@ -19475,7 +18750,7 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
   const evCard = (x) => { const com = x.kind === "community", e = x.e, g = evGo(x), n = evN(x), trip = com && isTrip(e), mine = sqMine(x), q = evSeats(x), past = x.day < bkkToday() && !sqOn(x) || !com && e.status === "done" || dxWhen(x.day, x.time) < Date.now() - 3 * 36e5;
     const L = evLook(x), t = evName(x), who = q.cap && !past ? (q.full && !mine ? "<b>Мест больше нет</b>" : `<b>${n} из ${q.cap}</b> мест занято`) : past ? (n ? `<b>${n}</b> ${plural(n, "дачник", "дачника", "дачников")} в списке` : "Никто не записан") : u3Who(g, n, trip), sub = !past && q.need ? ehNeed(q.need) : "";
     const act = past ? "" : q.full && !mine ? `<div class="u3-act"><button class="u3-yes" type="button" disabled>Мест нет</button><div class="u3-a2">${callBtn(x.kind, e.id, x.day, "")}</div></div>` : u3Acts(x.kind, e, { join: "data-wjoin", leave: "data-wleave", lead: com ? false : x.kind === "mafia" ? canHost() : isSportHost(x.kind), day: x.day, mine, trip });
-    return `<article class="u3-post ec${past ? " past" : ""}" data-kind="${x.kind}" data-id="${esc(e.id)}" data-day="${x.day}"><button class="ec-p${evOnl(x) ? " onl" : ""}" type="button" data-wopen aria-label="${esc(t)}, подробнее">${evPosterH({ t, L, when: past ? x.time : ehHour(x), where: evWhere(x) }, "wide")}</button>${past ? "" : hsDots(x)}<div class="ec-b"><button class="ec-w" type="button" data-wopen>${n ? `<span class="wk-faces">${faceList(g, +e.price ? 3 : 5)}</span>` : ""}<span>${who}${sub ? `<small>${sub}</small>` : ""}</span>${+e.price ? `<em>${coinN(+e.price)}\u00a0฿</em>` : ""}</button>${act}${com && !past && nyeIs(e) ? nyeBtn() : ""}</div></article>`; };
+    return `<article class="u3-post ec${past ? " past" : ""}" data-kind="${x.kind}" data-id="${esc(e.id)}" data-day="${x.day}"><button class="ec-p${evOnl(x) ? " onl" : ""}" type="button" data-wopen aria-label="${esc(t)}, подробнее">${evPosterH({ t, L, when: past ? x.time : ehHour(x), where: evWhere(x) }, "wide")}</button>${past ? "" : hsDots(x)}<div class="ec-b"><button class="ec-w" type="button" data-wopen>${n ? `<span class="wk-faces">${faceList(g, +e.price ? 3 : 5)}</span>` : ""}<span>${who}${sub ? `<small>${sub}</small>` : ""}</span>${+e.price ? `<em>${coinN(+e.price)}\u00a0฿</em>` : ""}</button>${act}</div></article>`; };
 
   /* ---------- выбранный день ---------- */
   const ehDayH = (M) => { if (!ehReady()) return SQ.err || hubFail ? `<div class="u3-none"><b>Ивенты не загрузились</b><p>Проверь интернет и попробуй ещё раз</p><button class="u3-all blue" type="button" data-sqagain>Обновить</button></div>` : `<div class="wk-load" aria-label="Загружаю"></div>`;
@@ -19487,7 +18762,7 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
     return L.length < 2 ? "" : `<section class="sq-fc"><header><h2>Дачники</h2><button type="button" data-ehppl>${stk("planet")}На планете</button></header><div>${L.map((p, i) => { const g = +p.games || 0, n = ehNick(p.nick); return `<button type="button" data-sqwho="${p.id}" style="--w:${n.w};--c:${["#0A3BFF", "#E3263A", "#12A150", "#7A3FF2", "#FF7A1A", "#1590F5"][i % 6]}"><i>${esc([...String(p.nick || "Д")][0])}</i>${p.tg_photo ? `<img src="${esc(p.tg_photo)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}<span><b>${n.h}</b><small>${C.has(p.id) ? esc(C.get(p.id)) : nw.includes(p.id) ? "Новое лицо" : `${g} ${plural(g, "игра", "игры", "игр")}`}</small></span></button>`; }).join("")}</div></section>`; };
   const ehLowH = (M) => { const U = ehUniq([...M.values()].flat()), k = [...new Set([...U.map((x) => ehS(evLook(x))), "beach", "bbq", "cinema"])].slice(0, 3); return `${sqMeet()}${dchCur() === "danang" ? `<img class="dn-drg" src="ui3/dn-dragon.webp?v=1" alt="" width="720" height="265" loading="lazy" draggable="false">` : ""}<button class="eh-all" type="button" data-sqgo="plans"><span><b>Все ивенты</b><small>${U.length ? `${U.length} ${plural(U.length, "афиша", "афиши", "афиш")}, живьём и онлайн` : "Живьём и онлайн"}</small></span><i>${k.map(stk).join("")}</i></button>${hsHome()}${Date.now() < GV_END ? `<button class="eh-gv" type="button" data-sqgiv>${stk("gift")}<span><b>Розыгрыш e-foil</b><small>Итоги 31 декабря на вечеринке</small></span>${u3Svg(U3_GO)}</button>` : ""}`; };
 
-  function sqHome() { dchTint(); if (!socOn() || S.view !== "hub") return; const hub = $("vHub"); if (!$("sqBarH")) { const mk = (tag, id) => { const el = document.createElement(tag); el.id = id; el.className = "eh"; return el; }, mini = mk("div", "ehMini"), head = mk("header", "sqBarH"), cal = mk("section", "ehCal"), who = mk("div", "sqWho"), day = mk("section", "ehDay"), low = mk("div", "ehLow"); mini.innerHTML = "<div inert></div>"; cal.setAttribute("aria-label", "Календарь"); hub.prepend(mini, head, cal); hub.append(day, $("hubTree"), who, low); [head, cal, who, day, low].forEach((el) => el.addEventListener("click", ehClick)); ehTouch(cal, day); }
+  function sqHome() { dchTint(); if (!socOn() || S.view !== "hub") return; const hub = $("vHub"); if (!$("sqBarH")) { const mk = (tag, id) => { const el = document.createElement(tag); el.id = id; el.className = "eh"; return el; }, mini = mk("div", "ehMini"), head = mk("header", "sqBarH"), cal = mk("section", "ehCal"), who = mk("div", "sqWho"), day = mk("section", "ehDay"), low = mk("div", "ehLow"); mini.innerHTML = "<div inert></div>"; cal.setAttribute("aria-label", "Календарь"); hub.prepend(mini, head, cal); hub.append(day, who, low); [head, cal, who, day, low].forEach((el) => el.addEventListener("click", ehClick)); ehTouch(cal, day); }
     ehHead(); const M = ehReady() ? ehMap() : new Map(), row = (id) => $(id).querySelector(".sq-fc > div"), sc = row("ehLow")?.scrollLeft || 0; ehPut($("ehCal"), ehCalH(M)); ehPut($("sqWho"), sqWhoH()); ehPut($("ehDay"), ehDayH(M)); if (people.length && ehPut($("ehLow"), ehLowH(M)) && sc) row("ehLow").scrollLeft = sc; }
   // календарь: вниз — раскрыть, вверх за ручку — свернуть, вбок — месяц; карточки вбок — соседний день с ивентами
   const ehTouch = (cal, day) => { const on = (el, end) => { let a = null; el.addEventListener("touchstart", (e) => { a = e.touches.length > 1 ? null : { x: e.touches[0].clientX, y: e.touches[0].clientY, s: scrollY, g: !!e.target.closest("footer") }; }, { passive: true }); el.addEventListener("touchend", (e) => { if (!a) return; const q = e.changedTouches[0], X = q.clientX - a.x, Y = q.clientY - a.y, c = a; a = null; if (Math.max(Math.abs(X), Math.abs(Y)) > 40 && end(X, Y, c) && e.cancelable) e.preventDefault(); }); };
@@ -19548,12 +18823,11 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
   // место крупно стоит на афише, здесь его не повторяем: только что с ним можно сделать
   const evmWhereH = (x) => { const g = evGeo(x), w = evWhere(x); return !w && !g ? "" : `<div class="evo-2 go">${g ? `<button class="evo-b" type="button" data-evm="map">${stk("planet")}На планете</button>` : ""}<button class="evo-b" type="button" data-evm="way">${stk("scoot")}Как доехать</button></div>`; };
   const evmBody = (x, st) => { const com = x.kind === "community", e = x.e, L = evGo(x), s = evmSeat(x), ph = evmPh(x), trip = com && isTrip(e), mine = sqMine(x), own = hsOwn(x), ap = !com || e.status === "approved", t = bkkToday(), dates = com && e.weekly ? ceDates(e, t, addDays(t, 35)).slice(0, 5) : [], nk = L.slice(0, L.length > 4 ? 3 : 4).map(evmNick), nt = evClock(x).note, T = evTakes(x), hosts = com ? [{ user_id: e.created_by }] : e.hosts || [], lead = !com && !mine && ph === "wait" && (x.kind === "mafia" ? canHost() : isSportHost(x.kind));
-    const fact = [+e.price ? `${e.price}\u00a0฿` : com && nyeIs(e) ? "Билеты от 6\u00a0000\u00a0฿" : "Бесплатно", e.weekly ? "Каждую неделю" : "", x.kind === "mafia" && e.gather_time ? `Сбор в ${hm(e.gather_time)}` : "", nt && !evOnl(x) ? "По местному времени" : ""].filter(Boolean);
+    const fact = [+e.price ? `${e.price}\u00a0฿` : "Бесплатно", e.weekly ? "Каждую неделю" : "", x.kind === "mafia" && e.gather_time ? `Сбор в ${hm(e.gather_time)}` : "", nt && !evOnl(x) ? "По местному времени" : ""].filter(Boolean);
     return `${com && e.status !== "approved" ? `<p class="evo-nt">${e.status === "pending" ? "На проверке. Дачники увидят ивент, когда его одобрят" : `Не прошёл проверку${e.reject_reason ? `: ${esc(e.reject_reason)}` : ""}`}</p>` : ""}${st.fresh ? `<div class="evo-new"><b>${!com ? "Игра в афише" : ap ? "Ивент готов" : "Ивент ушёл на проверку"}</b><p>${!com ? "Анонс придёт всем в боте" : ap ? "Позови тех, с кем хочешь встретиться" : "Бот напишет, когда его одобрят"}</p>${!ap ? "" : com ? `<button class="evo-b w" type="button" data-evm="share">Поделиться в Телеграме</button>` : `<button class="evo-b w" type="button" data-evm="ann">Написать анонс</button>`}</div>` : ""}${!com && own && x.day <= t && ph !== "over" ? `<button class="evo-b y hs-l" type="button" data-evm="lead">Вести игру</button>` : ""}
       ${dates.length > 1 ? `<div class="evo-d" role="group" aria-label="Дата">${dates.map((d) => `<button type="button" data-evm="day:${d}" aria-pressed="${d === x.day}">${evmDay(d)}</button>`).join("")}</div>` : ""}
       <section class="evo-w"><header><h2>${s.ttl}</h2>${s.txt ? `<small>${s.txt}</small>` : ""}</header>${s.bar || s.cap || s.min ? `<i class="evo-bar"><s style="width:${Math.round(Math.min(1, s.bar) * 100)}%"></s></i>` : ""}
         ${L.length ? st.all ? `<div class="evo-all">${L.map((q) => `<span${/\S{12}/.test((q.profiles || personOf(q.user_id)).nick || "") && q.user_id !== me.id ? ' class="lg"' : ""}><button type="button" data-evm="who:${q.user_id}">${avaP({ ...(q.profiles || personOf(q.user_id)), id: q.user_id })}<b>${evmNick(q, 0)}</b>${+q.plus ? `<small>и ещё ${+q.plus}</small>` : trip ? `<small>${evmHow(tripRow(e, x.day, q.user_id)?.how)}</small>` : ""}</button>${st.rm && own && q.user_id !== me.id ? `<button class="rm" type="button" data-evm="rm:${q.user_id}" aria-label="Убрать: ${evmNick(q, 0)}">${evmI("x")}</button>` : ""}</span>`).join("")}</div><div class="evo-ls"><button class="evo-l" type="button" data-evm="all">Свернуть</button>${own && L.some((q) => q.user_id !== me.id) ? `<button class="evo-l${st.rm ? "" : " r"}" type="button" data-evm="rms">${st.rm ? "Готово" : "Убрать кого-то"}</button>` : ""}</div>` : `<button class="evo-f" type="button" data-evm="all" aria-label="Показать всех"><span class="evo-fs">${faceList(L, 5)}</span><span>${nk.length > 1 && L.length <= 4 ? `${nk.slice(0, -1).join(", ")} и ${nk[nk.length - 1]}` : nk.join(", ")}${L.length > 4 ? ` и ещё ${L.length - 3}` : ""}</span></button>` : ph === "over" || s.txt ? "" : `<p class="evo-p0">Займи первое место, остальные подтянутся</p>`}</section>
-      ${com && ph !== "over" && nyeIs(e) ? nyeBtn() : ""}
       ${trip && mine && ph !== "over" ? `<section class="evo-s" data-tre="${e.id}" data-trd="${x.day}"><h2>Как едешь?</h2><div class="evo-c">${TRIP_HOW.map(([k, , l]) => `<button type="button" data-trhow="${k}" aria-pressed="${tripRow(e, x.day, me.id)?.how === k}">${l}</button>`).join("")}</div></section>` : ""}
       ${T.length ? `<section class="evo-s"><h2>Кто что берёт</h2><div class="evo-n">${T.map((q) => q.u ? `<button type="button" class="${q.u === me.id ? "my" : ""}" data-evm="${q.u === me.id || own ? `give:${q.i}` : `who:${q.u}`}"${q.u === me.id ? ` aria-label="Не беру: ${esc(q.t)}"` : ""}>${avaP(personOf(q.u))}<span><b>${esc(q.t)}</b><small>${q.u === me.id ? "Беру я" : esc(personOf(q.u).nick || "Дачник")}</small></span>${q.u === me.id ? evmI("x") : ""}</button>` : `<button type="button" class="fr" data-evm="take:${q.i}"${ph === "over" ? " disabled" : ""}><em>${evmI("plus")}</em><span><b>${esc(q.t)}</b><small>Возьму</small></span></button>`).join("")}</div></section>` : ""}
       ${evOnl(x) ? evmOnlH(x) : evmWhereH(x)}
@@ -20946,24 +20220,6 @@ ${!u3On() ? "" : (() => { const L = rows.map((x) => { const u = x.user_id, pp = 
     const f = v.querySelector("input"), no = v.querySelector(".nq-p0");
     f.addEventListener("input", () => { const q = pkNorm(f.value); let n = 0; v.querySelectorAll("[data-pick]").forEach((b) => { b.hidden = !!q && !b.dataset.s.includes(q); if (!b.hidden) n++; }); no.hidden = !!n; }); f.addEventListener("keydown", (e) => { if (e.key === "Enter") f.blur(); });
     v.addEventListener("click", (e) => { const b = e.target.closest("[data-pick]"); if (!b) return; haptic("tap"); v.remove(); onPick(b.dataset.pick); }); return v; }
-  /* ========== 30.12 Новый год: ивент «Новый год на Даче» и прежняя афиша виллы это один список людей. «Я буду» сразу ведёт к программе и билетам ========== */
-  function nyeIs(e) { return !!e && e.id === "2043683c-798f-4d92-9bed-b27331079c76" && Date.now() < NY_END; }
-  function nyeBtn() { return `<button class="nye-b" type="button" data-nyeopen>${stk("ticket")}<span><b>Программа и билеты</b><small>От 6\u00a0000\u00a0฿</small></span>${u3Svg(U3_GO)}</button>`; }
-  // на прежней главной ивент стоит вверху самой афишей, второй раз ниже она не повторяется
-  function nyeTop() { try { return !socOn() && hubTop().list.some((x) => nyeIs(x.e)); } catch { return false; } }
-  function nyeSlot() { const b = $("weekList").querySelector("[data-nyslot]"); if (!b) return; if (!b.firstChild) b.innerHTML = nyHTML(); nyGoLoad().catch(() => {}); }
-  function nyeSheet(fresh) {
-    if (document.querySelector(".nye-v")) return;
-    const was = nyOpen.all; nyOpen.all = true;
-    const h = nyHTML().replace(/ id="ny(Go|All|Det-std|Det-vip)"/g, (m, k) => (k === "Go" ? " data-nygo" : "")).replace(/ aria-controls="[^"]*"/g, ""); nyOpen.all = was;
-    const v = document.createElement("div"); v.className = "veil bank-veil nye-v";
-    v.innerHTML = `<div class="nye" role="dialog" aria-modal="true" aria-label="Новый год: программа и билеты">${h}<button class="nye-x" type="button" data-close aria-label="Закрыть">${u3Svg('<path d="m6 6 12 12M18 6 6 18"/>')}</button></div>`;
-    const card = v.querySelector(".ny"); card.querySelector(".ny-more")?.remove();
-    if (fresh) card.querySelector(".ny-ts").insertAdjacentHTML("afterbegin", '<p class="nye-ok"><b>Ты в списке!</b>Место закрепит билет, выбери свой</p>');
-    v.addEventListener("click", (e) => { if (e.target === v || e.target.closest("[data-close]")) { haptic("tap"); return v.remove(); } nyClick(e, card); });
-    document.body.append(v); nyGoLoad(true).catch(() => {});
-  }
-  document.addEventListener("click", (e) => { if (!e.target.closest?.("[data-nyeopen]")) return; e.stopPropagation(); e.preventDefault(); haptic("tap"); nyeSheet(); }, true);
   /* ---------- 22.12 пульт ведущего в новом виде: сверху стол по местам, ниже все, кого можно посадить ---------- */
   function u3Pick(t, signed) {
     const L = S.on.lineup, list = $("pickList"), at = new Set(L.map((x) => x.u).filter(Boolean)), was = u3Pick.n ?? L.length;
